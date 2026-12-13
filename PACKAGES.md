@@ -93,7 +93,7 @@ Grundlage ist die Vorgabe des Auftraggebers. Aufgebaut aus einem **Kern** und **
 Zum Wetterdienst:
 - Bright Sky ist ein kostenloser, quelloffener Dienst, der die offenen Daten des DWD aufbereitet. Er wird von einer Privatperson betrieben, nicht vom DWD selbst. Deshalb wird die Anbindung so gebaut, dass der Dienst später ausgetauscht werden kann, ohne Mein Wetter umzubauen. [bestätigt 1a; Austauschbarkeit Vorschlag]
 - In den Daten und in den Einstellungen („Über die App“) wird die Quelle genannt: „Daten: Deutscher Wetterdienst, über Bright Sky“. [Vorschlag, die DWD-Daten verlangen eine Quellenangabe]
-- Bright Sky liefert die Warnungen gebündelt je Warngebiet. Ob dafür Koordinaten oder eine Warngebiets-Nummer gesendet werden, wird in P7 geprüft. [Vorschlag]
+- Bright Sky liefert die Warnungen gebündelt je Warngebiet. Ob dafür Koordinaten oder eine Warngebiets-Nummer gesendet werden, wird in P7 geprüft. [Vorschlag] – Festgelegt in P7: gespeicherte Orte über die Warngebiets-Nummer, aktueller Standort über gerundete Koordinaten (D042).
 - Bright Sky deckt Deutschland ab. Für Orte im Ausland (z. B. Reisewetter, A08) wird der Dienst vor dem Bau von Meine Reisen erneut geprüft (O19). [Vorschlag]
 - Temperatur immer in °C. [bestätigt, 6a]
 
@@ -199,9 +199,9 @@ In P11 („Gemeinsame Pakete umsetzen“) wird genau dieser Umfang gebaut. Alles
 |---|---|---|
 | O7 | **Gelöst in P6: Bright Sky (DWD-Daten) für Vorhersage und Warnungen (D030).** | P6 |
 | O11 | **Gelöst in P6: gemeinsamer Grundblock der Einstellungen (D034).** | P6 |
-| O12 | Technischer Weg der Sprungziele (Mein Leben öffnet andere Apps) | P7 |
+| O12 | **Gelöst in P7: eigene App-Adressen (D041, ARCHITECTURE.md 4).** | P7 |
 | O16 | Kostenpflichtiges Apple-Entwicklerkonto (Austauschablage, iCloud) | P8 |
-| O18 | Technische Prüfung von Bright Sky: Abrufgrenzen, Warnungen je Warngebiet, Verfügbarkeit, Ersatzdienst | P7 |
+| O18 | **Gelöst in P7: Bright Sky geprüft, Warnungen über Warngebiets-Nummer, kein automatischer Ersatzdienst (D042, D043, ARCHITECTURE.md 5).** | P7 |
 | O19 | Wetterdienst für Orte außerhalb Deutschlands (Reisewetter) | vor A08 |
 | O20 | KI-Funktionen je App; gemeinsamer oder getrennter KI-Schlüssel | mit der ersten KI-Funktion |
 | O21 | Genaue Schnittstellen von Erinnerungen, Health, Karten, Fotos, Komoot, Obsidian, Wiederholungen und Timern | P15, je App vor dem Bau |

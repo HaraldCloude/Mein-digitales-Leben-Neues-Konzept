@@ -20,7 +20,7 @@ Kennzeichnung wie in DATA_MODEL.md: **[bestätigt]** = vom Auftraggeber entschie
 - Sie erscheinen nie im Programmcode, in Protokollen oder auf GitHub. [Projektregel]
 
 ### Gespeicherte Daten auf dem Gerät
-- Die Daten liegen im geschützten Bereich der App und werden vom Betriebssystem verschlüsselt, solange das Gerät gesperrt ist (Apple-Datenschutzklassen). [Vorschlag; genaue Stufe in P7, weil Mein Wetter auch im Hintergrund aktualisieren können soll]
+- Die Daten liegen im geschützten Bereich der App und werden vom Betriebssystem verschlüsselt, solange das Gerät gesperrt ist (Apple-Datenschutzklassen). [Vorschlag; Stufe in P7 vorgeschlagen: Apple-Standard „geschützt bis zur ersten Entsperrung“, damit die Hintergrundaktualisierung funktioniert (ARCHITECTURE.md 3)]
 - Ein Gerätecode bzw. ein Mac-Anmeldepasswort ist Voraussetzung für diesen Schutz. [Hinweis]
 
 ### Sicherungsdateien

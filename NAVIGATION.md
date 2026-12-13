@@ -106,4 +106,4 @@ Die Spaltenaufteilung auf iPad und Mac ist [Vorschlag]. Farben, Schriften und Sy
 | O11 | Inhalt der Einstellungen in Mein Leben und Mein Wetter – **gelöst in P6 (D034, PACKAGES.md 7)** | P6 |
 | O8 | Standortfreigabe für Mein Wetter (aus P2) – **gelöst in P5 (D025)** | P5 |
 | O7 | Datenquelle der Vorhersage (aus P2) – **gelöst in P6 (D030)** | P6 |
-| O12 | Technischer Weg, wie Mein Leben andere Apps öffnet | P7 |
+| O12 | Technischer Weg, wie Mein Leben andere Apps öffnet – **gelöst in P7: eigene App-Adressen (D041, ARCHITECTURE.md 4)** | P7 |

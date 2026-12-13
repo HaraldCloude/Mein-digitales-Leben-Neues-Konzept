@@ -50,6 +50,7 @@ Die Austauschablage wird nicht über iCloud abgeglichen. Jede App schreibt ihre 
 | Breitengrad, Längengrad | Lage des Ortes | 50,1 / 8,7 |
 | Ist Wohnort | Ja/Nein. Genau ein Ort ist Wohnort. | Ja |
 | Reihenfolge | Position in der Liste „Orte“ und beim Wischen | 1 |
+| Warngebiet | Nummer des DWD-Warngebiets (Gemeinde), einmal beim Anlegen ermittelt; ergänzt in P7 (D042) | – |
 | Angelegt am | Datum | 13.12.2026 |
 
 - Orte werden über die Ortssuche hinzugefügt, entfernt, sortiert, und einer wird als Wohnort markiert (NAVIGATION.md 3.3).
@@ -202,6 +203,6 @@ Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Hea
 | O7 | Datenquelle der Wettervorhersage – **gelöst in P6: Bright Sky (DWD-Daten), D030** | P6 |
 | O10 | Format der Medien-Nachrichten (A12) | später |
 | O11 | Weitere Inhalte der Einstellungen – **gelöst in P6 (D034, PACKAGES.md 7)** | P6 |
-| O12 | Technischer Weg der Sprungziele (Mein Leben öffnet andere Apps) | P7 |
+| O12 | Technischer Weg der Sprungziele – **gelöst in P7: eigene App-Adressen (D041, ARCHITECTURE.md 4)** | P7 |
 | O2 | Übernahme aus Obsidian – bleibt verschoben, bis Mein Wissen festgelegt ist [bestätigt, 9a] | später |
 | O17 | Datenmodelle von A02–A09 im Detail | P15, je App vor dem Bau |

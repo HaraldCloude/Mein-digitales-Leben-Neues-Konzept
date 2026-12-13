@@ -25,8 +25,10 @@ Stand: 13.12.2026
 
 - P6 Gemeinsame Pakete: PACKAGES.md erstellt (Aufgaben und Schnittstellen der 7 Pakete), abgenommen (13.12.2026).
 
+- P7 Technische Architektur: ARCHITECTURE.md und TESTPLAN.md erstellt, zur Abnahme vorgelegt (13.12.2026).
+
 ## Noch nicht begonnen
-- Projektphasen P7 bis P16 (siehe ROADMAP.md).
+- Projektphasen P8 bis P16 (siehe ROADMAP.md).
 - Jegliche App-Programmierung (erst nach Freigabe P7 und P8).
 
 ## Build- und Teststatus

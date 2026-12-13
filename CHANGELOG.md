@@ -2,6 +2,15 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P7)
+- ARCHITECTURE.md: Werkzeuge und Versionen, Projektaufbau, MVVM, Swift Concurrency, Datenhaltung, Austauschablage, Sprungziele, Prüfung und Anbindung von Bright Sky, Plattformen, offene Punkte
+- TESTPLAN.md: Grundregeln, Werkzeuge, Testarten, Hauptwege, Testdaten
+- Dokumentation/Konzepte/P07_Technische-Architektur.md (Verweis)
+
+### Geändert (13.12.2026, Phase P7)
+- DECISIONS.md (D037–D045), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md
+- O12 und O18 in NAVIGATION.md, DATA_MODEL.md und PACKAGES.md als gelöst markiert; DATA_MODEL.md: Feld „Warngebiet“ beim Ort; PRIVACY.md: Warnungen über Warngebiets-Nummer; SECURITY.md: Schutzstufe der Daten auf dem Gerät
+
 ### Hinzugefügt (13.12.2026, Phase P6)
 - PACKAGES.md: Aufgaben, Schnittstellen und Abhängigkeiten der 7 Life-Pakete, Umfang für Mein Leben und Mein Wetter, Verhalten ohne Entwicklerkonto, offene Punkte O18–O21
 - Dokumentation/Konzepte/P06_Gemeinsame-Pakete.md (Verweis)
