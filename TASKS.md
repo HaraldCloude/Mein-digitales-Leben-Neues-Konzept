@@ -8,7 +8,7 @@
 - [x] Phase P4 Designsystem abgenommen (13.12.2026)
 - [x] Phase P5 Datenmodell und Datenschutz abgenommen (13.12.2026)
 - [x] Phase P6 Gemeinsame Pakete abgenommen (13.12.2026)
-- [ ] Phase P7 Technische Architektur: zur Abnahme vorgelegt (13.12.2026)
+- [x] Phase P7 Technische Architektur abgenommen (13.12.2026)
 - [x] Bright Sky technisch geprüft (O18, P7, 13.12.2026); echter Abruf im Prototyp (P9)
 - [ ] Präfix der App-Kennungen und Entwickler-Team festlegen (O22, P8)
 - [ ] App-Adressen (meinleben://, meinwetter://) auf Überschneidung mit fremden Apps prüfen (P8)

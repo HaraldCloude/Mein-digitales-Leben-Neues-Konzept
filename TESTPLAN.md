@@ -1,8 +1,8 @@
 # Testkonzept – Phase P7
 
-Stand: 13.12.2026 · Status: zur Abnahme vorgelegt
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
 
-Kennzeichnung wie in ARCHITECTURE.md: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt, **[Vorschlag]** = gilt erst mit der Abnahme.
+Kennzeichnung wie in ARCHITECTURE.md: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt, **[Vorschlag]** = mit der Abnahme am 13.12.2026 bestätigt.
 
 ## 1. Grundregeln
 

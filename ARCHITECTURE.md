@@ -1,10 +1,10 @@
 # Technische Architektur – Phase P7
 
-Stand: 13.12.2026 · Status: zur Abnahme vorgelegt
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
 
 Grundlage sind REQUIREMENTS.md (P1), APP_KATALOG.md (P2), NAVIGATION.md (P3), DESIGN.md (P4), DATA_MODEL.md, PRIVACY.md und SECURITY.md (P5), PACKAGES.md (P6) und das P7-Interview am 13.12.2026.
 
-Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, gilt erst mit der Abnahme.
+Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, mit der Abnahme am 13.12.2026 bestätigt.
 
 Dieses Dokument enthält keinen Programmcode. Es legt fest, *wie* die Apps technisch aufgebaut werden. Das Xcode-Projekt wird in P8 angelegt, programmiert wird ab P9. Das Testkonzept steht in TESTPLAN.md.
 

@@ -6,6 +6,7 @@
 - ARCHITECTURE.md: Werkzeuge und Versionen, Projektaufbau, MVVM, Swift Concurrency, Datenhaltung, Austauschablage, Sprungziele, Prüfung und Anbindung von Bright Sky, Plattformen, offene Punkte
 - TESTPLAN.md: Grundregeln, Werkzeuge, Testarten, Hauptwege, Testdaten
 - Dokumentation/Konzepte/P07_Technische-Architektur.md (Verweis)
+- Abnahmeprotokoll Phase P7
 
 ### Geändert (13.12.2026, Phase P7)
 - DECISIONS.md (D037–D045), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md
