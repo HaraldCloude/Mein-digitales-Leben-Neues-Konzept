@@ -5,6 +5,7 @@
 ### Hinzugefügt (13.12.2026, Phase P1)
 - REQUIREMENTS.md: Ziele, Zielgruppe, Geräte, Nutzungsszenarien, Funktionskatalog, Prioritäten, Abnahmekriterien, offene Punkte
 - Dokumentation/Konzepte/P01_Anforderungsanalyse.md (Verweis) und LifeConnect-Vorgabe.md
+- Abnahmeprotokoll Phase P1
 
 ### Geändert (13.12.2026, Phase P1)
 - Erste Referenzimplementierung: Mein Leben und Mein Wetter statt Mein Garten (ROADMAP.md P9–P15, CLAUDE.md, Apps/README.md, HANDOVER.md)

@@ -12,12 +12,12 @@ CLAUDE.md, REQUIREMENTS.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
 
 - Branches `main` und `develop` vorhanden. Entwicklung läuft über `develop`.
 - Projektphasen P1 bis P16 sind benannt (siehe ROADMAP.md).
-- P1 Anforderungsanalyse erarbeitet (REQUIREMENTS.md), zur Abnahme vorgelegt.
+- P1 Anforderungsanalyse abgenommen (REQUIREMENTS.md).
 - Entwicklungsrechner: MacBook mit Xcode 27.2.
 
 ## Offene Punkte
 - Swift- und Git-Version auf dem MacBook ungeprüft (spätestens in P8).
-- Abnahme von P1 durch den Auftraggeber. Danach P2 App-Katalog, erst nach Freigabe.
+- Nächster Schritt: P2 App-Katalog, erst nach Freigabe.
 - Offene Punkte aus P1 (Datenabgleich, Datenübernahme, LifeAI-Datenschutz): REQUIREMENTS.md Abschnitt 9.
 
 ## Wichtig

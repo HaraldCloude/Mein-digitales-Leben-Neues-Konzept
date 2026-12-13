@@ -1,6 +1,6 @@
 # Anforderungen – Phase P1 Anforderungsanalyse
 
-Stand: 13.12.2026 · Status: zur Abnahme vorgelegt
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
 
 Grundlage ist das Interview mit dem Auftraggeber am 13.12.2026. Es steht nur, was der Auftraggeber gesagt oder ausdrücklich bestätigt hat. Was noch offen ist, steht unter „Offene Punkte“. Details je App gehören in Phase P2 (App-Katalog).
 

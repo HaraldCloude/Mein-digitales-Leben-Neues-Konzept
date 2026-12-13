@@ -2,11 +2,11 @@
 
 ## Offen
 - [ ] Swift- und Git-Version auf dem MacBook prüfen (spätestens in P8)
-- [ ] Abnahme Phase P1 Anforderungsanalyse durch den Auftraggeber
 - [ ] Phase P2 App-Katalog beginnen (nach Freigabe)
 - [ ] APP_KATALOG.md erstellen (nach Zustimmung)
 
 ## Erledigt
+- [x] Phase P1 abgenommen (13.12.2026)
 - [x] P1-Interview geführt, REQUIREMENTS.md erstellt (13.12.2026)
 - [x] Reihenfolge geändert: Mein Leben und Mein Wetter zuerst (13.12.2026)
 - [x] Bestandsaufnahme des Repositorys (13.12.2026)
