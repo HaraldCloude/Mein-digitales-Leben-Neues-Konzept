@@ -85,7 +85,7 @@ Offen nach P10:
 - Echte Freigabe-Abfragen (Standort, Kalender) nur von Hand prüfbar; im Simulator-Test nicht abgedeckt.
 - Mitteilungen bei neuen Warnungen (D033) gehören zu LifeNotify (P11).
 
-## P11 Gemeinsame Pakete (zur Abnahme)
+## P11 Gemeinsame Pakete (abgenommen am 13.12.2026)
 Arbeitszweig: `feature/p11-pakete` (abgezweigt von `develop` mit P8–P10). Entscheidungen „1a, 2b, 3a“ (D067): alle sechs Etappen, Abnahme einmal am Ende, Warnungen beim Öffnen und im Hintergrund.
 
 Ergebnis (auf dem MacBook gebaut und getestet):
@@ -98,6 +98,7 @@ Ergebnis (auf dem MacBook gebaut und getestet):
 - Mein Leben: Wetter-Kachel liest die Ablage; Einstellungen aus LifeSettings; `AppEintrag` = `AppKennung`.
 
 Offen nach P11:
-- Abnahme P11; danach Pull Request `feature/p11-pakete` → `develop` (der Auftraggeber überträgt selbst).
+- P11 abgenommen (Abnahmeprotokoll). Nächster Schritt: P12, erst nach ausdrücklicher Freigabe.
+- Pull Request `feature/p11-pakete` → `develop` (der Auftraggeber überträgt selbst).
 - Erlaubnis-Abfrage für Mitteilungen, Hintergrundaktualisierung und „Sichern unter“ nur von Hand auf einem Gerät prüfbar.
 - Austauschablage, iCloud und „Alle Apps sichern“ brauchen das bezahlte Apple-Entwicklerkonto (O16, D046).

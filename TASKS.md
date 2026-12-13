@@ -14,7 +14,7 @@
 - [x] Pull Request `feature/p9-prototyp` → `develop` übernommen
 - [x] Phase P10 abgenommen (13.12.2026)
 - [x] Pull Request `feature/p10-funktionen` → `develop` übernommen (13.12.2026)
-- [ ] Phase P11 abnehmen
+- [x] Phase P11 abgenommen (13.12.2026)
 - [ ] Pull Request `feature/p11-pakete` → `develop` übernehmen (nach Abnahme)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)

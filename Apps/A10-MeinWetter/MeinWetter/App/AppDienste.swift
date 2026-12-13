@@ -1,3 +1,5 @@
+// xcode: set sdk=iOS
+
 // Mein Wetter – steckt die Dienste zusammen (echte oder Beispieldaten).
 
 import Foundation
