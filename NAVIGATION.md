@@ -103,7 +103,7 @@ Die Spaltenaufteilung auf iPad und Mac ist [Vorschlag]. Farben, Schriften und Sy
 |---|---|---|
 | O9 | Welche App-Symbole unten auf „Heute“ stehen – **gelöst in P4: alle verfügbaren Apps** | P4 |
 | O10 | Wohin eine Medien-Nachricht führt (hängt an A12) | später |
-| O11 | Inhalt der Einstellungen in Mein Leben und Mein Wetter | P6 |
+| O11 | Inhalt der Einstellungen in Mein Leben und Mein Wetter – **gelöst in P6 (D034, PACKAGES.md 7)** | P6 |
 | O8 | Standortfreigabe für Mein Wetter (aus P2) – **gelöst in P5 (D025)** | P5 |
-| O7 | Datenquelle der Vorhersage (aus P2) | P6 |
+| O7 | Datenquelle der Vorhersage (aus P2) – **gelöst in P6 (D030)** | P6 |
 | O12 | Technischer Weg, wie Mein Leben andere Apps öffnet | P7 |

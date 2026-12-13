@@ -199,9 +199,9 @@ Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Hea
 | Nr. | Punkt | Phase |
 |---|---|---|
 | O16 | **Kostenpflichtiges Apple-Entwicklerkonto** (99 € im Jahr) fehlt bisher (Interview 3b). Ohne es gibt es keinen iCloud-Abgleich und keine Austauschablage; Mein Leben könnte dann das Wetter aus Mein Wetter nicht anzeigen, und selbst installierte Apps laufen nur 7 Tage. Entscheidung spätestens in P8. | P8 |
-| O7 | Datenquelle der Wettervorhersage | P6 |
+| O7 | Datenquelle der Wettervorhersage – **gelöst in P6: Bright Sky (DWD-Daten), D030** | P6 |
 | O10 | Format der Medien-Nachrichten (A12) | später |
-| O11 | Weitere Inhalte der Einstellungen | P6 |
+| O11 | Weitere Inhalte der Einstellungen – **gelöst in P6 (D034, PACKAGES.md 7)** | P6 |
 | O12 | Technischer Weg der Sprungziele (Mein Leben öffnet andere Apps) | P7 |
 | O2 | Übernahme aus Obsidian – bleibt verschoben, bis Mein Wissen festgelegt ist [bestätigt, 9a] | später |
 | O17 | Datenmodelle von A02–A09 im Detail | P15, je App vor dem Bau |

@@ -12,7 +12,7 @@ Scripts/         Hilfsskripte
 ```
 
 ## Geplante gemeinsame Pakete
-LifeDesign, LifeConnect, LifeAI, LifeBackup, LifeNotify, LifeSettings, LifeTime. Aufgaben und Schnittstellen werden nach technischer Prüfung festgelegt. Weitere Pakete nur nach Prüfung und Freigabe.
+LifeDesign, LifeConnect, LifeAI, LifeBackup, LifeNotify, LifeSettings, LifeTime. Aufgaben, Schnittstellen und Abhängigkeiten stehen in PACKAGES.md (Phase P6). Weitere Pakete nur nach Prüfung und Freigabe.
 
 ## Technische Grundsätze (aus den Projektvorgaben)
 - Swift, SwiftUI, SwiftData, Swift Concurrency

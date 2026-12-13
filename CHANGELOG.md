@@ -2,6 +2,15 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P6)
+- PACKAGES.md: Aufgaben, Schnittstellen und Abhängigkeiten der 7 Life-Pakete, Umfang für Mein Leben und Mein Wetter, Verhalten ohne Entwicklerkonto, offene Punkte O18–O21
+- Dokumentation/Konzepte/P06_Gemeinsame-Pakete.md (Verweis)
+- Abnahmeprotokoll Phase P6
+
+### Geändert (13.12.2026, Phase P6)
+- DECISIONS.md (D030–D036), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md, ARCHITECTURE.md, README der 7 Pakete
+- O7 (Wetterdienst) und O11 (Einstellungen) in APP_KATALOG.md, NAVIGATION.md und DATA_MODEL.md als gelöst markiert; PRIVACY.md: Wetterdienst Bright Sky, Ortssuche Apple
+
 ### Hinzugefügt (13.12.2026, Phase P5)
 - DATA_MODEL.md: Grundsätze der Datenhaltung, Speicherorte, Datenmodelle Mein Wetter und Mein Leben, Austauschablage, Überblick A02–A09, iCloud-Abgleich, Sicherung, Löschen, offene Punkte O16–O17
 - Dokumentation/Konzepte/P05_Datenmodell-Datenschutz.md (Verweis)

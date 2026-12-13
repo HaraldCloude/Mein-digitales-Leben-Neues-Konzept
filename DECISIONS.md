@@ -31,3 +31,10 @@
 | D027 | 13.12.2026 | Sicherung von Hand je App und „Alle Apps sichern“ in Mein Leben, mit Passwort verschlüsselt, Erinnerung nach 30 Tagen | Entscheidung des Auftraggebers in P5 |
 | D028 | 13.12.2026 | Daten gehen nie automatisch an KI-Dienste; vor jedem Senden zeigt die App den Inhalt und wartet auf Bestätigung; Schlüssel im Apple-Schlüsselbund | Entscheidung des Auftraggebers in P5 |
 | D029 | 13.12.2026 | Übernahme aus Obsidian bleibt verschoben, bis Mein Wissen festgelegt ist | Entscheidung des Auftraggebers in P5 |
+| D030 | 13.12.2026 | Wettervorhersage und DWD-Warnungen über Bright Sky (offene Daten des Deutschen Wetterdienstes), austauschbar angebunden in LifeConnect (O7) | Entscheidung des Auftraggebers in P6 |
+| D031 | 13.12.2026 | Ortssuche über Apples eingebaute Ortssuche | Entscheidung des Auftraggebers in P6 |
+| D032 | 13.12.2026 | Pakete werden für den Weg mit bezahltem Apple-Entwicklerkonto geplant; ohne Konto zeigen die betroffenen Kacheln einen Hinweis | Entscheidung des Auftraggebers in P6 (Konto-Entscheidung bleibt in P8, O16) |
+| D033 | 13.12.2026 | Mein Wetter schickt bei einer neuen DWD-Warnung eine Mitteilung, sobald die App sie findet (ohne Zeitgarantie); nur Mitteilungen auf dem Gerät, keine Push-Mitteilungen | Entscheidung des Auftraggebers in P6 |
+| D034 | 13.12.2026 | Gemeinsamer Grundblock der Einstellungen in allen Apps (iCloud, Sicherung, Mitteilungen, Freigaben, Daten löschen, Über die App); Temperatur immer °C (O11) | Entscheidung des Auftraggebers in P6 |
+| D035 | 13.12.2026 | LifeAI in der ersten Version nur beschrieben, kein Code; Anbieter Anthropic und OpenAI wählbar | Entscheidung des Auftraggebers in P6 |
+| D036 | 13.12.2026 | LifeTime = gemeinsame Zeitfunktionen, später Wiederholungen und Timer; LifeConnect legt zuerst nur den Apple Kalender (lesen) genau fest, übrige Anbindungen mit der App, die sie braucht | Entscheidung des Auftraggebers in P6 |
