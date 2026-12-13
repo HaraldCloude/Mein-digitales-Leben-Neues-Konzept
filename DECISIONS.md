@@ -9,3 +9,7 @@
 | D005 | 13.12.2026 | Leere Verzeichnisse erhalten eine README.md | Git speichert keine leeren Ordner |
 | D006 | 13.12.2026 | Projektphasen P1–P16 benannt (siehe ROADMAP.md) | Vorschlag auf Basis der 9 Entwicklungsphasen, vom Auftraggeber freigegeben |
 | D007 | 13.12.2026 | Entwicklung mit Xcode 27.2 | Installierte Version auf dem MacBook des Auftraggebers |
+| D008 | 13.12.2026 | Erste Referenzimplementierung: Mein Leben (A01) und Mein Wetter (A10), danach Mein Garten (A02) | Entscheidung des Auftraggebers in P1 |
+| D009 | 13.12.2026 | Mein Leben öffnet die anderen Apps nur; Einträge erfolgen in der jeweiligen App | Vorgabe des Auftraggebers in P1 |
+| D010 | 13.12.2026 | Jede Person hat nur eigene Daten; kein Teilen in der Familie; eigene Daten auf allen eigenen Geräten gleich (Weg offen, P5) | Vorgabe des Auftraggebers in P1 |
+| D011 | 13.12.2026 | LifeConnect gilt für alle 16 Apps (Vorgabe in Dokumentation/Konzepte/LifeConnect-Vorgabe.md) | Vorgabe des Auftraggebers in P1 |

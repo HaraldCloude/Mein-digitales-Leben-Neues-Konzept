@@ -3,20 +3,22 @@
 Stand: 13.12.2026
 
 ## Bitte zuerst lesen
-CLAUDE.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
+CLAUDE.md, REQUIREMENTS.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
 
 ## Aktueller Stand
 - Grundstruktur und Dokumentation sind angelegt. Es gibt noch keinen Programmcode.
-- 16 Apps geplant (A01–A16), „Mein Garten“ (A02) ist die Referenz.
+- 16 Apps geplant (A01–A16), „Mein Leben“ (A01) und „Mein Wetter“ (A10) sind die erste Referenz, danach „Mein Garten“ (A02).
 - 7 gemeinsame Pakete geplant, noch ohne Inhalt.
 
 - Branches `main` und `develop` vorhanden. Entwicklung läuft über `develop`.
-- Projektphasen P1 bis P16 sind benannt (siehe ROADMAP.md). Noch keine Phase begonnen.
+- Projektphasen P1 bis P16 sind benannt (siehe ROADMAP.md).
+- P1 Anforderungsanalyse erarbeitet (REQUIREMENTS.md), zur Abnahme vorgelegt.
 - Entwicklungsrechner: MacBook mit Xcode 27.2.
 
 ## Offene Punkte
 - Swift- und Git-Version auf dem MacBook ungeprüft (spätestens in P8).
-- Nächster Schritt: Phase P1 Anforderungsanalyse, erst nach Freigabe.
+- Abnahme von P1 durch den Auftraggeber. Danach P2 App-Katalog, erst nach Freigabe.
+- Offene Punkte aus P1 (Datenabgleich, Datenübernahme, LifeAI-Datenschutz): REQUIREMENTS.md Abschnitt 9.
 
 ## Wichtig
 Keine App-Programmierung vor Freigabe von P7 und P8. Nichts erfinden, fehlende Informationen erfragen.
