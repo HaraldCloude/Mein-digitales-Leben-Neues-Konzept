@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototyp Mein Leben und Mein Wetter</title>
+<meta name="claude:search" content="Klickbarer Bildschirm-Prototyp für zwei Apps: einen Tagesüberblick mit Kacheln für Wetter, Termine, Aufgaben und Nachrichten und eine Wetter-App mit Orten und Warnungen. Man wechselt zwischen iPhone-, iPad- und Mac-Ansicht und tippt sich durch die Bereiche. Schlichte Anordnung im Apple-Stil mit Beispieldaten, ein Navigations-Mockup.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9ecf1,#0c0f14);--dev:light-dark(#f4f5f8,#16191f);--card:light-dark(#fff,#22262e);--ink:light-dark(#11141a,#eef1f5);--mute:light-dark(#5d6573,#9aa3b2);--line:light-dark(#d9dde4,#2f3440);--acc:#0a66d6;--warn:#e0890b;--side:light-dark(#eceef2,#1b1e25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0}
+header p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:0 16px;min-height:40px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:12px 16px 40px;display:flex;justify-content:center}
+.dev{background:var(--dev);border:10px solid #1d2027;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.dev.phone{width:min(390px,100%);height:780px}
+.dev.pad{width:min(1000px,100%);height:700px;border-radius:30px}
+.dev.mac{width:min(1100px,100%);height:680px;border-radius:12px;border-width:2px;border-color:var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--side);border-bottom:1px solid var(--line);font-size:13px}
+.bar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.bar .t{flex:1;text-align:center;font-weight:600}
+.menu{display:flex;gap:16px;padding:4px 14px;font-size:13px;background:var(--card);border-bottom:1px solid var(--line)}
+.body{flex:1;display:flex;min-height:0}
+.side{width:230px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 10px;overflow:auto}
+.side h3{font-size:13px;color:var(--mute);margin:4px 8px 8px;font-weight:600}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:10px;border-radius:9px;cursor:pointer;min-height:44px}
+.side button[aria-current=true]{background:var(--acc);color:#fff}
+.side kbd{margin-left:auto;font:12px inherit;opacity:.7}
+.view{flex:1;overflow:auto;padding:16px}
+.view h2{font-size:32px;line-height:1.05;margin:6px 0 14px}
+.tabs{display:flex;border-top:1px solid var(--line);background:var(--side);padding:6px 4px 18px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;cursor:pointer}
+.tabs button[aria-current=true]{color:var(--acc)}
+svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.grid{display:grid;gap:12px}
+.pad .grid.k,.mac .grid.k{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line);text-align:left;color:var(--ink);font:inherit;width:100%;cursor:pointer;display:block}
+.card:hover{border-color:var(--acc)}
+.card h4{margin:0 0 6px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;font-weight:600}
+.card h4 span{margin-left:auto;font-weight:400;font-size:12px}
+.big{font-size:44px;font-weight:300;line-height:1}
+.row{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row small,.mute{color:var(--mute);font-size:13px}
+.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);border-left:4px solid var(--warn);padding:8px 10px;border-radius:8px;font-size:14px;margin-top:10px}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.pad .apps,.mac .apps{grid-template-columns:repeat(8,minmax(0,1fr))}
+.app{border:0;background:none;color:var(--ink);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;text-align:center}
+.app b{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:600}
+.app.off{opacity:.38}
+.dock{margin-top:16px}
+.dock h4{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.hours{display:flex;gap:16px;overflow-x:auto;padding:4px 0 8px;scroll-snap-type:x mandatory}
+.hours div{flex:none;text-align:center;font-size:13px;scroll-snap-align:start}
+.places{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}
+.places>section{flex:0 0 100%;scroll-snap-align:start}
+.dots{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
+.dots button[aria-current=true]{background:var(--acc)}
+.pad .wx,.mac .wx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2027;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90%;text-align:center;display:none}
+.note{max-width:1240px;margin:0 auto;padding:0 16px 32px;color:var(--mute);font-size:14px}
+.back{border:0;background:none;color:var(--acc);font:inherit;padding:8px 0;cursor:pointer;min-height:44px}
+.swl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Mein Leben und Mein Wetter</h1>
+    <p>Phase P3 · Klickbarer Prototyp der Navigation · nur Anordnung, Aussehen folgt in P4 · alle Daten sind Beispieldaten</p>
+  </div>
+  <div class="seg" role="group" aria-label="Gerät">
+    <button id="d-phone" aria-pressed="true">iPhone</button><button id="d-pad" aria-pressed="false">iPad</button><button id="d-mac" aria-pressed="false">Mac</button>
+  </div>
+</header>
+<main><div id="dev" class="dev phone"></div></main>
+<p class="note">Tipps: Auf „Heute“ eine Kachel antippen öffnet die zuständige App. In Mein Wetter die Orte seitlich wischen oder die Punkte antippen. Apps, die es noch nicht gibt, sind blass. Grundlage: NAVIGATION.md.</p>
+<script>
+{
+const I={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 18z"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',rain:'<path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',grid:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',alert:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const APPS=[['A01','Mein Leben','#0a66d6',1],['A02','Mein Garten','#2e8b3e',0],['A03','Meine Gesundheit','#d6336c',0],['A04','Mein Sport','#e8590c',0],['A05','Meine Küche','#c2410c',0],['A06','Mein Einkauf','#7c3aed',0],['A07','Meine Finanzen','#0f766e',0],['A08','Meine Reisen','#0369a1',0],['A09','Meine Freizeit','#ca8a04',0],['A10','Mein Wetter','#2563eb',1],['A11','Mein Wissen','#4b5563',0],['A12','Meine Nachrichten','#b91c1c',0],['A13','Mein Zuhause','#9a3412',0],['A14','Meine Fotos','#db2777',0],['A15','Meine Technik','#374151',0],['A16','Meine Projekte','#4338ca',0]];
+const PLACES=[{n:'Aktueller Standort',s:'Beispielstadt',t:3,i:'cloud',h:5,l:-2,w:'Frost: Temperaturen bis −4 °C in der Nacht'},{n:'Wohnort',s:'Musterdorf',t:2,i:'snow',h:4,l:-3,w:'Frost: Temperaturen bis −4 °C in der Nacht'},{n:'Beispielberg',s:'gespeicherter Ort',t:-1,i:'snow',h:1,l:-6,w:''}];
+const SECTIONS={leben:[['heute','Heute','home'],['apps','Apps','grid'],['einst','Einstellungen','gear']],wetter:[['wetter','Wetter','sun'],['orte','Orte','pin'],['warn','Warnungen','alert'],['einst','Einstellungen','gear']]};
+const S={dev:'phone',app:'leben',sec:'heute',place:0,detail:null};
+const el=document.getElementById('dev');
+const toast=m=>{const t=el.querySelector('.toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+const appIcon=(a,big)=>`<button class="app${a[3]?'':' off'}" data-open="${a[0]}"><b style="background:${a[2]}">${a[1].split(' ')[1].slice(0,2)}</b>${a[1]}</button>`;
+function heute(){
+  const p=PLACES[0];
+  return `<h2>Heute</h2><p class="mute" style="margin-top:-8px">Sonntag, 13. Dezember</p>
+  <div class="grid k">
+   <button class="card" data-open="A10"><h4>${ic('sun')}Wetter<span>Mein Wetter ›</span></h4>
+    <div style="display:flex;align-items:center;gap:14px"><span class="big">${p.t}°</span>${ic(p.i)}<div><b>${p.s}</b><br><small class="mute">H ${p.h}° · T ${p.l}°</small></div></div>
+    <div class="warn">DWD: ${p.w}</div></button>
+   <button class="card" data-ext="Apple Kalender"><h4>${ic('cal')}Termine<span>Apple Kalender ›</span></h4>
+    <div class="row"><b>10:00</b> Beispieltermin A</div><div class="row"><b>15:30</b> Beispieltermin B</div></button>
+   <button class="card" data-open="A02"><h4>${ic('check')}Tägliche Aufgaben<span>öffnet die meldende App ›</span></h4>
+    <div class="row">○ Gießen <small>Mein Garten</small></div><div class="row">○ Beispielaufgabe <small>Meine Küche</small></div>
+    <small class="mute">Abhaken in der jeweiligen App</small></button>
+   <button class="card" data-open="A10"><h4>${ic('news')}Nachrichten<span>öffnet die Quelle ›</span></h4>
+    <div class="row">Mein Wetter: Frostwarnung für heute Nacht</div><div class="row"><small>Medien:</small> Beispielschlagzeile (Quelle folgt mit A12)</div></button>
+  </div>
+  <div class="dock"><h4>Apps öffnen</h4><div class="apps">${APPS.filter(a=>a[3]&&a[0]!=='A01').map(a=>appIcon(a)).join('')}</div><small class="mute">Welche Symbole hier stehen, ist noch offen (O9).</small></div>`;
+}
+const appsView=()=>`<h2>Apps</h2><div class="apps">${APPS.map(a=>appIcon(a)).join('')}</div><p class="mute">Blasse Apps: noch nicht verfügbar.</p>`;
+const einst=n=>`<h2>Einstellungen</h2><div class="card" style="cursor:default"><p style="margin:0">Einstellungen von ${n}.</p><p class="mute" style="margin:6px 0 0">Der Inhalt wird in Phase P6 (Paket LifeSettings) festgelegt.</p></div>`;
+const hours=()=>['Jetzt','16','17','18','19','20','21','22','23','0','1','2'].map((h,i)=>`<div>${h}<br>${ic(i<3?'cloud':'snow')}<br>${3-Math.min(i,7)}°</div>`).join('');
+const days=()=>['Heute','Mo','Di','Mi','Do','Fr','Sa'].map((d,i)=>`<div class="row"><b style="width:52px">${d}</b>${ic(['cloud','snow','snow','rain','cloud','sun','sun'][i])}<span style="margin-left:auto">${[-2,-3,-1,1,2,0,-1][i]}° / ${[5,4,3,6,7,5,4][i]}°</span></div>`).join('');
+function wetter(){
+  return `<div class="places" id="pl">${PLACES.map((p,i)=>`<section><p class="mute" style="margin:4px 0 0">${p.n}</p><h2 style="margin-top:2px">${p.s}</h2>
+   <div class="wx"><div class="card" style="cursor:default"><div style="display:flex;align-items:center;gap:14px"><span class="big">${p.t}°</span>${ic(p.i)}<small class="mute">H ${p.h}° · T ${p.l}°</small></div>${p.w?`<div class="warn">DWD: ${p.w}</div>`:''}
+   <h4 style="margin:14px 0 4px;font-size:13px;color:var(--mute)">Stündlich heute und morgen</h4><div class="hours">${hours()}</div></div>
+   <div class="card" style="cursor:default"><h4>7 Tage</h4>${days()}</div></div></section>`).join('')}</div>
+   <div class="dots">${PLACES.map((p,i)=>`<button aria-label="${p.n}" data-dot="${i}" aria-current="${i===S.place}"></button>`).join('')}</div>`;
+}
+const orte=()=>`<h2>Orte</h2><div class="card" style="cursor:default">${PLACES.map((p,i)=>`<div class="row">${ic(i===0?'pin':i===1?'home':'pin')}<div><b>${p.s}</b><br><small>${p.n}${i===1?' · Wohnort':''}</small></div><span style="margin-left:auto">${p.t}°</span></div>`).join('')}</div>
+ <div class="swl" style="margin-top:12px"><button class="card" style="width:auto" data-msg="Hier öffnet sich die Suche nach einem Ortsnamen.">+ Ort hinzufügen</button><button class="card" style="width:auto" data-msg="Hier werden Orte entfernt, sortiert und der Wohnort festgelegt.">Bearbeiten</button></div>`;
+function warn(){
+  if(S.detail!==null) return `<button class="back" data-back>‹ Warnungen</button><h2>Frost</h2><p class="mute">${PLACES[S.detail].s} · Deutscher Wetterdienst · Beispieltext</p><div class="card" style="cursor:default">Es tritt leichter Frost zwischen −2 °C und −4 °C auf. Gültig von heute 22:00 Uhr bis morgen 09:00 Uhr.</div>`;
+  return `<h2>Warnungen</h2>${PLACES.map((p,i)=>p.w?`<button class="card" style="margin-bottom:10px" data-det="${i}"><h4>${ic('alert')}${p.s}<span>›</span></h4>${p.w}</button>`:'').join('')}<p class="mute">${PLACES[2].s}: Keine Warnungen.</p>`;
+}
+function view(){
+  if(S.app==='leben') return S.sec==='heute'?heute():S.sec==='apps'?appsView():einst('Mein Leben');
+  return S.sec==='wetter'?wetter():S.sec==='orte'?orte():S.sec==='warn'?warn():einst('Mein Wetter');
+}
+function render(){
+  const secs=SECTIONS[S.app], name=S.app==='leben'?'Mein Leben':'Mein Wetter', phone=S.dev==='phone';
+  el.className='dev '+S.dev;
+  const side=`<nav class="side" aria-label="Bereiche"><h3>${name}</h3>${secs.map((s,i)=>`<button data-sec="${s[0]}" aria-current="${s[0]===S.sec}">${ic(s[2])}${s[1]}${S.dev==='mac'?`<kbd>${s[0]==='einst'?'⌘,':'⌘'+(i+1)}</kbd>`:''}</button>`).join('')}${S.app==='wetter'?`<h3 style="margin-top:18px">Zurück</h3><button data-open="A01">${ic('home')}Mein Leben</button>`:''}</nav>`;
+  const tabs=`<nav class="tabs" aria-label="Bereiche">${secs.map(s=>`<button data-sec="${s[0]}" aria-current="${s[0]===S.sec}">${ic(s[2])}${s[1]}</button>`).join('')}</nav>`;
+  const top=S.dev==='mac'?`<div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">${name}</span></div><div class="menu"><b>${name}</b><span>Ablage</span><span>Bearbeiten</span><span>Darstellung</span><span>Fenster</span><span>Hilfe</span></div>`
+   :`<div class="bar" style="background:none;border:0"><span>15:42</span><span class="t">${phone&&S.app==='wetter'?'<button class="back" data-open="A01" style="padding:0;min-height:0">‹ Mein Leben</button>':''}</span><span>${phone?'':name}</span></div>`;
+  el.innerHTML=`${top}<div class="body">${phone?'':side}<div class="view">${view()}</div></div>${phone?tabs:''}<div class="toast" role="status"></div>`;
+  if(S.app==='wetter'&&S.sec==='wetter'){const pl=el.querySelector('#pl');pl.scrollLeft=S.place*pl.clientWidth;pl.addEventListener('scroll',()=>{const i=Math.round(pl.scrollLeft/pl.clientWidth);if(i!==S.place){S.place=i;el.querySelectorAll('[data-dot]').forEach(d=>d.setAttribute('aria-current',+d.dataset.dot===i))}},{passive:true})}
+}
+el.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.sec){S.sec=d.sec;S.detail=null;render()}
+  else if(d.open){const a=APPS.find(x=>x[0]===d.open);if(!a[3]){toast(a[1]+' ist noch nicht verfügbar. Später öffnet sich hier die App, dort wird abgehakt bzw. eingetragen.');return}
+    if(d.open==='A10'){S.app='wetter';S.sec='wetter';S.place=0}else{S.app='leben';S.sec='heute'}S.detail=null;render();if(d.open==='A10')toast('Mein Wetter wurde geöffnet.')}
+  else if(d.ext)toast('Hier öffnet sich der '+d.ext+'.');
+  else if(d.msg)toast(d.msg);
+  else if(d.dot!==undefined){S.place=+d.dot;const pl=el.querySelector('#pl');pl.scrollTo({left:S.place*pl.clientWidth,behavior:'smooth'})}
+  else if(d.det!==undefined){S.detail=+d.det;render()}
+  else if(d.back!==undefined){S.detail=null;render()}
+});
+const devs=['phone','pad','mac'];
+devs.forEach(k=>document.getElementById('d-'+k).addEventListener('click',()=>{S.dev=k;devs.forEach(x=>document.getElementById('d-'+x).setAttribute('aria-pressed',x===k));render()}));
+document.addEventListener('keydown',e=>{if(S.dev!=='mac'||!e.metaKey)return;const secs=SECTIONS[S.app];if(e.key===','){S.sec='einst'}else{const n=+e.key;if(!n||n>secs.length-1)return;S.sec=secs[n-1][0]}e.preventDefault();S.detail=null;render()});
+render();
+}
+</script>
+</body>
+</html>

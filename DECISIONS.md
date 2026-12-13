@@ -17,3 +17,7 @@
 | D013 | 13.12.2026 | „Nachrichten“ in Mein Leben = Medien-Nachrichten und Mitteilungen der eigenen Apps | Entscheidung des Auftraggebers in P2 |
 | D014 | 13.12.2026 | Reihenfolge: Mein Leben, Mein Wetter, Mein Garten, Küche, Einkauf, Finanzen, Sport, Gesundheit, Reisen, Freizeit, danach A11–A16 | Vorschlag nach Datenflüssen, vom Auftraggeber bestätigt |
 | D015 | 13.12.2026 | Aufgaben von A11–A16 werden später festgelegt | Entscheidung des Auftraggebers in P2 |
+| D016 | 13.12.2026 | Bedienmuster aller Apps: iPhone Tab-Leiste unten (max. 5 Bereiche), iPad und Mac Seitenleiste links | Apple-Standard, vom Auftraggeber in P3 gewählt |
+| D017 | 13.12.2026 | Mein Leben: Bereiche Heute, Apps, Einstellungen; Apps öffnen über Bereich „Apps“ und App-Symbole auf „Heute“ | Entscheidung des Auftraggebers in P3 |
+| D018 | 13.12.2026 | „Heute“: Kacheln Wetter, Termine, tägliche Aufgaben, Nachrichten; Tippen öffnet die zuständige App; Aufgaben werden in der App abgehakt, nicht in Mein Leben | Entscheidung des Auftraggebers in P3 |
+| D019 | 13.12.2026 | Mein Wetter: Bereiche Wetter, Orte, Warnungen, Einstellungen; zuerst aktueller Standort; Vorhersage stündlich für heute und morgen plus 7 Tage | Entscheidung des Auftraggebers in P3 |
