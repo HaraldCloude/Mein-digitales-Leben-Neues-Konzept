@@ -31,11 +31,13 @@ Stand: 13.12.2026
 
 - P9 Prototyp: Mein Wetter zeigt echtes Wetter von Bright Sky für Berlin (aktuell, stündlich heute und morgen, 7 Tage, „Stand: …“, letzter Stand ohne Internet). Beide Apps mit ihren Bereichen (Tab-Leiste/Seitenleiste); Mein Leben öffnet Mein Wetter über `meinwetter://`. Abgenommen (13.12.2026). Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P09_*.png`.
 
+- P10 Funktionsentwicklung (zur Abnahme, 13.12.2026): Mein Wetter mit eigenen Orten, Wohnort, Wischen, aktuellem Standort, amtlichen Warnungen und Einstellungen; Mein Leben mit vier Kacheln (Termine aus dem Apple Kalender) und Einstellungen. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P10_*.png`.
+
 ## Noch nicht begonnen
-- Projektphasen P10 bis P16 (siehe ROADMAP.md).
-- Jegliche App-Programmierung (erst nach Freigabe P7 und P8).
+- Projektphasen P11 bis P16 (siehe ROADMAP.md).
 
 ## Build- und Teststatus
 - 13.12.2026, `./Scripts/pruefen.sh` auf dem MacBook: 16 von 16 Schritten grün. 6 Paket-Tests (Mac) und 6 Paket-Builds (iPhone-Simulator); je App Logik-Test auf dem Mac sowie Logik- und Oberflächen-Test auf dem iPhone-Simulator (iPhone 18 Pro Max, iOS 27.2).
 - 13.12.2026 (P9), `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. LifeConnect 9 Tests, übrige Pakete je 1; Mein Wetter 14 Logik-Tests (Mac und Simulator) und 2 Oberflächen-Tests; Mein Leben 5 Logik-Tests und 2 Oberflächen-Tests.
+- 13.12.2026 (P10), `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. LifeConnect 14 Tests; Mein Wetter 25 Logik-Tests (Mac und Simulator) und 2 Oberflächen-Tests; Mein Leben 5 Logik-Tests und 3 Oberflächen-Tests. Echte Ortssuche, echtes Wetter und echte DWD-Warnungen (Frost, Glätte) für Berlin in der laufenden App im Simulator geprüft.
 - Oberflächen-Tests auf dem Mac noch nicht gelaufen: macOS wartet auf eine Erlaubnis des Auftraggebers.

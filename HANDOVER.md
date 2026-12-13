@@ -69,3 +69,17 @@ Offen nach P9:
 - Pull Request `feature/p9-prototyp` → `develop` (enthält P8 und P9) (der Auftraggeber überträgt selbst, Claude hat vom Mac aus keinen GitHub-Schreibzugang).
 - Oberflächen-Tests auf dem Mac (Erlaubnis am Mac), Mac- und iPad-Ansicht noch nicht von Hand angesehen (P12).
 - Wetter-Kachel auf „Heute“ braucht die Austauschablage und damit das bezahlte Konto (O16).
+
+## P10 Funktionsentwicklung (zur Abnahme, 13.12.2026)
+Arbeitszweig: `feature/p10-funktionen` (abgezweigt von `feature/p9-prototyp`, weil P9 noch nicht in `develop` ist). Entscheidungen „1a, 2b, 3a“ (D060): fünf Etappen, Abnahme einmal am Ende, ohne bezahltes Konto.
+
+Ergebnis (auf dem MacBook gebaut und getestet):
+- LifeConnect: `Wetter/Warnungen.swift` (Warnung, Warnstufe, Warnort, Warnlage), `BrightSkyAnbieter.warnlage(fuer:)`; `Orte/Ortssuche.swift` (MapKit), `Orte/Standort.swift` (Core Location, gerundet), `Kalender/Kalender.swift` (EventKit, nur lesen), `Freigaben/Freigabe.swift`. Beispieldaten `brightsky-alerts.json` (echte Antwort Berlin).
+- Mein Wetter: `Modelle/Ort.swift`, `Dienste/OrteDienst.swift` (D062), `WetterDienst` jetzt je Ort und mit Warnungen (D061), `App/AppDienste.swift` (echte oder Beispieldienste), Bereiche Orte, Warnungen, Einstellungen. Standort- und Netz-Freigaben in den Build-Einstellungen (`INFOPLIST_KEY_NSLocationWhenInUseUsageDescription`, `ENABLE_RESOURCE_ACCESS_LOCATION`).
+- Mein Leben: LifeConnect eingebunden; Heute mit vier Kacheln (D064, D065), Einstellungen. Kalender-Freigabe in den Build-Einstellungen (`INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription`, `ENABLE_RESOURCE_ACCESS_CALENDARS`).
+- Oberflächen-Tests nutzen Beispieldienste (erfundene Orte „Musterstadt“, Frostwarnung, Termine), kein Internet, kein Standort.
+
+Offen nach P10:
+- Abnahme P10. Danach P11 (gemeinsame Pakete), erst nach Freigabe.
+- Echte Freigabe-Abfragen (Standort, Kalender) nur von Hand prüfbar; im Simulator-Test nicht abgedeckt.
+- Mitteilungen bei neuen Warnungen (D033) gehören zu LifeNotify (P11).

@@ -10,6 +10,12 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "local",
+      "path": "../../Packages/LifeConnect",
+    },
+  ],
   "files": [
     {
       "kind": "group",
@@ -35,14 +41,23 @@
         "frameworks",
         "resources",
       ],
+      "package-product-members": [
+        {
+          "package": "LifeConnect",
+          "product-name": "LifeConnect",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
       "build-settings": {
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_PREVIEWS": "YES",
+        "ENABLE_RESOURCE_ACCESS_CALENDARS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "MeinLeben-Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Mein Leben",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
+        "INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription": "Mein Leben zeigt deine heutigen Termine aus dem Apple Kalender. Die Termine werden nur angezeigt, nicht kopiert oder verändert.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",

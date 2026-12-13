@@ -37,9 +37,12 @@ public struct AppleOrtssuche: Ortssuche {
         var gesehen = Set<String>()
         return antwort.mapItems.compactMap { eintrag -> Ortstreffer? in
             let lage = eintrag.location.coordinate
+            let name = eintrag.name ?? suchtext
+            // Zusatz nur, wenn er etwas sagt, was der Name nicht schon sagt.
+            let zusatz = eintrag.addressRepresentations?.cityWithContext.flatMap { $0 == name ? nil : $0 }
             let treffer = Ortstreffer(
-                name: eintrag.name ?? suchtext,
-                zusatz: eintrag.addressRepresentations?.cityWithContext,
+                name: name,
+                zusatz: zusatz,
                 koordinate: Koordinate(breitengrad: lage.latitude, laengengrad: lage.longitude)
             )
             return gesehen.insert(treffer.id).inserted ? treffer : nil

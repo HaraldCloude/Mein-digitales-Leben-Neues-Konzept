@@ -2,6 +2,17 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P10)
+- LifeConnect: amtliche Warnungen über Bright Sky (Abfrage über Warngebiets-Nummer, außerhalb Deutschlands keine Warnungen), Ortssuche über Apple Karten, aktueller Standort (auf etwa 1 km gerundet, nie gespeichert), Apple Kalender lesen, Freigaben; 14 Tests
+- Mein Wetter: Orte suchen, hinzufügen, entfernen, Reihenfolge ändern, Wohnort festlegen; Wischen zwischen Standort, Wohnort und Orten (Mac: Auswahlleiste); Warnungen (Liste, Volltext, Hinweis beim Ort); Einstellungen (Standort-Freigabe, Über die App mit Datenquelle, Alle Daten löschen)
+- Mein Leben: vier Kacheln auf „Heute“ (Wetter mit Hinweis, Termine aus dem Apple Kalender, Tägliche Aufgaben, Nachrichten); Einstellungen (Kalender-Freigabe, Über die App, Alle Daten löschen)
+- Bildschirmfotos `Dokumentation/Konzepte/Prototyp/P10_*.png` (Mein Wetter mit echten Daten für Berlin; Mein Leben mit Beispielterminen)
+
+### Geändert (13.12.2026, Phase P10)
+- Mein Wetter: fester Prototyp-Ort Berlin entfernt; Speicher getrennt in eigene Daten (Orte) und Zwischenspeicher (Wetter- und Warnstand)
+- DECISIONS.md (D060–D066), ROADMAP, PROGRESS, TASKS, HANDOVER
+
+
 ### Hinzugefügt (13.12.2026, Phase P9)
 - LifeConnect: Wetterdaten (Koordinate, Wettersymbol, Wetterstunde, Wettervorhersage, WetterFehler), Schnittstelle „Wetteranbieter“, Anbindung Bright Sky; 8 neue Tests mit Beispieldaten
 - Mein Wetter: Bereiche Wetter, Orte, Warnungen, Einstellungen; Wetteransicht für Berlin mit aktuellem Wetter, stündlich heute und morgen, 7 Tagen, „Stand: …“, Hinweis ohne Internet; Zwischenspeicher (SwiftData); App-Adresse `meinwetter://`; 14 Logik- und 2 Oberflächen-Tests
