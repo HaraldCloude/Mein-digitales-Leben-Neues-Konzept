@@ -5,11 +5,15 @@ Stand: 13.12.2026
 ## Abgeschlossen
 - Bestandsaufnahme: Repository war bis auf eine README.md leer (abgenommen am 13.12.2026).
 
-## In Arbeit
-- Grundstruktur des Monorepos und Projektdokumentation anlegen.
+- Grundstruktur des Monorepos und Projektdokumentation angelegt, in `main` übernommen (13.12.2026).
+- Branch `develop` angelegt (13.12.2026).
+- Projektphasen P1 bis P16 benannt und freigegeben (13.12.2026).
+
+## Entwicklungsumgebung
+- MacBook mit Xcode 27.2. Swift- und Git-Version noch ungeprüft.
 
 ## Noch nicht begonnen
-- Projektphasen P1 bis P16 (Namen noch offen).
+- Projektphasen P1 bis P16 (siehe ROADMAP.md).
 - Jegliche App-Programmierung (erst nach Freigabe P7 und P8).
 
 ## Build- und Teststatus

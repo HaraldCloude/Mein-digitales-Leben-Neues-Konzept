@@ -1,29 +1,29 @@
 # Roadmap
 
-Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Konzepte der Phasen werden neu erstellt.
+Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Phasen wurden am 13.12.2026 vom Auftraggeber freigegeben. Die Konzepte der Phasen werden neu erstellt und in `Dokumentation/Konzepte/` abgelegt.
 
-| Phase | Name | Status |
-|---|---|---|
-| P1 | *noch festzulegen* | Offen |
-| P2 | *noch festzulegen* | Offen |
-| P3 | *noch festzulegen* | Offen |
-| P4 | *noch festzulegen* | Offen |
-| P5 | *noch festzulegen* | Offen |
-| P6 | *noch festzulegen* | Offen |
-| P7 | *noch festzulegen* | Offen |
-| P8 | *noch festzulegen* | Offen |
-| P9 | *noch festzulegen* | Offen |
-| P10 | *noch festzulegen* | Offen |
-| P11 | *noch festzulegen* | Offen |
-| P12 | *noch festzulegen* | Offen |
-| P13 | *noch festzulegen* | Offen |
-| P14 | *noch festzulegen* | Offen |
-| P15 | *noch festzulegen* | Offen |
-| P16 | *noch festzulegen* | Offen |
+| Phase | Name | Inhalt | Status |
+|---|---|---|---|
+| P1 | Anforderungsanalyse | Ziele, Zielgruppe, Nutzungsszenarien | Offen |
+| P2 | App-Katalog | Aufgaben, Abgrenzung und Prioritäten der 16 Apps (APP_KATALOG.md) | Offen |
+| P3 | App-Struktur und Navigation | Bildschirmkonzepte, Bedienung auf iPhone, iPad und Mac | Offen |
+| P4 | Designsystem | Farben, Schriften, Komponenten (LifeDesign) | Offen |
+| P5 | Datenmodell und Datenschutz | SwiftData-Modelle, Local First, Sicherungen | Offen |
+| P6 | Gemeinsame Pakete | Aufgaben und Schnittstellen der 7 Life-Pakete | Offen |
+| P7 | Technische Architektur | Projektaufbau, MVVM, Testkonzept | Offen |
+| P8 | Entwicklungsumgebung | Xcode-Projekt, Swift-/Git-Prüfung, automatische Prüfungen | Offen |
+| P9 | Prototyp Mein Garten | Grundgerüst, erste Kernfunktion | Offen |
+| P10 | Funktionsentwicklung Mein Garten | Funktionen einzeln mit Tests | Offen |
+| P11 | Gemeinsame Pakete umsetzen | Was Mein Garten braucht, wird zum Paket | Offen |
+| P12 | Plattformintegration | iPad und Mac | Offen |
+| P13 | Qualitätssicherung | Tests, Datenschutz, Barrierefreiheit, Performance | Offen |
+| P14 | Veröffentlichung Mein Garten | Version 1.0, GitHub Release, TestFlight | Offen |
+| P15 | Weitere Apps | Die übrigen 15 Apps nacheinander nach dem Muster von Mein Garten | Offen |
+| P16 | Pflege und Weiterentwicklung | Updates, neue Apps, Fehlerbehebung | Offen |
 
 Feste Vorgaben:
 - App-Programmierung beginnt erst nach ausdrücklicher Freigabe von P7 und P8.
 - „Mein Garten“ (A02) ist die erste Referenzimplementierung.
 - Jede Phase endet mit einer Abnahme.
 
-Hinweis: Die Projektanweisungen beschreiben 9 Entwicklungsphasen. Wie diese den Phasen P1 bis P16 zugeordnet werden, wird mit dem Auftraggeber geklärt.
+Zuordnung zu den 9 Entwicklungsphasen der Projektanweisungen: P1–P2 = Anforderungsanalyse, P3–P6 = Konzeption, P7 = Technische Architektur, P8 = Entwicklungsumgebung, P9 = Prototyp, P10–P11 = Funktionsentwicklung, P12 = Plattformintegration, P13 = Qualitätssicherung, P14 = Veröffentlichung. P15–P16 ergänzen den Ausbau und die Pflege.
