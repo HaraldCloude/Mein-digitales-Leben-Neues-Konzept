@@ -27,3 +27,28 @@ CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, DESIGN.md, DATA_MODEL
 
 ## Wichtig
 Keine App-Programmierung vor Freigabe von P7 und P8. Nichts erfinden, fehlende Informationen erfragen.
+
+## P8 Entwicklungsumgebung – Übergabe (13.12.2026, in Arbeit)
+Arbeitszweig: `claude/project-thread-eppfmp` (aus `develop`). P8 wird in einem neuen Claude-Projekt in der Desktop-App fortgesetzt, weil nur dort der Mac des Auftraggebers erreichbar ist.
+
+Entscheidungen des Auftraggebers am 13.12.2026 (Antwort „1a, 2a, 3a, 4a, 5b, 6a“):
+- O16: Bezahltes Apple-Entwicklerkonto jetzt **nicht** kaufen; für P8/P9 reicht das kostenlose Konto. Rechtzeitig vorher Bescheid geben (spätestens Austauschablage). Nie für ihn anmelden oder kaufen.
+- O22: Präfix der App-Kennungen `io.github.haraldcloude` (z. B. `io.github.haraldcloude.meinwetter`, `io.github.haraldcloude.meinleben`).
+- Leeres Grundgerüst schon in P8 anlegen, wirklich bauen und testen (keine App-Funktionen, die Apps zeigen nur ihren Namen).
+- Prüfungen: Prüfskript auf dem Mac **und** GitHub-Prüfung nur bei Pull Requests. GitHub Free: 12 USD/Monat Inklusiv-Rechenzeit ≈ 190 macOS-Minuten; vor dem Einschalten mit ihm abstimmen.
+- Projektordner auf dem Mac: `/Volumes/SSD Eins Brain/Developer/MeinDigitalesLeben` (externe SSD, Leerzeichen im Pfad).
+- Arbeit auf dem Mac per Claude (Remote Control/Ordnerzugriff); nichts installieren, kein sudo ohne Zustimmung.
+- App-Adressen `meinleben://` und `meinwetter://`: per Websuche keine fremde App gefunden.
+
+Schon vorbereitet (Commit auf dem Arbeitszweig, **noch nie gebaut**, im Container gab es kein Swift):
+- Sechs Pakete mit Platzhalter und je einem Test: LifeDesign, LifeTime, LifeConnect, LifeBackup, LifeNotify, LifeSettings (LifeAI bewusst nicht, D035). Abhängigkeiten laut PACKAGES.md Abschnitt 2.
+- `MeinDigitalesLeben.xcworkspace` (bisher nur mit den Paketen).
+- `Scripts/pruefen.sh`: baut und testet alle Pakete und App-Projekte.
+- `.github/workflows/pruefung.yml`: GitHub-Prüfung (Runner `xcode-27`), nur bei Pull Requests mit Code-Änderungen.
+
+Noch zu tun in P8:
+1. Mac prüfen: macOS-Version, `xcodebuild -version`, `swift --version`, `git --version`, Git-Name/E-Mail, installierte Simulatoren (iOS 26/27), freier Platz auf der SSD.
+2. Repository in den Projektordner holen (bzw. vorhandenen Stand prüfen), Arbeitszweig auschecken.
+3. In Xcode 27.2 die App-Projekte `Apps/A01-MeinLeben/MeinLeben.xcproj` und `Apps/A10-MeinWetter/MeinWetter.xcproj` anlegen (ein Ziel für iPhone, iPad, Mac; Mindestversion 26; Swift 6 strikt; Tests mit Swift Testing, UI-Tests mit XCTest; Kennung siehe oben) und in den Arbeitsbereich aufnehmen.
+4. `./Scripts/pruefen.sh` laufen lassen, Fehler beheben, echte Ergebnisse berichten.
+5. TESTPLAN.md (Befehle), PROGRESS, TASKS, CHANGELOG, DECISIONS (O16/O22), Bericht mit A–E.
