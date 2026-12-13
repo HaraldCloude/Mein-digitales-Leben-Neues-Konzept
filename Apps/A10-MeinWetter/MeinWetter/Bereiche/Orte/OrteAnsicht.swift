@@ -45,6 +45,8 @@ struct OrteAnsicht: View {
             .sheet(isPresented: $suchtOrt) {
                 OrtSucheAnsicht(ortssuche: dienste.ortssuche) { treffer in
                     dienst.hinzufuegen(treffer)
+                    // Beim ersten Ort einmal nach der Erlaubnis für Warnungs-Mitteilungen fragen.
+                    Task { _ = await dienste.mitteilungen.erlaubnisAnfragen() }
                     suchtOrt = false
                 }
             }

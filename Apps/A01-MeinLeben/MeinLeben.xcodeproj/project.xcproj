@@ -20,6 +20,15 @@
     }, {
       "kind": "local",
       "path": "../../Packages/LifeTime",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeNotify",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeBackup",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeSettings",
     },
   ],
   "files": [
@@ -49,12 +58,24 @@
       ],
       "package-product-members": [
         {
+          "package": "LifeBackup",
+          "product-name": "LifeBackup",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "LifeConnect",
           "product-name": "LifeConnect",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "LifeDesign",
           "product-name": "LifeDesign",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeNotify",
+          "product-name": "LifeNotify",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeSettings",
+          "product-name": "LifeSettings",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "LifeTime",

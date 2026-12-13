@@ -3,6 +3,7 @@
 
 import Foundation
 import LifeConnect
+import LifeNotify
 import SwiftData
 import Testing
 @testable import MeinWetter
@@ -377,4 +378,62 @@ private func warnung(_ kennung: String, _ stufe: Warnstufe, bis: Date?) -> Warnu
     await viewModel.aktualisieren(erzwingen: false)
     Austausch.meldeWohnort(viewModel, ablage: OrdnerAblage(ordner: nil))   // darf nicht abstürzen
     #expect(Austausch.kurzinfo(viewModel) != nil)
+}
+
+// MARK: - Warnungs-Mitteilungen (Phase P11)
+
+@MainActor
+private func melderAufbau(_ warnungen: TestWarnungen, mitteilungen: TestMitteilungen, ablage: any Austauschablage = OrdnerAblage(ordner: nil))
+    -> (ModelContext, AppDienste) {
+    let kontext = neuerKontext()
+    OrteDienst(kontext: kontext).hinzufuegen(musterstadt)
+    OrteDienst(kontext: kontext).hinzufuegen(musterdorf)
+    let name = "MeinWetterTests-\(UUID().uuidString)"
+    let dienste = AppDienste(wetter: TestAnbieter(.failure(.keineVerbindung)), warnungen: warnungen,
+                             ortssuche: BeispielOrtssuche(), standort: KeinStandort(), ablage: ablage,
+                             mitteilungen: mitteilungen, einstellungen: MitteilungsEinstellungen(speicher: UserDefaults(suiteName: name)!))
+    return (kontext, dienste)
+}
+
+@MainActor @Test func neueWarnungWirdEinmalGemeldet() async {
+    let lage = Warnlage(warngebiet: 1, warnungen: [warnung("frost", .gering, bis: nil)])
+    let mitteilungen = TestMitteilungen()
+    let (kontext, dienste) = melderAufbau(TestWarnungen(.success(lage)), mitteilungen: mitteilungen)
+
+    // Gleiche Warnung an zwei Orten: eine Mitteilung.
+    #expect(await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn) == 1)
+    #expect(await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn.addingTimeInterval(3600)) == 0)
+    let gesendet = await mitteilungen.gesendet
+    #expect(gesendet.count == 1)
+    #expect(gesendet.first?.sprungziel == URL(string: "meinwetter://warnungen"))
+    #expect(gesendet.first?.appName == "Mein Wetter")
+}
+
+@MainActor @Test func ausgeschalteteMitteilungenMeldenNichts() async {
+    let lage = Warnlage(warngebiet: 1, warnungen: [warnung("sturm", .schwer, bis: nil)])
+    let mitteilungen = TestMitteilungen()
+    let (kontext, dienste) = melderAufbau(TestWarnungen(.success(lage)), mitteilungen: mitteilungen)
+    dienste.einstellungen.eingeschaltet = false
+    #expect(await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn) == 0)
+    #expect(await mitteilungen.gesendet.isEmpty)
+}
+
+@MainActor @Test func warnungenUndWetterTeilenSichDieAblage() async throws {
+    let ordner = FileManager.default.temporaryDirectory.appending(path: "Ablage-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: ordner) }
+    let ablage = OrdnerAblage(ordner: ordner)
+    let lage = Warnlage(warngebiet: 1, warnungen: [warnung("frost", .gering, bis: tagesbeginn.addingTimeInterval(86_400))])
+    let (kontext, dienste) = melderAufbau(TestWarnungen(.success(lage)), mitteilungen: TestMitteilungen(), ablage: ablage)
+    await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn)
+
+    // Danach die Wetter-Kurzinfo: die Mitteilung muss erhalten bleiben.
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn))), jetzt: { tagesbeginn })
+    let viewModel = WetterViewModel(dienst: dienst, abfrage: abfrage, kalender: berlinKalender, jetzt: { tagesbeginn })
+    await viewModel.aktualisieren(erzwingen: false)
+    Austausch.meldeWohnort(viewModel, ablage: ablage, jetzt: tagesbeginn)
+
+    let eigene = try #require(ablage.lesenAlle().first)
+    #expect(eigene.mitteilungen.map(\.id) == ["frost"])
+    #expect(eigene.mitteilungen.first?.sprungziel?.adresse == URL(string: "meinwetter://warnungen"))
+    #expect(eigene.wetter != nil)
 }

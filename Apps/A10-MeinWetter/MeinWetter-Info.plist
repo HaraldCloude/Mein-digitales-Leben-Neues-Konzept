@@ -15,5 +15,14 @@
 			</array>
 		</dict>
 	</array>
+	<!-- Hintergrundaktualisierung für neue Warnungen (D033); wann sie läuft, entscheidet Apple -->
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>io.github.haraldcloude.meinwetter.warnungen</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
 </dict>
 </plist>
