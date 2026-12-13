@@ -6,6 +6,7 @@
 - NAVIGATION.md: Bedienmuster aller Apps, Bereiche und Bildschirme von Mein Leben und Mein Wetter, offene Punkte O9–O12
 - Dokumentation/Konzepte/Prototyp/P03_Prototyp.html: klickbarer HTML-Prototyp (kein App-Code, Beispieldaten)
 - Dokumentation/Konzepte/P03_Struktur-Navigation.md (Verweis)
+- Abnahmeprotokoll Phase P3
 
 ### Geändert (13.12.2026, Phase P3)
 - ROADMAP.md (Status P3), DECISIONS.md (D016–D019), PROGRESS.md, TASKS.md, HANDOVER.md

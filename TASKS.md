@@ -4,7 +4,8 @@
 - [ ] Swift- und Git-Version auf dem MacBook prüfen (spätestens in P8)
 - [x] Phase P2 abgenommen (13.12.2026)
 - [ ] Aufgaben und Reihenfolge von A11–A16 festlegen (später)
-- [ ] Phase P3 App-Struktur und Navigation: NAVIGATION.md und Prototyp zur Abnahme vorgelegt (13.12.2026)
+- [x] Phase P3 App-Struktur und Navigation abgenommen (13.12.2026)
+- [ ] Phase P4 Designsystem (nach Freigabe)
 - [ ] Offener Punkt O9: welche App-Symbole auf „Heute“ stehen
 
 ## Erledigt

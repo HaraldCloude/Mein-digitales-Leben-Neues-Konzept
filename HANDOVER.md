@@ -18,7 +18,7 @@ CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, PROGRESS.md, TASKS.md
 ## Offene Punkte
 - Swift- und Git-Version auf dem MacBook ungeprüft (spätestens in P8).
 - P2 App-Katalog (APP_KATALOG.md) abgenommen. A11–A16 verschoben, Aufgaben später.
-- P3 App-Struktur und Navigation: NAVIGATION.md und klickbarer HTML-Prototyp zur Abnahme vorgelegt (13.12.2026). Danach P4 Designsystem, erst nach Freigabe.
+- P3 App-Struktur und Navigation: NAVIGATION.md und klickbarer HTML-Prototyp abgenommen (13.12.2026). Offen: O9 (App-Symbole auf „Heute“). Nächster Schritt: P4 Designsystem, erst nach Freigabe.
 - Offene Punkte aus P1 (Datenabgleich, Datenübernahme, LifeAI-Datenschutz): REQUIREMENTS.md Abschnitt 9.
 
 ## Wichtig

@@ -1,10 +1,10 @@
 # App-Struktur und Navigation – Phase P3
 
-Stand: 13.12.2026 · Status: zur Abnahme vorgelegt
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
 
 Grundlage sind REQUIREMENTS.md (P1), APP_KATALOG.md (P2) und das P3-Interview mit dem Auftraggeber am 13.12.2026. Schwerpunkt sind die erste Referenz **Mein Leben (A01)** und **Mein Wetter (A10)**. Für die übrigen Apps wird nur das gemeinsame Bedienmuster festgelegt.
 
-Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = noch nicht bestätigt, wird mit dieser Abnahme bestätigt oder geändert.
+Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, mit der Abnahme am 13.12.2026 bestätigt.
 
 Zum Anschauen gibt es einen klickbaren Prototyp: [`Dokumentation/Konzepte/Prototyp/P03_Prototyp.html`](Dokumentation/Konzepte/Prototyp/P03_Prototyp.html) (im Browser öffnen, kein App-Code, nur Beispieldaten).
 

@@ -17,7 +17,7 @@ Stand: 13.12.2026
 ## In Arbeit
 - P2 App-Katalog: APP_KATALOG.md erstellt und abgenommen (13.12.2026). A11–A16 auf Wunsch des Auftraggebers verschoben.
 
-- P3 App-Struktur und Navigation: NAVIGATION.md und klickbarer Prototyp (Dokumentation/Konzepte/Prototyp/) erstellt, zur Abnahme vorgelegt (13.12.2026).
+- P3 App-Struktur und Navigation: NAVIGATION.md und klickbarer Prototyp (Dokumentation/Konzepte/Prototyp/) erstellt und abgenommen (13.12.2026).
 
 ## Noch nicht begonnen
 - Projektphasen P4 bis P16 (siehe ROADMAP.md).
