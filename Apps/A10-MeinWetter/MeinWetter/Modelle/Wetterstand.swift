@@ -1,17 +1,16 @@
-// Mein Wetter – Zwischenspeicher für den zuletzt geladenen Wetterstand (DATA_MODEL.md 3.2).
+// Mein Wetter – Zwischenspeicher (DATA_MODEL.md 3.2 und 3.3).
 // Liegt nur auf diesem Gerät, nie in iCloud. Beim nächsten erfolgreichen Laden wird er ersetzt.
 
 import Foundation
 import LifeConnect
 import SwiftData
 
-/// Zuletzt geladene Vorhersage für einen Ort.
+/// Zuletzt geladene Vorhersage für einen gespeicherten Ort.
 ///
 /// Die Vorhersage wird als Ganzes gespeichert (JSON), weil sie immer zusammen geladen,
-/// angezeigt und ersetzt wird. Versionsnummer siehe `Zwischenspeicher.Version1`.
+/// angezeigt und ersetzt wird (D058).
 @Model
 final class Wetterstand {
-    /// Kennung des Ortes. Im Prototyp gibt es nur den festen Ort (`Prototyport`).
     @Attribute(.unique) var ortKennung: String
     var abgerufenAm: Date
     var vorhersageDaten: Data
@@ -32,30 +31,57 @@ final class Wetterstand {
     }
 }
 
-/// Speicher für Daten, die nur zwischengespeichert werden (ARCHITECTURE.md: zwei Speicher je App).
-enum Zwischenspeicher {
-    enum Version1: VersionedSchema {
+/// Zuletzt geladene Warnungen für einen gespeicherten Ort.
+@Model
+final class Warnstand {
+    @Attribute(.unique) var ortKennung: String
+    var abgerufenAm: Date
+    var warnungenDaten: Data
+
+    init(ortKennung: String, abgerufenAm: Date, warnungen: [Warnung]) throws {
+        self.ortKennung = ortKennung
+        self.abgerufenAm = abgerufenAm
+        self.warnungenDaten = try JSONEncoder().encode(warnungen)
+    }
+
+    var warnungen: [Warnung] {
+        (try? JSONDecoder().decode([Warnung].self, from: warnungenDaten)) ?? []
+    }
+
+    func ersetzen(durch warnungen: [Warnung], abgerufenAm: Date) throws {
+        self.abgerufenAm = abgerufenAm
+        self.warnungenDaten = try JSONEncoder().encode(warnungen)
+    }
+}
+
+/// Die zwei Speicher der App (ARCHITECTURE.md): eigene Daten und Zwischenspeicher.
+enum Speicher {
+    enum EigeneDatenV1: VersionedSchema {
         static let versionIdentifier = Schema.Version(1, 0, 0)
-        static var models: [any PersistentModel.Type] { [Wetterstand.self] }
+        static var models: [any PersistentModel.Type] { [Ort.self] }
+    }
+
+    enum ZwischenspeicherV1: VersionedSchema {
+        static let versionIdentifier = Schema.Version(1, 0, 0)
+        static var models: [any PersistentModel.Type] { [Wetterstand.self, Warnstand.self] }
     }
 
     static func erstellen(nurImArbeitsspeicher: Bool) -> ModelContainer {
-        let schema = Schema(versionedSchema: Version1.self)
-        let konfiguration = ModelConfiguration(
-            "Zwischenspeicher",
-            schema: schema,
-            isStoredInMemoryOnly: nurImArbeitsspeicher,
-            allowsSave: true,
-            cloudKitDatabase: .none
-        )
+        let eigene = Schema(versionedSchema: EigeneDatenV1.self)
+        let zwischen = Schema(versionedSchema: ZwischenspeicherV1.self)
+        let alles = Schema([Ort.self, Wetterstand.self, Warnstand.self])
+        let konfigurationen = [
+            ModelConfiguration("EigeneDaten", schema: eigene, isStoredInMemoryOnly: nurImArbeitsspeicher,
+                               cloudKitDatabase: .none),
+            ModelConfiguration("Zwischenspeicher", schema: zwischen, isStoredInMemoryOnly: nurImArbeitsspeicher,
+                               cloudKitDatabase: .none),
+        ]
         do {
-            return try ModelContainer(for: schema, configurations: konfiguration)
+            return try ModelContainer(for: alles, configurations: konfigurationen)
         } catch {
-            // Der Zwischenspeicher ist entbehrlich: Lässt er sich nicht öffnen, arbeitet die App ohne ihn.
-            return try! ModelContainer(
-                for: schema,
-                configurations: ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
-            )
+            // Lässt sich der Speicher nicht öffnen, startet die App trotzdem; Daten gehen dann nicht verloren,
+            // sie werden nur in dieser Sitzung nicht angezeigt.
+            return try! ModelContainer(for: alles, configurations: ModelConfiguration(schema: alles, isStoredInMemoryOnly: true))
         }
     }
 }

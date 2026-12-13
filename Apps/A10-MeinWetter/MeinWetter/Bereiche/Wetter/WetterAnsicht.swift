@@ -1,184 +1,155 @@
 // Mein Wetter – Bereich „Wetter“ (NAVIGATION.md 3.2).
-// Im Prototyp ein fester Ort; Wischen zwischen Orten folgt in P10.
+// Zuerst der aktuelle Standort, daneben Wohnort und gespeicherte Orte, erreichbar per Wischen.
+// Ohne Standortfreigabe beginnt die Ansicht mit dem Wohnort.
 
 import LifeConnect
 import SwiftData
 import SwiftUI
 
 struct WetterAnsicht: View {
-    let anbieter: any Wetteranbieter
+    @Bindable var navigation: Navigation
+    let dienste: AppDienste
     @Environment(\.modelContext) private var kontext
+    @Query(sort: \Ort.reihenfolge) private var orte: [Ort]
+    @State private var standortFreigabe: Freigabe = .nichtGefragt
 
-    var body: some View {
-        WetterInhalt(viewModel: WetterViewModel(dienst: WetterDienst(anbieter: anbieter, kontext: kontext)))
+    /// Wohnort zuerst, dann die übrigen Orte.
+    private var gespeicherte: [Ort] { orte.filter(\.istWohnort) + orte.filter { !$0.istWohnort } }
+
+    private var seiten: [Wetterseite] {
+        (standortFreigabe == .abgelehnt ? [] : [.standort]) + gespeicherte.map { .ort($0.kennung) }
     }
-}
 
-private struct WetterInhalt: View {
-    @State var viewModel: WetterViewModel
+    /// Startseite: Standort nur, wenn freigegeben; sonst der Wohnort (NAVIGATION.md 3.2).
+    private var startseite: Wetterseite? {
+        if standortFreigabe == .erteilt { return .standort }
+        return gespeicherte.first.map { .ort($0.kennung) } ?? seiten.first
+    }
+
+    private var auswahl: Binding<Wetterseite?> {
+        Binding(
+            get: { navigation.wetterSeite.flatMap { seiten.contains($0) ? $0 : nil } ?? startseite },
+            set: { navigation.wetterSeite = $0 }
+        )
+    }
 
     var body: some View {
         NavigationStack {
             Group {
-                switch viewModel.zustand {
-                case .laedt:
-                    ProgressView("Wetter wird geladen …")
-                case .fehler(let fehler):
+                if orte.isEmpty && standortFreigabe == .abgelehnt {
                     ContentUnavailableView {
-                        Label("Kein Wetter", systemImage: "exclamationmark.icloud")
+                        Label("Noch kein Ort", systemImage: "mappin.slash")
                     } description: {
-                        Text(WetterViewModel.hinweisText(fehler))
+                        Text("Füge im Bereich „Orte“ deinen Wohnort hinzu.")
                     } actions: {
-                        Button("Erneut versuchen") { Task { await viewModel.aktualisieren(erzwingen: true) } }
+                        Button("Ort hinzufügen") { navigation.bereich = .orte }
+                            .buttonStyle(.borderedProminent)
                     }
-                case .bereit(let anzeige):
-                    WetterListe(viewModel: viewModel, anzeige: anzeige)
+                } else {
+                    seitenAnsicht
                 }
             }
             .navigationTitle("Wetter")
         }
-        .task { await viewModel.aktualisieren(erzwingen: false) }
+        .onAppear { standortFreigabe = dienste.standort.freigabe }
+    }
+
+    @ViewBuilder private var seitenAnsicht: some View {
+        #if os(iOS)
+        TabView(selection: auswahl) {
+            ForEach(seiten, id: \.self) { seite in
+                seitenInhalt(seite).tag(Optional(seite))
+            }
+        }
+        .tabViewStyle(.page(indexDisplayMode: seiten.count > 1 ? .always : .never))
+        .indexViewStyle(.page(backgroundDisplayMode: .always))
+        #else
+        VStack(spacing: 0) {
+            if seiten.count > 1 {
+                Picker("Ort", selection: auswahl) {
+                    ForEach(seiten, id: \.self) { Text(titel(fuer: $0)).tag(Optional($0)) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .padding()
+            }
+            if let seite = auswahl.wrappedValue { seitenInhalt(seite).id(seite) }
+        }
+        #endif
+    }
+
+    @ViewBuilder private func seitenInhalt(_ seite: Wetterseite) -> some View {
+        switch seite {
+        case .standort:
+            StandortSeite(dienste: dienste, freigabe: $standortFreigabe)
+        case .ort(let kennung):
+            if let ort = orte.first(where: { $0.kennung == kennung }) {
+                OrtWetterAnsicht(viewModel: WetterViewModel(dienst: wetterDienst, abfrage: Ortsabfrage(ort)),
+                                 istWohnort: ort.istWohnort)
+            }
+        }
+    }
+
+    private func titel(fuer seite: Wetterseite) -> String {
+        switch seite {
+        case .standort: "Standort"
+        case .ort(let kennung): orte.first { $0.kennung == kennung }?.name ?? "Ort"
+        }
+    }
+
+    private var wetterDienst: WetterDienst {
+        WetterDienst(anbieter: dienste.wetter, warnAnbieter: dienste.warnungen, kontext: kontext)
     }
 }
 
-private struct WetterListe: View {
-    let viewModel: WetterViewModel
-    let anzeige: WetterAnzeige
+/// Seite „Mein Standort“: fragt beim ersten Gebrauch nach der Freigabe.
+private struct StandortSeite: View {
+    let dienste: AppDienste
+    @Binding var freigabe: Freigabe
+    @Environment(\.modelContext) private var kontext
+    @State private var koordinate: Koordinate?
+    @State private var sucht = false
 
     var body: some View {
-        List {
-            if let hinweis = anzeige.hinweis {
-                Section {
-                    Label(WetterViewModel.hinweisText(hinweis) + " Angezeigt wird der letzte Stand.",
-                          systemImage: "wifi.exclamationmark")
-                        .foregroundStyle(.red)
-                        .accessibilityIdentifier("hinweis")
-                }
-            }
-
-            Section {
-                AktuellKopf(viewModel: viewModel, anzeige: anzeige)
-            }
-
-            Section("Stündlich") {
-                ScrollView(.horizontal) {
-                    LazyHStack(spacing: 20) {
-                        ForEach(viewModel.stunden, id: \.zeit) { StundenZelle(stunde: $0) }
+        Group {
+            if freigabe == .nichtGefragt {
+                ContentUnavailableView {
+                    Label("Wetter hier", systemImage: "location.fill")
+                } description: {
+                    Text("Mein Wetter kann das Wetter an deinem aktuellen Standort zeigen. Der Standort wird auf etwa 1 km gerundet und nicht gespeichert.")
+                } actions: {
+                    Button("Standort verwenden") {
+                        Task {
+                            freigabe = await dienste.standort.freigabeAnfragen()
+                            await ermitteln()
+                        }
                     }
-                    .padding(.vertical, 4)
+                    .buttonStyle(.borderedProminent)
                 }
-                .scrollIndicators(.hidden)
-            }
-
-            Section("7 Tage") {
-                ForEach(viewModel.tage) { TagesZeile(tag: $0) }
-            }
-
-            Section {
-                Text(anzeige.vorhersage.quelle)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-        }
-        .refreshable { await viewModel.aktualisieren(erzwingen: true) }
-    }
-}
-
-private struct AktuellKopf: View {
-    let viewModel: WetterViewModel
-    let anzeige: WetterAnzeige
-
-    var body: some View {
-        let aktuell = anzeige.vorhersage.aktuell
-        let heute = viewModel.heute
-        VStack(spacing: 6) {
-            Text(viewModel.ortName)
-                .font(.title2.weight(.semibold))
-                .accessibilityIdentifier("ort-name")
-            WetterBild(symbol: aktuell.symbol)
-                .font(.system(size: 56))
-            Text(Anzeige.temperatur(aktuell.temperatur))
-                .font(.system(size: 64, weight: .thin))
-                .accessibilityIdentifier("ort-temperatur")
-            Text("H: \(Anzeige.temperatur(heute?.hoechstwert))  T: \(Anzeige.temperatur(heute?.tiefstwert))")
-                .foregroundStyle(.secondary)
-            if let stand = viewModel.standText {
-                Text(stand)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier("stand")
+            } else if let koordinate {
+                OrtWetterAnsicht(
+                    viewModel: WetterViewModel(
+                        dienst: WetterDienst(anbieter: dienste.wetter, warnAnbieter: dienste.warnungen, kontext: kontext),
+                        abfrage: Ortsabfrage(standort: koordinate)),
+                    istWohnort: false)
+                .id(koordinate)
+            } else if sucht {
+                ProgressView("Standort wird ermittelt …")
+            } else {
+                ContentUnavailableView {
+                    Label("Standort nicht ermittelbar", systemImage: "location.slash")
+                } actions: {
+                    Button("Erneut versuchen") { Task { await ermitteln() } }
+                }
             }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(
-            "\(viewModel.ortName), \(Anzeige.temperaturGesprochen(aktuell.temperatur)), \(aktuell.symbol.bezeichnung), "
-            + "Höchstwert \(Anzeige.temperaturGesprochen(heute?.hoechstwert)), "
-            + "Tiefstwert \(Anzeige.temperaturGesprochen(heute?.tiefstwert)). \(viewModel.standText ?? "")"
-        )
-    }
-}
-
-private struct StundenZelle: View {
-    let stunde: Wetterstunde
-
-    var body: some View {
-        VStack(spacing: 6) {
-            Text(stunde.zeit.formatted(.dateTime.hour()))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            WetterBild(symbol: stunde.symbol)
-                .font(.title3)
-                .frame(height: 28)
-            Text(Anzeige.temperatur(stunde.temperatur))
-                .font(.callout.weight(.medium))
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(
-            "\(stunde.zeit.formatted(.dateTime.hour())), \(Anzeige.temperaturGesprochen(stunde.temperatur)), \(stunde.symbol.bezeichnung)"
-        )
-    }
-}
-
-private struct TagesZeile: View {
-    let tag: Wettertag
-    @Environment(\.calendar) private var kalender
-
-    private var name: String {
-        kalender.isDateInToday(tag.datum) ? "Heute" : tag.datum.formatted(.dateTime.weekday(.wide))
+        .task { if freigabe == .erteilt && koordinate == nil { await ermitteln() } }
     }
 
-    var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack { inhalt }
-            VStack(alignment: .leading, spacing: 4) { inhalt }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(
-            "\(name), \(tag.symbol.bezeichnung), Höchstwert \(Anzeige.temperaturGesprochen(tag.hoechstwert)), "
-            + "Tiefstwert \(Anzeige.temperaturGesprochen(tag.tiefstwert))"
-            + (tag.regenwahrscheinlichkeit.map { ", Regenwahrscheinlichkeit \($0) Prozent" } ?? "")
-        )
+    private func ermitteln() async {
+        guard freigabe == .erteilt else { return }
+        sucht = true
+        koordinate = await dienste.standort.aktuellerStandort()
+        sucht = false
     }
-
-    @ViewBuilder private var inhalt: some View {
-        Text(name)
-            .frame(minWidth: 90, alignment: .leading)
-        WetterBild(symbol: tag.symbol)
-            .frame(width: 32)
-        if let regen = tag.regenwahrscheinlichkeit, regen >= 20 {
-            Text("\(regen) %")
-                .font(.caption)
-                .foregroundStyle(.blue)
-        }
-        Spacer(minLength: 8)
-        Text("\(Anzeige.temperatur(tag.tiefstwert)) / \(Anzeige.temperatur(tag.hoechstwert))")
-            .monospacedDigit()
-    }
-}
-
-#Preview {
-    WetterAnsicht(anbieter: BeispielAnbieter())
-        .modelContainer(Zwischenspeicher.erstellen(nurImArbeitsspeicher: true))
 }

@@ -1,4 +1,4 @@
-// Mein Wetter – bereitet das Wetter für die Ansicht auf (MVVM, ARCHITECTURE.md 2.2).
+// Mein Wetter – bereitet Wetter und Warnungen eines Ortes für die Ansicht auf (MVVM, ARCHITECTURE.md 2.2).
 
 import Foundation
 import LifeConnect
@@ -15,28 +15,43 @@ final class WetterViewModel {
     }
 
     private(set) var zustand: Zustand = .laedt
-    let ortName = Prototyport.name
+    /// Aktive Warnungen, schwerste zuerst.
+    private(set) var warnungen: [Warnung] = []
+    let abfrage: Ortsabfrage
 
     private let dienst: WetterDienst
     private let kalender: Calendar
     private let jetzt: () -> Date
 
-    init(dienst: WetterDienst, kalender: Calendar = .current, jetzt: @escaping () -> Date = { Date() }) {
+    init(dienst: WetterDienst, abfrage: Ortsabfrage, kalender: Calendar = .current, jetzt: @escaping () -> Date = { Date() }) {
         self.dienst = dienst
+        self.abfrage = abfrage
         self.kalender = kalender
         self.jetzt = jetzt
-        if let gespeichert = dienst.gespeicherterStand() {
+        if let gespeichert = dienst.gespeichertesWetter(abfrage) {
             zustand = .bereit(WetterAnzeige(vorhersage: gespeichert))
         }
+        warnungen = dienst.gespeicherteWarnungen(abfrage)?.warnungen ?? []
     }
+
+    var ortName: String { abfrage.name }
 
     /// Beim Öffnen (`erzwingen: false`) und beim Herunterziehen (`erzwingen: true`).
     func aktualisieren(erzwingen: Bool) async {
-        do {
-            zustand = .bereit(try await dienst.laden(erzwingen: erzwingen))
-        } catch {
-            zustand = .fehler(error)
-        }
+        async let wetter = ladeWetter(erzwingen: erzwingen)
+        async let warn = ladeWarnungen(erzwingen: erzwingen)
+        zustand = await wetter
+        if let neu = await warn { warnungen = neu }
+    }
+
+    private func ladeWetter(erzwingen: Bool) async -> Zustand {
+        do { return .bereit(try await dienst.wetter(abfrage, erzwingen: erzwingen)) }
+        catch { return .fehler(error) }
+    }
+
+    /// Warnungen sind eine Zugabe: Klappt das Laden nicht, bleiben die bisherigen stehen.
+    private func ladeWarnungen(erzwingen: Bool) async -> [Warnung]? {
+        try? await dienst.warnungen(abfrage, erzwingen: erzwingen).warnungen
     }
 
     // MARK: - Aufbereitete Werte
@@ -60,8 +75,11 @@ final class WetterViewModel {
     /// „Stand: 17:30“, bei älteren Tagen mit Datum.
     var standText: String? {
         guard let anzeige else { return nil }
-        let zeit = anzeige.vorhersage.abgerufenAm
-        let format: Date.FormatStyle = kalender.isDate(zeit, inSameDayAs: jetzt())
+        return Self.standText(anzeige.vorhersage.abgerufenAm, jetzt: jetzt(), kalender: kalender)
+    }
+
+    static func standText(_ zeit: Date, jetzt: Date, kalender: Calendar) -> String {
+        let format: Date.FormatStyle = kalender.isDate(zeit, inSameDayAs: jetzt)
             ? .dateTime.hour().minute()
             : .dateTime.day().month().hour().minute()
         return "Stand: \(zeit.formatted(format))"

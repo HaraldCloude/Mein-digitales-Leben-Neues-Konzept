@@ -112,3 +112,59 @@ private actor Gesendet {
     var urls: [URL] = []
     func merke(_ url: URL) { urls.append(url) }
 }
+
+// MARK: - Warnungen (Phase P10)
+
+@Test func liestWarnungenUndWarngebiet() async throws {
+    let daten = try beispiel("brightsky-alerts")
+    let gesendet = Gesendet()
+    let anbieter = BrightSkyAnbieter(abruf: { anfrage in
+        await gesendet.merke(anfrage.url!)
+        return antwort(daten, fuer: anfrage)
+    })
+    let lage = try await anbieter.warnlage(fuer: .warngebiet(711000101))
+
+    #expect(lage.warngebiet == 711000101)
+    #expect(lage.warnungen.count == 2)
+    #expect(lage.warnungen.map(\.art) == ["Frost", "Glätte"])
+    #expect(lage.warnungen.allSatisfy { $0.stufe == .gering })
+    #expect(lage.warnungen[0].ueberschrift == "Amtliche WARNUNG vor FROST")
+    #expect(lage.warnungen[0].text.contains("Frost"))
+    #expect(lage.warnungen[0].gueltigBis != nil)
+
+    // Für gespeicherte Orte geht nur die Nummer des Warngebiets hinaus, keine Koordinaten (D042).
+    let url = try #require(await gesendet.urls.first)
+    let teile = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+    #expect(teile == [URLQueryItem(name: "warn_cell_id", value: "711000101")])
+}
+
+@Test func ausserhalbDeutschlandsKeineWarnungen() async throws {
+    let anbieter = BrightSkyAnbieter(abruf: { antwort(Data(#"{"detail":"not covered"}"#.utf8), status: 404, fuer: $0) })
+    let lage = try await anbieter.warnlage(fuer: .koordinate(Koordinate(breitengrad: 40.4, laengengrad: -3.7)))
+    #expect(lage.warngebiet == nil)
+    #expect(lage.warnungen.isEmpty)
+}
+
+@Test func warnungenSchwersteZuerst() {
+    let jetzt = Date()
+    func w(_ k: String, _ s: Warnstufe, _ beginn: TimeInterval) -> Warnung {
+        Warnung(kennung: k, art: k, stufe: s, ueberschrift: k, text: "", gueltigVon: jetzt + beginn, gueltigBis: nil)
+    }
+    let sortiert = Warnung.sortiert([w("a", .gering, 0), w("b", .schwer, 100), w("c", .schwer, 50), w("d", .maessig, 0)])
+    #expect(sortiert.map(\.kennung) == ["c", "b", "d", "a"])
+}
+
+@Test func standortWirdAufEinenKilometerGerundet() {
+    let genau = Koordinate(breitengrad: 52.516_789, laengengrad: 13.377_712)
+    #expect(genau.gerundet == Koordinate(breitengrad: 52.52, laengengrad: 13.38))
+}
+
+@Test func termineGanztaegigZuerstDannNachBeginn() {
+    let t0 = Date(timeIntervalSince1970: 0)
+    let sortiert = Termin.sortiert([
+        Termin(kennung: "2", titel: "Spät", beginn: t0 + 7200, ende: t0 + 9000, ganztaegig: false),
+        Termin(kennung: "1", titel: "Früh", beginn: t0 + 3600, ende: t0 + 5400, ganztaegig: false),
+        Termin(kennung: "3", titel: "Feiertag", beginn: t0, ende: t0 + 86400, ganztaegig: true),
+    ])
+    #expect(sortiert.map(\.titel) == ["Feiertag", "Früh", "Spät"])
+}

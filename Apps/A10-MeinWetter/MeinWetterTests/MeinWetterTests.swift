@@ -1,4 +1,4 @@
-// Logik-Tests für Mein Wetter (Swift Testing), Phase P9.
+// Logik-Tests für Mein Wetter (Swift Testing), Phasen P9 und P10.
 // Alle Tests laufen ohne Internet mit erfundenen Daten.
 
 import Foundation
@@ -40,9 +40,37 @@ private final class TestAnbieter: Wetteranbieter, @unchecked Sendable {
     }
 }
 
+/// Warnungs-Anbieter mit festgelegter Antwort, merkt sich die Abfragen.
+private final class TestWarnungen: Warnungsanbieter, @unchecked Sendable {
+    var antwort: Result<Warnlage, WetterFehler>
+    private(set) var abfragen: [Warnort] = []
+    init(_ antwort: Result<Warnlage, WetterFehler>) { self.antwort = antwort }
+    func warnlage(fuer ort: Warnort) async throws(WetterFehler) -> Warnlage {
+        abfragen.append(ort)
+        return try antwort.get()
+    }
+}
+
 @MainActor
 private func neuerKontext() -> ModelContext {
-    ModelContext(Zwischenspeicher.erstellen(nurImArbeitsspeicher: true))
+    ModelContext(Speicher.erstellen(nurImArbeitsspeicher: true))
+}
+
+private let musterstadt = Ortstreffer(name: "Musterstadt", zusatz: "Beispielland",
+                                      koordinate: Koordinate(breitengrad: 50.1, laengengrad: 8.7))
+private let musterdorf = Ortstreffer(name: "Musterdorf", zusatz: nil,
+                                     koordinate: Koordinate(breitengrad: 51.2, laengengrad: 9.3))
+private let musterhausen = Ortstreffer(name: "Musterhausen", zusatz: nil,
+                                       koordinate: Koordinate(breitengrad: 52.3, laengengrad: 10.4))
+
+/// Legt einen Ort an und liefert einen Dienst samt Abfrage für ihn.
+@MainActor
+private func aufbau(_ anbieter: TestAnbieter, warnungen: TestWarnungen = TestWarnungen(.success(Warnlage(warngebiet: nil, warnungen: []))),
+                    jetzt: @escaping () -> Date) -> (WetterDienst, Ortsabfrage, ModelContext) {
+    let kontext = neuerKontext()
+    let ort = OrteDienst(kontext: kontext).hinzufuegen(musterstadt)
+    let dienst = WetterDienst(anbieter: anbieter, warnAnbieter: warnungen, kontext: kontext, jetzt: jetzt, kalender: berlinKalender)
+    return (dienst, Ortsabfrage(ort), kontext)
 }
 
 // MARK: - Tageswerte
@@ -102,41 +130,38 @@ private func neuerKontext() -> ModelContext {
 // MARK: - Zwischenspeicher und Laden (Stand älter als 30 Minuten → neu laden)
 
 @MainActor @Test func laedtUndSpeichert() async throws {
-    let kontext = neuerKontext()
     let anbieter = TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn)))
-    let dienst = WetterDienst(anbieter: anbieter, kontext: kontext, jetzt: { tagesbeginn }, kalender: berlinKalender)
+    let (dienst, abfrage, _) = aufbau(anbieter, jetzt: { tagesbeginn })
 
-    let anzeige = try await dienst.laden(erzwingen: false)
+    let anzeige = try await dienst.wetter(abfrage, erzwingen: false)
     #expect(anzeige.hinweis == nil)
     #expect(anbieter.abrufe == 1)
-    #expect(dienst.gespeicherterStand()?.abgerufenAm == tagesbeginn)
+    #expect(dienst.gespeichertesWetter(abfrage)?.abgerufenAm == tagesbeginn)
 }
 
 @MainActor @Test func frischerStandWirdNichtNeuGeladen() async throws {
-    let kontext = neuerKontext()
     let anbieter = TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn)))
     var jetzt = tagesbeginn
-    let dienst = WetterDienst(anbieter: anbieter, kontext: kontext, jetzt: { jetzt }, kalender: berlinKalender)
+    let (dienst, abfrage, _) = aufbau(anbieter, jetzt: { jetzt })
 
-    _ = try await dienst.laden(erzwingen: false)
+    _ = try await dienst.wetter(abfrage, erzwingen: false)
     jetzt = tagesbeginn.addingTimeInterval(29 * 60)
-    _ = try await dienst.laden(erzwingen: false)
+    _ = try await dienst.wetter(abfrage, erzwingen: false)
     #expect(anbieter.abrufe == 1)
 
-    _ = try await dienst.laden(erzwingen: true)    // Herunterziehen lädt immer
+    _ = try await dienst.wetter(abfrage, erzwingen: true)    // Herunterziehen lädt immer
     #expect(anbieter.abrufe == 2)
 }
 
 @MainActor @Test func alterStandWirdNeuGeladenUndErsetzt() async throws {
-    let kontext = neuerKontext()
     let anbieter = TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn, temperatur: 4)))
     var jetzt = tagesbeginn
-    let dienst = WetterDienst(anbieter: anbieter, kontext: kontext, jetzt: { jetzt }, kalender: berlinKalender)
-    _ = try await dienst.laden(erzwingen: false)
+    let (dienst, abfrage, kontext) = aufbau(anbieter, jetzt: { jetzt })
+    _ = try await dienst.wetter(abfrage, erzwingen: false)
 
     jetzt = tagesbeginn.addingTimeInterval(31 * 60)
     anbieter.antwort = .success(vorhersage(abgerufen: jetzt, temperatur: 9))
-    let anzeige = try await dienst.laden(erzwingen: false)
+    let anzeige = try await dienst.wetter(abfrage, erzwingen: false)
 
     #expect(anbieter.abrufe == 2)
     #expect(anzeige.vorhersage.aktuell.temperatur == 9)
@@ -144,26 +169,162 @@ private func neuerKontext() -> ModelContext {
 }
 
 @MainActor @Test func ohneInternetLetzterStandMitHinweis() async throws {
-    let kontext = neuerKontext()
     let anbieter = TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn)))
     var jetzt = tagesbeginn
-    let dienst = WetterDienst(anbieter: anbieter, kontext: kontext, jetzt: { jetzt }, kalender: berlinKalender)
-    _ = try await dienst.laden(erzwingen: false)
+    let (dienst, abfrage, _) = aufbau(anbieter, jetzt: { jetzt })
+    _ = try await dienst.wetter(abfrage, erzwingen: false)
 
     jetzt = tagesbeginn.addingTimeInterval(3 * 3600)
     anbieter.antwort = .failure(.keineVerbindung)
-    let anzeige = try await dienst.laden(erzwingen: false)
+    let anzeige = try await dienst.wetter(abfrage, erzwingen: false)
 
     #expect(anzeige.hinweis == .keineVerbindung)
     #expect(anzeige.vorhersage.abgerufenAm == tagesbeginn)
 }
 
 @MainActor @Test func ohneStandUndOhneInternetFehler() async {
-    let dienst = WetterDienst(anbieter: TestAnbieter(.failure(.dienstNichtErreichbar(status: 503))),
-                              kontext: neuerKontext(), jetzt: { tagesbeginn }, kalender: berlinKalender)
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.failure(.dienstNichtErreichbar(status: 503))), jetzt: { tagesbeginn })
     await #expect(throws: WetterFehler.dienstNichtErreichbar(status: 503)) {
-        try await dienst.laden(erzwingen: false)
+        try await dienst.wetter(abfrage, erzwingen: false)
     }
+}
+
+@MainActor @Test func standortWirdNieGespeichert() async throws {
+    let kontext = neuerKontext()
+    let anbieter = TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn)))
+    let dienst = WetterDienst(anbieter: anbieter, warnAnbieter: TestWarnungen(.success(Warnlage(warngebiet: 1, warnungen: []))),
+                              kontext: kontext, jetzt: { tagesbeginn }, kalender: berlinKalender)
+    let abfrage = Ortsabfrage(standort: Koordinate(breitengrad: 52.516_789, laengengrad: 13.377_712))
+
+    #expect(abfrage.koordinate == Koordinate(breitengrad: 52.52, laengengrad: 13.38))   // gerundet
+    _ = try await dienst.wetter(abfrage, erzwingen: false)
+    _ = try await dienst.warnungen(abfrage, erzwingen: false)
+    #expect(try kontext.fetch(FetchDescriptor<Wetterstand>()).isEmpty)
+    #expect(try kontext.fetch(FetchDescriptor<Warnstand>()).isEmpty)
+    #expect(try kontext.fetch(FetchDescriptor<Ort>()).isEmpty)
+}
+
+// MARK: - Orte
+
+@MainActor @Test func ersterOrtWirdWohnort() {
+    let dienst = OrteDienst(kontext: neuerKontext())
+    let erster = dienst.hinzufuegen(musterstadt)
+    let zweiter = dienst.hinzufuegen(musterdorf)
+    #expect(erster.istWohnort)
+    #expect(!zweiter.istWohnort)
+    #expect(dienst.orte().map(\.name) == ["Musterstadt", "Musterdorf"])
+}
+
+@MainActor @Test func gleicherOrtNichtDoppelt() {
+    let dienst = OrteDienst(kontext: neuerKontext())
+    dienst.hinzufuegen(musterstadt)
+    var fast = musterstadt
+    fast.koordinate = Koordinate(breitengrad: 50.101, laengengrad: 8.699)   // gleiche gerundete Lage
+    dienst.hinzufuegen(fast)
+    #expect(dienst.orte().count == 1)
+}
+
+@MainActor @Test func wohnortWechselnUndWischReihenfolge() {
+    let dienst = OrteDienst(kontext: neuerKontext())
+    dienst.hinzufuegen(musterstadt)
+    dienst.hinzufuegen(musterdorf)
+    let drei = dienst.hinzufuegen(musterhausen)
+    dienst.alsWohnort(drei)
+    #expect(dienst.orte().filter(\.istWohnort).map(\.name) == ["Musterhausen"])
+    #expect(dienst.orteZumWischen().map(\.name) == ["Musterhausen", "Musterstadt", "Musterdorf"])
+}
+
+@MainActor @Test func wohnortEntfernenMachtNaechstenZumWohnort() async throws {
+    let kontext = neuerKontext()
+    let dienst = OrteDienst(kontext: kontext)
+    let erster = dienst.hinzufuegen(musterstadt)
+    dienst.hinzufuegen(musterdorf)
+    // Wetter für den ersten Ort speichern; es muss mit dem Ort verschwinden.
+    let wetter = WetterDienst(anbieter: TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn))),
+                              warnAnbieter: TestWarnungen(.success(Warnlage(warngebiet: 1, warnungen: []))),
+                              kontext: kontext, jetzt: { tagesbeginn }, kalender: berlinKalender)
+    _ = try await wetter.wetter(Ortsabfrage(erster), erzwingen: false)
+    _ = try await wetter.warnungen(Ortsabfrage(erster), erzwingen: false)
+
+    dienst.entfernen(erster)
+    #expect(dienst.orte().map(\.name) == ["Musterdorf"])
+    #expect(dienst.orte().first?.istWohnort == true)
+    #expect(try kontext.fetch(FetchDescriptor<Wetterstand>()).isEmpty)
+    #expect(try kontext.fetch(FetchDescriptor<Warnstand>()).isEmpty)
+}
+
+@MainActor @Test func reihenfolgeAendern() {
+    let dienst = OrteDienst(kontext: neuerKontext())
+    dienst.hinzufuegen(musterstadt)
+    dienst.hinzufuegen(musterdorf)
+    dienst.hinzufuegen(musterhausen)
+    dienst.verschieben(von: IndexSet(integer: 2), nach: 0)
+    #expect(dienst.orte().map(\.name) == ["Musterhausen", "Musterstadt", "Musterdorf"])
+}
+
+@MainActor @Test func alleDatenLoeschen() async throws {
+    let anbieter = TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn)))
+    let (dienst, abfrage, kontext) = aufbau(anbieter, jetzt: { tagesbeginn })
+    _ = try await dienst.wetter(abfrage, erzwingen: false)
+    DatenLoeschen.alles(in: kontext)
+    #expect(try kontext.fetch(FetchDescriptor<Ort>()).isEmpty)
+    #expect(try kontext.fetch(FetchDescriptor<Wetterstand>()).isEmpty)
+}
+
+// MARK: - Warnungen
+
+private func warnung(_ kennung: String, _ stufe: Warnstufe, bis: Date?) -> Warnung {
+    Warnung(kennung: kennung, art: kennung, stufe: stufe, ueberschrift: kennung, text: "", gueltigVon: nil, gueltigBis: bis)
+}
+
+@MainActor @Test func warngebietWirdEinmalErmitteltDannNurNummer() async throws {
+    let warnungen = TestWarnungen(.success(Warnlage(warngebiet: 711000101, warnungen: [])))
+    var jetzt = tagesbeginn
+    let (dienst, abfrage, kontext) = aufbau(TestAnbieter(.failure(.keineVerbindung)), warnungen: warnungen, jetzt: { jetzt })
+
+    _ = try await dienst.warnungen(abfrage, erzwingen: false)
+    #expect(warnungen.abfragen == [.koordinate(musterstadt.koordinate.gerundet)])
+    #expect(try kontext.fetch(FetchDescriptor<Ort>()).first?.warngebiet == 711000101)
+
+    jetzt = tagesbeginn.addingTimeInterval(3600)
+    _ = try await dienst.warnungen(abfrage, erzwingen: false)
+    #expect(warnungen.abfragen.last == .warngebiet(711000101))   // keine Koordinaten mehr (D042)
+}
+
+@MainActor @Test func auslandOhneWarngebietFragtNichtErneut() async throws {
+    let warnungen = TestWarnungen(.success(Warnlage(warngebiet: nil, warnungen: [])))
+    var jetzt = tagesbeginn
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.failure(.keineVerbindung)), warnungen: warnungen, jetzt: { jetzt })
+    _ = try await dienst.warnungen(abfrage, erzwingen: false)
+    jetzt = tagesbeginn.addingTimeInterval(3600)
+    let anzeige = try await dienst.warnungen(abfrage, erzwingen: true)
+    #expect(anzeige.warnungen.isEmpty)
+    #expect(warnungen.abfragen.count == 1)
+}
+
+@MainActor @Test func abgelaufeneWarnungenVerschwindenUndSchwersteZuerst() async throws {
+    let lage = Warnlage(warngebiet: 1, warnungen: [
+        warnung("abgelaufen", .extrem, bis: tagesbeginn.addingTimeInterval(-60)),
+        warnung("frost", .gering, bis: nil),
+        warnung("sturm", .schwer, bis: tagesbeginn.addingTimeInterval(3600)),
+    ])
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.failure(.keineVerbindung)), warnungen: TestWarnungen(.success(lage)),
+                                      jetzt: { tagesbeginn })
+    let anzeige = try await dienst.warnungen(abfrage, erzwingen: false)
+    #expect(anzeige.warnungen.map(\.kennung) == ["sturm", "frost"])
+}
+
+@MainActor @Test func warnungenOhneInternetLetzterStand() async throws {
+    let warnungen = TestWarnungen(.success(Warnlage(warngebiet: 1, warnungen: [warnung("frost", .gering, bis: nil)])))
+    var jetzt = tagesbeginn
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.failure(.keineVerbindung)), warnungen: warnungen, jetzt: { jetzt })
+    _ = try await dienst.warnungen(abfrage, erzwingen: false)
+
+    warnungen.antwort = .failure(.keineVerbindung)
+    jetzt = tagesbeginn.addingTimeInterval(3 * 3600)
+    let anzeige = try await dienst.warnungen(abfrage, erzwingen: false)
+    #expect(anzeige.hinweis == .keineVerbindung)
+    #expect(anzeige.warnungen.map(\.kennung) == ["frost"])
 }
 
 // MARK: - Anzeige und Sprungziele

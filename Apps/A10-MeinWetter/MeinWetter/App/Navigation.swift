@@ -38,11 +38,19 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// Merkt sich den gewählten Bereich.
+/// Seite im Bereich „Wetter“: aktueller Standort oder ein gespeicherter Ort.
+enum Wetterseite: Hashable, Sendable {
+    case standort
+    case ort(UUID)
+}
+
+/// Merkt sich den gewählten Bereich und die gewählte Wetterseite.
 @MainActor
 @Observable
 final class Navigation {
     var bereich: Bereich = .wetter
+    /// `nil`: Startseite (Standort, falls freigegeben, sonst Wohnort).
+    var wetterSeite: Wetterseite?
 
     func oeffne(_ url: URL) {
         bereich = Bereich.aus(url)

@@ -1,12 +1,23 @@
-// Mein Wetter – erfundene Wetterdaten für Vorschauen und Oberflächen-Tests.
-// Ohne Internet, immer gleich. Echte Daten kommen nur von Bright Sky.
+// Mein Wetter – erfundene Daten für Vorschauen und Oberflächen-Tests.
+// Ohne Internet, immer gleich. Echte Daten kommen nur von Bright Sky und der Apple-Ortssuche.
 
 import Foundation
 import LifeConnect
 
-struct BeispielAnbieter: Wetteranbieter {
+struct BeispielAnbieter: Wetteranbieter, Warnungsanbieter {
     func vorhersage(fuer koordinate: Koordinate, ab: Date, tage: Int) async throws(WetterFehler) -> Wettervorhersage {
         Self.beispiel(ab: ab, tage: tage, jetzt: Date())
+    }
+
+    /// Eine erfundene Frostwarnung für jeden Ort.
+    func warnlage(fuer ort: Warnort) async throws(WetterFehler) -> Warnlage {
+        let jetzt = Date()
+        return Warnlage(warngebiet: 100_000_001, warnungen: [
+            Warnung(kennung: "beispiel-frost", art: "Frost", stufe: .gering,
+                    ueberschrift: "Amtliche WARNUNG vor FROST",
+                    text: "Es tritt leichter Frost um -2 °C auf.\n\nGgf. Frostschutzmaßnahmen ergreifen.",
+                    gueltigVon: jetzt.addingTimeInterval(-3600), gueltigBis: jetzt.addingTimeInterval(12 * 3600)),
+        ])
     }
 
     /// Erfundene Vorhersage: 4 °C, bewölkt; tagsüber wärmer, ab dem dritten Tag Regen.
@@ -29,5 +40,16 @@ struct BeispielAnbieter: Wetteranbieter {
             stunden: stunden,
             quelle: BrightSkyAnbieter.quelle
         )
+    }
+}
+
+/// Erfundene Orte für die Suche in Oberflächen-Tests.
+struct BeispielOrtssuche: Ortssuche {
+    func suche(_ text: String) async throws -> [Ortstreffer] {
+        let orte = [
+            Ortstreffer(name: "Musterstadt", zusatz: "Beispielland", koordinate: Koordinate(breitengrad: 50.1, laengengrad: 8.7)),
+            Ortstreffer(name: "Musterdorf", zusatz: "Beispielland", koordinate: Koordinate(breitengrad: 51.2, laengengrad: 9.3)),
+        ]
+        return orte.filter { $0.name.localizedCaseInsensitiveContains(text) }
     }
 }

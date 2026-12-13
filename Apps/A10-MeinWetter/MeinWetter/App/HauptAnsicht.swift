@@ -1,12 +1,11 @@
 // Mein Wetter – Rahmen mit den Bereichen.
 // iPhone: Tab-Leiste unten. iPad und Mac: Seitenleiste links (D016).
 
-import LifeConnect
 import SwiftUI
 
 struct HauptAnsicht: View {
     @Bindable var navigation: Navigation
-    let anbieter: any Wetteranbieter
+    let dienste: AppDienste
 
     var body: some View {
         TabView(selection: $navigation.bereich) {
@@ -23,10 +22,10 @@ struct HauptAnsicht: View {
     @ViewBuilder
     private func inhalt(fuer bereich: Bereich) -> some View {
         switch bereich {
-        case .wetter:
-            WetterAnsicht(anbieter: anbieter)
-        case .orte, .warnungen, .einstellungen:
-            PlatzhalterAnsicht(bereich: bereich)
+        case .wetter: WetterAnsicht(navigation: navigation, dienste: dienste)
+        case .orte: OrteAnsicht(dienste: dienste)
+        case .warnungen: WarnungenAnsicht(dienste: dienste)
+        case .einstellungen: EinstellungenAnsicht(dienste: dienste)
         }
     }
 }

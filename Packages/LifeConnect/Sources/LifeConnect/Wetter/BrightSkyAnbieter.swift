@@ -8,7 +8,7 @@ import Foundation
 public typealias Datenabruf = @Sendable (URLRequest) async throws -> (Data, URLResponse)
 
 /// Wetteranbieter für Bright Sky.
-public struct BrightSkyAnbieter: Wetteranbieter {
+public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
     /// Quellenangabe laut DWD-Nutzungsbedingungen (PACKAGES.md 4.2).
     public static let quelle = "Daten: Deutscher Wetterdienst, über Bright Sky"
 
@@ -52,14 +52,70 @@ public struct BrightSkyAnbieter: Wetteranbieter {
         return Wettervorhersage(abgerufenAm: jetzt(), aktuell: aktuell, stunden: stunden, quelle: Self.quelle)
     }
 
+    // MARK: - Warnungen
+
+    /// Lädt die Warnungen. Außerhalb Deutschlands (Antwort 404) gibt es keine Warnungen und kein Warngebiet.
+    public func warnlage(fuer ort: Warnort) async throws(WetterFehler) -> Warnlage {
+        let parameter: [URLQueryItem]
+        switch ort {
+        case .warngebiet(let nummer):
+            parameter = [URLQueryItem(name: "warn_cell_id", value: String(nummer))]
+        case .koordinate(let koordinate):
+            parameter = [URLQueryItem(name: "lat", value: String(koordinate.breitengrad)),
+                         URLQueryItem(name: "lon", value: String(koordinate.laengengrad))]
+        }
+        let antwort: WarnAntwort
+        do {
+            antwort = try await lade("alerts", parameter: parameter)
+        } catch .dienstNichtErreichbar(status: 404) {
+            return Warnlage(warngebiet: nil, warnungen: [])
+        }
+        let warnungen = antwort.alerts.map {
+            Warnung(
+                kennung: $0.alert_id,
+                art: $0.event_de.map { $0.prefix(1).uppercased() + $0.dropFirst().lowercased() } ?? "Warnung",
+                stufe: Warnstufe(dwd: $0.severity),
+                ueberschrift: $0.headline_de ?? "Amtliche Warnung",
+                text: [$0.description_de, $0.instruction_de].compactMap { $0 }.joined(separator: "\n\n"),
+                gueltigVon: $0.onset,
+                gueltigBis: $0.expires
+            )
+        }
+        return Warnlage(warngebiet: antwort.location?.warn_cell_id, warnungen: Warnung.sortiert(warnungen))
+    }
+
+    private struct WarnAntwort: Decodable {
+        let alerts: [Meldung]
+        let location: Gebiet?
+
+        struct Meldung: Decodable {
+            let alert_id: String
+            let onset: Date?
+            let expires: Date?
+            let severity: String?
+            let event_de: String?
+            let headline_de: String?
+            let description_de: String?
+            let instruction_de: String?
+        }
+
+        struct Gebiet: Decodable {
+            let warn_cell_id: Int?
+        }
+    }
+
     // MARK: - Abruf
 
     private func lade<T: Decodable>(_ pfad: String, koordinate: Koordinate, weitere: [URLQueryItem]) async throws(WetterFehler) -> T {
-        var teile = URLComponents(url: basis.appending(path: pfad), resolvingAgainstBaseURL: false)!
-        teile.queryItems = [
+        try await lade(pfad, parameter: [
             URLQueryItem(name: "lat", value: String(koordinate.breitengrad)),
             URLQueryItem(name: "lon", value: String(koordinate.laengengrad)),
-        ] + weitere
+        ] + weitere)
+    }
+
+    private func lade<T: Decodable>(_ pfad: String, parameter: [URLQueryItem]) async throws(WetterFehler) -> T {
+        var teile = URLComponents(url: basis.appending(path: pfad), resolvingAgainstBaseURL: false)!
+        teile.queryItems = parameter
         // „+“ der Zeitzone ausdrücklich kodieren, sonst lesen Server es als Leerzeichen.
         teile.percentEncodedQuery = teile.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
         var anfrage = URLRequest(url: teile.url!)
