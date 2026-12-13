@@ -1,0 +1,109 @@
+# App-Struktur und Navigation – Phase P3
+
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
+
+Grundlage sind REQUIREMENTS.md (P1), APP_KATALOG.md (P2) und das P3-Interview mit dem Auftraggeber am 13.12.2026. Schwerpunkt sind die erste Referenz **Mein Leben (A01)** und **Mein Wetter (A10)**. Für die übrigen Apps wird nur das gemeinsame Bedienmuster festgelegt.
+
+Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, mit der Abnahme am 13.12.2026 bestätigt.
+
+Zum Anschauen gibt es einen klickbaren Prototyp: [`Dokumentation/Konzepte/Prototyp/P03_Prototyp.html`](Dokumentation/Konzepte/Prototyp/P03_Prototyp.html) (im Browser öffnen, kein App-Code, nur Beispieldaten).
+
+## 1. Gemeinsames Bedienmuster aller Apps
+
+| Gerät | Navigation | Status |
+|---|---|---|
+| iPhone | Leiste unten mit den Bereichen der App (Tab-Leiste, höchstens 5 Bereiche) | [bestätigt] |
+| iPad | Seitenleiste links mit denselben Bereichen, Inhalt rechts | [bestätigt] |
+| Mac | Seitenleiste links wie auf dem iPad, dazu die übliche Menüleiste mit Tastenkürzeln (z. B. ⌘1, ⌘2 für die Bereiche, ⌘, für Einstellungen) | Seitenleiste [bestätigt], Menüleiste und Tastenkürzel [Vorschlag] |
+
+Weitere Regeln für alle Apps:
+- Jede App hat dieselben Bereiche auf allen drei Geräten, nur anders angeordnet. [Vorschlag, folgt aus K2 „alle Apps sehen gleich aus und bedienen sich gleich“]
+- Jede App hat einen Bereich **Einstellungen** als letzten Bereich. [Vorschlag, bestätigt für Mein Leben und Mein Wetter] Inhalt der Einstellungen folgt in P6 (Paket LifeSettings).
+- Innerhalb eines Bereichs geht es per Tippen auf einen Eintrag in die Detailansicht und mit „Zurück“ wieder heraus (Apple-Standard). [Vorschlag]
+- Ohne Internet zeigen die Apps die zuletzt geladenen Daten mit dem Hinweis „Stand: Uhrzeit“. [Vorschlag, folgt aus S4]
+
+## 2. Mein Leben (A01)
+
+### 2.1 Bereiche [bestätigt]
+
+| Bereich | Inhalt |
+|---|---|
+| **Heute** | Tagesüberblick (Startbildschirm) |
+| **Apps** | Alle Apps zum Öffnen |
+| **Einstellungen** | Einstellungen von Mein Leben (Inhalt in P6) |
+
+### 2.2 Bereich „Heute“ (Startbildschirm)
+
+Vier Kacheln untereinander, in dieser Reihenfolge [bestätigt]:
+
+| Kachel | Inhalt | Tippen öffnet |
+|---|---|---|
+| **Wetter** | Ort, Temperatur, Wettersymbol, Höchst- und Tiefstwert, eine aktive DWD-Warnung falls vorhanden [bestätigt] | Mein Wetter [bestätigt] |
+| **Termine** | Die heutigen Termine aus dem Apple Kalender, nur Anzeige (D012) | Apple Kalender [Vorschlag, da die Termine von dort kommen] |
+| **Tägliche Aufgaben** | Aufgaben, die die Apps melden, mit Name der App (z. B. „Gießen – Mein Garten“) | Die App, die die Aufgabe gemeldet hat. Abgehakt wird dort, nicht in Mein Leben [bestätigt] |
+| **Nachrichten** | Mitteilungen der eigenen Apps und Medien-Nachrichten (D013) | Mitteilung: die meldende App [Vorschlag]. Medien-Nachricht: offen, hängt an Meine Nachrichten (A12, verschoben) |
+
+Unter den Kacheln: **App-Symbole** zum direkten Öffnen [bestätigt]. Welche Symbole dort stehen, ist offen (siehe O9).
+
+Solange eine App noch nicht gebaut ist, liefert sie keine Aufgaben oder Mitteilungen. In der ersten Version kommen Daten also nur von Mein Wetter und dem Apple Kalender. [folgt aus der Reihenfolge D014]
+
+### 2.3 Bereich „Apps“
+
+- Raster mit den App-Symbolen. [bestätigt]
+- Es werden alle 16 Apps gezeigt. Apps, die es noch nicht gibt, erscheinen blass mit dem Hinweis „noch nicht verfügbar“. [Vorschlag]
+- Ist eine App gebaut, aber auf diesem Gerät nicht installiert, erscheint ein Hinweis. [Vorschlag]
+- Reihenfolge: nach Nummer A01–A16. [Vorschlag]
+
+### 2.4 Weg durch die App (Beispiel)
+
+Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gießen – Mein Garten“ antippen → Mein Garten öffnet sich → dort abhaken → zurück zu Mein Leben: Aufgabe ist erledigt.
+
+## 3. Mein Wetter (A10)
+
+### 3.1 Bereiche [bestätigt]
+
+| Bereich | Inhalt |
+|---|---|
+| **Wetter** | Wetter und Vorhersage je Ort |
+| **Orte** | Gespeicherte Orte verwalten |
+| **Warnungen** | DWD-Unwetter- und Frostwarnungen |
+| **Einstellungen** | Einstellungen von Mein Wetter (Inhalt in P6) |
+
+### 3.2 Bereich „Wetter“
+- Zuerst der **aktuelle Standort**. Wohnort und gespeicherte Orte liegen daneben und werden per Wischen erreicht. [bestätigt]
+- Je Ort: aktuelle Temperatur, Wettersymbol, Höchst- und Tiefstwert, aktive Warnung als Hinweis oben. [Vorschlag, entspricht der Wetter-Kachel]
+- Vorhersage **stündlich für heute und morgen** und **für die nächsten 7 Tage**. [bestätigt]
+- Ist die Standortfreigabe nicht erteilt, beginnt die Ansicht mit dem Wohnort. [Vorschlag; Datenschutz in P5, O8]
+
+### 3.3 Bereich „Orte“
+- Liste: aktueller Standort, Wohnort (markiert), weitere Orte. [Vorschlag]
+- Ort hinzufügen über Suche nach Ortsname, Ort entfernen, Wohnort festlegen, Reihenfolge ändern. [Vorschlag]
+
+### 3.4 Bereich „Warnungen“
+- Liste der aktiven DWD-Warnungen für alle gespeicherten Orte, die schwerste zuerst. Tippen zeigt den vollständigen Warntext. [Vorschlag]
+- Ohne Warnung: Hinweis „Keine Warnungen“. [Vorschlag]
+
+## 4. Bildschirmübersicht (erste Referenz)
+
+| App | Bildschirm | iPhone | iPad und Mac |
+|---|---|---|---|
+| Mein Leben | Heute | Bereich 1 der Leiste | Seitenleiste, Kacheln in zwei Spalten |
+| Mein Leben | Apps | Bereich 2 | Seitenleiste, größeres Raster |
+| Mein Leben | Einstellungen | Bereich 3 | Seitenleiste |
+| Mein Wetter | Wetter (je Ort) | Bereich 1, Orte per Wischen | Seitenleiste, Vorhersage neben dem aktuellen Wetter |
+| Mein Wetter | Orte, Ort hinzufügen | Bereich 2 | Seitenleiste |
+| Mein Wetter | Warnungen, Warnung im Detail | Bereich 3 | Seitenleiste, Liste links, Text rechts |
+| Mein Wetter | Einstellungen | Bereich 4 | Seitenleiste |
+
+Die Spaltenaufteilung auf iPad und Mac ist [Vorschlag]. Farben, Schriften und Symbole folgen in P4 (Designsystem). Der Prototyp zeigt deshalb nur die Anordnung, nicht das endgültige Aussehen.
+
+## 5. Offene Punkte
+
+| Nr. | Punkt | Phase |
+|---|---|---|
+| O9 | Welche App-Symbole unten auf „Heute“ stehen (z. B. alle verfügbaren oder selbst gewählte Favoriten) | P3 (Abnahme) |
+| O10 | Wohin eine Medien-Nachricht führt (hängt an A12) | später |
+| O11 | Inhalt der Einstellungen in Mein Leben und Mein Wetter | P6 |
+| O8 | Standortfreigabe für Mein Wetter (aus P2) | P5 |
+| O7 | Datenquelle der Vorhersage (aus P2) | P6 |
+| O12 | Technischer Weg, wie Mein Leben andere Apps öffnet | P7 |
