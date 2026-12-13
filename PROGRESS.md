@@ -23,7 +23,7 @@ Stand: 13.12.2026
 
 - P5 Datenmodell und Datenschutz: DATA_MODEL.md erstellt, PRIVACY.md und SECURITY.md ergänzt, abgenommen (13.12.2026).
 
-- P6 Gemeinsame Pakete: PACKAGES.md erstellt (Aufgaben und Schnittstellen der 7 Pakete), zur Abnahme vorgelegt (13.12.2026).
+- P6 Gemeinsame Pakete: PACKAGES.md erstellt (Aufgaben und Schnittstellen der 7 Pakete), abgenommen (13.12.2026).
 
 ## Noch nicht begonnen
 - Projektphasen P7 bis P16 (siehe ROADMAP.md).

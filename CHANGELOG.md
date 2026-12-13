@@ -5,6 +5,7 @@
 ### Hinzugefügt (13.12.2026, Phase P6)
 - PACKAGES.md: Aufgaben, Schnittstellen und Abhängigkeiten der 7 Life-Pakete, Umfang für Mein Leben und Mein Wetter, Verhalten ohne Entwicklerkonto, offene Punkte O18–O21
 - Dokumentation/Konzepte/P06_Gemeinsame-Pakete.md (Verweis)
+- Abnahmeprotokoll Phase P6
 
 ### Geändert (13.12.2026, Phase P6)
 - DECISIONS.md (D030–D036), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md, ARCHITECTURE.md, README der 7 Pakete

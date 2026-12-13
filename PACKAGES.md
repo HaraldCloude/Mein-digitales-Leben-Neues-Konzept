@@ -1,12 +1,12 @@
 # Gemeinsame Pakete – Phase P6
 
-Stand: 13.12.2026 · Status: zur Abnahme vorgelegt
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
 
 Grundlage sind REQUIREMENTS.md (P1), APP_KATALOG.md (P2), NAVIGATION.md (P3), DESIGN.md (P4), DATA_MODEL.md, PRIVACY.md und SECURITY.md (P5), die LifeConnect-Vorgabe des Auftraggebers (`Dokumentation/Konzepte/LifeConnect-Vorgabe.md`) und das P6-Interview am 13.12.2026.
 
 Schwerpunkt ist, was **Mein Leben (A01)** und **Mein Wetter (A10)** in der ersten Version brauchen. Alles andere steht als Überblick da und wird genau festgelegt, wenn die App gebaut wird, die es braucht.
 
-Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, gilt mit der Abnahme.
+Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, mit der Abnahme am 13.12.2026 bestätigt.
 
 Dieses Dokument enthält keinen Programmcode. „Schnittstelle“ heißt hier: *was ein Paket den Apps anbietet*, in Worten beschrieben. Die Umsetzung in Swift folgt ab P7 (Architektur) und P11 (Pakete umsetzen).
 
