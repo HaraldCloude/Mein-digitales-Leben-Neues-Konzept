@@ -2,6 +2,15 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P4)
+- DESIGN.md: Grundsätze, Erkennungsfarben, Schrift, Abstände, Symbole, Barrierefreiheit, Bausteine des Pakets LifeDesign, offene Punkte O13–O15
+- Dokumentation/Designsystem/Prototyp/P04_Designvarianten.html: klickbare Gegenüberstellung der Designvarianten (kein App-Code, Beispieldaten)
+- Dokumentation/Konzepte/P04_Designsystem.md (Verweis)
+
+### Geändert (13.12.2026, Phase P4)
+- NAVIGATION.md: O9 gelöst (alle verfügbaren Apps auf „Heute“)
+- ROADMAP.md (Status P4), DECISIONS.md (D020–D023), PROGRESS.md, TASKS.md, HANDOVER.md, Dokumentation/Designsystem/README.md, Packages/LifeDesign/README.md
+
 ### Hinzugefügt (13.12.2026, Phase P3)
 - NAVIGATION.md: Bedienmuster aller Apps, Bereiche und Bildschirme von Mein Leben und Mein Wetter, offene Punkte O9–O12
 - Dokumentation/Konzepte/Prototyp/P03_Prototyp.html: klickbarer HTML-Prototyp (kein App-Code, Beispieldaten)

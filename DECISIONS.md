@@ -21,3 +21,7 @@
 | D017 | 13.12.2026 | Mein Leben: Bereiche Heute, Apps, Einstellungen; Apps öffnen über Bereich „Apps“ und App-Symbole auf „Heute“ | Entscheidung des Auftraggebers in P3 |
 | D018 | 13.12.2026 | „Heute“: Kacheln Wetter, Termine, tägliche Aufgaben, Nachrichten; Tippen öffnet die zuständige App; Aufgaben werden in der App abgehakt, nicht in Mein Leben | Entscheidung des Auftraggebers in P3 |
 | D019 | 13.12.2026 | Mein Wetter: Bereiche Wetter, Orte, Warnungen, Einstellungen; zuerst aktueller Standort; Vorhersage stündlich für heute und morgen plus 7 Tage | Entscheidung des Auftraggebers in P3 |
+| D020 | 13.12.2026 | Grundstil Apple-Standard: Systemfarben, native Flächen und Bedienelemente; Hell/Dunkel folgt automatisch dem Gerät; Schrift SF Pro mit Dynamic Type; Inhalte in abgerundeten Karten | Entscheidung des Auftraggebers in P4 |
+| D021 | 13.12.2026 | Jede App hat eine Erkennungsfarbe (Apple-Systemfarbe) und ein SF Symbol auf Farbfläche als App-Symbol; Zuordnung für A01–A10 in DESIGN.md | Entscheidung des Auftraggebers in P4 |
+| D022 | 13.12.2026 | Kacheln und Einträge auf „Heute“ tragen die Farbe der zuständigen App | Entscheidung des Auftraggebers in P4 |
+| D023 | 13.12.2026 | Auf „Heute“ stehen die Symbole aller verfügbaren Apps (O9) | Entscheidung des Auftraggebers in P4 |

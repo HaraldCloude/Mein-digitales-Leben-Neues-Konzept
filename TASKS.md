@@ -5,8 +5,10 @@
 - [x] Phase P2 abgenommen (13.12.2026)
 - [ ] Aufgaben und Reihenfolge von A11–A16 festlegen (später)
 - [x] Phase P3 App-Struktur und Navigation abgenommen (13.12.2026)
-- [ ] Phase P4 Designsystem (nach Freigabe)
-- [ ] Offener Punkt O9: welche App-Symbole auf „Heute“ stehen
+- [ ] Phase P4 Designsystem abnehmen (DESIGN.md)
+- [x] Offener Punkt O9 gelöst: alle verfügbaren Apps auf „Heute“ (13.12.2026)
+- [ ] Erkennungsfarben und Symbole für A11–A16 festlegen (O13, später)
+- [ ] Home-Bildschirm-Symbole gestalten (O14, P8/P9)
 
 ## Erledigt
 - [x] P2-Interview geführt, APP_KATALOG.md erstellt (13.12.2026)
