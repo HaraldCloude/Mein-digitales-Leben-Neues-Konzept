@@ -30,7 +30,8 @@ Im Hauptverzeichnis liegt ein Xcode-Arbeitsbereich (`MeinDigitalesLeben.xcworksp
 MeinDigitalesLeben.xcworkspace       öffnet alles zusammen
 Apps/
   A01-MeinLeben/
-    MeinLeben.xcproj                 Projekt der App (iPhone, iPad, Mac in einem Ziel)
+    MeinLeben.xcodeproj/             Projekt der App (iPhone, iPad, Mac in einem Ziel)
+      project.xcproj                 Projektdatei im lesbaren Format (seit Xcode 27.2)
     MeinLeben/                       Programmcode der App (Aufbau siehe 2.2)
     MeinLebenTests/                  Logik-Tests (Swift Testing)
     MeinLebenUITests/                Oberflächen-Tests (XCTest)
@@ -48,7 +49,7 @@ Scripts/                             Hilfsskripte (z. B. Build und Tests von der
 
 - Ein Projektziel je App für alle drei Geräte (iPhone, iPad, Mac). Unterschiede werden im Code nur dort behandelt, wo es nötig ist (z. B. Menüleiste nur auf dem Mac). [Vorschlag, folgt aus 1a]
 - Ordner und Pakete werden erst angelegt, wenn sie gebraucht werden. In P8 entstehen nur Mein Leben, Mein Wetter und die Pakete aus PACKAGES.md Abschnitt 10. [Vorschlag]
-- Die App-Kennungen („Bundle-ID“, z. B. `<Präfix>.meinwetter`) brauchen ein Präfix, meist eine umgekehrte Internetadresse. Es wird in P8 zusammen mit dem Entwicklerkonto festgelegt (O22). [Vorschlag]
+- Die App-Kennungen („Bundle-ID“, z. B. `<Präfix>.meinwetter`) brauchen ein Präfix, meist eine umgekehrte Internetadresse. Festgelegt in P8: `io.github.haraldcloude`, z. B. `io.github.haraldcloude.meinwetter` (O22, D047). [bestätigt, P8 2a]
 
 ### 2.2 Aufbau innerhalb einer App: MVVM [Vorschlag]
 
@@ -134,7 +135,7 @@ Regeln:
 | Betreiber, Verfügbarkeit | Eine Privatperson betreibt den Dienst in ihrer Freizeit (unterstützt durch Spenden und frühere öffentliche Förderung). Keine Verfügbarkeitsgarantie. | brightsky.dev |
 | Abrufgrenze | Keine veröffentlichte Grenze gefunden. Die App ruft trotzdem sparsam ab (5.3). | brightsky.dev, Quellcode auf GitHub |
 | Abfragen | Wetter (stündlich, auch Vorhersage), aktuelles Wetter, Warnungen. Warnungen gibt es für Koordinaten, für die Nummer eines Warngebiets (Gemeinde) oder für ganz Deutschland. | Quellcode auf GitHub |
-| Einschränkung der Prüfung | Der Dienst selbst war aus der Prüfumgebung nicht erreichbar (Netzsperre der Cloud-Umgebung). Geprüft wurden Webseite und Quellcode. Ein echter Abruf folgt im Prototyp (P9). | – |
+| Einschränkung der Prüfung | Der Dienst selbst war aus der Prüfumgebung nicht erreichbar (Netzsperre der Cloud-Umgebung). Geprüft wurden Webseite und Quellcode. Ein echter Abruf folgt im Prototyp (P9). **Erledigt am 13.12.2026 vom MacBook aus: aktuelles Wetter, Stundenwerte für 8 Tage und Warnungen für Berlin abrufbar. Tageswerte liefert der Dienst nicht, die App berechnet sie (D055).** | – |
 
 ### 5.2 Anbindung [Vorschlag, auf Grundlage 5a und 6a]
 
@@ -176,6 +177,6 @@ D037–D045 in DECISIONS.md.
 |---|---|---|
 | O12 | **Gelöst in P7: eigene App-Adressen (URL-Schema), D041.** | P7 |
 | O18 | **Gelöst in P7: Bright Sky geprüft (5.1), Anbindung festgelegt (D042, D043).** Echter Abruf im Prototyp. | P7 / P9 |
-| O16 | Kostenpflichtiges Apple-Entwicklerkonto (App Groups, iCloud) | P8 |
-| O22 | Präfix der App-Kennungen (Bundle-ID) und Entwickler-Team | P8 |
+| O16 | Kostenpflichtiges Apple-Entwicklerkonto (App Groups, iCloud). **P8: jetzt nicht kaufen, kostenloses Konto reicht für P8/P9; rechtzeitig vorher erneut fragen (D046).** | spätestens vor der Austauschablage |
+| O22 | **Gelöst in P8: Präfix `io.github.haraldcloude` (D047).** Entwickler-Team bleibt leer, bis ein Konto da ist. | P8 |
 | O19 | Wetterdienst für Orte im Ausland | vor A08 |

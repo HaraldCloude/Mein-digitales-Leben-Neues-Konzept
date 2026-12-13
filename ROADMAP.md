@@ -11,9 +11,9 @@ Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Phasen wurden a
 | P5 | Datenmodell und Datenschutz | SwiftData-Modelle, Local First, Sicherungen (DATA_MODEL.md, PRIVACY.md, SECURITY.md) | Abgenommen (13.12.2026) |
 | P6 | Gemeinsame Pakete | Aufgaben und Schnittstellen der 7 Life-Pakete (PACKAGES.md) | Abgenommen (13.12.2026) |
 | P7 | Technische Architektur | Projektaufbau, MVVM, Testkonzept (ARCHITECTURE.md, TESTPLAN.md) | Abgenommen (13.12.2026) |
-| P8 | Entwicklungsumgebung | Xcode-Projekt, Swift-/Git-Prüfung, automatische Prüfungen | Offen |
-| P9 | Prototyp Mein Leben und Mein Wetter | Grundgerüst, erste Kernfunktion | Offen |
-| P10 | Funktionsentwicklung Mein Leben und Mein Wetter | Funktionen einzeln mit Tests | Offen |
+| P8 | Entwicklungsumgebung | Xcode-Projekt, Swift-/Git-Prüfung, automatische Prüfungen | Abgenommen (13.12.2026) |
+| P9 | Prototyp Mein Leben und Mein Wetter | Grundgerüst, erste Kernfunktion | Abgenommen (13.12.2026) |
+| P10 | Funktionsentwicklung Mein Leben und Mein Wetter | Funktionen einzeln mit Tests | Zur Abnahme |
 | P11 | Gemeinsame Pakete umsetzen | Was Mein Leben und Mein Wetter brauchen, wird zum Paket | Offen |
 | P12 | Plattformintegration | iPad und Mac | Offen |
 | P13 | Qualitätssicherung | Tests, Datenschutz, Barrierefreiheit, Performance | Offen |

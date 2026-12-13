@@ -1,0 +1,54 @@
+# Automatische Prüfung (Phase P8)
+# Läuft nur bei Pull Requests nach develop oder main und nur, wenn sich
+# Programmcode, Projekte, Skripte oder diese Datei ändern. Reine
+# Dokumentations-Änderungen lösen keine Prüfung aus (spart Mac-Minuten).
+# Führt dasselbe Prüfskript aus wie auf dem Mac des Auftraggebers.
+name: Prüfung
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "Apps/**"
+      - "Packages/**"
+      - "Tests/**"
+      - "Scripts/**"
+      - "*.xcworkspace/**"
+      - ".github/workflows/**"
+      - "!**/*.md"
+  workflow_dispatch:
+
+concurrency:
+  group: pruefung-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  bauen-und-testen:
+    name: Build und Tests
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Xcode 27.2 auswählen (falls vorhanden)
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          if [ -d /Applications/Xcode_27.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app
+          fi
+          xcodebuild -version
+
+      - name: Prüfskript ausführen
+        run: ./Scripts/pruefen.sh
+
+      - name: Protokolle aufbewahren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pruefung-protokolle
+          path: build/pruefung/
+          retention-days: 7

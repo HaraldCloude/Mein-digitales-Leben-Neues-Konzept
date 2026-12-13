@@ -2,6 +2,39 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P10)
+- LifeConnect: amtliche Warnungen über Bright Sky (Abfrage über Warngebiets-Nummer, außerhalb Deutschlands keine Warnungen), Ortssuche über Apple Karten, aktueller Standort (auf etwa 1 km gerundet, nie gespeichert), Apple Kalender lesen, Freigaben; 14 Tests
+- Mein Wetter: Orte suchen, hinzufügen, entfernen, Reihenfolge ändern, Wohnort festlegen; Wischen zwischen Standort, Wohnort und Orten (Mac: Auswahlleiste); Warnungen (Liste, Volltext, Hinweis beim Ort); Einstellungen (Standort-Freigabe, Über die App mit Datenquelle, Alle Daten löschen)
+- Mein Leben: vier Kacheln auf „Heute“ (Wetter mit Hinweis, Termine aus dem Apple Kalender, Tägliche Aufgaben, Nachrichten); Einstellungen (Kalender-Freigabe, Über die App, Alle Daten löschen)
+- Bildschirmfotos `Dokumentation/Konzepte/Prototyp/P10_*.png` (Mein Wetter mit echten Daten für Berlin; Mein Leben mit Beispielterminen)
+
+### Geändert (13.12.2026, Phase P10)
+- Mein Wetter: fester Prototyp-Ort Berlin entfernt; Speicher getrennt in eigene Daten (Orte) und Zwischenspeicher (Wetter- und Warnstand)
+- DECISIONS.md (D060–D066), ROADMAP, PROGRESS, TASKS, HANDOVER
+
+
+### Hinzugefügt (13.12.2026, Phase P9)
+- LifeConnect: Wetterdaten (Koordinate, Wettersymbol, Wetterstunde, Wettervorhersage, WetterFehler), Schnittstelle „Wetteranbieter“, Anbindung Bright Sky; 8 neue Tests mit Beispieldaten
+- Mein Wetter: Bereiche Wetter, Orte, Warnungen, Einstellungen; Wetteransicht für Berlin mit aktuellem Wetter, stündlich heute und morgen, 7 Tagen, „Stand: …“, Hinweis ohne Internet; Zwischenspeicher (SwiftData); App-Adresse `meinwetter://`; 14 Logik- und 2 Oberflächen-Tests
+- Mein Leben: Bereiche Heute, Apps, Einstellungen; Raster aller 16 Apps, Mein Wetter öffnet sich per Antippen; App-Adresse `meinleben://`; 5 Logik- und 2 Oberflächen-Tests
+- Bildschirmfotos `Dokumentation/Konzepte/Prototyp/P09_*.png`
+- Abnahmeprotokoll Phase P9
+
+### Geändert (13.12.2026, Phase P9)
+- Entwicklungssprache der Apps Deutsch (auch in `Scripts/app-anlegen.sh`)
+- DESIGN.md 5.2 (Farben der Wettersymbole), ARCHITECTURE.md 5.1 (echter Abruf), DECISIONS.md (D054–D059), ROADMAP, PROGRESS, TASKS, HANDOVER
+
+### Hinzugefügt (13.12.2026, Phase P8)
+- Sechs Pakete als Grundgerüst mit je einem Test (LifeDesign, LifeTime, LifeConnect, LifeBackup, LifeNotify, LifeSettings)
+- App-Projekte Mein Leben (A01) und Mein Wetter (A10): ein Ziel für iPhone, iPad und Mac, Mindestversion 26, Swift 6 strikt, Kennungen `io.github.haraldcloude.meinleben` / `.meinwetter`, Logik-Test (Swift Testing), Oberflächen-Test (XCTest), gemeinsames Schema
+- Arbeitsbereich `MeinDigitalesLeben.xcworkspace` mit beiden Apps und allen Paketen
+- `Scripts/pruefen.sh` (Prüfskript), `Scripts/app-anlegen.sh` (Grundgerüst einer App), `.github/workflows/pruefung.yml` (GitHub-Prüfung bei Pull Requests)
+- Abnahmeprotokoll Phase P8
+
+### Geändert (13.12.2026, Phase P8)
+- TESTPLAN.md: Befehle (2.1); ARCHITECTURE.md: Projektdatei liegt als `project.xcproj` im `.xcodeproj`-Ordner, O16/O22
+- DECISIONS.md (D046–D053), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md, Scripts/README.md
+
 ### Hinzugefügt (13.12.2026, Phase P7)
 - ARCHITECTURE.md: Werkzeuge und Versionen, Projektaufbau, MVVM, Swift Concurrency, Datenhaltung, Austauschablage, Sprungziele, Prüfung und Anbindung von Bright Sky, Plattformen, offene Punkte
 - TESTPLAN.md: Grundregeln, Werkzeuge, Testarten, Hauptwege, Testdaten
