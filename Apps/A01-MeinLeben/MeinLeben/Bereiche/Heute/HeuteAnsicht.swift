@@ -6,6 +6,8 @@
 // Aufgaben und Nachrichten: Es gibt noch keine App, die etwas meldet (D014).
 
 import LifeConnect
+import LifeDesign
+import LifeTime
 import SwiftUI
 
 struct HeuteAnsicht: View {
@@ -15,13 +17,13 @@ struct HeuteAnsicht: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: LifeMass.kartenAbstand) {
                     WetterKachel()
                     TermineKachel(kalender: kalender)
-                    Kachel(titel: "Tägliche Aufgaben", symbol: "checklist", farbe: .green) {
+                    LifeCard("Tägliche Aufgaben", symbol: "checklist", farbe: LifeTheme.meinLeben.farbe) {
                         KachelHinweis("Noch keine Aufgaben. Aufgaben melden später die Apps, zum Beispiel „Gießen – Mein Garten“.")
                     }
-                    Kachel(titel: "Nachrichten", symbol: "bell.badge", farbe: .orange) {
+                    LifeCard("Nachrichten", symbol: "bell.badge", farbe: LifeTheme.meinLeben.farbe) {
                         KachelHinweis("Noch keine Nachrichten. Hier erscheinen später Mitteilungen deiner Apps.")
                     }
 
@@ -41,28 +43,7 @@ struct HeuteAnsicht: View {
     }
 }
 
-/// Rahmen einer Kachel: Kopfzeile mit Symbol und Titel, darunter der Inhalt.
-struct Kachel<Inhalt: View>: View {
-    let titel: String
-    let symbol: String
-    let farbe: Color
-    @ViewBuilder let inhalt: Inhalt
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label(titel, systemImage: symbol)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(farbe)
-            inhalt
-        }
-        .padding()
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary, in: .rect(cornerRadius: 16))
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("kachel-\(titel)")
-    }
-}
-
+/// Hinweistext in einer Kachel.
 struct KachelHinweis: View {
     let text: String
     init(_ text: String) { self.text = text }
@@ -81,7 +62,7 @@ private struct WetterKachel: View {
     @State private var nichtInstalliert = false
 
     var body: some View {
-        Kachel(titel: "Wetter", symbol: "cloud.sun.fill", farbe: .blue) {
+        LifeCard("Wetter", symbol: LifeTheme.meinWetter.symbol, farbe: LifeTheme.meinWetter.farbe) {
             KachelHinweis("Das Wetter erscheint hier, sobald die Apps Daten austauschen können. Dafür ist das Apple-Entwicklerkonto nötig.")
             Button("Mein Wetter öffnen") {
                 guard let adresse = URL(string: "meinwetter://wetter") else { return }
@@ -104,7 +85,7 @@ private struct TermineKachel: View {
     @State private var termine: [Termin] = []
 
     var body: some View {
-        Kachel(titel: "Termine", symbol: "calendar", farbe: .red) {
+        LifeCard("Termine", symbol: "calendar", farbe: LifeTheme.meinLeben.farbe) {
             switch freigabe {
             case .nichtGefragt:
                 KachelHinweis("Mein Leben kann deine heutigen Termine aus dem Apple Kalender zeigen. Sie werden nur angezeigt, nicht kopiert.")
@@ -147,7 +128,7 @@ private struct TerminZeile: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(termin.ganztaegig ? "ganztägig" : termin.beginn.formatted(.dateTime.hour().minute()))
+            Text(termin.ganztaegig ? "ganztägig" : Zeitangaben().uhrzeit(termin.beginn))
                 .font(.callout.monospacedDigit())
                 .foregroundStyle(.secondary)
                 .frame(minWidth: 70, alignment: .leading)

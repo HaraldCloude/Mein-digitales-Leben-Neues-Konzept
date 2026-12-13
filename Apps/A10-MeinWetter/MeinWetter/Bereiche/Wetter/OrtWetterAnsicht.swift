@@ -1,6 +1,7 @@
 // Mein Wetter – Wetter eines Ortes: Warnhinweis, aktuelles Wetter, stündlich, 7 Tage.
 
 import LifeConnect
+import LifeDesign
 import SwiftUI
 
 struct OrtWetterAnsicht: View {
@@ -38,9 +39,7 @@ private struct WetterListe: View {
         List {
             if let hinweis = anzeige.hinweis {
                 Section {
-                    Label(WetterViewModel.hinweisText(hinweis) + " Angezeigt wird der letzte Stand.",
-                          systemImage: "wifi.exclamationmark")
-                        .foregroundStyle(.red)
+                    LifeNotice(.fehler, WetterViewModel.hinweisText(hinweis) + " Angezeigt wird der letzte Stand.")
                         .accessibilityIdentifier("hinweis")
                 }
             }
@@ -83,25 +82,16 @@ private struct WetterListe: View {
     }
 }
 
-/// Hinweis auf die schwerste aktive Warnung (DESIGN.md 2.3: Orange, Warndreieck und Text).
+/// Hinweis auf die schwerste aktive Warnung (LifeNotice: Orange, Warndreieck und Text).
 struct WarnHinweis: View {
     let warnung: Warnung
     var weitere: Int = 0
 
     var body: some View {
-        Label {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(warnung.ueberschrift).font(.subheadline.weight(.semibold))
-                if weitere > 0 {
-                    Text(weitere == 1 ? "und 1 weitere Warnung" : "und \(weitere) weitere Warnungen")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-        } icon: {
-            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-        }
-        .accessibilityIdentifier("warnhinweis")
+        LifeNotice(.warnung, warnung.ueberschrift,
+                   nebentext: weitere == 0 ? nil : weitere == 1 ? "und 1 weitere Warnung" : "und \(weitere) weitere Warnungen")
+            .font(.subheadline.weight(.semibold))
+            .accessibilityIdentifier("warnhinweis")
     }
 }
 
@@ -131,11 +121,11 @@ private struct AktuellKopf: View {
                 .accessibilityIdentifier("ort-temperatur")
             Text("H: \(Anzeige.temperatur(heute?.hoechstwert))  T: \(Anzeige.temperatur(heute?.tiefstwert))")
                 .foregroundStyle(.secondary)
-            if let stand = viewModel.standText {
-                Text(stand)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier("stand")
+            // Jede Minute neu, damit „vor … Min.“ stimmt.
+            TimelineView(.periodic(from: .now, by: 60)) { zeitpunkt in
+                if let stand = viewModel.standText(jetzt: zeitpunkt.date) {
+                    LifeStaleLabel(stand)
+                }
             }
         }
         .frame(maxWidth: .infinity)

@@ -14,6 +14,12 @@
     {
       "kind": "local",
       "path": "../../Packages/LifeConnect",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeDesign",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeTime",
     },
   ],
   "files": [
@@ -45,6 +51,14 @@
         {
           "package": "LifeConnect",
           "product-name": "LifeConnect",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeDesign",
+          "product-name": "LifeDesign",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeTime",
+          "product-name": "LifeTime",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

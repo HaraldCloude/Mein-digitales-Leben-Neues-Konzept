@@ -2,6 +2,7 @@
 
 import Foundation
 import LifeConnect
+import LifeTime
 import Observation
 
 @MainActor
@@ -72,18 +73,13 @@ final class WetterViewModel {
         return Tageswerte.stundenHeuteUndMorgen(aus: anzeige.vorhersage.stunden, jetzt: jetzt(), kalender: kalender)
     }
 
-    /// „Stand: 17:30“, bei älteren Tagen mit Datum.
-    var standText: String? {
+    /// „Stand: vor 10 Min.“ usw. (LifeTime).
+    func standText(jetzt: Date) -> String? {
         guard let anzeige else { return nil }
-        return Self.standText(anzeige.vorhersage.abgerufenAm, jetzt: jetzt(), kalender: kalender)
+        return Zeitangaben(kalender: kalender).stand(anzeige.vorhersage.abgerufenAm, jetzt: jetzt)
     }
 
-    static func standText(_ zeit: Date, jetzt: Date, kalender: Calendar) -> String {
-        let format: Date.FormatStyle = kalender.isDate(zeit, inSameDayAs: jetzt)
-            ? .dateTime.hour().minute()
-            : .dateTime.day().month().hour().minute()
-        return "Stand: \(zeit.formatted(format))"
-    }
+    var standText: String? { standText(jetzt: jetzt()) }
 
     static func hinweisText(_ fehler: WetterFehler) -> String {
         switch fehler {

@@ -1,7 +1,8 @@
-// Mein Leben – App-Symbol (DESIGN.md 7, „LifeAppIcon“; wandert in P11 nach LifeDesign).
+// Mein Leben – antippbares App-Symbol; Aussehen aus LifeDesign („LifeAppIcon“).
 // Weißes SF Symbol auf Fläche in Erkennungsfarbe, Name darunter. Nicht gebaute Apps blass.
 // Antippen öffnet die App über ihre Adresse.
 
+import LifeDesign
 import SwiftUI
 
 struct AppSymbol: View {
@@ -11,25 +12,7 @@ struct AppSymbol: View {
 
     var body: some View {
         Button(action: antippen) {
-            VStack(spacing: 6) {
-                Image(systemName: app.symbol)
-                    .font(.title)
-                    .foregroundStyle(.white)
-                    .frame(width: 60, height: 60)
-                    .background(app.farbe.gradient, in: .rect(cornerRadius: 14))
-                Text(app.name)
-                    .font(.caption)
-                    .foregroundStyle(.primary)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                if !app.istGebaut {
-                    Text("noch nicht verfügbar")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .opacity(app.istGebaut ? 1 : 0.4)
-            .frame(maxWidth: .infinity)
+            LifeAppIcon(name: app.name, thema: app.thema, verfuegbar: app.istGebaut)
         }
         .buttonStyle(.plain)
         .disabled(!app.istGebaut || app.istMeinLeben)

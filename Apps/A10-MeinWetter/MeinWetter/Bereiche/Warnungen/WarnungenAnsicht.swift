@@ -2,6 +2,8 @@
 // Aktive amtliche Warnungen für alle gespeicherten Orte, schwerste zuerst. Quelle: DWD über Bright Sky.
 
 import LifeConnect
+import LifeDesign
+import LifeTime
 import SwiftData
 import SwiftUI
 
@@ -27,13 +29,13 @@ struct WarnungenAnsicht: View {
         NavigationStack {
             Group {
                 if orte.isEmpty {
-                    ContentUnavailableView("Noch kein Ort", systemImage: "mappin.slash",
-                                           description: Text("Warnungen gibt es für deine gespeicherten Orte."))
+                    LifeEmptyState("Noch kein Ort", symbol: "mappin.slash",
+                                   text: "Warnungen gibt es für deine gespeicherten Orte.")
                 } else if orteMitWarnungen.isEmpty && !laedt {
                     List {
                         if let hinweis { hinweisZeile(hinweis) }
-                        ContentUnavailableView("Keine Warnungen", systemImage: "checkmark.shield",
-                                               description: Text("Für deine Orte liegen gerade keine amtlichen Warnungen vor."))
+                        LifeEmptyState("Keine Warnungen", symbol: "checkmark.shield",
+                                       text: "Für deine Orte liegen gerade keine amtlichen Warnungen vor.")
                             .accessibilityIdentifier("keine-warnungen")
                         quelle
                     }
@@ -63,8 +65,7 @@ struct WarnungenAnsicht: View {
     }
 
     private func hinweisZeile(_ fehler: WetterFehler) -> some View {
-        Label(WetterViewModel.hinweisText(fehler) + " Angezeigt wird der letzte Stand.", systemImage: "wifi.exclamationmark")
-            .foregroundStyle(.red)
+        LifeNotice(.fehler, WetterViewModel.hinweisText(fehler) + " Angezeigt wird der letzte Stand.")
     }
 
     private var quelle: some View {
@@ -136,12 +137,6 @@ struct WarnungDetailAnsicht: View {
     }
 
     static func zeitraum(_ warnung: Warnung) -> String? {
-        let format = Date.FormatStyle.dateTime.weekday(.abbreviated).day().month().hour().minute()
-        switch (warnung.gueltigVon, warnung.gueltigBis) {
-        case let (von?, bis?): return "\(von.formatted(format)) bis \(bis.formatted(format))"
-        case let (nil, bis?): return "bis \(bis.formatted(format))"
-        case let (von?, nil): return "ab \(von.formatted(format))"
-        case (nil, nil): return nil
-        }
+        Zeitangaben().zeitraum(von: warnung.gueltigVon, bis: warnung.gueltigBis)
     }
 }
