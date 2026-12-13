@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designvarianten Mein Leben</title>
+<meta name="claude:search" content="Interaktive Gegenüberstellung von Designvarianten für eine Familie von iPhone-Apps: Man schaltet für sieben Fragen zwischen Variante a und b um und sieht sofort, wie der Tagesüberblick „Heute“ und eine Wetter-App aussehen. Zwei iPhone-Mock-ups im Apple-Stil mit Beispieldaten, hell und dunkel umschaltbar. Ein Designsystem-Vergleich bzw. Stil-Konfigurator.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6e8ec,#0b0d11);--ink:light-dark(#11141a,#eef1f5);--mute:light-dark(#5d6573,#9aa3b2);--panel:light-dark(#fff,#1a1d23);--line:light-dark(#d6dae1,#2d323c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:20px 16px 0}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0}
+header p{color:var(--mute);margin:8px 0 0;max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;padding-bottom:40px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;align-self:start}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}
+.q b{display:block;font-size:15px}.q small{display:block;color:var(--mute);font-size:13px;margin:2px 0 8px}
+.seg{display:flex;gap:4px;background:light-dark(#eef0f3,#262a32);border-radius:10px;padding:3px}
+.seg button{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;min-height:44px;border-radius:8px;cursor:pointer;padding:4px 6px;line-height:1.2}
+.seg button[aria-pressed=true]{background:#0a66d6;color:#fff}
+button:focus-visible{outline:3px solid #0a66d6;outline-offset:2px}
+.phones{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:start}
+.cap{text-align:center;color:var(--mute);font-size:13px;margin-top:8px}
+.ph{--sbg:#f2f2f7;--card:#fff;--tx:#000;--tx2:#6c6c70;--sep:#d1d1d6;--bar:rgba(249,249,249,.94);width:min(340px,100%);height:700px;border:10px solid #1c1e24;border-radius:46px;overflow:hidden;display:flex;flex-direction:column;background:var(--sbg);color:var(--tx);box-shadow:0 20px 50px rgba(0,0,0,.2);font-family:var(--ff)}
+.ph.dk{--sbg:#000;--card:#1c1c1e;--tx:#fff;--tx2:#98989f;--sep:#38383a;--bar:rgba(22,22,24,.94)}
+.ph.own{background:linear-gradient(170deg,var(--g1),var(--g2))}
+.ph.own{--card:rgba(255,255,255,.72);--sep:rgba(0,0,0,.12)}.ph.own.dk{--card:rgba(20,20,30,.6);--sep:rgba(255,255,255,.15)}
+.sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:13px;font-weight:600}
+.sc{flex:1;overflow:auto;padding:4px 14px 12px}
+.sc h2{font-size:30px;margin:6px 4px 2px;font-weight:700}.sc .dt{color:var(--tx2);margin:0 4px 12px;font-size:14px}
+.cd{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.cd h3{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:13px;font-weight:600;color:var(--acc)}
+.cd h3 svg{width:16px;height:16px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:15px;padding:3px 0}
+.row span:last-child{color:var(--tx2)}
+.big{font-size:40px;font-weight:300;line-height:1}
+.warn{margin-top:6px;font-size:13px;background:rgba(255,149,0,.16);color:light-dark(#9a5a00,#ffb340);border-radius:8px;padding:4px 8px}
+.ph.dk .warn{color:#ffb340}
+.list .cd{background:none;border-radius:0;padding:10px 4px;margin:0;border-bottom:1px solid var(--sep)}
+.list{background:var(--card);border-radius:0;margin:0 -14px;padding:0 14px}
+.ph:not(.own) .list{background:var(--sbg)}
+.apps{display:flex;gap:14px;flex-wrap:wrap;padding:6px 4px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;width:58px;text-align:center;color:var(--tx)}
+.ic i{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--c)}
+.ic i svg{width:28px;height:28px;color:#fff}
+.ic.dr i{background:radial-gradient(circle at 30% 25%,#fff8,transparent 60%),linear-gradient(140deg,var(--c),#0006)}
+.ic.add i{background:none;border:2px dashed var(--sep)}.ic.add i svg{color:var(--tx2)}
+.lbl{font-size:13px;color:var(--tx2);margin:12px 4px 4px;font-weight:600}
+.tb{display:flex;justify-content:space-around;background:var(--bar);border-top:1px solid var(--sep);padding:6px 0 18px;font-size:10px}
+.tb span{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tx2)}
+.tb span.on{color:var(--acc)}.tb svg{width:24px;height:24px}
+.hr{display:flex;gap:14px;overflow:hidden;font-size:13px;text-align:center;padding-top:4px}
+.hr div{display:flex;flex-direction:column;gap:2px;align-items:center}
+.hr svg{width:20px;height:20px;color:#ff9f0a}
+.note{font-size:13px;color:var(--mute);margin:16px auto 0;max-width:720px;text-align:center}
+.pick{display:flex;gap:4px;background:var(--card);border-radius:10px;padding:3px;margin:6px 0 10px}
+.pick span{flex:1;text-align:center;font-size:13px;padding:6px;border-radius:7px}.pick span.on{background:var(--acc);color:#fff}
+@media(prefers-reduced-motion:no-preference){.ph *{transition:background .2s,color .2s}}
+</style>
+</head>
+<body>
+<header>
+<h1>Designvarianten zum Ausprobieren</h1>
+<p>Phase P4 Designsystem. Links je Frage a oder b wählen, rechts sieht man sofort „Heute“ in Mein Leben und die App Mein Wetter. Alle Inhalte sind Beispieldaten, die Farben je App sind nur Beispiele.</p>
+</header>
+<main>
+<section class="ctl" id="ctl" aria-label="Varianten wählen"></section>
+<section>
+<div class="phones" id="phones"></div>
+<p class="note">Echte Apple-Symbole (SF Symbols) und die echte Systemschrift erscheinen erst in der App. Hier stehen vereinfachte Zeichnungen und die Schrift des Browsers.</p>
+</section>
+</main>
+<script>
+{
+const Q=[
+ {k:'q1',t:'1. Grundstil',a:'Apple-Standard',b:'Eigener Stil',s:'b zeigt eigene Hintergründe mit Farbverlauf'},
+ {k:'q2',t:'2. Farben der Apps',a:'Farbe je App',b:'Eine Farbe für alle',s:'Achte auf die Überschriften und die Tab-Leiste'},
+ {k:'q3',t:'3. Hell und Dunkel',a:'Automatisch',b:'Zusätzlich wählbar',s:'b zeigt in Mein Wetter eine Auswahl Hell/Dunkel/Auto'},
+ {k:'q4',t:'4. Schrift',a:'SF Pro',b:'SF Pro Rounded',s:'Gerundete Buchstaben wirken weicher'},
+ {k:'q5',t:'5. Kacheln',a:'Karten',b:'Listen',s:'Abgerundete Karten oder durchgehende Liste'},
+ {k:'q6',t:'6. App-Symbole',a:'SF Symbol auf Farbe',b:'Eigene Symbole',s:'b nur angedeutet: müsste gestaltet werden'},
+ {k:'q7',t:'7. Symbole auf „Heute“ (O9)',a:'Alle Apps',b:'Favoriten',s:'b mit Plus zum Hinzufügen'},
+ {k:'th',t:'Ansicht prüfen: Gerät',a:'Hell',b:'Dunkel',s:'Simuliert die Einstellung von iPhone, iPad und Mac'}
+];
+const st={};Q.forEach(q=>st[q.k]='a');
+const I={
+ sun:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7l2 2 3-3M4 15l2 2 3-3M12 8h8M12 16h8"/></svg>',
+ news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3z"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>',
+ tri:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22zM11 9h2v6h-2zm0 8h2v2h-2z"/></svg>',
+ leaf:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3C9 3 4 9 4 16c0 2 1 4 1 4l2-2c-.5-1-.5-2-.5-2C9 11 13 9 16 8c-3 2-6 5-8 9 6 0 12-4 12-14z"/></svg>',
+ pot:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h18v2h-1v6a3 3 0 01-3 3H7a3 3 0 01-3-3v-6H3zM9 3h6v2H9zM6 7h12v2H6z"/></svg>',
+ cart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 3h3l3 11h10l3-8H7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ cloud:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 19a5 5 0 01-.6-10A6 6 0 0118 9a4.5 4.5 0 01-.5 10z"/></svg>'
+};
+const C={leben:'#5856d6',wetter:'#007aff',garten:'#34c759',kueche:'#ff9500',einkauf:'#ff2d55',one:'#0a66d6'};
+const ctl=document.getElementById('ctl'),ph=document.getElementById('phones');
+ctl.innerHTML=Q.map(q=>`<div class="q"><b>${q.t}</b><small>${q.s}</small><div class="seg" role="group" aria-label="${q.t}">${['a','b'].map(v=>`<button id="${q.k}-${v}" data-k="${q.k}" data-v="${v}" aria-pressed="${v==='a'}">${q.k==='th'?'':v+') '}${q[v]}</button>`).join('')}</div></div>`).join('');
+ctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[b.dataset.k]=b.dataset.v;ctl.querySelectorAll(`[data-k=${b.dataset.k}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+function shell(acc,g,body,tabs,on){
+ const cls=['ph',st.th==='b'?'dk':'',st.q1==='b'?'own':'',st.q5==='b'?'lst':''].join(' ');
+ const ff=st.q4==='b'?"ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif":"-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif";
+ return `<div class="${cls}" style="--acc:${acc};--ff:${ff};--g1:${g[0]};--g2:${g[1]}"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="sc">${body}</div><div class="tb">${tabs.map((t,i)=>`<span class="${i===on?'on':''}">${I[t[0]]}${t[1]}</span>`).join('')}</div></div>`;
+}
+const wrap=h=>st.q5==='b'?`<div class="list">${h}</div>`:h;
+function icon(n,c,ic){const dr=st.q6==='b';return `<div class="ic ${dr?'dr':''}"><i style="--c:${c}">${I[ic]}</i>${n}</div>`}
+function heute(){
+ const one=st.q2==='b',acc=one?C.one:C.leben,wc=one?C.one:C.wetter;
+ const dk=st.th==='b';const g=dk?['#1b1640','#05060c']:['#dcd8ff','#f6f4ff'];
+ const cards=[
+  `<div class="cd"><h3 style="color:${wc}">${I.sun}Wetter</h3><div class="row"><span>Musterstadt</span><span>H 6° T −1°</span></div><div class="big">4°</div><div class="warn">DWD: Frost in der Nacht</div></div>`,
+  `<div class="cd"><h3>${I.cal}Termine</h3><div class="row"><span>Zahnarzt</span><span>10:30</span></div><div class="row"><span>Kaffee mit Anna</span><span>15:00</span></div></div>`,
+  `<div class="cd"><h3>${I.chk}Tägliche Aufgaben</h3><div class="row"><span>Kübelpflanzen schützen</span><span>Garten</span></div></div>`,
+  `<div class="cd"><h3>${I.news}Nachrichten</h3><div class="row"><span>Frostwarnung aktiv</span><span>Wetter</span></div><div class="row"><span>Schlagzeile des Tages</span><span>Medien</span></div></div>`
+ ].join('');
+ const ap=st.q7==='a'?icon('Wetter',wc,'cloud'):icon('Wetter',wc,'cloud')+icon('Hinzufügen','transparent','plus').replace('class="ic','class="ic add');
+ const body=`<h2>Heute</h2><p class="dt">Sonntag, 13. Dezember</p>${wrap(cards)}<div class="lbl">${st.q7==='a'?'Alle Apps':'Meine Favoriten'}</div><div class="apps">${ap}</div>`;
+ return shell(acc,g,body,[['home','Heute'],['grid','Apps'],['gear','Einstellungen']],0);
+}
+function wetter(){
+ const acc=st.q2==='b'?C.one:C.wetter,dk=st.th==='b';const g=dk?['#0a2346','#02060d']:['#bfe0ff','#eef6ff'];
+ const hrs=['Jetzt 4°','11 Uhr 5°','12 Uhr 6°','13 Uhr 6°','14 Uhr 5°'].map(x=>{const[a,b,c]=x.split(' ');return `<div><span>${a}${c?' '+b:''}</span>${I.sun}<b>${c||b}</b></div>`}).join('');
+ const pick=st.q3==='b'?`<div class="lbl">Darstellung</div><div class="pick"><span>Hell</span><span>Dunkel</span><span class="on">Automatisch</span></div>`:'';
+ const cards=[
+  `<div class="cd"><h3>${I.pin}Aktueller Standort</h3><div class="big">4°</div><div class="row"><span>Sonnig</span><span>H 6° T −1°</span></div></div>`,
+  `<div class="cd"><h3>${I.tri}Warnung</h3><div class="row"><span>Frost bis −4°</span><span>heute Nacht</span></div></div>`,
+  `<div class="cd"><h3>${I.cal}Stündlich</h3><div class="hr">${hrs}</div></div>`,
+  `<div class="cd"><h3>${I.cal}7 Tage</h3><div class="row"><span>Mo</span><span>3° / −2°</span></div><div class="row"><span>Di</span><span>5° / 0°</span></div></div>`
+ ].join('');
+ return shell(acc,g,`<h2>Wetter</h2><p class="dt">Musterstadt</p>${wrap(cards)}${pick}`,[['sun','Wetter'],['pin','Orte'],['tri','Warnungen'],['gear','Einstellungen']],0);
+}
+function appsGrid(){
+ const one=st.q2==='b',dk=st.th==='b';const g=dk?['#1b1640','#05060c']:['#dcd8ff','#f6f4ff'];
+ const L=[['Wetter','wetter','cloud'],['Garten','garten','leaf'],['Küche','kueche','pot'],['Einkauf','einkauf','cart']];
+ const body=`<h2>Apps</h2><p class="dt">Einheitliche App-Symbole</p><div class="apps">${L.map(a=>icon(a[0],one?C.one:C[a[1]],a[2])).join('')}</div><div class="lbl">Garten, Küche, Einkauf: spätere Apps, nur zur Ansicht</div>`;
+ return shell(one?C.one:C.leben,g,body,[['home','Heute'],['grid','Apps'],['gear','Einstellungen']],1);
+}
+function draw(){
+ ph.innerHTML=`<div>${heute()}<div class="cap">Mein Leben: Heute</div></div><div>${wetter()}<div class="cap">Mein Wetter</div></div><div>${appsGrid()}<div class="cap">Mein Leben: Apps</div></div>`;
+}
+draw();
+}
+</script>
+</body>
+</html>
