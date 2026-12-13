@@ -27,7 +27,7 @@ CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, DESIGN.md, DATA_MODEL
 ## Wichtig
 Keine App-Programmierung vor Freigabe von P7 und P8. Nichts erfinden, fehlende Informationen erfragen.
 
-## P8 Entwicklungsumgebung (13.12.2026, zur Abnahme vorgelegt)
+## P8 Entwicklungsumgebung (abgenommen am 13.12.2026)
 Arbeitszweig: `claude/project-thread-eppfmp` (aus `develop`). P8 wird in einem neuen Claude-Projekt in der Desktop-App fortgesetzt, weil nur dort der Mac des Auftraggebers erreichbar ist.
 
 Entscheidungen des Auftraggebers am 13.12.2026 (Antwort „1a, 2a, 3a, 4a, 5b, 6a“):
@@ -48,7 +48,7 @@ Ergebnis (auf dem MacBook gebaut und getestet, 13.12.2026):
 - `.github/workflows/pruefung.yml` liegt bereit, ist aber noch nie auf GitHub gelaufen; Runner-Bezeichnung `xcode-27` ungeprüft. Einschalten nur nach Absprache (D049).
 
 Offen nach P8:
-- Abnahme P8 durch den Auftraggeber.
+- P8 abgenommen (13.12.2026, Abnahmeprotokoll). Nächster Schritt: P9 Prototyp, erst nach ausdrücklicher Freigabe.
 - Oberflächen-Tests auf dem Mac: Beim ersten Versuch (13.12.2026) hing der Test-Runner, und macOS zeigte ein Erlaubnis-Fenster. Der Auftraggeber muss die Erlaubnis selbst geben; danach `./Scripts/pruefen.sh --mac-oberflaeche`.
 - Entwickler-Team im Projekt leer (kostenloses Konto noch nicht eingetragen). Für Simulator und Mac-Tests nicht nötig; für die App auf dem eigenen iPhone in P9 in Xcode unter „Signing & Capabilities“ das eigene Konto wählen.
 - Home-Bildschirm-Symbole (O14) noch nicht gestaltet.

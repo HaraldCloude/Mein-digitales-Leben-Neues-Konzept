@@ -27,7 +27,7 @@ Stand: 13.12.2026
 
 - P7 Technische Architektur: ARCHITECTURE.md und TESTPLAN.md erstellt, abgenommen (13.12.2026).
 
-- P8 Entwicklungsumgebung: Grundgerüst angelegt und geprüft – 6 Pakete, Apps Mein Leben und Mein Wetter (zeigen nur ihren Namen), Arbeitsbereich, Prüfskript, GitHub-Prüfung (noch nicht eingeschaltet). Zur Abnahme vorgelegt (13.12.2026).
+- P8 Entwicklungsumgebung: Grundgerüst angelegt und geprüft – 6 Pakete, Apps Mein Leben und Mein Wetter (zeigen nur ihren Namen), Arbeitsbereich, Prüfskript, GitHub-Prüfung (noch nicht eingeschaltet). Abgenommen (13.12.2026).
 
 ## Noch nicht begonnen
 - Projektphasen P9 bis P16 (siehe ROADMAP.md).

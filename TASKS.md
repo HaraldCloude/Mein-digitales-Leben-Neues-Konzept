@@ -14,7 +14,7 @@
 - [x] App-Adressen (meinleben://, meinwetter://) geprüft: keine fremde App gefunden (P8, 13.12.2026)
 - [ ] Wetterdienst für Orte im Ausland prüfen (O19, vor A08)
 - [ ] Kostenpflichtiges Apple-Entwicklerkonto: jetzt nicht (D046); rechtzeitig vor der Austauschablage erneut fragen (O16)
-- [ ] Phase P8 Entwicklungsumgebung abnehmen
+- [x] Phase P8 Entwicklungsumgebung abgenommen (13.12.2026)
 - [ ] Oberflächen-Tests auf dem Mac einmal mit Erlaubnis am Mac ausführen (`./Scripts/pruefen.sh --mac-oberflaeche`)
 - [ ] GitHub-Prüfung einschalten (nach Absprache, D049)
 - [x] Offener Punkt O9 gelöst: alle verfügbaren Apps auf „Heute“ (13.12.2026)

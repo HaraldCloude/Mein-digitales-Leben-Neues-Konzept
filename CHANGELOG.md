@@ -7,6 +7,7 @@
 - App-Projekte Mein Leben (A01) und Mein Wetter (A10): ein Ziel für iPhone, iPad und Mac, Mindestversion 26, Swift 6 strikt, Kennungen `io.github.haraldcloude.meinleben` / `.meinwetter`, Logik-Test (Swift Testing), Oberflächen-Test (XCTest), gemeinsames Schema
 - Arbeitsbereich `MeinDigitalesLeben.xcworkspace` mit beiden Apps und allen Paketen
 - `Scripts/pruefen.sh` (Prüfskript), `Scripts/app-anlegen.sh` (Grundgerüst einer App), `.github/workflows/pruefung.yml` (GitHub-Prüfung bei Pull Requests)
+- Abnahmeprotokoll Phase P8
 
 ### Geändert (13.12.2026, Phase P8)
 - TESTPLAN.md: Befehle (2.1); ARCHITECTURE.md: Projektdatei liegt als `project.xcproj` im `.xcodeproj`-Ordner, O16/O22
