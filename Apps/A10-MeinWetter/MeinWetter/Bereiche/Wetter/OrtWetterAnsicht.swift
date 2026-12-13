@@ -7,6 +7,8 @@ import SwiftUI
 struct OrtWetterAnsicht: View {
     @State var viewModel: WetterViewModel
     let istWohnort: Bool
+    /// Nur beim Wohnort gesetzt: dorthin geht die Wetter-Kurzinfo für Mein Leben.
+    var ablage: (any Austauschablage)? = nil
 
     var body: some View {
         Group {
@@ -26,7 +28,10 @@ struct OrtWetterAnsicht: View {
                 WetterListe(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort)
             }
         }
-        .task { await viewModel.aktualisieren(erzwingen: false) }
+        .task {
+            await viewModel.aktualisieren(erzwingen: false)
+            if let ablage { Austausch.meldeWohnort(viewModel, ablage: ablage) }
+        }
     }
 }
 

@@ -10,10 +10,11 @@ struct MeinLebenApp: App {
 
     @State private var navigation = Navigation()
     private let kalender: any Kalenderleser = istOberflaechenTest ? BeispielKalender() : AppleKalender()
+    private let ablage: any Austauschablage = istOberflaechenTest ? OrdnerAblage(ordner: nil) : OrdnerAblage.appGruppe()
 
     var body: some Scene {
         WindowGroup {
-            HauptAnsicht(navigation: navigation, kalender: kalender)
+            HauptAnsicht(navigation: navigation, kalender: kalender, ablage: ablage)
                 .onOpenURL { navigation.oeffne($0) }
         }
     }

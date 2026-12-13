@@ -1,6 +1,7 @@
 // Mein Wetter – Bereiche und Sprungziele (NAVIGATION.md 3.1, ARCHITECTURE.md 4).
 
 import Foundation
+import LifeConnect
 import Observation
 
 /// Die Bereiche von Mein Wetter, in der Reihenfolge der Tab-Leiste.
@@ -30,11 +31,7 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
     /// Bereich zu einer App-Adresse, z. B. `meinwetter://warnungen`.
     /// Unbekannte oder fremde Adressen öffnen den ersten Bereich, nie einen Fehler.
     static func aus(_ url: URL) -> Bereich {
-        guard url.scheme?.lowercased() == "meinwetter",
-              let name = url.host()?.lowercased(),
-              let bereich = Bereich(rawValue: name)
-        else { return .wetter }
-        return bereich
+        Sprungziel.aus(url, fuer: .meinWetter).flatMap { Bereich(rawValue: $0.bereich) } ?? .wetter
     }
 }
 

@@ -347,3 +347,34 @@ private func warnung(_ kennung: String, _ stufe: Warnstufe, bis: Date?) -> Warnu
 @Test func jedesSymbolHatEinSFSymbol() {
     #expect(Wettersymbol.allCases.allSatisfy { !$0.sfSymbol.isEmpty })
 }
+
+// MARK: - Austauschablage (Phase P11)
+
+@MainActor @Test func wohnortMeldetKurzinfoOhneKoordinaten() async throws {
+    let ordner = FileManager.default.temporaryDirectory.appending(path: "Ablage-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: ordner) }
+    let lage = Warnlage(warngebiet: 1, warnungen: [Warnung(kennung: "f", art: "Frost", stufe: .gering, ueberschrift: "Amtliche WARNUNG vor FROST",
+                                                           text: "", gueltigVon: nil, gueltigBis: nil)])
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn, temperatur: 3))),
+                                      warnungen: TestWarnungen(.success(lage)), jetzt: { tagesbeginn })
+    let viewModel = WetterViewModel(dienst: dienst, abfrage: abfrage, kalender: berlinKalender, jetzt: { tagesbeginn })
+    await viewModel.aktualisieren(erzwingen: false)
+
+    let ablage = OrdnerAblage(ordner: ordner)
+    Austausch.meldeWohnort(viewModel, ablage: ablage, jetzt: tagesbeginn)
+    let gelesen = try #require(ablage.lesenAlle().first)
+    #expect(gelesen.appNummer == "A10")
+    #expect(gelesen.wetter?.ort == "Musterstadt")
+    #expect(gelesen.wetter?.temperatur == 3)
+    #expect(gelesen.wetter?.warnung == "Amtliche WARNUNG vor FROST")
+    let datei = try String(contentsOf: ordner.appending(path: "A10.json"), encoding: .utf8)
+    #expect(!datei.contains("50.1") && !datei.contains("8.7"))       // keine Koordinaten
+}
+
+@MainActor @Test func ohneAblageWirdNichtsGemeldet() async {
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn))), jetzt: { tagesbeginn })
+    let viewModel = WetterViewModel(dienst: dienst, abfrage: abfrage, kalender: berlinKalender, jetzt: { tagesbeginn })
+    await viewModel.aktualisieren(erzwingen: false)
+    Austausch.meldeWohnort(viewModel, ablage: OrdnerAblage(ordner: nil))   // darf nicht abstürzen
+    #expect(Austausch.kurzinfo(viewModel) != nil)
+}

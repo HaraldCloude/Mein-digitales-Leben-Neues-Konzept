@@ -1,6 +1,7 @@
 // Mein Leben – Bereiche und Sprungziele (NAVIGATION.md 2.1, ARCHITECTURE.md 4).
 
 import Foundation
+import LifeConnect
 import Observation
 
 /// Die Bereiche von Mein Leben, in der Reihenfolge der Tab-Leiste.
@@ -28,11 +29,7 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
     /// Bereich zu einer App-Adresse, z. B. `meinleben://apps`.
     /// Unbekannte oder fremde Adressen öffnen den ersten Bereich, nie einen Fehler.
     static func aus(_ url: URL) -> Bereich {
-        guard url.scheme?.lowercased() == "meinleben",
-              let name = url.host()?.lowercased(),
-              let bereich = Bereich(rawValue: name)
-        else { return .heute }
-        return bereich
+        Sprungziel.aus(url, fuer: .meinLeben).flatMap { Bereich(rawValue: $0.bereich) } ?? .heute
     }
 }
 

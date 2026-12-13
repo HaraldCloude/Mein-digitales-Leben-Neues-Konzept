@@ -85,7 +85,8 @@ struct WetterAnsicht: View {
         case .ort(let kennung):
             if let ort = orte.first(where: { $0.kennung == kennung }) {
                 OrtWetterAnsicht(viewModel: WetterViewModel(dienst: wetterDienst, abfrage: Ortsabfrage(ort)),
-                                 istWohnort: ort.istWohnort)
+                                 istWohnort: ort.istWohnort,
+                                 ablage: ort.istWohnort ? dienste.ablage : nil)
             }
         }
     }

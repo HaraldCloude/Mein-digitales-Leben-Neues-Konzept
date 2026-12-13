@@ -1,8 +1,8 @@
 // Mein Leben – Bereich „Heute“ (NAVIGATION.md 2.2).
 // Vier Kacheln (Wetter, Termine, Tägliche Aufgaben, Nachrichten), darunter die App-Symbole.
 //
-// Wetter: Ohne bezahltes Apple-Entwicklerkonto gibt es keine gemeinsame Austauschablage (O16).
-// Die Kachel zeigt deshalb einen Hinweis und öffnet Mein Wetter (D032).
+// Wetter: kommt über die Austauschablage (LifeConnect) von Mein Wetter. Ohne bezahltes
+// Apple-Entwicklerkonto gibt es die Ablage nicht (O16); dann zeigt die Kachel einen Hinweis (D032).
 // Aufgaben und Nachrichten: Es gibt noch keine App, die etwas meldet (D014).
 
 import LifeConnect
@@ -12,13 +12,14 @@ import SwiftUI
 
 struct HeuteAnsicht: View {
     let kalender: any Kalenderleser
+    let ablage: any Austauschablage
     private let spalten = [GridItem(.adaptive(minimum: 96), spacing: 16)]
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: LifeMass.kartenAbstand) {
-                    WetterKachel()
+                    WetterKachel(ablage: ablage)
                     TermineKachel(kalender: kalender)
                     LifeCard("Tägliche Aufgaben", symbol: "checklist", farbe: LifeTheme.meinLeben.farbe) {
                         KachelHinweis("Noch keine Aufgaben. Aufgaben melden später die Apps, zum Beispiel „Gießen – Mein Garten“.")
@@ -56,16 +57,25 @@ struct KachelHinweis: View {
     }
 }
 
-/// Wetter-Kachel: Hinweis und Sprung zu Mein Wetter.
+/// Wetter-Kachel: Kurzinfo von Mein Wetter oder Hinweis, dazu Sprung zu Mein Wetter.
 private struct WetterKachel: View {
+    let ablage: any Austauschablage
     @Environment(\.openURL) private var oeffnen
+    @Environment(\.scenePhase) private var phase
+    @State private var wetter: WetterKurzinfo?
     @State private var nichtInstalliert = false
 
     var body: some View {
         LifeCard("Wetter", symbol: LifeTheme.meinWetter.symbol, farbe: LifeTheme.meinWetter.farbe) {
-            KachelHinweis("Das Wetter erscheint hier, sobald die Apps Daten austauschen können. Dafür ist das Apple-Entwicklerkonto nötig.")
+            if let wetter {
+                WetterKurzAnsicht(wetter: wetter)
+            } else if ablage.istVerfuegbar {
+                KachelHinweis("Noch kein Wetter. Öffne Mein Wetter einmal und lege deinen Wohnort fest.")
+            } else {
+                KachelHinweis("Das Wetter erscheint hier, sobald die Apps Daten austauschen können. Dafür ist das Apple-Entwicklerkonto nötig.")
+            }
             Button("Mein Wetter öffnen") {
-                guard let adresse = URL(string: "meinwetter://wetter") else { return }
+                guard let adresse = AppKennung.meinWetter.adresse else { return }
                 oeffnen(adresse) { if !$0 { nichtInstalliert = true } }
             }
             .buttonStyle(.bordered)
@@ -73,6 +83,39 @@ private struct WetterKachel: View {
         .alert("Mein Wetter ist auf diesem Gerät nicht installiert.", isPresented: $nichtInstalliert) {
             Button("OK", role: .cancel) {}
         }
+        .onAppear(perform: laden)
+        .onChange(of: phase) { if phase == .active { laden() } }
+    }
+
+    /// Liest die Ablage beim Öffnen und beim Zurückkehren in die App (ARCHITECTURE.md 3.1).
+    private func laden() {
+        wetter = ablage.lesenAlle().first { $0.appNummer == AppKennung.meinWetter.nummer }?.wetter
+    }
+}
+
+private struct WetterKurzAnsicht: View {
+    let wetter: WetterKurzinfo
+
+    private func grad(_ wert: Double?) -> String {
+        wert.map { "\(Int($0.rounded()))°" } ?? "–"
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(wetter.ort).font(.headline)
+                Spacer()
+                Text(grad(wetter.temperatur)).font(.title.weight(.light))
+            }
+            Text("\(wetter.symbol.bezeichnung) · H: \(grad(wetter.hoechstwert))  T: \(grad(wetter.tiefstwert))")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            if let warnung = wetter.warnung {
+                LifeNotice(.warnung, warnung)
+            }
+            LifeStaleLabel(Zeitangaben().stand(wetter.stand))
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -153,5 +196,5 @@ enum KalenderApp {
 }
 
 #Preview {
-    HeuteAnsicht(kalender: BeispielKalender())
+    HeuteAnsicht(kalender: BeispielKalender(), ablage: OrdnerAblage(ordner: nil))
 }

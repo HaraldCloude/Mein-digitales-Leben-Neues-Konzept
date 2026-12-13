@@ -7,13 +7,14 @@ import SwiftUI
 struct HauptAnsicht: View {
     @Bindable var navigation: Navigation
     let kalender: any Kalenderleser
+    let ablage: any Austauschablage
 
     var body: some View {
         TabView(selection: $navigation.bereich) {
             ForEach(Bereich.allCases) { bereich in
                 Tab(bereich.titel, systemImage: bereich.symbol, value: bereich) {
                     switch bereich {
-                    case .heute: HeuteAnsicht(kalender: kalender)
+                    case .heute: HeuteAnsicht(kalender: kalender, ablage: ablage)
                     case .apps: AppsAnsicht()
                     case .einstellungen: EinstellungenAnsicht(kalender: kalender)
                     }
