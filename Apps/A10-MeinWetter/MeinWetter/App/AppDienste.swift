@@ -1,6 +1,7 @@
 // Mein Wetter – steckt die Dienste zusammen (echte oder Beispieldaten).
 
 import Foundation
+import LifeBackup
 import LifeConnect
 import LifeNotify
 
@@ -13,10 +14,12 @@ final class AppDienste {
     let ablage: any Austauschablage
     let mitteilungen: any Mitteilungsdienst
     let einstellungen: MitteilungsEinstellungen
+    let sicherungsStand: SicherungsStand
 
     init(wetter: any Wetteranbieter, warnungen: any Warnungsanbieter,
          ortssuche: any Ortssuche, standort: any Standortanbieter, ablage: any Austauschablage,
-         mitteilungen: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen) {
+         mitteilungen: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen,
+         sicherungsStand: SicherungsStand = SicherungsStand()) {
         self.wetter = wetter
         self.warnungen = warnungen
         self.ortssuche = ortssuche
@@ -24,6 +27,7 @@ final class AppDienste {
         self.ablage = ablage
         self.mitteilungen = mitteilungen
         self.einstellungen = einstellungen
+        self.sicherungsStand = sicherungsStand
     }
 
     /// Echte Dienste: Bright Sky, Apple-Ortssuche, Core Location, Apple-Mitteilungen.
@@ -40,6 +44,12 @@ final class AppDienste {
         AppDienste(wetter: BeispielAnbieter(), warnungen: BeispielAnbieter(),
                    ortssuche: BeispielOrtssuche(), standort: KeinStandort(),
                    ablage: OrdnerAblage(ordner: nil), mitteilungen: TestMitteilungen(),
-                   einstellungen: MitteilungsEinstellungen(speicher: UserDefaults(suiteName: "Oberflaechentest-\(UUID().uuidString)")!))
+                   einstellungen: MitteilungsEinstellungen(speicher: testSpeicher),
+                   sicherungsStand: SicherungsStand(speicher: testSpeicher))
+    }
+
+    /// Leerer Einstellungsspeicher nur für diesen Lauf.
+    private static var testSpeicher: UserDefaults {
+        UserDefaults(suiteName: "Oberflaechentest-\(ProcessInfo.processInfo.processIdentifier)")!
     }
 }

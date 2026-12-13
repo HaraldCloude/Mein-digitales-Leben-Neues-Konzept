@@ -33,7 +33,11 @@ struct MeinWetterApp: App {
         .modelContainer(speicher)
         .onChange(of: phase) {
             switch phase {
-            case .active: Task { await WarnungsMelder.pruefen(kontext: speicher.mainContext, dienste: dienste) }
+            case .active:
+                Task {
+                    await WarnungsMelder.pruefen(kontext: speicher.mainContext, dienste: dienste)
+                    await WarnungsMelder.sicherungPruefen(dienste: dienste)
+                }
             case .background: Self.hintergrundPlanen()
             default: break
             }

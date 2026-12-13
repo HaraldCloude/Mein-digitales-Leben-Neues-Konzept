@@ -33,11 +33,14 @@ Stand: 13.12.2026
 
 - P10 Funktionsentwicklung (abgenommen am 13.12.2026): Mein Wetter mit eigenen Orten, Wohnort, Wischen, aktuellem Standort, amtlichen Warnungen und Einstellungen; Mein Leben mit vier Kacheln (Termine aus dem Apple Kalender) und Einstellungen. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P10_*.png`.
 
+- P11 Gemeinsame Pakete (zur Abnahme, 13.12.2026): LifeDesign, LifeTime, LifeConnect-Kern, LifeNotify, LifeBackup und LifeSettings gebaut und in beide Apps eingebunden. Mein Wetter meldet neue Warnungen als Mitteilung (beim Öffnen und im Hintergrund), erinnert an die Sicherung, sichert seine Orte verschlüsselt und schreibt die Wetter-Kurzinfo für Mein Leben. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P11_*.png`.
+
 ## Noch nicht begonnen
-- Projektphasen P11 bis P16 (siehe ROADMAP.md).
+- Projektphasen P12 bis P16 (siehe ROADMAP.md).
 
 ## Build- und Teststatus
 - 13.12.2026, `./Scripts/pruefen.sh` auf dem MacBook: 16 von 16 Schritten grün. 6 Paket-Tests (Mac) und 6 Paket-Builds (iPhone-Simulator); je App Logik-Test auf dem Mac sowie Logik- und Oberflächen-Test auf dem iPhone-Simulator (iPhone 18 Pro Max, iOS 27.2).
 - 13.12.2026 (P9), `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. LifeConnect 9 Tests, übrige Pakete je 1; Mein Wetter 14 Logik-Tests (Mac und Simulator) und 2 Oberflächen-Tests; Mein Leben 5 Logik-Tests und 2 Oberflächen-Tests.
 - 13.12.2026 (P10), `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. LifeConnect 14 Tests; Mein Wetter 25 Logik-Tests (Mac und Simulator) und 2 Oberflächen-Tests; Mein Leben 5 Logik-Tests und 3 Oberflächen-Tests. Echte Ortssuche, echtes Wetter und echte DWD-Warnungen (Frost, Glätte) für Berlin in der laufenden App im Simulator geprüft.
 - Oberflächen-Tests auf dem Mac noch nicht gelaufen: macOS wartet auf eine Erlaubnis des Auftraggebers.
+- 13.12.2026 (P11), `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. Pakete: LifeConnect 19, LifeTime 6, LifeDesign 3, LifeNotify 5, LifeBackup 8, LifeSettings 3 Tests. Mein Wetter 32 Logik-Tests und 2 Oberflächen-Tests, Mein Leben 5 Logik-Tests und 3 Oberflächen-Tests.

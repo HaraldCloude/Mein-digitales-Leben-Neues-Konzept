@@ -37,6 +37,16 @@ enum WarnungsMelder {
         return gemeldet.count
     }
 
+    /// Erinnert an eine Sicherung, wenn die letzte älter als 30 Tage ist (D027).
+    static func sicherungPruefen(dienste: AppDienste, jetzt: Date = Date()) async {
+        guard dienste.einstellungen.eingeschaltet,
+              let erinnerung = dienste.einstellungen.sicherungsErinnerung(
+                  appName: AppKennung.meinWetter.name, letzteSicherung: dienste.sicherungsStand.letzteSicherung,
+                  sprungziel: Sprungziel(app: .meinWetter, bereich: Bereich.einstellungen.rawValue).adresse, jetzt: jetzt)
+        else { return }
+        await dienste.mitteilungen.senden(erinnerung)
+    }
+
     static func mitteilung(_ warnung: Warnung, ort: String, jetzt: Date) -> LokaleMitteilung {
         let zeitraum = Zeitangaben().zeitraum(von: warnung.gueltigVon, bis: warnung.gueltigBis, jetzt: jetzt)
         return LokaleMitteilung(

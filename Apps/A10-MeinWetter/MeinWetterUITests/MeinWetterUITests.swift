@@ -65,7 +65,12 @@ final class MeinWetterUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Amtliche WARNUNG vor FROST"].waitForExistence(timeout: 5))
 
         bereich("Einstellungen", in: app)
-        app.buttons["alle-daten-loeschen"].tap()
+        // Gemeinsamer Grundblock: Sicherung und Mitteilungen sind da, „Alle Daten löschen“ steht weiter unten.
+        XCTAssertTrue(app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["mitteilungen-schalter"].exists)
+        let loeschen = app.buttons["alle-daten-loeschen"]
+        for _ in 0..<6 where !loeschen.isHittable { app.swipeUp() }
+        loeschen.tap()
         let bestaetigen = app.buttons
             .matching(NSPredicate(format: "label == %@ AND identifier != %@", "Alle Daten löschen", "alle-daten-loeschen"))
             .firstMatch

@@ -18,6 +18,7 @@ let package = Package(
         .package(path: "../LifeBackup"),
         .package(path: "../LifeNotify"),
         .package(path: "../LifeConnect"),
+        .package(path: "../LifeTime"),
     ],
     targets: [
         .target(
@@ -27,6 +28,7 @@ let package = Package(
                 .product(name: "LifeBackup", package: "LifeBackup"),
                 .product(name: "LifeNotify", package: "LifeNotify"),
                 .product(name: "LifeConnect", package: "LifeConnect"),
+                .product(name: "LifeTime", package: "LifeTime"),
             ]
         ),
         .testTarget(

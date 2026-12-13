@@ -3,6 +3,7 @@
 
 import Foundation
 import LifeConnect
+import LifeBackup
 import LifeNotify
 import SwiftData
 import Testing
@@ -436,4 +437,39 @@ private func melderAufbau(_ warnungen: TestWarnungen, mitteilungen: TestMitteilu
     #expect(eigene.mitteilungen.map(\.id) == ["frost"])
     #expect(eigene.mitteilungen.first?.sprungziel?.adresse == URL(string: "meinwetter://warnungen"))
     #expect(eigene.wetter != nil)
+}
+
+// MARK: - Sicherung (Phase P11)
+
+@MainActor @Test func orteSichernUndWiederherstellen() throws {
+    let kontext = neuerKontext()
+    let orte = OrteDienst(kontext: kontext)
+    orte.hinzufuegen(musterstadt)
+    orte.hinzufuegen(musterdorf)
+    let datei = try Sicherungsdatei.erstellen(inhalt: try OrteSicherung.exportieren(kontext), appNummer: "A10",
+                                              appName: "Mein Wetter", datenVersion: OrteSicherung.datenVersion,
+                                              passwort: "Testpasswort1", runden: 1_000)
+
+    DatenLoeschen.alles(in: kontext)
+    #expect(orte.orteZumWischen().isEmpty)
+
+    let gelesen = try Sicherungsdatei.lesen(datei, passwort: "Testpasswort1", appNummer: "A10", hoechsteDatenVersion: 1)
+    try OrteSicherung.wiederherstellen(gelesen.inhalt, datenVersion: gelesen.datenVersion, in: kontext)
+    let zurueck = orte.orteZumWischen()
+    #expect(zurueck.map(\.name) == ["Musterstadt", "Musterdorf"])
+    #expect(zurueck.filter(\.istWohnort).count == 1)
+}
+
+@MainActor @Test func sicherungsErinnerungKommtUeberDenDienst() async {
+    let mitteilungen = TestMitteilungen()
+    let name = "MeinWetterTests-\(UUID().uuidString)"
+    let speicher = UserDefaults(suiteName: name)!
+    let dienste = AppDienste(wetter: BeispielAnbieter(), warnungen: BeispielAnbieter(), ortssuche: BeispielOrtssuche(),
+                             standort: KeinStandort(), ablage: OrdnerAblage(ordner: nil), mitteilungen: mitteilungen,
+                             einstellungen: MitteilungsEinstellungen(speicher: speicher),
+                             sicherungsStand: SicherungsStand(speicher: speicher))
+    dienste.sicherungsStand.letzteSicherung = tagesbeginn.addingTimeInterval(-40 * 86_400)
+    await WarnungsMelder.sicherungPruefen(dienste: dienste, jetzt: tagesbeginn)
+    let gesendet = await mitteilungen.gesendet
+    #expect(gesendet.first?.sprungziel == URL(string: "meinwetter://einstellungen"))
 }

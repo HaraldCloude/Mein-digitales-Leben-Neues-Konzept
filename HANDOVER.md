@@ -84,3 +84,20 @@ Offen nach P10:
 - Pull Request `feature/p10-funktionen` → `develop` (enthält P8, P9, P10); der Auftraggeber überträgt selbst.
 - Echte Freigabe-Abfragen (Standort, Kalender) nur von Hand prüfbar; im Simulator-Test nicht abgedeckt.
 - Mitteilungen bei neuen Warnungen (D033) gehören zu LifeNotify (P11).
+
+## P11 Gemeinsame Pakete (zur Abnahme)
+Arbeitszweig: `feature/p11-pakete` (abgezweigt von `develop` mit P8–P10). Entscheidungen „1a, 2b, 3a“ (D067): alle sechs Etappen, Abnahme einmal am Ende, Warnungen beim Öffnen und im Hintergrund.
+
+Ergebnis (auf dem MacBook gebaut und getestet):
+- LifeTime `Zeitangaben.swift`; LifeDesign `LifeTheme.swift`, `Bausteine.swift`.
+- LifeConnect `Kern/AppKennung.swift` (App-Kennung, Sprungziel), `Kern/Austauschablage.swift` (Formate, `OrdnerAblage`; `.appGruppe()` liefert ohne bezahltes Konto keinen Ordner, dann passiert nichts).
+- LifeNotify `Mitteilungen.swift` (Apple/Test), `Merkliste.swift` (nur einmal, Ein/Aus, Sicherungs-Erinnerung).
+- LifeBackup `Sicherungsdatei.swift` (D073), `SicherungsDokument.swift`.
+- LifeSettings `Grundblock.swift`, `SicherungsAbschnitt.swift` (D075).
+- Mein Wetter: `Dienste/WarnungsMelder.swift` (Hintergrundkennung `io.github.haraldcloude.meinwetter.warnungen` in `MeinWetter-Info.plist`), `Dienste/Austausch.swift`, `Dienste/OrteSicherung.swift`; Einstellungen aus LifeSettings.
+- Mein Leben: Wetter-Kachel liest die Ablage; Einstellungen aus LifeSettings; `AppEintrag` = `AppKennung`.
+
+Offen nach P11:
+- Abnahme P11; danach Pull Request `feature/p11-pakete` → `develop` (der Auftraggeber überträgt selbst).
+- Erlaubnis-Abfrage für Mitteilungen, Hintergrundaktualisierung und „Sichern unter“ nur von Hand auf einem Gerät prüfbar.
+- Austauschablage, iCloud und „Alle Apps sichern“ brauchen das bezahlte Apple-Entwicklerkonto (O16, D046).

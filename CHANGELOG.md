@@ -2,6 +2,20 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P11)
+- LifeTime: deutsche Zeitangaben („gerade eben“, „vor 12 Min.“, „Heute“, „Morgen“, „So. 20.12.“, Zeiträume, Fälligkeit); 6 Tests
+- LifeDesign: Farben und Symbole je App, Bausteine Karte, App-Symbol, Zeile, Hinweis (Warnung/Fehler/Erledigt/Info), Stand-Anzeige, Leerzustand; 3 Tests
+- LifeConnect-Kern: App-Kennungen aller 16 Apps, Sprungziele (`meinwetter://warnungen`), Austauschablage (eine JSON-Datei je App, alte Einträge werden aufgeräumt); 19 Tests insgesamt
+- LifeNotify: lokale Mitteilungen, je Kennung nur einmal, Ein/Aus-Schalter, Sicherungs-Erinnerung nach 30 Tagen; 5 Tests
+- LifeBackup: verschlüsselte Sicherungsdatei mit Passwort (AES-GCM, PBKDF2), Sichern unter/Öffnen; 8 Tests
+- LifeSettings: gemeinsamer Einstellungen-Block (iCloud-Hinweis, Sicherung, Mitteilungen, Freigaben, Daten löschen, Über die App); 3 Tests
+- Mein Wetter: Mitteilung bei neuer DWD-Warnung (beim Öffnen und im Hintergrund), Sicherungs-Erinnerung, Sicherung und Wiederherstellung der Orte, Wetter-Kurzinfo und Warnungen für Mein Leben
+- Mein Leben: Wetter-Kachel zeigt die Kurzinfo von Mein Wetter, sobald die Austauschablage verfügbar ist
+
+### Geändert (13.12.2026, Phase P11)
+- Beide Apps nutzen LifeDesign, LifeTime und LifeSettings statt eigener Ansichten; „Stand“ jetzt „vor X Min.“ (D068); Kachel-Überschriften Indigo (D069)
+- DECISIONS.md (D067–D075), PACKAGES.md (Status), ROADMAP, PROGRESS, TASKS, HANDOVER
+
 ### Hinzugefügt (13.12.2026, Phase P10)
 - LifeConnect: amtliche Warnungen über Bright Sky (Abfrage über Warngebiets-Nummer, außerhalb Deutschlands keine Warnungen), Ortssuche über Apple Karten, aktueller Standort (auf etwa 1 km gerundet, nie gespeichert), Apple Kalender lesen, Freigaben; 14 Tests
 - Mein Wetter: Orte suchen, hinzufügen, entfernen, Reihenfolge ändern, Wohnort festlegen; Wischen zwischen Standort, Wohnort und Orten (Mac: Auswahlleiste); Warnungen (Liste, Volltext, Hinweis beim Ort); Einstellungen (Standort-Freigabe, Über die App mit Datenquelle, Alle Daten löschen)
