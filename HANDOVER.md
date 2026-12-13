@@ -70,7 +70,7 @@ Offen nach P9:
 - Oberflächen-Tests auf dem Mac (Erlaubnis am Mac), Mac- und iPad-Ansicht noch nicht von Hand angesehen (P12).
 - Wetter-Kachel auf „Heute“ braucht die Austauschablage und damit das bezahlte Konto (O16).
 
-## P10 Funktionsentwicklung (zur Abnahme, 13.12.2026)
+## P10 Funktionsentwicklung (abgenommen am 13.12.2026)
 Arbeitszweig: `feature/p10-funktionen` (abgezweigt von `feature/p9-prototyp`, weil P9 noch nicht in `develop` ist). Entscheidungen „1a, 2b, 3a“ (D060): fünf Etappen, Abnahme einmal am Ende, ohne bezahltes Konto.
 
 Ergebnis (auf dem MacBook gebaut und getestet):
@@ -80,6 +80,7 @@ Ergebnis (auf dem MacBook gebaut und getestet):
 - Oberflächen-Tests nutzen Beispieldienste (erfundene Orte „Musterstadt“, Frostwarnung, Termine), kein Internet, kein Standort.
 
 Offen nach P10:
-- Abnahme P10. Danach P11 (gemeinsame Pakete), erst nach Freigabe.
+- P10 abgenommen (Abnahmeprotokoll). Nächster Schritt: P11 (gemeinsame Pakete), erst nach ausdrücklicher Freigabe.
+- Pull Request `feature/p10-funktionen` → `develop` (enthält P8, P9, P10); der Auftraggeber überträgt selbst.
 - Echte Freigabe-Abfragen (Standort, Kalender) nur von Hand prüfbar; im Simulator-Test nicht abgedeckt.
 - Mitteilungen bei neuen Warnungen (D033) gehören zu LifeNotify (P11).

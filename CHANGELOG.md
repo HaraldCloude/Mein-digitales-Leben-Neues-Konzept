@@ -6,6 +6,7 @@
 - LifeConnect: amtliche Warnungen über Bright Sky (Abfrage über Warngebiets-Nummer, außerhalb Deutschlands keine Warnungen), Ortssuche über Apple Karten, aktueller Standort (auf etwa 1 km gerundet, nie gespeichert), Apple Kalender lesen, Freigaben; 14 Tests
 - Mein Wetter: Orte suchen, hinzufügen, entfernen, Reihenfolge ändern, Wohnort festlegen; Wischen zwischen Standort, Wohnort und Orten (Mac: Auswahlleiste); Warnungen (Liste, Volltext, Hinweis beim Ort); Einstellungen (Standort-Freigabe, Über die App mit Datenquelle, Alle Daten löschen)
 - Mein Leben: vier Kacheln auf „Heute“ (Wetter mit Hinweis, Termine aus dem Apple Kalender, Tägliche Aufgaben, Nachrichten); Einstellungen (Kalender-Freigabe, Über die App, Alle Daten löschen)
+- Abnahmeprotokoll Phase P10
 - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/P10_*.png` (Mein Wetter mit echten Daten für Berlin; Mein Leben mit Beispielterminen)
 
 ### Geändert (13.12.2026, Phase P10)
