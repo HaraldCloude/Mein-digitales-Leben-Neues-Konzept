@@ -5,6 +5,7 @@
 ### Hinzugefügt (13.12.2026, Phase P5)
 - DATA_MODEL.md: Grundsätze der Datenhaltung, Speicherorte, Datenmodelle Mein Wetter und Mein Leben, Austauschablage, Überblick A02–A09, iCloud-Abgleich, Sicherung, Löschen, offene Punkte O16–O17
 - Dokumentation/Konzepte/P05_Datenmodell-Datenschutz.md (Verweis)
+- Abnahmeprotokoll Phase P5
 
 ### Geändert (13.12.2026, Phase P5)
 - PRIVACY.md: Empfänger von Daten, Berechtigungen, Speicherdauer, Rechte, KI, Obsidian

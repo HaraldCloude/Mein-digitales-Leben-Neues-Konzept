@@ -10,9 +10,9 @@
 
 Details zur Absicherung der einzelnen Apps werden in den Projektphasen ergänzt.
 
-## Ergänzungen aus Phase P5 (13.12.2026, zur Abnahme vorgelegt)
+## Ergänzungen aus Phase P5 (13.12.2026, abgenommen am 13.12.2026)
 
-Kennzeichnung wie in DATA_MODEL.md: **[bestätigt]** = vom Auftraggeber entschieden, **[Vorschlag]** = gilt erst mit der Abnahme.
+Kennzeichnung wie in DATA_MODEL.md: **[bestätigt]** = vom Auftraggeber entschieden, **[Vorschlag]** = mit der Abnahme am 13.12.2026 bestätigt.
 
 ### Zugangsschlüssel
 - API-Schlüssel für Anthropic oder OpenAI werden in der App eingegeben und im Apple-Schlüsselbund gespeichert. [bestätigt, 8a]

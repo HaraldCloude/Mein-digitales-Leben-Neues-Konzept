@@ -9,7 +9,7 @@
 - GitHub dient der Softwareentwicklung, nicht der Speicherung von Nutzerdaten.
 - Export-, Import- und Sicherungsfunktionen sind vorgesehen; verschlüsselte Sicherungen werden geprüft (in P5 festgelegt: Sicherung mit Passwort verschlüsselt).
 
-Ergänzt in Phase P5 (13.12.2026, zur Abnahme vorgelegt). Kennzeichnung wie in DATA_MODEL.md: **[bestätigt]** = vom Auftraggeber entschieden, **[Vorschlag]** = gilt erst mit der Abnahme.
+Ergänzt in Phase P5 (13.12.2026, abgenommen am 13.12.2026). Kennzeichnung wie in DATA_MODEL.md: **[bestätigt]** = vom Auftraggeber entschieden, **[Vorschlag]** = mit der Abnahme am 13.12.2026 bestätigt.
 
 ## 1. Welche Daten verlassen das Gerät?
 

@@ -1,10 +1,10 @@
 # Datenmodell – Phase P5
 
-Stand: 13.12.2026 · Status: zur Abnahme vorgelegt
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
 
 Grundlage sind REQUIREMENTS.md (P1), APP_KATALOG.md (P2), NAVIGATION.md (P3), die LifeConnect-Vorgabe und das P5-Interview mit dem Auftraggeber am 13.12.2026. Schwerpunkt ist die erste Referenz **Mein Leben (A01)** und **Mein Wetter (A10)**. Die übrigen Apps stehen nur als Überblick da; ihre Datenmodelle werden vor dem Bau der jeweiligen App genau festgelegt (P15).
 
-Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, gilt erst mit der Abnahme.
+Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, mit der Abnahme am 13.12.2026 bestätigt.
 
 Dieses Dokument enthält keinen Programmcode. Es beschreibt, *welche* Daten gespeichert werden, *wo* und *wie lange*. Die Umsetzung in Swift folgt ab P7.
 
