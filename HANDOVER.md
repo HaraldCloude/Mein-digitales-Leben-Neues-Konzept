@@ -3,20 +3,84 @@
 Stand: 13.12.2026
 
 ## Bitte zuerst lesen
-CLAUDE.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
+CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, DESIGN.md, DATA_MODEL.md, PRIVACY.md, SECURITY.md, PACKAGES.md, ARCHITECTURE.md, TESTPLAN.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
 
 ## Aktueller Stand
-- Grundstruktur und Dokumentation sind angelegt. Es gibt noch keinen Programmcode.
-- 16 Apps geplant (A01–A16), „Mein Garten“ (A02) ist die Referenz.
-- 7 gemeinsame Pakete geplant, noch ohne Inhalt.
+- Grundstruktur und Dokumentation sind angelegt. Seit P8 gibt es ein leeres, geprüftes Grundgerüst (6 Pakete, Apps Mein Leben und Mein Wetter, die nur ihren Namen zeigen). Noch keine App-Funktionen.
+- 16 Apps geplant (A01–A16), „Mein Leben“ (A01) und „Mein Wetter“ (A10) sind die erste Referenz, danach „Mein Garten“ (A02).
+- 7 gemeinsame Pakete: Aufgaben und Schnittstellen in PACKAGES.md (P6), noch kein Code.
 
 - Branches `main` und `develop` vorhanden. Entwicklung läuft über `develop`.
-- Projektphasen P1 bis P16 sind benannt (siehe ROADMAP.md). Noch keine Phase begonnen.
-- Entwicklungsrechner: MacBook mit Xcode 27.2.
+- Projektphasen P1 bis P16 sind benannt (siehe ROADMAP.md).
+- P1 Anforderungsanalyse abgenommen (REQUIREMENTS.md).
+- Entwicklungsrechner: MacBook mit macOS 27.2.1, Xcode 27.2, Swift 6.4.2, Git 2.54.0. Projektordner: `/Volumes/SSD Eins Brain/Developer/MeinDigitalesLeben`.
 
 ## Offene Punkte
-- Swift- und Git-Version auf dem MacBook ungeprüft (spätestens in P8).
-- Nächster Schritt: Phase P1 Anforderungsanalyse, erst nach Freigabe.
+- P2 App-Katalog (APP_KATALOG.md) abgenommen. A11–A16 verschoben, Aufgaben später.
+- P3 App-Struktur und Navigation: NAVIGATION.md und klickbarer HTML-Prototyp abgenommen (13.12.2026). O9 in P4 gelöst.
+- P4 Designsystem: DESIGN.md und Variantenvergleich `Dokumentation/Designsystem/Prototyp/P04_Designvarianten.html` abgenommen (13.12.2026). 
+- P5 Datenmodell und Datenschutz: DATA_MODEL.md, PRIVACY.md und SECURITY.md abgenommen (13.12.2026). iCloud-Abgleich freigegeben, anfangs aus (D024). Wichtig: Kein bezahltes Apple-Entwicklerkonto vorhanden (O16) – nötig für iCloud und App Groups. Nächster Schritt nach Abnahme: P6 Gemeinsame Pakete.
+- P6 Gemeinsame Pakete: PACKAGES.md abgenommen (13.12.2026). Wetterdienst Bright Sky (DWD-Daten, D030), Einstellungen-Grundblock (D034), LifeAI erst später (D035). Nächster Schritt nach Abnahme: P7 Technische Architektur.
+- P7 Technische Architektur: ARCHITECTURE.md und TESTPLAN.md abgenommen (13.12.2026). Mindestversion 26, echte Mac-App, ein Arbeitsbereich mit .xcproj je App, MVVM, App-Adressen als Sprungziele (O12 gelöst), Bright Sky geprüft (O18 gelöst), Warnungen über Warngebiets-Nummer. Neu offen: O22 (Präfix der App-Kennungen, P8). Nächster Schritt nach Abnahme: P8 Entwicklungsumgebung.
+- Offene Punkte aus P1 (Datenabgleich, Datenübernahme, LifeAI-Datenschutz): REQUIREMENTS.md Abschnitt 9.
 
 ## Wichtig
 Keine App-Programmierung vor Freigabe von P7 und P8. Nichts erfinden, fehlende Informationen erfragen.
+
+## P8 Entwicklungsumgebung (abgenommen am 13.12.2026)
+Arbeitszweig: `claude/project-thread-eppfmp` (aus `develop`). P8 wird in einem neuen Claude-Projekt in der Desktop-App fortgesetzt, weil nur dort der Mac des Auftraggebers erreichbar ist.
+
+Entscheidungen des Auftraggebers am 13.12.2026 (Antwort „1a, 2a, 3a, 4a, 5b, 6a“):
+- O16: Bezahltes Apple-Entwicklerkonto jetzt **nicht** kaufen; für P8/P9 reicht das kostenlose Konto. Rechtzeitig vorher Bescheid geben (spätestens Austauschablage). Nie für ihn anmelden oder kaufen.
+- O22: Präfix der App-Kennungen `io.github.haraldcloude` (z. B. `io.github.haraldcloude.meinwetter`, `io.github.haraldcloude.meinleben`).
+- Leeres Grundgerüst schon in P8 anlegen, wirklich bauen und testen (keine App-Funktionen, die Apps zeigen nur ihren Namen).
+- Prüfungen: Prüfskript auf dem Mac **und** GitHub-Prüfung nur bei Pull Requests. GitHub Free: 12 USD/Monat Inklusiv-Rechenzeit ≈ 190 macOS-Minuten; vor dem Einschalten mit ihm abstimmen.
+- Projektordner auf dem Mac: `/Volumes/SSD Eins Brain/Developer/MeinDigitalesLeben` (externe SSD, Leerzeichen im Pfad).
+- Arbeit auf dem Mac per Claude (Remote Control/Ordnerzugriff); nichts installieren, kein sudo ohne Zustimmung.
+- App-Adressen `meinleben://` und `meinwetter://`: per Websuche keine fremde App gefunden.
+
+Ergebnis (auf dem MacBook gebaut und getestet, 13.12.2026):
+- Mac geprüft: macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2, Git 2.54.0 (Name und E-Mail gesetzt), Simulatoren iOS 26.5 und 27.2, auf der SSD 1,8 TB frei.
+- Sechs Pakete mit Platzhalter und je einem Test (LifeAI bewusst nicht, D035).
+- App-Projekte `Apps/A01-MeinLeben/MeinLeben.xcodeproj` und `Apps/A10-MeinWetter/MeinWetter.xcodeproj` (Projektdatei im lesbaren Format `project.xcproj`), angelegt mit `Scripts/app-anlegen.sh` über das Xcode-Werkzeug `xcrun xcodeproj` (D052). Gemeinsames Schema in `xcshareddata`.
+- Arbeitsbereich enthält beide Apps und alle Pakete.
+- `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. Oberflächen-Tests laufen auf dem iPhone-Simulator; auf dem Mac nur mit `--mac-oberflaeche` (D053).
+- `.github/workflows/pruefung.yml` liegt bereit, ist aber noch nie auf GitHub gelaufen; Runner-Bezeichnung `xcode-27` ungeprüft. Einschalten nur nach Absprache (D049).
+
+Offen nach P8:
+- P8 abgenommen (13.12.2026, Abnahmeprotokoll). Nächster Schritt: P9 Prototyp, erst nach ausdrücklicher Freigabe.
+- Oberflächen-Tests auf dem Mac: Beim ersten Versuch (13.12.2026) hing der Test-Runner, und macOS zeigte ein Erlaubnis-Fenster. Der Auftraggeber muss die Erlaubnis selbst geben; danach `./Scripts/pruefen.sh --mac-oberflaeche`.
+- Entwickler-Team im Projekt leer (kostenloses Konto noch nicht eingetragen). Für Simulator und Mac-Tests nicht nötig; für die App auf dem eigenen iPhone in P9 in Xcode unter „Signing & Capabilities“ das eigene Konto wählen.
+- Home-Bildschirm-Symbole (O14) noch nicht gestaltet.
+- App-Adressen (`meinleben://`, `meinwetter://`) sind noch nicht im Projekt eingetragen; das gehört zu den Funktionen ab P9.
+
+## P9 Prototyp (abgenommen am 13.12.2026)
+Arbeitszweig: `feature/p9-prototyp` (abgezweigt vom P8-Zweig, weil P8 noch nicht in `develop` ist). Entscheidungen „1b, 2a, 3a, 4a“ (D054).
+
+Ergebnis (auf dem MacBook gebaut und getestet):
+- LifeConnect: `Wetteranbieter` + `BrightSkyAnbieter` (Ordner `Sources/LifeConnect/Wetter`), Tests mit echten, bereinigten Beispielantworten.
+- Mein Wetter: fester Ort Berlin (`Dienste/Prototyport.swift`), `WetterDienst` (30-Minuten-Regel, letzter Stand mit Hinweis), `Tageswerte` (D055), SwiftData-Zwischenspeicher `Wetterstand`. Bereiche Orte, Warnungen, Einstellungen zeigen „folgt in P10“.
+- Mein Leben: Heute (nur App-Symbole, Kacheln folgen in P10), Apps (alle 16, nicht gebaute blass), Einstellungen (Platzhalter).
+- App-Adressen über je eine kleine Info.plist neben dem Projekt (`MeinWetter-Info.plist`, `MeinLeben-Info.plist`).
+- `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. Echter Abruf in der laufenden App im Simulator geprüft (Bildschirmfoto).
+
+Offen nach P9:
+- P9 abgenommen (Abnahmeprotokoll). Nächster Schritt: P10, erst nach ausdrücklicher Freigabe.
+- Pull Request `feature/p9-prototyp` → `develop` (enthält P8 und P9) (der Auftraggeber überträgt selbst, Claude hat vom Mac aus keinen GitHub-Schreibzugang).
+- Oberflächen-Tests auf dem Mac (Erlaubnis am Mac), Mac- und iPad-Ansicht noch nicht von Hand angesehen (P12).
+- Wetter-Kachel auf „Heute“ braucht die Austauschablage und damit das bezahlte Konto (O16).
+
+## P10 Funktionsentwicklung (abgenommen am 13.12.2026)
+Arbeitszweig: `feature/p10-funktionen` (abgezweigt von `feature/p9-prototyp`, weil P9 noch nicht in `develop` ist). Entscheidungen „1a, 2b, 3a“ (D060): fünf Etappen, Abnahme einmal am Ende, ohne bezahltes Konto.
+
+Ergebnis (auf dem MacBook gebaut und getestet):
+- LifeConnect: `Wetter/Warnungen.swift` (Warnung, Warnstufe, Warnort, Warnlage), `BrightSkyAnbieter.warnlage(fuer:)`; `Orte/Ortssuche.swift` (MapKit), `Orte/Standort.swift` (Core Location, gerundet), `Kalender/Kalender.swift` (EventKit, nur lesen), `Freigaben/Freigabe.swift`. Beispieldaten `brightsky-alerts.json` (echte Antwort Berlin).
+- Mein Wetter: `Modelle/Ort.swift`, `Dienste/OrteDienst.swift` (D062), `WetterDienst` jetzt je Ort und mit Warnungen (D061), `App/AppDienste.swift` (echte oder Beispieldienste), Bereiche Orte, Warnungen, Einstellungen. Standort- und Netz-Freigaben in den Build-Einstellungen (`INFOPLIST_KEY_NSLocationWhenInUseUsageDescription`, `ENABLE_RESOURCE_ACCESS_LOCATION`).
+- Mein Leben: LifeConnect eingebunden; Heute mit vier Kacheln (D064, D065), Einstellungen. Kalender-Freigabe in den Build-Einstellungen (`INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription`, `ENABLE_RESOURCE_ACCESS_CALENDARS`).
+- Oberflächen-Tests nutzen Beispieldienste (erfundene Orte „Musterstadt“, Frostwarnung, Termine), kein Internet, kein Standort.
+
+Offen nach P10:
+- P10 abgenommen (Abnahmeprotokoll). Nächster Schritt: P11 (gemeinsame Pakete), erst nach ausdrücklicher Freigabe.
+- Pull Request `feature/p10-funktionen` → `develop` (enthält P8, P9, P10); der Auftraggeber überträgt selbst.
+- Echte Freigabe-Abfragen (Standort, Kalender) nur von Hand prüfbar; im Simulator-Test nicht abgedeckt.
+- Mitteilungen bei neuen Warnungen (D033) gehören zu LifeNotify (P11).

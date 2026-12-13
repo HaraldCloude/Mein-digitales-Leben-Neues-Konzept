@@ -1,0 +1,56 @@
+{
+ "alerts": [
+  {
+   "id": 3097601,
+   "alert_id": "2.49.0.0.276.0.DWD.PVW.1797161820000.0a6f8da8-75c7-4610-ab6a-e04db3d01f23",
+   "effective": "2026-12-13T11:37:00+00:00",
+   "onset": "2026-12-13T17:00:00+00:00",
+   "expires": "2026-12-14T09:00:00+00:00",
+   "category": "met",
+   "response_type": "prepare",
+   "urgency": "immediate",
+   "severity": "minor",
+   "certainty": "likely",
+   "event_code": 22,
+   "event_en": "frost",
+   "event_de": "FROST",
+   "headline_en": "Official WARNING of FROST",
+   "headline_de": "Amtliche WARNUNG vor FROST",
+   "description_en": "There is a risk of frost (level 1 of 2).\nMinimum temperature: ~ -1 °C",
+   "description_de": "Es tritt leichter Frost um -1 °C auf.",
+   "instruction_en": "Hazard(s) to expect: possible frost damage. \nRecommendations for what to do: \nIf necessary, take precautions against frost.",
+   "instruction_de": "Hinweis auf: mögliche Frostschäden. \nHandlungsempfehlungen: \nggf. Frostschutzmaßnahmen ergreifen",
+   "status": "actual"
+  },
+  {
+   "id": 3097789,
+   "alert_id": "2.49.0.0.276.0.DWD.PVW.1797175080000.0293f907-b316-43a2-91e2-cd6237bcda2e",
+   "effective": "2026-12-13T15:18:00+00:00",
+   "onset": "2026-12-13T17:00:00+00:00",
+   "expires": "2026-12-14T09:00:00+00:00",
+   "category": "met",
+   "response_type": "prepare",
+   "urgency": "immediate",
+   "severity": "minor",
+   "certainty": "likely",
+   "event_code": 84,
+   "event_en": "icy surfaces",
+   "event_de": "GLÄTTE",
+   "headline_en": "Official WARNING of ICY SURFACES",
+   "headline_de": "Amtliche WARNUNG vor GLÄTTE",
+   "description_en": "There is a risk of icy surfaces (level 1 of 4).\n",
+   "description_de": "Es besteht Glättegefahr.",
+   "instruction_en": "Hazard(s) to expect: slippery ground. \nRecommendations for what to do: \nAdapt your behaviour in road traffic.",
+   "instruction_de": "Hinweis auf: Rutschgefahr. \nHandlungsempfehlungen: \nVerhalten im Straßenverkehr anpassen",
+   "status": "actual"
+  }
+ ],
+ "location": {
+  "warn_cell_id": 711000101,
+  "name": "Berl. - Mitte",
+  "name_short": "B.-Mitte",
+  "district": "Berlin",
+  "state": "Berlin",
+  "state_short": "BE"
+ }
+}

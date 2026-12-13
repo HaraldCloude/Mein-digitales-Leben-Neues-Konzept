@@ -2,6 +2,106 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P10)
+- LifeConnect: amtliche Warnungen über Bright Sky (Abfrage über Warngebiets-Nummer, außerhalb Deutschlands keine Warnungen), Ortssuche über Apple Karten, aktueller Standort (auf etwa 1 km gerundet, nie gespeichert), Apple Kalender lesen, Freigaben; 14 Tests
+- Mein Wetter: Orte suchen, hinzufügen, entfernen, Reihenfolge ändern, Wohnort festlegen; Wischen zwischen Standort, Wohnort und Orten (Mac: Auswahlleiste); Warnungen (Liste, Volltext, Hinweis beim Ort); Einstellungen (Standort-Freigabe, Über die App mit Datenquelle, Alle Daten löschen)
+- Mein Leben: vier Kacheln auf „Heute“ (Wetter mit Hinweis, Termine aus dem Apple Kalender, Tägliche Aufgaben, Nachrichten); Einstellungen (Kalender-Freigabe, Über die App, Alle Daten löschen)
+- Abnahmeprotokoll Phase P10
+- Bildschirmfotos `Dokumentation/Konzepte/Prototyp/P10_*.png` (Mein Wetter mit echten Daten für Berlin; Mein Leben mit Beispielterminen)
+
+### Geändert (13.12.2026, Phase P10)
+- Mein Wetter: fester Prototyp-Ort Berlin entfernt; Speicher getrennt in eigene Daten (Orte) und Zwischenspeicher (Wetter- und Warnstand)
+- DECISIONS.md (D060–D066), ROADMAP, PROGRESS, TASKS, HANDOVER
+
+
+### Hinzugefügt (13.12.2026, Phase P9)
+- LifeConnect: Wetterdaten (Koordinate, Wettersymbol, Wetterstunde, Wettervorhersage, WetterFehler), Schnittstelle „Wetteranbieter“, Anbindung Bright Sky; 8 neue Tests mit Beispieldaten
+- Mein Wetter: Bereiche Wetter, Orte, Warnungen, Einstellungen; Wetteransicht für Berlin mit aktuellem Wetter, stündlich heute und morgen, 7 Tagen, „Stand: …“, Hinweis ohne Internet; Zwischenspeicher (SwiftData); App-Adresse `meinwetter://`; 14 Logik- und 2 Oberflächen-Tests
+- Mein Leben: Bereiche Heute, Apps, Einstellungen; Raster aller 16 Apps, Mein Wetter öffnet sich per Antippen; App-Adresse `meinleben://`; 5 Logik- und 2 Oberflächen-Tests
+- Bildschirmfotos `Dokumentation/Konzepte/Prototyp/P09_*.png`
+- Abnahmeprotokoll Phase P9
+
+### Geändert (13.12.2026, Phase P9)
+- Entwicklungssprache der Apps Deutsch (auch in `Scripts/app-anlegen.sh`)
+- DESIGN.md 5.2 (Farben der Wettersymbole), ARCHITECTURE.md 5.1 (echter Abruf), DECISIONS.md (D054–D059), ROADMAP, PROGRESS, TASKS, HANDOVER
+
+### Hinzugefügt (13.12.2026, Phase P8)
+- Sechs Pakete als Grundgerüst mit je einem Test (LifeDesign, LifeTime, LifeConnect, LifeBackup, LifeNotify, LifeSettings)
+- App-Projekte Mein Leben (A01) und Mein Wetter (A10): ein Ziel für iPhone, iPad und Mac, Mindestversion 26, Swift 6 strikt, Kennungen `io.github.haraldcloude.meinleben` / `.meinwetter`, Logik-Test (Swift Testing), Oberflächen-Test (XCTest), gemeinsames Schema
+- Arbeitsbereich `MeinDigitalesLeben.xcworkspace` mit beiden Apps und allen Paketen
+- `Scripts/pruefen.sh` (Prüfskript), `Scripts/app-anlegen.sh` (Grundgerüst einer App), `.github/workflows/pruefung.yml` (GitHub-Prüfung bei Pull Requests)
+- Abnahmeprotokoll Phase P8
+
+### Geändert (13.12.2026, Phase P8)
+- TESTPLAN.md: Befehle (2.1); ARCHITECTURE.md: Projektdatei liegt als `project.xcproj` im `.xcodeproj`-Ordner, O16/O22
+- DECISIONS.md (D046–D053), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md, Scripts/README.md
+
+### Hinzugefügt (13.12.2026, Phase P7)
+- ARCHITECTURE.md: Werkzeuge und Versionen, Projektaufbau, MVVM, Swift Concurrency, Datenhaltung, Austauschablage, Sprungziele, Prüfung und Anbindung von Bright Sky, Plattformen, offene Punkte
+- TESTPLAN.md: Grundregeln, Werkzeuge, Testarten, Hauptwege, Testdaten
+- Dokumentation/Konzepte/P07_Technische-Architektur.md (Verweis)
+- Abnahmeprotokoll Phase P7
+
+### Geändert (13.12.2026, Phase P7)
+- DECISIONS.md (D037–D045), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md
+- O12 und O18 in NAVIGATION.md, DATA_MODEL.md und PACKAGES.md als gelöst markiert; DATA_MODEL.md: Feld „Warngebiet“ beim Ort; PRIVACY.md: Warnungen über Warngebiets-Nummer; SECURITY.md: Schutzstufe der Daten auf dem Gerät
+
+### Hinzugefügt (13.12.2026, Phase P6)
+- PACKAGES.md: Aufgaben, Schnittstellen und Abhängigkeiten der 7 Life-Pakete, Umfang für Mein Leben und Mein Wetter, Verhalten ohne Entwicklerkonto, offene Punkte O18–O21
+- Dokumentation/Konzepte/P06_Gemeinsame-Pakete.md (Verweis)
+- Abnahmeprotokoll Phase P6
+
+### Geändert (13.12.2026, Phase P6)
+- DECISIONS.md (D030–D036), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md, ARCHITECTURE.md, README der 7 Pakete
+- O7 (Wetterdienst) und O11 (Einstellungen) in APP_KATALOG.md, NAVIGATION.md und DATA_MODEL.md als gelöst markiert; PRIVACY.md: Wetterdienst Bright Sky, Ortssuche Apple
+
+### Hinzugefügt (13.12.2026, Phase P5)
+- DATA_MODEL.md: Grundsätze der Datenhaltung, Speicherorte, Datenmodelle Mein Wetter und Mein Leben, Austauschablage, Überblick A02–A09, iCloud-Abgleich, Sicherung, Löschen, offene Punkte O16–O17
+- Dokumentation/Konzepte/P05_Datenmodell-Datenschutz.md (Verweis)
+- Abnahmeprotokoll Phase P5
+
+### Geändert (13.12.2026, Phase P5)
+- PRIVACY.md: Empfänger von Daten, Berechtigungen, Speicherdauer, Rechte, KI, Obsidian
+- SECURITY.md: Zugangsschlüssel, Gerätespeicher, verschlüsselte Sicherungen, Verbindungen, iCloud
+- DECISIONS.md (D024–D029), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md, REQUIREMENTS.md und APP_KATALOG.md (offene Punkte O1, O3, O8 gelöst), LifeConnect-Vorgabe (Anmerkung 2), Dokumentation/Datenmodelle/README.md, Packages/LifeBackup und LifeAI README
+
+### Hinzugefügt (13.12.2026, Phase P4)
+- DESIGN.md: Grundsätze, Erkennungsfarben, Schrift, Abstände, Symbole, Barrierefreiheit, Bausteine des Pakets LifeDesign, offene Punkte O13–O15
+- Dokumentation/Designsystem/Prototyp/P04_Designvarianten.html: klickbare Gegenüberstellung der Designvarianten (kein App-Code, Beispieldaten)
+- Dokumentation/Konzepte/P04_Designsystem.md (Verweis)
+- Abnahmeprotokoll Phase P4
+
+### Geändert (13.12.2026, Phase P4)
+- NAVIGATION.md: O9 gelöst (alle verfügbaren Apps auf „Heute“)
+- ROADMAP.md (Status P4), DECISIONS.md (D020–D023), PROGRESS.md, TASKS.md, HANDOVER.md, Dokumentation/Designsystem/README.md, Packages/LifeDesign/README.md
+
+### Hinzugefügt (13.12.2026, Phase P3)
+- NAVIGATION.md: Bedienmuster aller Apps, Bereiche und Bildschirme von Mein Leben und Mein Wetter, offene Punkte O9–O12
+- Dokumentation/Konzepte/Prototyp/P03_Prototyp.html: klickbarer HTML-Prototyp (kein App-Code, Beispieldaten)
+- Dokumentation/Konzepte/P03_Struktur-Navigation.md (Verweis)
+- Abnahmeprotokoll Phase P3
+
+### Geändert (13.12.2026, Phase P3)
+- ROADMAP.md (Status P3), DECISIONS.md (D016–D019), PROGRESS.md, TASKS.md, HANDOVER.md
+
+### Hinzugefügt (13.12.2026, Phase P2)
+- APP_KATALOG.md: Aufgaben, Abhängigkeiten, Abgrenzung, Reihenfolge und Entwicklungsstand der 16 Apps
+- Dokumentation/Konzepte/P02_App-Katalog.md (Verweis)
+- Abnahmeprotokoll Phase P2
+
+### Geändert (13.12.2026, Phase P2)
+- ROADMAP.md (Status P2, Reihenfolge in P15), DECISIONS.md (D012–D015), PROGRESS.md, TASKS.md, HANDOVER.md
+
+### Hinzugefügt (13.12.2026, Phase P1)
+- REQUIREMENTS.md: Ziele, Zielgruppe, Geräte, Nutzungsszenarien, Funktionskatalog, Prioritäten, Abnahmekriterien, offene Punkte
+- Dokumentation/Konzepte/P01_Anforderungsanalyse.md (Verweis) und LifeConnect-Vorgabe.md
+- Abnahmeprotokoll Phase P1
+
+### Geändert (13.12.2026, Phase P1)
+- Erste Referenzimplementierung: Mein Leben und Mein Wetter statt Mein Garten (ROADMAP.md P9–P15, CLAUDE.md, Apps/README.md, HANDOVER.md)
+- DECISIONS.md: D008 bis D011
+- TASKS.md, PROGRESS.md aktualisiert
+
 ### Geändert (13.12.2026, Nachtrag)
 - ROADMAP.md: Namen und Inhalte der Projektphasen P1 bis P16 eingetragen
 - TASKS.md, PROGRESS.md, HANDOVER.md: Branch `develop`, Xcode-Version 27.2 und Phasen nachgetragen

@@ -1,0 +1,66 @@
+// Mein Wetter – Darstellung von Wettersymbolen und Temperaturen (DESIGN.md 5.2: mehrfarbige SF Symbols).
+
+import LifeConnect
+import SwiftUI
+
+extension Wettersymbol {
+    /// Name des SF Symbols.
+    var sfSymbol: String {
+        switch self {
+        case .klarTag: "sun.max.fill"
+        case .klarNacht: "moon.stars.fill"
+        case .teilsBewoelktTag: "cloud.sun.fill"
+        case .teilsBewoelktNacht: "cloud.moon.fill"
+        case .bewoelkt: "cloud.fill"
+        case .nebel: "cloud.fog.fill"
+        case .wind: "wind"
+        case .regen: "cloud.rain.fill"
+        case .schneeregen: "cloud.sleet.fill"
+        case .schnee: "cloud.snow.fill"
+        case .hagel: "cloud.hail.fill"
+        case .gewitter: "cloud.bolt.rain.fill"
+        case .unbekannt: "questionmark.circle"
+        }
+    }
+}
+
+/// Zeigt ein Wettersymbol in festen Farben: Wolken grau, Sonne gelb, Niederschlag blau.
+/// (Die mehrfarbigen Varianten zeichnen Wolken weiß und wären auf hellen Karten unsichtbar.)
+struct WetterBild: View {
+    let symbol: Wettersymbol
+
+    var body: some View {
+        let (erste, zweite) = farben
+        Image(systemName: symbol.sfSymbol)
+            .symbolRenderingMode(.palette)
+            .foregroundStyle(erste, zweite)
+            .accessibilityHidden(true)
+    }
+
+    private var farben: (Color, Color) {
+        switch symbol {
+        case .klarTag: (.yellow, .yellow)
+        case .klarNacht: (.indigo, .yellow)
+        case .teilsBewoelktTag: (.gray, .yellow)
+        case .teilsBewoelktNacht: (.gray, .indigo)
+        case .bewoelkt, .nebel, .wind, .unbekannt: (.gray, .gray)
+        case .regen: (.gray, .blue)
+        case .schneeregen, .schnee, .hagel: (.gray, .cyan)
+        case .gewitter: (.gray, .yellow)
+        }
+    }
+}
+
+enum Anzeige {
+    /// „4°“ – immer ganze Grad Celsius (PACKAGES.md 4.2). Unbekannt: „–“.
+    static func temperatur(_ wert: Double?) -> String {
+        guard let wert else { return "–" }
+        return "\(Int(wert.rounded()))°"
+    }
+
+    /// Für VoiceOver: „4 Grad“.
+    static func temperaturGesprochen(_ wert: Double?) -> String {
+        guard let wert else { return "Temperatur unbekannt" }
+        return "\(Int(wert.rounded())) Grad"
+    }
+}

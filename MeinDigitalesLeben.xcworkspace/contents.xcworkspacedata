@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:Apps/A01-MeinLeben/MeinLeben.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Apps/A10-MeinWetter/MeinWetter.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/LifeDesign">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/LifeTime">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/LifeConnect">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/LifeBackup">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/LifeNotify">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/LifeSettings">
+   </FileRef>
+</Workspace>

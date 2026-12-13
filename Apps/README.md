@@ -22,6 +22,6 @@ Hier liegen die eigenständigen Anwendungen von „Mein digitales Leben“. Jede
 | A16 | Meine Projekte | `A16-MeineProjekte/` | Geplant |
 
 Hinweise:
-- „Mein Garten“ (A02) ist die erste Referenzimplementierung.
+- „Mein Leben“ (A01) und „Mein Wetter“ (A10) sind die erste Referenzimplementierung, danach folgt „Mein Garten“ (A02).
 - Mit der App-Programmierung wird erst nach ausdrücklicher Freigabe der Projektphasen P7 und P8 begonnen.
 - Weitere Apps werden mit der nächsten freien Nummer (A17, A18, …) ergänzt.
