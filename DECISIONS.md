@@ -38,3 +38,12 @@
 | D034 | 13.12.2026 | Gemeinsamer Grundblock der Einstellungen in allen Apps (iCloud, Sicherung, Mitteilungen, Freigaben, Daten löschen, Über die App); Temperatur immer °C (O11) | Entscheidung des Auftraggebers in P6 |
 | D035 | 13.12.2026 | LifeAI in der ersten Version nur beschrieben, kein Code; Anbieter Anthropic und OpenAI wählbar | Entscheidung des Auftraggebers in P6 |
 | D036 | 13.12.2026 | LifeTime = gemeinsame Zeitfunktionen, später Wiederholungen und Timer; LifeConnect legt zuerst nur den Apple Kalender (lesen) genau fest, übrige Anbindungen mit der App, die sie braucht | Entscheidung des Auftraggebers in P6 |
+| D037 | 13.12.2026 | Älteste unterstützte Version: iOS, iPadOS und macOS 26 | Entscheidung des Auftraggebers in P7 (3a) |
+| D038 | 13.12.2026 | Mac-Version als echte Mac-App aus demselben SwiftUI-Code, kein Mac Catalyst | Entscheidung des Auftraggebers in P7 (1a) |
+| D039 | 13.12.2026 | Ein Xcode-Arbeitsbereich für alle Apps und Pakete, jede App ein eigenes Projekt im lesbaren Format „.xcproj“ | Entscheidung des Auftraggebers in P7 (2a, 8a) |
+| D040 | 13.12.2026 | MVVM mit Diensten hinter Schnittstellen, zwei SwiftData-Speicher je App (eigene Daten / Zwischenspeicher), Swift 6 mit strenger Prüfung, keine Fremdbibliotheken | Vorschlag in P7 (ARCHITECTURE.md), abgenommen am 13.12.2026 |
+| D041 | 13.12.2026 | Sprungziele über eigene App-Adressen (URL-Schema, z. B. meinwetter://warnungen); löst O12 | Entscheidung des Auftraggebers in P7 (4a) |
+| D042 | 13.12.2026 | Warnungen für gespeicherte Orte über die einmal ermittelte Warngebiets-Nummer; aktueller Standort weiter mit gerundeten Koordinaten | Entscheidung des Auftraggebers in P7 (5a) |
+| D043 | 13.12.2026 | Kein automatischer Ersatzdienst für Bright Sky; Anbindung austauschbar, bei Ausfall letzter Stand | Entscheidung des Auftraggebers in P7 (6a) |
+| D044 | 13.12.2026 | Tests: alle Logik und Pakete automatisch (Swift Testing), wenige Oberflächen-Tests für Hauptwege (XCTest), jede Funktion mit Test | Entscheidung des Auftraggebers in P7 (7a) |
+| D045 | 13.12.2026 | Austauschablage als eine JSON-Datei je App im Ordner der App-Gruppe, keine gemeinsame Datenbank | Vorschlag in P7, abgenommen am 13.12.2026 |

@@ -17,7 +17,7 @@ Ergänzt in Phase P5 (13.12.2026, abgenommen am 13.12.2026). Kennzeichnung wie i
 |---|---|---|---|
 | Wetterdienst Bright Sky (DWD-Daten, D030) | Koordinaten der gespeicherten Orte; beim aktuellen Standort ein auf etwa 1 km gerundeter Ort | Beim Laden des Wetters | [bestätigt, Interview 4a] |
 | Apple-Ortssuche (D031) | Der eingegebene Ortsname | Beim Hinzufügen eines Ortes | [Vorschlag] |
-| DWD-Warnungen über Bright Sky (D030) | Ort bzw. Warngebiet der gespeicherten Orte | Beim Laden der Warnungen | [Vorschlag] |
+| DWD-Warnungen über Bright Sky (D030) | Gespeicherte Orte: nur die Nummer des Warngebiets (einmal beim Anlegen des Ortes dessen Koordinaten); aktueller Standort: auf etwa 1 km gerundeter Ort | Beim Laden der Warnungen | [bestätigt P7, 5a, D042] |
 | Private iCloud der Person | Eigene Daten der App (z. B. Orte) | Nur wenn der Abgleich in der App eingeschaltet ist (anfangs aus) | [bestätigt, 1a, 2a] |
 | Anthropic oder OpenAI (LifeAI) | Nur das, was die App vor dem Senden anzeigt | Nur nach Bestätigung im Einzelfall, nie automatisch | [bestätigt, 8a] |
 
