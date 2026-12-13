@@ -43,7 +43,7 @@ Vier Kacheln untereinander, in dieser Reihenfolge [bestätigt]:
 | **Tägliche Aufgaben** | Aufgaben, die die Apps melden, mit Name der App (z. B. „Gießen – Mein Garten“) | Die App, die die Aufgabe gemeldet hat. Abgehakt wird dort, nicht in Mein Leben [bestätigt] |
 | **Nachrichten** | Mitteilungen der eigenen Apps und Medien-Nachrichten (D013) | Mitteilung: die meldende App [Vorschlag]. Medien-Nachricht: offen, hängt an Meine Nachrichten (A12, verschoben) |
 
-Unter den Kacheln: **App-Symbole** zum direkten Öffnen [bestätigt]. Welche Symbole dort stehen, ist offen (siehe O9).
+Unter den Kacheln: **App-Symbole** zum direkten Öffnen [bestätigt]. Dort stehen alle verfügbaren Apps (O9, entschieden in P4, siehe DESIGN.md).
 
 Solange eine App noch nicht gebaut ist, liefert sie keine Aufgaben oder Mitteilungen. In der ersten Version kommen Daten also nur von Mein Wetter und dem Apple Kalender. [folgt aus der Reihenfolge D014]
 
@@ -95,13 +95,13 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 | Mein Wetter | Warnungen, Warnung im Detail | Bereich 3 | Seitenleiste, Liste links, Text rechts |
 | Mein Wetter | Einstellungen | Bereich 4 | Seitenleiste |
 
-Die Spaltenaufteilung auf iPad und Mac ist [Vorschlag]. Farben, Schriften und Symbole folgen in P4 (Designsystem). Der Prototyp zeigt deshalb nur die Anordnung, nicht das endgültige Aussehen.
+Die Spaltenaufteilung auf iPad und Mac ist [Vorschlag]. Farben, Schriften und Symbole stehen in DESIGN.md (P4). Der Prototyp zeigt deshalb nur die Anordnung, nicht das endgültige Aussehen.
 
 ## 5. Offene Punkte
 
 | Nr. | Punkt | Phase |
 |---|---|---|
-| O9 | Welche App-Symbole unten auf „Heute“ stehen (z. B. alle verfügbaren oder selbst gewählte Favoriten) | P3 (Abnahme) |
+| O9 | Welche App-Symbole unten auf „Heute“ stehen – **gelöst in P4: alle verfügbaren Apps** | P4 |
 | O10 | Wohin eine Medien-Nachricht führt (hängt an A12) | später |
 | O11 | Inhalt der Einstellungen in Mein Leben und Mein Wetter | P6 |
 | O8 | Standortfreigabe für Mein Wetter (aus P2) | P5 |
