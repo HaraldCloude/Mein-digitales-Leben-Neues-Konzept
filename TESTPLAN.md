@@ -24,7 +24,29 @@ Kennzeichnung wie in ARCHITECTURE.md: **[bestätigt]** = vom Auftraggeber gesagt
 | Oberflächen-Tests | XCTest (UI-Tests) | `Apps/<App>/<App>UITests/` |
 | App-übergreifend (z. B. Datenformate der Austauschablage) | Swift Testing | `Tests/` |
 
-Ausgeführt werden die Tests in Xcode (⌘U) und von der Kommandozeile; die genauen Befehle und ob GitHub die Tests automatisch ausführt, folgen in P8. [Vorschlag]
+Ausgeführt werden die Tests in Xcode (⌘U) und von der Kommandozeile. [bestätigt, P8]
+
+### 2.1 Befehle (festgelegt in P8)
+
+Alles prüfen (im Projektordner im Terminal):
+
+```bash
+./Scripts/pruefen.sh
+```
+
+Das Skript baut und testet:
+- jedes Paket: Tests auf dem Mac (`swift test`) und Build für den iPhone-Simulator,
+- jede App: Logik-Tests auf dem Mac und alle Tests (Logik und Oberfläche) auf dem iPhone-Simulator.
+
+Zusätzlich die Oberflächen-Tests auf dem Mac (macOS fragt beim ersten Mal nach einer Erlaubnis, die nur der Mensch am Mac geben kann):
+
+```bash
+./Scripts/pruefen.sh --mac-oberflaeche
+```
+
+Den Simulator wählt das Skript selbst (erstes iPhone mit der neuesten iOS-Version). Ein bestimmtes Gerät: `PRUEF_SIMULATOR=<Geräte-ID> ./Scripts/pruefen.sh`. Protokolle liegen in `build/pruefung/`.
+
+GitHub führt dasselbe Skript nur bei Pull Requests mit Code-Änderungen aus (`.github/workflows/pruefung.yml`, D049). Einschalten erst nach Absprache.
 
 ## 3. Testarten und wann sie laufen
 

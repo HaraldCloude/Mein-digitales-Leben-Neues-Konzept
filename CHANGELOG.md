@@ -2,6 +2,16 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P8)
+- Sechs Pakete als Grundgerüst mit je einem Test (LifeDesign, LifeTime, LifeConnect, LifeBackup, LifeNotify, LifeSettings)
+- App-Projekte Mein Leben (A01) und Mein Wetter (A10): ein Ziel für iPhone, iPad und Mac, Mindestversion 26, Swift 6 strikt, Kennungen `io.github.haraldcloude.meinleben` / `.meinwetter`, Logik-Test (Swift Testing), Oberflächen-Test (XCTest), gemeinsames Schema
+- Arbeitsbereich `MeinDigitalesLeben.xcworkspace` mit beiden Apps und allen Paketen
+- `Scripts/pruefen.sh` (Prüfskript), `Scripts/app-anlegen.sh` (Grundgerüst einer App), `.github/workflows/pruefung.yml` (GitHub-Prüfung bei Pull Requests)
+
+### Geändert (13.12.2026, Phase P8)
+- TESTPLAN.md: Befehle (2.1); ARCHITECTURE.md: Projektdatei liegt als `project.xcproj` im `.xcodeproj`-Ordner, O16/O22
+- DECISIONS.md (D046–D053), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md, Scripts/README.md
+
 ### Hinzugefügt (13.12.2026, Phase P7)
 - ARCHITECTURE.md: Werkzeuge und Versionen, Projektaufbau, MVVM, Swift Concurrency, Datenhaltung, Austauschablage, Sprungziele, Prüfung und Anbindung von Bright Sky, Plattformen, offene Punkte
 - TESTPLAN.md: Grundregeln, Werkzeuge, Testarten, Hauptwege, Testdaten

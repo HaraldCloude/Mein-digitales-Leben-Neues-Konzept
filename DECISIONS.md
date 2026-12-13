@@ -47,3 +47,11 @@
 | D043 | 13.12.2026 | Kein automatischer Ersatzdienst für Bright Sky; Anbindung austauschbar, bei Ausfall letzter Stand | Entscheidung des Auftraggebers in P7 (6a) |
 | D044 | 13.12.2026 | Tests: alle Logik und Pakete automatisch (Swift Testing), wenige Oberflächen-Tests für Hauptwege (XCTest), jede Funktion mit Test | Entscheidung des Auftraggebers in P7 (7a) |
 | D045 | 13.12.2026 | Austauschablage als eine JSON-Datei je App im Ordner der App-Gruppe, keine gemeinsame Datenbank | Vorschlag in P7, abgenommen am 13.12.2026 |
+| D046 | 13.12.2026 | Bezahltes Apple-Entwicklerkonto jetzt nicht kaufen; für P8 und P9 reicht das kostenlose Konto. Claude meldet sich rechtzeitig, bevor es gebraucht wird (spätestens Austauschablage), und meldet sich nie selbst an oder kauft (O16) | Entscheidung des Auftraggebers in P8 (1a) |
+| D047 | 13.12.2026 | Präfix der App-Kennungen `io.github.haraldcloude`, z. B. `io.github.haraldcloude.meinwetter` (O22) | Entscheidung des Auftraggebers in P8 (2a) |
+| D048 | 13.12.2026 | Leeres Grundgerüst (Apps zeigen nur ihren Namen) schon in P8 anlegen, bauen und testen | Entscheidung des Auftraggebers in P8 (3a) |
+| D049 | 13.12.2026 | Prüfungen: Prüfskript auf dem Mac und GitHub-Prüfung nur bei Pull Requests mit Code-Änderungen; Einschalten auf GitHub vorher mit dem Auftraggeber abstimmen | Entscheidung des Auftraggebers in P8 (4a) |
+| D050 | 13.12.2026 | Projektordner auf dem Mac: `/Volumes/SSD Eins Brain/Developer/MeinDigitalesLeben` (externe SSD) | Entscheidung des Auftraggebers in P8 (5b) |
+| D051 | 13.12.2026 | Arbeit auf dem Mac durch Claude; nichts installieren, kein sudo ohne Zustimmung | Entscheidung des Auftraggebers in P8 (6a) |
+| D052 | 13.12.2026 | App-Projekte werden mit dem Xcode-Werkzeug `xcodeproj` per Skript angelegt (`Scripts/app-anlegen.sh`); Projektdatei im lesbaren Format: `<App>.xcodeproj/project.xcproj` | Vorschlag in P8: gleiche Einstellungen für jede App, nachvollziehbar und wiederholbar |
+| D053 | 13.12.2026 | Oberflächen-Tests laufen im Prüfskript auf dem iPhone-Simulator; auf dem Mac nur mit `--mac-oberflaeche`, weil macOS dafür einmal eine Erlaubnis des Menschen am Mac braucht | Vorschlag in P8 |

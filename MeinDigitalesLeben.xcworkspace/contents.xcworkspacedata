@@ -2,6 +2,12 @@
 <Workspace
    version = "1.0">
    <FileRef
+      location = "group:Apps/A01-MeinLeben/MeinLeben.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Apps/A10-MeinWetter/MeinWetter.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:Packages/LifeDesign">
    </FileRef>
    <FileRef

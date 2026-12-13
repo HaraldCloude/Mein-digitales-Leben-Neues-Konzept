@@ -6,17 +6,16 @@ Stand: 13.12.2026
 CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, DESIGN.md, DATA_MODEL.md, PRIVACY.md, SECURITY.md, PACKAGES.md, ARCHITECTURE.md, TESTPLAN.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
 
 ## Aktueller Stand
-- Grundstruktur und Dokumentation sind angelegt. Es gibt noch keinen Programmcode.
+- Grundstruktur und Dokumentation sind angelegt. Seit P8 gibt es ein leeres, geprüftes Grundgerüst (6 Pakete, Apps Mein Leben und Mein Wetter, die nur ihren Namen zeigen). Noch keine App-Funktionen.
 - 16 Apps geplant (A01–A16), „Mein Leben“ (A01) und „Mein Wetter“ (A10) sind die erste Referenz, danach „Mein Garten“ (A02).
 - 7 gemeinsame Pakete: Aufgaben und Schnittstellen in PACKAGES.md (P6), noch kein Code.
 
 - Branches `main` und `develop` vorhanden. Entwicklung läuft über `develop`.
 - Projektphasen P1 bis P16 sind benannt (siehe ROADMAP.md).
 - P1 Anforderungsanalyse abgenommen (REQUIREMENTS.md).
-- Entwicklungsrechner: MacBook mit Xcode 27.2.
+- Entwicklungsrechner: MacBook mit macOS 27.2.1, Xcode 27.2, Swift 6.4.2, Git 2.54.0. Projektordner: `/Volumes/SSD Eins Brain/Developer/MeinDigitalesLeben`.
 
 ## Offene Punkte
-- Swift- und Git-Version auf dem MacBook ungeprüft (spätestens in P8).
 - P2 App-Katalog (APP_KATALOG.md) abgenommen. A11–A16 verschoben, Aufgaben später.
 - P3 App-Struktur und Navigation: NAVIGATION.md und klickbarer HTML-Prototyp abgenommen (13.12.2026). O9 in P4 gelöst.
 - P4 Designsystem: DESIGN.md und Variantenvergleich `Dokumentation/Designsystem/Prototyp/P04_Designvarianten.html` abgenommen (13.12.2026). 
@@ -28,7 +27,7 @@ CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, DESIGN.md, DATA_MODEL
 ## Wichtig
 Keine App-Programmierung vor Freigabe von P7 und P8. Nichts erfinden, fehlende Informationen erfragen.
 
-## P8 Entwicklungsumgebung – Übergabe (13.12.2026, in Arbeit)
+## P8 Entwicklungsumgebung (13.12.2026, zur Abnahme vorgelegt)
 Arbeitszweig: `claude/project-thread-eppfmp` (aus `develop`). P8 wird in einem neuen Claude-Projekt in der Desktop-App fortgesetzt, weil nur dort der Mac des Auftraggebers erreichbar ist.
 
 Entscheidungen des Auftraggebers am 13.12.2026 (Antwort „1a, 2a, 3a, 4a, 5b, 6a“):
@@ -40,15 +39,17 @@ Entscheidungen des Auftraggebers am 13.12.2026 (Antwort „1a, 2a, 3a, 4a, 5b, 6
 - Arbeit auf dem Mac per Claude (Remote Control/Ordnerzugriff); nichts installieren, kein sudo ohne Zustimmung.
 - App-Adressen `meinleben://` und `meinwetter://`: per Websuche keine fremde App gefunden.
 
-Schon vorbereitet (Commit auf dem Arbeitszweig, **noch nie gebaut**, im Container gab es kein Swift):
-- Sechs Pakete mit Platzhalter und je einem Test: LifeDesign, LifeTime, LifeConnect, LifeBackup, LifeNotify, LifeSettings (LifeAI bewusst nicht, D035). Abhängigkeiten laut PACKAGES.md Abschnitt 2.
-- `MeinDigitalesLeben.xcworkspace` (bisher nur mit den Paketen).
-- `Scripts/pruefen.sh`: baut und testet alle Pakete und App-Projekte.
-- `.github/workflows/pruefung.yml`: GitHub-Prüfung (Runner `xcode-27`), nur bei Pull Requests mit Code-Änderungen.
+Ergebnis (auf dem MacBook gebaut und getestet, 13.12.2026):
+- Mac geprüft: macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2, Git 2.54.0 (Name und E-Mail gesetzt), Simulatoren iOS 26.5 und 27.2, auf der SSD 1,8 TB frei.
+- Sechs Pakete mit Platzhalter und je einem Test (LifeAI bewusst nicht, D035).
+- App-Projekte `Apps/A01-MeinLeben/MeinLeben.xcodeproj` und `Apps/A10-MeinWetter/MeinWetter.xcodeproj` (Projektdatei im lesbaren Format `project.xcproj`), angelegt mit `Scripts/app-anlegen.sh` über das Xcode-Werkzeug `xcrun xcodeproj` (D052). Gemeinsames Schema in `xcshareddata`.
+- Arbeitsbereich enthält beide Apps und alle Pakete.
+- `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. Oberflächen-Tests laufen auf dem iPhone-Simulator; auf dem Mac nur mit `--mac-oberflaeche` (D053).
+- `.github/workflows/pruefung.yml` liegt bereit, ist aber noch nie auf GitHub gelaufen; Runner-Bezeichnung `xcode-27` ungeprüft. Einschalten nur nach Absprache (D049).
 
-Noch zu tun in P8:
-1. Mac prüfen: macOS-Version, `xcodebuild -version`, `swift --version`, `git --version`, Git-Name/E-Mail, installierte Simulatoren (iOS 26/27), freier Platz auf der SSD.
-2. Repository in den Projektordner holen (bzw. vorhandenen Stand prüfen), Arbeitszweig auschecken.
-3. In Xcode 27.2 die App-Projekte `Apps/A01-MeinLeben/MeinLeben.xcproj` und `Apps/A10-MeinWetter/MeinWetter.xcproj` anlegen (ein Ziel für iPhone, iPad, Mac; Mindestversion 26; Swift 6 strikt; Tests mit Swift Testing, UI-Tests mit XCTest; Kennung siehe oben) und in den Arbeitsbereich aufnehmen.
-4. `./Scripts/pruefen.sh` laufen lassen, Fehler beheben, echte Ergebnisse berichten.
-5. TESTPLAN.md (Befehle), PROGRESS, TASKS, CHANGELOG, DECISIONS (O16/O22), Bericht mit A–E.
+Offen nach P8:
+- Abnahme P8 durch den Auftraggeber.
+- Oberflächen-Tests auf dem Mac: Beim ersten Versuch (13.12.2026) hing der Test-Runner, und macOS zeigte ein Erlaubnis-Fenster. Der Auftraggeber muss die Erlaubnis selbst geben; danach `./Scripts/pruefen.sh --mac-oberflaeche`.
+- Entwickler-Team im Projekt leer (kostenloses Konto noch nicht eingetragen). Für Simulator und Mac-Tests nicht nötig; für die App auf dem eigenen iPhone in P9 in Xcode unter „Signing & Capabilities“ das eigene Konto wählen.
+- Home-Bildschirm-Symbole (O14) noch nicht gestaltet.
+- App-Adressen (`meinleben://`, `meinwetter://`) sind noch nicht im Projekt eingetragen; das gehört zu den Funktionen ab P9.

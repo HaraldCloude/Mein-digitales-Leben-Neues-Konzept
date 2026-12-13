@@ -1,7 +1,7 @@
 # Aufgaben
 
 ## Offen
-- [ ] Swift- und Git-Version auf dem MacBook prüfen (spätestens in P8)
+- [x] Swift- und Git-Version auf dem MacBook geprüft: Swift 6.4.2, Git 2.54.0 (P8, 13.12.2026)
 - [x] Phase P2 abgenommen (13.12.2026)
 - [ ] Aufgaben und Reihenfolge von A11–A16 festlegen (später)
 - [x] Phase P3 App-Struktur und Navigation abgenommen (13.12.2026)
@@ -10,10 +10,13 @@
 - [x] Phase P6 Gemeinsame Pakete abgenommen (13.12.2026)
 - [x] Phase P7 Technische Architektur abgenommen (13.12.2026)
 - [x] Bright Sky technisch geprüft (O18, P7, 13.12.2026); echter Abruf im Prototyp (P9)
-- [ ] Präfix der App-Kennungen und Entwickler-Team festlegen (O22, P8)
-- [ ] App-Adressen (meinleben://, meinwetter://) auf Überschneidung mit fremden Apps prüfen (P8)
+- [x] Präfix der App-Kennungen festgelegt: io.github.haraldcloude (O22, D047, 13.12.2026)
+- [x] App-Adressen (meinleben://, meinwetter://) geprüft: keine fremde App gefunden (P8, 13.12.2026)
 - [ ] Wetterdienst für Orte im Ausland prüfen (O19, vor A08)
-- [ ] Kostenpflichtiges Apple-Entwicklerkonto klären (O16, spätestens P8)
+- [ ] Kostenpflichtiges Apple-Entwicklerkonto: jetzt nicht (D046); rechtzeitig vor der Austauschablage erneut fragen (O16)
+- [ ] Phase P8 Entwicklungsumgebung abnehmen
+- [ ] Oberflächen-Tests auf dem Mac einmal mit Erlaubnis am Mac ausführen (`./Scripts/pruefen.sh --mac-oberflaeche`)
+- [ ] GitHub-Prüfung einschalten (nach Absprache, D049)
 - [x] Offener Punkt O9 gelöst: alle verfügbaren Apps auf „Heute“ (13.12.2026)
 - [ ] Erkennungsfarben und Symbole für A11–A16 festlegen (O13, später)
 - [ ] Home-Bildschirm-Symbole gestalten (O14, P8/P9)

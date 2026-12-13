@@ -10,7 +10,7 @@ Stand: 13.12.2026
 - Projektphasen P1 bis P16 benannt und freigegeben (13.12.2026).
 
 ## Entwicklungsumgebung
-- MacBook mit Xcode 27.2. Swift- und Git-Version noch ungeprüft.
+- MacBook mit macOS 27.2.1, Xcode 27.2 (27B52), Swift 6.4.2, Git 2.54.0; Simulatoren iOS 26.5 und 27.2; Projektordner auf der externen SSD (geprüft 13.12.2026, P8).
 
 - P1 Anforderungsanalyse abgenommen (13.12.2026), siehe REQUIREMENTS.md.
 
@@ -27,9 +27,12 @@ Stand: 13.12.2026
 
 - P7 Technische Architektur: ARCHITECTURE.md und TESTPLAN.md erstellt, abgenommen (13.12.2026).
 
+- P8 Entwicklungsumgebung: Grundgerüst angelegt und geprüft – 6 Pakete, Apps Mein Leben und Mein Wetter (zeigen nur ihren Namen), Arbeitsbereich, Prüfskript, GitHub-Prüfung (noch nicht eingeschaltet). Zur Abnahme vorgelegt (13.12.2026).
+
 ## Noch nicht begonnen
-- Projektphasen P8 bis P16 (siehe ROADMAP.md).
+- Projektphasen P9 bis P16 (siehe ROADMAP.md).
 - Jegliche App-Programmierung (erst nach Freigabe P7 und P8).
 
 ## Build- und Teststatus
-- Kein Build, keine Tests: Es gibt noch keinen Programmcode.
+- 13.12.2026, `./Scripts/pruefen.sh` auf dem MacBook: 16 von 16 Schritten grün. 6 Paket-Tests (Mac) und 6 Paket-Builds (iPhone-Simulator); je App Logik-Test auf dem Mac sowie Logik- und Oberflächen-Test auf dem iPhone-Simulator (iPhone 18 Pro Max, iOS 27.2).
+- Oberflächen-Tests auf dem Mac noch nicht gelaufen: macOS wartet auf eine Erlaubnis des Auftraggebers.
