@@ -2,7 +2,7 @@
 
 ## Offen
 - [ ] Swift- und Git-Version auf dem MacBook prüfen (spätestens in P8)
-- [ ] Abnahme Phase P2 App-Katalog
+- [x] Phase P2 abgenommen (13.12.2026)
 - [ ] Aufgaben und Reihenfolge von A11–A16 festlegen (später)
 - [ ] Phase P3 App-Struktur und Navigation (nach Freigabe)
 

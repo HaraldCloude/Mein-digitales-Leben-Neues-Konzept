@@ -1,6 +1,6 @@
 # App-Katalog – Phase P2
 
-Stand: 13.12.2026 · Status: zur Abnahme vorgelegt
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
 
 Grundlage sind REQUIREMENTS.md (P1), die LifeConnect-Vorgabe (`Dokumentation/Konzepte/LifeConnect-Vorgabe.md`) und das P2-Interview mit dem Auftraggeber am 13.12.2026. Es steht nur, was der Auftraggeber gesagt oder ausdrücklich bestätigt hat. Die Aufgaben wurden als Vorschlag vorgelegt und vom Auftraggeber bestätigt oder ergänzt.
 

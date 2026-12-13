@@ -5,6 +5,7 @@
 ### Hinzugefügt (13.12.2026, Phase P2)
 - APP_KATALOG.md: Aufgaben, Abhängigkeiten, Abgrenzung, Reihenfolge und Entwicklungsstand der 16 Apps
 - Dokumentation/Konzepte/P02_App-Katalog.md (Verweis)
+- Abnahmeprotokoll Phase P2
 
 ### Geändert (13.12.2026, Phase P2)
 - ROADMAP.md (Status P2, Reihenfolge in P15), DECISIONS.md (D012–D015), PROGRESS.md, TASKS.md, HANDOVER.md
