@@ -12,8 +12,10 @@ Stand: 13.12.2026
 ## Entwicklungsumgebung
 - MacBook mit Xcode 27.2. Swift- und Git-Version noch ungeprüft.
 
+- P1 Anforderungsanalyse abgenommen (13.12.2026), siehe REQUIREMENTS.md.
+
 ## Noch nicht begonnen
-- Projektphasen P1 bis P16 (siehe ROADMAP.md).
+- Projektphasen P2 bis P16 (siehe ROADMAP.md).
 - Jegliche App-Programmierung (erst nach Freigabe P7 und P8).
 
 ## Build- und Teststatus

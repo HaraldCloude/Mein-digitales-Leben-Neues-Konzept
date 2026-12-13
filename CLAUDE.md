@@ -6,7 +6,7 @@ Diese Datei gilt für jede Claude-Sitzung und jeden KI-Assistenten in diesem Rep
 - Projekt: „Mein digitales Leben“ – Monorepo mit 16 eigenständigen Apps (`Apps/`) und gemeinsamen Swift Packages (`Packages/`).
 - Zielplattformen: iPhone (primär), iPad, macOS – gemeinsame Codebasis.
 - Technik: Xcode, Swift, SwiftUI, SwiftData, Swift Concurrency (async/await), Swift Package Manager, Swift Testing/XCTest, Git, privates GitHub-Repository.
-- „Mein Garten“ (A02) ist die erste Referenzimplementierung.
+- „Mein Leben“ (A01) und „Mein Wetter“ (A10) sind die erste Referenzimplementierung, danach folgt „Mein Garten“ (A02).
 
 ## Kommunikation
 - Kommuniziere ausschließlich auf Deutsch und verständlich (der Auftraggeber ist kein Profi-Entwickler).
