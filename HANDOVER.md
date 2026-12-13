@@ -53,3 +53,18 @@ Offen nach P8:
 - Entwickler-Team im Projekt leer (kostenloses Konto noch nicht eingetragen). Für Simulator und Mac-Tests nicht nötig; für die App auf dem eigenen iPhone in P9 in Xcode unter „Signing & Capabilities“ das eigene Konto wählen.
 - Home-Bildschirm-Symbole (O14) noch nicht gestaltet.
 - App-Adressen (`meinleben://`, `meinwetter://`) sind noch nicht im Projekt eingetragen; das gehört zu den Funktionen ab P9.
+
+## P9 Prototyp (13.12.2026, zur Abnahme vorgelegt)
+Arbeitszweig: `feature/p9-prototyp` (abgezweigt vom P8-Zweig, weil P8 noch nicht in `develop` ist). Entscheidungen „1b, 2a, 3a, 4a“ (D054).
+
+Ergebnis (auf dem MacBook gebaut und getestet):
+- LifeConnect: `Wetteranbieter` + `BrightSkyAnbieter` (Ordner `Sources/LifeConnect/Wetter`), Tests mit echten, bereinigten Beispielantworten.
+- Mein Wetter: fester Ort Berlin (`Dienste/Prototyport.swift`), `WetterDienst` (30-Minuten-Regel, letzter Stand mit Hinweis), `Tageswerte` (D055), SwiftData-Zwischenspeicher `Wetterstand`. Bereiche Orte, Warnungen, Einstellungen zeigen „folgt in P10“.
+- Mein Leben: Heute (nur App-Symbole, Kacheln folgen in P10), Apps (alle 16, nicht gebaute blass), Einstellungen (Platzhalter).
+- App-Adressen über je eine kleine Info.plist neben dem Projekt (`MeinWetter-Info.plist`, `MeinLeben-Info.plist`).
+- `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. Echter Abruf in der laufenden App im Simulator geprüft (Bildschirmfoto).
+
+Offen nach P9:
+- Abnahme P9; P8- und P9-Pull-Request nach `develop` (der Auftraggeber überträgt selbst, Claude hat vom Mac aus keinen GitHub-Schreibzugang).
+- Oberflächen-Tests auf dem Mac (Erlaubnis am Mac), Mac- und iPad-Ansicht noch nicht von Hand angesehen (P12).
+- Wetter-Kachel auf „Heute“ braucht die Austauschablage und damit das bezahlte Konto (O16).

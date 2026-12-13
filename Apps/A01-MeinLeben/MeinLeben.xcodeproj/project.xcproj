@@ -5,7 +5,7 @@
     "Release",
   ],
   "localizations": {
-    "development": "en",
+    "development": "de",
     "supported": [
       "Base",
     ],
@@ -40,6 +40,7 @@
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "MeinLeben-Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Mein Leben",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",

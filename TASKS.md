@@ -9,7 +9,9 @@
 - [x] Phase P5 Datenmodell und Datenschutz abgenommen (13.12.2026)
 - [x] Phase P6 Gemeinsame Pakete abgenommen (13.12.2026)
 - [x] Phase P7 Technische Architektur abgenommen (13.12.2026)
-- [x] Bright Sky technisch geprüft (O18, P7, 13.12.2026); echter Abruf im Prototyp (P9)
+- [x] Bright Sky technisch geprüft (O18, P7, 13.12.2026); echter Abruf erfolgreich (P9, 13.12.2026)
+- [ ] Phase P9 Prototyp abnehmen
+- [ ] P8-Pull-Request nach develop übernehmen, danach P9-Pull-Request
 - [x] Präfix der App-Kennungen festgelegt: io.github.haraldcloude (O22, D047, 13.12.2026)
 - [x] App-Adressen (meinleben://, meinwetter://) geprüft: keine fremde App gefunden (P8, 13.12.2026)
 - [ ] Wetterdienst für Orte im Ausland prüfen (O19, vor A08)

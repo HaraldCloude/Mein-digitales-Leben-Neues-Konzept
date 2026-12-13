@@ -1,6 +1,6 @@
 // swift-tools-version: 6.2
 // Gemeinsames Paket LifeConnect – Grundgerüst aus Phase P8.
-// Aufgaben und Schnittstellen: PACKAGES.md. Funktionen folgen ab P9/P11.
+// Aufgaben und Schnittstellen: PACKAGES.md. Ab P9: Wetteranbieter mit Bright Sky. Weitere Funktionen ab P11.
 
 import PackageDescription
 
@@ -25,7 +25,8 @@ let package = Package(
         ),
         .testTarget(
             name: "LifeConnectTests",
-            dependencies: ["LifeConnect"]
+            dependencies: ["LifeConnect"],
+            resources: [.copy("Beispieldaten")]
         ),
     ]
 )

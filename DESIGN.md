@@ -115,7 +115,7 @@ Die App-Symbole erscheinen auf „Heute“, im Bereich „Apps“ und als Symbol
 
 ### 5.2 Weitere Symbole [Vorschlag]
 
-Kachel- und Bereichssymbole kommen ebenfalls aus SF Symbols, z. B. Termine `calendar`, Aufgaben `checklist`, Nachrichten `newspaper`, Warnungen `exclamationmark.triangle.fill`, Orte `mappin.and.ellipse`, Einstellungen `gear`, Apps `square.grid.2x2`. Wettersymbole nutzen die mehrfarbigen SF-Symbol-Varianten (z. B. `sun.max.fill`).
+Kachel- und Bereichssymbole kommen ebenfalls aus SF Symbols, z. B. Termine `calendar`, Aufgaben `checklist`, Nachrichten `newspaper`, Warnungen `exclamationmark.triangle.fill`, Orte `mappin.and.ellipse`, Einstellungen `gear`, Apps `square.grid.2x2`. Wettersymbole nutzen SF Symbols in festen Farben: Wolken grau, Sonne gelb, Niederschlag blau (geändert in P9, D056: die mehrfarbigen Varianten zeichnen Wolken weiß).
 
 ## 6. Barrierefreiheit [Vorgabe]
 

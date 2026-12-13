@@ -131,6 +131,8 @@ EOF
 
 # ---------- Projekt und Ziele ----------
 xcrun xcodeproj init "$PROJEKT" >/dev/null
+# Entwicklungssprache Deutsch (Wochentage, Uhrzeiten und Systemtexte auf Deutsch)
+sed -i '' 's/"development": "en",/"development": "de",/' "$PROJEKT/project.xcproj"
 xp target add "$NAME" --product-type application
 xp target add "${NAME}Tests" --product-type unit-test-bundle
 xp target add "${NAME}UITests" --product-type ui-test-bundle

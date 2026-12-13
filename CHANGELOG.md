@@ -2,6 +2,16 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P9)
+- LifeConnect: Wetterdaten (Koordinate, Wettersymbol, Wetterstunde, Wettervorhersage, WetterFehler), Schnittstelle „Wetteranbieter“, Anbindung Bright Sky; 8 neue Tests mit Beispieldaten
+- Mein Wetter: Bereiche Wetter, Orte, Warnungen, Einstellungen; Wetteransicht für Berlin mit aktuellem Wetter, stündlich heute und morgen, 7 Tagen, „Stand: …“, Hinweis ohne Internet; Zwischenspeicher (SwiftData); App-Adresse `meinwetter://`; 14 Logik- und 2 Oberflächen-Tests
+- Mein Leben: Bereiche Heute, Apps, Einstellungen; Raster aller 16 Apps, Mein Wetter öffnet sich per Antippen; App-Adresse `meinleben://`; 5 Logik- und 2 Oberflächen-Tests
+- Bildschirmfotos `Dokumentation/Konzepte/Prototyp/P09_*.png`
+
+### Geändert (13.12.2026, Phase P9)
+- Entwicklungssprache der Apps Deutsch (auch in `Scripts/app-anlegen.sh`)
+- DESIGN.md 5.2 (Farben der Wettersymbole), ARCHITECTURE.md 5.1 (echter Abruf), DECISIONS.md (D054–D059), ROADMAP, PROGRESS, TASKS, HANDOVER
+
 ### Hinzugefügt (13.12.2026, Phase P8)
 - Sechs Pakete als Grundgerüst mit je einem Test (LifeDesign, LifeTime, LifeConnect, LifeBackup, LifeNotify, LifeSettings)
 - App-Projekte Mein Leben (A01) und Mein Wetter (A10): ein Ziel für iPhone, iPad und Mac, Mindestversion 26, Swift 6 strikt, Kennungen `io.github.haraldcloude.meinleben` / `.meinwetter`, Logik-Test (Swift Testing), Oberflächen-Test (XCTest), gemeinsames Schema

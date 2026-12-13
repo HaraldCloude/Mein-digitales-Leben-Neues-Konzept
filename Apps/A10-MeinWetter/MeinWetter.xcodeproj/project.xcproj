@@ -5,11 +5,17 @@
     "Release",
   ],
   "localizations": {
-    "development": "en",
+    "development": "de",
     "supported": [
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "local",
+      "path": "../../Packages/LifeConnect",
+    },
+  ],
   "files": [
     {
       "kind": "group",
@@ -35,11 +41,20 @@
         "frameworks",
         "resources",
       ],
+      "package-product-members": [
+        {
+          "package": "LifeConnect",
+          "product-name": "LifeConnect",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
       "build-settings": {
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
+        "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "MeinWetter-Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Mein Wetter",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",

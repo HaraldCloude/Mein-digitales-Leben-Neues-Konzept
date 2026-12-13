@@ -135,7 +135,7 @@ Regeln:
 | Betreiber, Verfügbarkeit | Eine Privatperson betreibt den Dienst in ihrer Freizeit (unterstützt durch Spenden und frühere öffentliche Förderung). Keine Verfügbarkeitsgarantie. | brightsky.dev |
 | Abrufgrenze | Keine veröffentlichte Grenze gefunden. Die App ruft trotzdem sparsam ab (5.3). | brightsky.dev, Quellcode auf GitHub |
 | Abfragen | Wetter (stündlich, auch Vorhersage), aktuelles Wetter, Warnungen. Warnungen gibt es für Koordinaten, für die Nummer eines Warngebiets (Gemeinde) oder für ganz Deutschland. | Quellcode auf GitHub |
-| Einschränkung der Prüfung | Der Dienst selbst war aus der Prüfumgebung nicht erreichbar (Netzsperre der Cloud-Umgebung). Geprüft wurden Webseite und Quellcode. Ein echter Abruf folgt im Prototyp (P9). | – |
+| Einschränkung der Prüfung | Der Dienst selbst war aus der Prüfumgebung nicht erreichbar (Netzsperre der Cloud-Umgebung). Geprüft wurden Webseite und Quellcode. Ein echter Abruf folgt im Prototyp (P9). **Erledigt am 13.12.2026 vom MacBook aus: aktuelles Wetter, Stundenwerte für 8 Tage und Warnungen für Berlin abrufbar. Tageswerte liefert der Dienst nicht, die App berechnet sie (D055).** | – |
 
 ### 5.2 Anbindung [Vorschlag, auf Grundlage 5a und 6a]
 

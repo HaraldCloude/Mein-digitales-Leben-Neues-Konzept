@@ -29,10 +29,13 @@ Stand: 13.12.2026
 
 - P8 Entwicklungsumgebung: Grundgerüst angelegt und geprüft – 6 Pakete, Apps Mein Leben und Mein Wetter (zeigen nur ihren Namen), Arbeitsbereich, Prüfskript, GitHub-Prüfung (noch nicht eingeschaltet). Abgenommen (13.12.2026).
 
+- P9 Prototyp: Mein Wetter zeigt echtes Wetter von Bright Sky für Berlin (aktuell, stündlich heute und morgen, 7 Tage, „Stand: …“, letzter Stand ohne Internet). Beide Apps mit ihren Bereichen (Tab-Leiste/Seitenleiste); Mein Leben öffnet Mein Wetter über `meinwetter://`. Zur Abnahme vorgelegt (13.12.2026). Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P09_*.png`.
+
 ## Noch nicht begonnen
-- Projektphasen P9 bis P16 (siehe ROADMAP.md).
+- Projektphasen P10 bis P16 (siehe ROADMAP.md).
 - Jegliche App-Programmierung (erst nach Freigabe P7 und P8).
 
 ## Build- und Teststatus
 - 13.12.2026, `./Scripts/pruefen.sh` auf dem MacBook: 16 von 16 Schritten grün. 6 Paket-Tests (Mac) und 6 Paket-Builds (iPhone-Simulator); je App Logik-Test auf dem Mac sowie Logik- und Oberflächen-Test auf dem iPhone-Simulator (iPhone 18 Pro Max, iOS 27.2).
+- 13.12.2026 (P9), `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. LifeConnect 9 Tests, übrige Pakete je 1; Mein Wetter 14 Logik-Tests (Mac und Simulator) und 2 Oberflächen-Tests; Mein Leben 5 Logik-Tests und 2 Oberflächen-Tests.
 - Oberflächen-Tests auf dem Mac noch nicht gelaufen: macOS wartet auf eine Erlaubnis des Auftraggebers.

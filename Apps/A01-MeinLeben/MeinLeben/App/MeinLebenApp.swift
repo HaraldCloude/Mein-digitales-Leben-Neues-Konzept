@@ -1,13 +1,16 @@
-// Mein Leben – Grundgerüst aus Phase P8.
-// Die App zeigt nur ihren Namen. Funktionen folgen ab P9.
+// Mein Leben – Start der App (Phase P9).
+// Empfängt Sprungziele (meinleben://…).
 
 import SwiftUI
 
 @main
 struct MeinLebenApp: App {
+    @State private var navigation = Navigation()
+
     var body: some Scene {
         WindowGroup {
-            StartAnsicht()
+            HauptAnsicht(navigation: navigation)
+                .onOpenURL { navigation.oeffne($0) }
         }
     }
 }
