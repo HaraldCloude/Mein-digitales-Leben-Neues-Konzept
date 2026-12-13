@@ -5,7 +5,7 @@ Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Phasen wurden a
 | Phase | Name | Inhalt | Status |
 |---|---|---|---|
 | P1 | Anforderungsanalyse | Ziele, Zielgruppe, Nutzungsszenarien (REQUIREMENTS.md) | Abgenommen (13.12.2026) |
-| P2 | App-Katalog | Aufgaben, Abgrenzung und Prioritäten der 16 Apps (APP_KATALOG.md) | Offen |
+| P2 | App-Katalog | Aufgaben, Abgrenzung und Prioritäten der 16 Apps (APP_KATALOG.md) | Zur Abnahme vorgelegt (13.12.2026) |
 | P3 | App-Struktur und Navigation | Bildschirmkonzepte, Bedienung auf iPhone, iPad und Mac | Offen |
 | P4 | Designsystem | Farben, Schriften, Komponenten (LifeDesign) | Offen |
 | P5 | Datenmodell und Datenschutz | SwiftData-Modelle, Local First, Sicherungen | Offen |
@@ -18,7 +18,7 @@ Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Phasen wurden a
 | P12 | Plattformintegration | iPad und Mac | Offen |
 | P13 | Qualitätssicherung | Tests, Datenschutz, Barrierefreiheit, Performance | Offen |
 | P14 | Veröffentlichung Mein Leben und Mein Wetter | Version 1.0, GitHub Release, TestFlight | Offen |
-| P15 | Weitere Apps | Die übrigen 14 Apps nacheinander nach diesem Muster, zuerst Mein Garten | Offen |
+| P15 | Weitere Apps | Die übrigen 14 Apps nacheinander nach diesem Muster, Reihenfolge laut APP_KATALOG.md (zuerst Mein Garten) | Offen |
 | P16 | Pflege und Weiterentwicklung | Updates, neue Apps, Fehlerbehebung | Offen |
 
 Feste Vorgaben:

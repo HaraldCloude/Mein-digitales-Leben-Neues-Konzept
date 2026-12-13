@@ -3,7 +3,7 @@
 Stand: 13.12.2026
 
 ## Bitte zuerst lesen
-CLAUDE.md, REQUIREMENTS.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
+CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
 
 ## Aktueller Stand
 - Grundstruktur und Dokumentation sind angelegt. Es gibt noch keinen Programmcode.
@@ -17,7 +17,8 @@ CLAUDE.md, REQUIREMENTS.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
 
 ## Offene Punkte
 - Swift- und Git-Version auf dem MacBook ungeprüft (spätestens in P8).
-- Nächster Schritt: P2 App-Katalog, erst nach Freigabe.
+- P2 App-Katalog (APP_KATALOG.md) zur Abnahme vorgelegt. A11–A16 verschoben, Aufgaben später.
+- Nächster Schritt nach Abnahme von P2: P3 App-Struktur und Navigation, erst nach Freigabe.
 - Offene Punkte aus P1 (Datenabgleich, Datenübernahme, LifeAI-Datenschutz): REQUIREMENTS.md Abschnitt 9.
 
 ## Wichtig

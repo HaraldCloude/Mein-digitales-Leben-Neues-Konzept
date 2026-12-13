@@ -14,8 +14,11 @@ Stand: 13.12.2026
 
 - P1 Anforderungsanalyse abgenommen (13.12.2026), siehe REQUIREMENTS.md.
 
+## In Arbeit
+- P2 App-Katalog: APP_KATALOG.md erstellt, zur Abnahme vorgelegt (13.12.2026). A11–A16 auf Wunsch des Auftraggebers verschoben.
+
 ## Noch nicht begonnen
-- Projektphasen P2 bis P16 (siehe ROADMAP.md).
+- Projektphasen P3 bis P16 (siehe ROADMAP.md).
 - Jegliche App-Programmierung (erst nach Freigabe P7 und P8).
 
 ## Build- und Teststatus

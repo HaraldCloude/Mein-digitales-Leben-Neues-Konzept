@@ -13,3 +13,7 @@
 | D009 | 13.12.2026 | Mein Leben öffnet die anderen Apps nur; Einträge erfolgen in der jeweiligen App | Vorgabe des Auftraggebers in P1 |
 | D010 | 13.12.2026 | Jede Person hat nur eigene Daten; kein Teilen in der Familie; eigene Daten auf allen eigenen Geräten gleich (Weg offen, P5) | Vorgabe des Auftraggebers in P1 |
 | D011 | 13.12.2026 | LifeConnect gilt für alle 16 Apps (Vorgabe in Dokumentation/Konzepte/LifeConnect-Vorgabe.md) | Vorgabe des Auftraggebers in P1 |
+| D012 | 13.12.2026 | Tägliche Aufgaben in Mein Leben meldet jede App selbst; Termine vorerst aus dem Apple Kalender (nur Anzeige), später auch aus den Apps | Entscheidung des Auftraggebers in P2 |
+| D013 | 13.12.2026 | „Nachrichten“ in Mein Leben = Medien-Nachrichten und Mitteilungen der eigenen Apps | Entscheidung des Auftraggebers in P2 |
+| D014 | 13.12.2026 | Reihenfolge: Mein Leben, Mein Wetter, Mein Garten, Küche, Einkauf, Finanzen, Sport, Gesundheit, Reisen, Freizeit, danach A11–A16 | Vorschlag nach Datenflüssen, vom Auftraggeber bestätigt |
+| D015 | 13.12.2026 | Aufgaben von A11–A16 werden später festgelegt | Entscheidung des Auftraggebers in P2 |
