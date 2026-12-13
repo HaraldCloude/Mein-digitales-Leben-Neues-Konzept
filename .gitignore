@@ -1,0 +1,55 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcresult
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/*/.build/
+*.resolved.backup
+
+# Lokale Datenbanken und persönliche Daten (niemals versionieren)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.store
+*.store-shm
+*.store-wal
+*.realm
+Backups/
+Exports/
+
+# Zugangsdaten und Konfiguration
+.env
+.env.*
+*.pem
+*.p12
+*.mobileprovision
+*.cer
+Secrets.xcconfig
+*.secrets
+credentials.json
+
+# Editoren
+.vscode/
+.idea/
+*.swp
+
+# Claude Code lokale Einstellungen
+.claude/settings.local.json
