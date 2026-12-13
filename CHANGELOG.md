@@ -6,6 +6,7 @@
 - DESIGN.md: Grundsätze, Erkennungsfarben, Schrift, Abstände, Symbole, Barrierefreiheit, Bausteine des Pakets LifeDesign, offene Punkte O13–O15
 - Dokumentation/Designsystem/Prototyp/P04_Designvarianten.html: klickbare Gegenüberstellung der Designvarianten (kein App-Code, Beispieldaten)
 - Dokumentation/Konzepte/P04_Designsystem.md (Verweis)
+- Abnahmeprotokoll Phase P4
 
 ### Geändert (13.12.2026, Phase P4)
 - NAVIGATION.md: O9 gelöst (alle verfügbaren Apps auf „Heute“)

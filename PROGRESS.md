@@ -19,7 +19,7 @@ Stand: 13.12.2026
 
 - P3 App-Struktur und Navigation: NAVIGATION.md und klickbarer Prototyp (Dokumentation/Konzepte/Prototyp/) erstellt und abgenommen (13.12.2026).
 
-- P4 Designsystem: DESIGN.md und klickbare Gegenüberstellung der Varianten (Dokumentation/Designsystem/Prototyp/) erstellt, zur Abnahme vorgelegt (13.12.2026).
+- P4 Designsystem: DESIGN.md und klickbare Gegenüberstellung der Varianten (Dokumentation/Designsystem/Prototyp/) erstellt und abgenommen (13.12.2026).
 
 ## Noch nicht begonnen
 - Projektphasen P5 bis P16 (siehe ROADMAP.md).

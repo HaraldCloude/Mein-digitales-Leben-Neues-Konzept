@@ -7,7 +7,7 @@ Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Phasen wurden a
 | P1 | Anforderungsanalyse | Ziele, Zielgruppe, Nutzungsszenarien (REQUIREMENTS.md) | Abgenommen (13.12.2026) |
 | P2 | App-Katalog | Aufgaben, Abgrenzung und Prioritäten der 16 Apps (APP_KATALOG.md) | Abgenommen (13.12.2026) |
 | P3 | App-Struktur und Navigation | Bildschirmkonzepte, Bedienung auf iPhone, iPad und Mac (NAVIGATION.md) | Abgenommen (13.12.2026) |
-| P4 | Designsystem | Farben, Schriften, Komponenten (DESIGN.md, LifeDesign) | Zur Abnahme vorgelegt (13.12.2026) |
+| P4 | Designsystem | Farben, Schriften, Komponenten (DESIGN.md, LifeDesign) | Abgenommen (13.12.2026) |
 | P5 | Datenmodell und Datenschutz | SwiftData-Modelle, Local First, Sicherungen | Offen |
 | P6 | Gemeinsame Pakete | Aufgaben und Schnittstellen der 7 Life-Pakete | Offen |
 | P7 | Technische Architektur | Projektaufbau, MVVM, Testkonzept | Offen |

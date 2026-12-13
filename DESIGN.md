@@ -1,10 +1,10 @@
 # Designsystem – Phase P4
 
-Stand: 13.12.2026 · Status: zur Abnahme vorgelegt
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
 
 Grundlage sind REQUIREMENTS.md (P1), APP_KATALOG.md (P2), NAVIGATION.md (P3), die Projektvorgaben (Apple Human Interface Guidelines, SF Symbols, Hell- und Dunkelmodus, Dynamic Type, VoiceOver, Barrierefreiheit) und das P4-Interview mit dem Auftraggeber am 13.12.2026. Ziel ist ein einheitliches Aussehen aller 16 Apps (Abnahmekriterium K2). Umgesetzt wird das Designsystem später im Paket `LifeDesign`.
 
-Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, gilt erst mit der Abnahme. **[Vorgabe]** = folgt aus CLAUDE.md bzw. den Projektanweisungen.
+Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, mit der Abnahme am 13.12.2026 bestätigt. **[Vorgabe]** = folgt aus CLAUDE.md bzw. den Projektanweisungen.
 
 Zum Anschauen gibt es eine klickbare Gegenüberstellung: [`Dokumentation/Designsystem/Prototyp/P04_Designvarianten.html`](Dokumentation/Designsystem/Prototyp/P04_Designvarianten.html) (im Browser öffnen, kein App-Code, nur Beispieldaten). Die gewählten Varianten sind dort voreingestellt.
 
