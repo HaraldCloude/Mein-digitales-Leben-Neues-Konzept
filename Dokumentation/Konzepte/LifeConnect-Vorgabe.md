@@ -85,4 +85,4 @@ Dabei gelten weiterhin die Projektgrundsätze:
 
 ## Anmerkungen von Claude (zu klären)
 1. Erledigt (13.12.): Harald bestätigt, LifeConnect gilt für alle 16 Apps.
-2. „Keine automatische Cloud-Synchronisation“ und Haralds Wunsch „gleiche Daten auf iPhone, iPad und Mac“: Weg des Abgleichs in P5 festlegen.
+2. „Keine automatische Cloud-Synchronisation“ und Haralds Wunsch „gleiche Daten auf iPhone, iPad und Mac“: Weg des Abgleichs in P5 festlegen. Erledigt (13.12.): private iCloud, anfangs ausgeschaltet, je App einschaltbar (D024). Die Austauschablage zwischen den Apps selbst bleibt lokal (DATA_MODEL.md).

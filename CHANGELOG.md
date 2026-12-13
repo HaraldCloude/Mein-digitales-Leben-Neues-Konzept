@@ -2,6 +2,15 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (13.12.2026, Phase P5)
+- DATA_MODEL.md: Grundsätze der Datenhaltung, Speicherorte, Datenmodelle Mein Wetter und Mein Leben, Austauschablage, Überblick A02–A09, iCloud-Abgleich, Sicherung, Löschen, offene Punkte O16–O17
+- Dokumentation/Konzepte/P05_Datenmodell-Datenschutz.md (Verweis)
+
+### Geändert (13.12.2026, Phase P5)
+- PRIVACY.md: Empfänger von Daten, Berechtigungen, Speicherdauer, Rechte, KI, Obsidian
+- SECURITY.md: Zugangsschlüssel, Gerätespeicher, verschlüsselte Sicherungen, Verbindungen, iCloud
+- DECISIONS.md (D024–D029), ROADMAP.md, PROGRESS.md, TASKS.md, HANDOVER.md, REQUIREMENTS.md und APP_KATALOG.md (offene Punkte O1, O3, O8 gelöst), LifeConnect-Vorgabe (Anmerkung 2), Dokumentation/Datenmodelle/README.md, Packages/LifeBackup und LifeAI README
+
 ### Hinzugefügt (13.12.2026, Phase P4)
 - DESIGN.md: Grundsätze, Erkennungsfarben, Schrift, Abstände, Symbole, Barrierefreiheit, Bausteine des Pakets LifeDesign, offene Punkte O13–O15
 - Dokumentation/Designsystem/Prototyp/P04_Designvarianten.html: klickbare Gegenüberstellung der Designvarianten (kein App-Code, Beispieldaten)

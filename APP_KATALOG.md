@@ -121,6 +121,6 @@ Die Reihenfolge ab Platz 4 folgt den Datenflüssen und wurde vom Auftraggeber be
 | O2 | Welche Daten aus Obsidian übernommen werden (hängt an Mein Wissen, verschoben) | später |
 | O6 | Aufgaben und Reihenfolge von A11 bis A16 | später |
 | O7 | Datenquelle für die Wettervorhersage (DWD ist für Warnungen genannt) | P6 |
-| O8 | Standortfreigabe für Mein Wetter (Datenschutz) | P5 |
+| O8 | Standortfreigabe für Mein Wetter (Datenschutz) – **gelöst in P5 (D025)** | P5 |
 
 Erledigt aus P1: **O4** – Termine kommen vorerst aus dem Apple Kalender, tägliche Aufgaben melden die Apps selbst.
