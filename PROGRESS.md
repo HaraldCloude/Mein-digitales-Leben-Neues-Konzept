@@ -29,7 +29,7 @@ Stand: 13.12.2026
 
 - P8 Entwicklungsumgebung: Grundgerüst angelegt und geprüft – 6 Pakete, Apps Mein Leben und Mein Wetter (zeigen nur ihren Namen), Arbeitsbereich, Prüfskript, GitHub-Prüfung (noch nicht eingeschaltet). Abgenommen (13.12.2026).
 
-- P9 Prototyp: Mein Wetter zeigt echtes Wetter von Bright Sky für Berlin (aktuell, stündlich heute und morgen, 7 Tage, „Stand: …“, letzter Stand ohne Internet). Beide Apps mit ihren Bereichen (Tab-Leiste/Seitenleiste); Mein Leben öffnet Mein Wetter über `meinwetter://`. Zur Abnahme vorgelegt (13.12.2026). Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P09_*.png`.
+- P9 Prototyp: Mein Wetter zeigt echtes Wetter von Bright Sky für Berlin (aktuell, stündlich heute und morgen, 7 Tage, „Stand: …“, letzter Stand ohne Internet). Beide Apps mit ihren Bereichen (Tab-Leiste/Seitenleiste); Mein Leben öffnet Mein Wetter über `meinwetter://`. Abgenommen (13.12.2026). Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P09_*.png`.
 
 ## Noch nicht begonnen
 - Projektphasen P10 bis P16 (siehe ROADMAP.md).

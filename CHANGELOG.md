@@ -7,6 +7,7 @@
 - Mein Wetter: Bereiche Wetter, Orte, Warnungen, Einstellungen; Wetteransicht für Berlin mit aktuellem Wetter, stündlich heute und morgen, 7 Tagen, „Stand: …“, Hinweis ohne Internet; Zwischenspeicher (SwiftData); App-Adresse `meinwetter://`; 14 Logik- und 2 Oberflächen-Tests
 - Mein Leben: Bereiche Heute, Apps, Einstellungen; Raster aller 16 Apps, Mein Wetter öffnet sich per Antippen; App-Adresse `meinleben://`; 5 Logik- und 2 Oberflächen-Tests
 - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/P09_*.png`
+- Abnahmeprotokoll Phase P9
 
 ### Geändert (13.12.2026, Phase P9)
 - Entwicklungssprache der Apps Deutsch (auch in `Scripts/app-anlegen.sh`)

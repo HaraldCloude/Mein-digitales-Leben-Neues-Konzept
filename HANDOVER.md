@@ -54,7 +54,7 @@ Offen nach P8:
 - Home-Bildschirm-Symbole (O14) noch nicht gestaltet.
 - App-Adressen (`meinleben://`, `meinwetter://`) sind noch nicht im Projekt eingetragen; das gehört zu den Funktionen ab P9.
 
-## P9 Prototyp (13.12.2026, zur Abnahme vorgelegt)
+## P9 Prototyp (abgenommen am 13.12.2026)
 Arbeitszweig: `feature/p9-prototyp` (abgezweigt vom P8-Zweig, weil P8 noch nicht in `develop` ist). Entscheidungen „1b, 2a, 3a, 4a“ (D054).
 
 Ergebnis (auf dem MacBook gebaut und getestet):
@@ -65,6 +65,7 @@ Ergebnis (auf dem MacBook gebaut und getestet):
 - `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. Echter Abruf in der laufenden App im Simulator geprüft (Bildschirmfoto).
 
 Offen nach P9:
-- Abnahme P9; P8- und P9-Pull-Request nach `develop` (der Auftraggeber überträgt selbst, Claude hat vom Mac aus keinen GitHub-Schreibzugang).
+- P9 abgenommen (Abnahmeprotokoll). Nächster Schritt: P10, erst nach ausdrücklicher Freigabe.
+- Pull Request `feature/p9-prototyp` → `develop` (enthält P8 und P9) (der Auftraggeber überträgt selbst, Claude hat vom Mac aus keinen GitHub-Schreibzugang).
 - Oberflächen-Tests auf dem Mac (Erlaubnis am Mac), Mac- und iPad-Ansicht noch nicht von Hand angesehen (P12).
 - Wetter-Kachel auf „Heute“ braucht die Austauschablage und damit das bezahlte Konto (O16).
