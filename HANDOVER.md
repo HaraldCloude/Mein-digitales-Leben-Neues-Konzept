@@ -3,12 +3,12 @@
 Stand: 13.12.2026
 
 ## Bitte zuerst lesen
-CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, DESIGN.md, DATA_MODEL.md, PRIVACY.md, SECURITY.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
+CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, DESIGN.md, DATA_MODEL.md, PRIVACY.md, SECURITY.md, PACKAGES.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
 
 ## Aktueller Stand
 - Grundstruktur und Dokumentation sind angelegt. Es gibt noch keinen Programmcode.
 - 16 Apps geplant (A01–A16), „Mein Leben“ (A01) und „Mein Wetter“ (A10) sind die erste Referenz, danach „Mein Garten“ (A02).
-- 7 gemeinsame Pakete geplant, noch ohne Inhalt.
+- 7 gemeinsame Pakete: Aufgaben und Schnittstellen in PACKAGES.md (P6), noch kein Code.
 
 - Branches `main` und `develop` vorhanden. Entwicklung läuft über `develop`.
 - Projektphasen P1 bis P16 sind benannt (siehe ROADMAP.md).
@@ -21,6 +21,7 @@ CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, DESIGN.md, DATA_MODEL
 - P3 App-Struktur und Navigation: NAVIGATION.md und klickbarer HTML-Prototyp abgenommen (13.12.2026). O9 in P4 gelöst.
 - P4 Designsystem: DESIGN.md und Variantenvergleich `Dokumentation/Designsystem/Prototyp/P04_Designvarianten.html` abgenommen (13.12.2026). 
 - P5 Datenmodell und Datenschutz: DATA_MODEL.md, PRIVACY.md und SECURITY.md abgenommen (13.12.2026). iCloud-Abgleich freigegeben, anfangs aus (D024). Wichtig: Kein bezahltes Apple-Entwicklerkonto vorhanden (O16) – nötig für iCloud und App Groups. Nächster Schritt nach Abnahme: P6 Gemeinsame Pakete.
+- P6 Gemeinsame Pakete: PACKAGES.md zur Abnahme vorgelegt (13.12.2026). Wetterdienst Bright Sky (DWD-Daten, D030), Einstellungen-Grundblock (D034), LifeAI erst später (D035). Nächster Schritt nach Abnahme: P7 Technische Architektur.
 - Offene Punkte aus P1 (Datenabgleich, Datenübernahme, LifeAI-Datenschutz): REQUIREMENTS.md Abschnitt 9.
 
 ## Wichtig
