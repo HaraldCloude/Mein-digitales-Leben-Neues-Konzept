@@ -25,3 +25,9 @@
 | D021 | 13.12.2026 | Jede App hat eine Erkennungsfarbe (Apple-Systemfarbe) und ein SF Symbol auf Farbfläche als App-Symbol; Zuordnung für A01–A10 in DESIGN.md | Entscheidung des Auftraggebers in P4 |
 | D022 | 13.12.2026 | Kacheln und Einträge auf „Heute“ tragen die Farbe der zuständigen App | Entscheidung des Auftraggebers in P4 |
 | D023 | 13.12.2026 | Auf „Heute“ stehen die Symbole aller verfügbaren Apps (O9) | Entscheidung des Auftraggebers in P4 |
+| D024 | 13.12.2026 | Abgleich der eigenen Daten zwischen iPhone, iPad und Mac über die private iCloud der Person (SwiftData mit CloudKit); anfangs ausgeschaltet, je App in den Einstellungen einschaltbar | Entscheidung des Auftraggebers in P5 (ausdrückliche iCloud-Freigabe nach CLAUDE.md) |
+| D025 | 13.12.2026 | Mein Wetter nutzt den Standort nur „Beim Verwenden der App“; der Standort wird nicht gespeichert, an den Wetterdienst geht ein auf etwa 1 km gerundeter Ort | Entscheidung des Auftraggebers in P5 |
+| D026 | 13.12.2026 | Die zuletzt geladene Vorhersage wird zwischengespeichert und ohne Internet mit „Stand: …“ gezeigt | Entscheidung des Auftraggebers in P5 |
+| D027 | 13.12.2026 | Sicherung von Hand je App und „Alle Apps sichern“ in Mein Leben, mit Passwort verschlüsselt, Erinnerung nach 30 Tagen | Entscheidung des Auftraggebers in P5 |
+| D028 | 13.12.2026 | Daten gehen nie automatisch an KI-Dienste; vor jedem Senden zeigt die App den Inhalt und wartet auf Bestätigung; Schlüssel im Apple-Schlüsselbund | Entscheidung des Auftraggebers in P5 |
+| D029 | 13.12.2026 | Übernahme aus Obsidian bleibt verschoben, bis Mein Wissen festgelegt ist | Entscheidung des Auftraggebers in P5 |

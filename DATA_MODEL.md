@@ -1,0 +1,207 @@
+# Datenmodell – Phase P5
+
+Stand: 13.12.2026 · Status: abgenommen am 13.12.2026
+
+Grundlage sind REQUIREMENTS.md (P1), APP_KATALOG.md (P2), NAVIGATION.md (P3), die LifeConnect-Vorgabe und das P5-Interview mit dem Auftraggeber am 13.12.2026. Schwerpunkt ist die erste Referenz **Mein Leben (A01)** und **Mein Wetter (A10)**. Die übrigen Apps stehen nur als Überblick da; ihre Datenmodelle werden vor dem Bau der jeweiligen App genau festgelegt (P15).
+
+Kennzeichnung: **[bestätigt]** = vom Auftraggeber gesagt oder ausgewählt. **[Vorschlag]** = von Claude vorgeschlagen, mit der Abnahme am 13.12.2026 bestätigt.
+
+Dieses Dokument enthält keinen Programmcode. Es beschreibt, *welche* Daten gespeichert werden, *wo* und *wie lange*. Die Umsetzung in Swift folgt ab P7.
+
+Datenschutz und Sicherheit stehen ausführlich in PRIVACY.md und SECURITY.md.
+
+## 1. Grundsätze der Datenhaltung
+
+| Nr. | Grundsatz | Status |
+|---|---|---|
+| G1 | Jede App speichert ihre Daten **lokal auf dem Gerät** mit SwiftData (Apples Datenbank für Swift-Apps). | [bestätigt, Projektregel Local First] |
+| G2 | Jede Person hat nur eigene Daten. Es gibt kein Teilen in der Familie und keine Benutzerkonten in den Apps. | [bestätigt, D010] |
+| G3 | Abgleich zwischen den eigenen Geräten über die **private iCloud der Person**. Er ist **anfangs ausgeschaltet** und wird in den Einstellungen jeder App selbst eingeschaltet. | [bestätigt, Interview 1a, 2a] |
+| G4 | Wo es ohne Internet geht, funktioniert die App ohne Internet. Geladene Daten aus dem Internet werden zwischengespeichert und mit „Stand: Uhrzeit“ angezeigt. | [bestätigt, S4, Interview 5a] |
+| G5 | Daten, die die App jederzeit neu laden kann (z. B. Wettervorhersage), heißen **Zwischenspeicher**. Sie werden nicht über iCloud abgeglichen und nicht gesichert. | [Vorschlag] |
+| G6 | Daten aus Apple-Diensten (z. B. Apple Kalender) werden **nur angezeigt und nicht kopiert**. | [Vorschlag, folgt aus D012 „nur Anzeige“] |
+| G7 | Apps tauschen Daten über eine gemeinsame lokale **Austauschablage** aus (LifeConnect, Apple „App Groups“). Jede App schreibt dort nur ihre eigenen Meldungen hinein. | [Vorschlag, auf Grundlage der LifeConnect-Vorgabe] |
+| G8 | Alle Modelle werden von Anfang an so angelegt, dass der iCloud-Abgleich später ohne Umbau eingeschaltet werden kann (Apple verlangt dafür z. B. Standardwerte für jedes Feld). | [Vorschlag] |
+| G9 | Jedes Datenmodell hat eine **Versionsnummer**. Ändert sich das Modell in einem Update, werden vorhandene Daten automatisch übernommen (Migration). | [Vorschlag] |
+
+## 2. Speicherorte im Überblick
+
+```
+Gerät (iPhone, iPad oder Mac)
+├── Mein Wetter
+│   ├── Eigene Daten (SwiftData)        → Orte                → iCloud-Abgleich, wenn eingeschaltet
+│   └── Zwischenspeicher (SwiftData)    → Vorhersagen, Warnungen → nur auf diesem Gerät
+├── Mein Leben
+│   └── Eigene Daten (SwiftData)        → Einstellungen       → iCloud-Abgleich, wenn eingeschaltet
+├── Austauschablage (App Group)         → Meldungen aller Apps für Mein Leben → nur auf diesem Gerät
+└── Apple-Schlüsselbund                 → Zugangsschlüssel (z. B. KI-Dienste) → nur auf diesem Gerät
+```
+
+Die Austauschablage wird nicht über iCloud abgeglichen. Jede App schreibt ihre Meldungen auf jedem Gerät selbst neu hinein, sobald ihre eigenen Daten (ggf. per iCloud) aktuell sind. So gibt es keine doppelten Meldungen. [Vorschlag]
+
+## 3. Mein Wetter (A10)
+
+### 3.1 Ort (eigene Daten, iCloud-Abgleich möglich)
+
+| Feld | Bedeutung | Beispiel |
+|---|---|---|
+| Kennung | Eindeutige Nummer (wird automatisch vergeben) | – |
+| Name | Ortsname, wie er angezeigt wird | „Musterstadt“ |
+| Breitengrad, Längengrad | Lage des Ortes | 50,1 / 8,7 |
+| Ist Wohnort | Ja/Nein. Genau ein Ort ist Wohnort. | Ja |
+| Reihenfolge | Position in der Liste „Orte“ und beim Wischen | 1 |
+| Angelegt am | Datum | 13.12.2026 |
+
+- Orte werden über die Ortssuche hinzugefügt, entfernt, sortiert, und einer wird als Wohnort markiert (NAVIGATION.md 3.3).
+- Der **aktuelle Standort ist kein gespeicherter Ort**. Er wird nur zum Laden des Wetters verwendet und nicht gespeichert. [bestätigt, Interview 4a]
+
+### 3.2 Wetterstand (Zwischenspeicher, nur auf diesem Gerät)
+
+Die zuletzt geladene Vorhersage je gespeichertem Ort. [bestätigt, Interview 5a]
+
+| Feld | Bedeutung |
+|---|---|
+| Ort | Verweis auf den Ort |
+| Abgerufen am | Zeitpunkt des Ladens, angezeigt als „Stand: Uhrzeit“ |
+| Quelle | Name des Wetterdienstes (Datenquelle noch offen, O7) |
+| Aktuell | Temperatur, Wettersymbol, Höchst- und Tiefstwert des Tages |
+| Stündlich | Je Stunde für heute und morgen: Uhrzeit, Temperatur, Wettersymbol, Regenwahrscheinlichkeit [Vorschlag für die Werte] |
+| Täglich | Je Tag für 7 Tage: Datum, Wettersymbol, Höchst- und Tiefstwert, Regenwahrscheinlichkeit [Vorschlag für die Werte] |
+
+- Beim nächsten erfolgreichen Laden wird der alte Stand ersetzt. Es wird kein Wetterverlauf aufbewahrt. [Vorschlag]
+- **Aktueller Standort ohne Internet:** Weil der Standort nicht gespeichert wird, gibt es dafür keinen Zwischenspeicher. Ohne Internet beginnt die Ansicht mit dem Wohnort und zeigt dessen letzten Stand. [Vorschlag, folgt aus 4a und 5a]
+- Welche Werte genau angezeigt werden können, hängt vom Wetterdienst ab (O7, P6). Das Modell ist deshalb vom Dienst unabhängig aufgebaut.
+
+### 3.3 Warnung (Zwischenspeicher, nur auf diesem Gerät)
+
+| Feld | Bedeutung |
+|---|---|
+| Ort | Verweis auf den Ort |
+| DWD-Kennung | Nummer der Warnung beim Deutschen Wetterdienst |
+| Art | z. B. Unwetter, Frost |
+| Stufe | Schwere der Warnung (für die Sortierung „schwerste zuerst“) |
+| Überschrift, Text | Vollständiger Warntext |
+| Gültig von, Gültig bis | Zeitraum |
+| Abgerufen am | „Stand: Uhrzeit“ |
+
+- Abgelaufene Warnungen werden beim nächsten Laden entfernt. [Vorschlag]
+
+### 3.4 Einstellungen von Mein Wetter
+
+- Schalter „iCloud-Abgleich“ (anfangs aus). [bestätigt, 2a]
+- Datum der letzten Sicherung (für die Erinnerung nach 30 Tagen). [bestätigt, 6a]
+- Die Standortfreigabe selbst verwaltet das Betriebssystem; die App zeigt nur an, ob sie erteilt ist, und führt zu den Systemeinstellungen. [Vorschlag]
+- Weitere Inhalte der Einstellungen folgen in P6 (O11).
+
+## 4. Mein Leben (A01)
+
+Mein Leben zeigt an und öffnet, legt aber keine Einträge an (D009). Es hat deshalb kaum eigene Daten.
+
+### 4.1 Eigene Daten
+
+- Schalter „iCloud-Abgleich“ (anfangs aus). [bestätigt, 2a]
+- Datum der letzten Gesamtsicherung „Alle Apps sichern“. [bestätigt, 6a]
+- Weitere Einstellungen folgen in P6 (O11).
+
+### 4.2 Termine (Apple Kalender, nur lesen)
+
+- Die heutigen Termine werden bei jedem Öffnen direkt aus dem Apple Kalender gelesen und **nicht gespeichert**. [Vorschlag, G6]
+- Der Apple Kalender liegt ohnehin auf dem Gerät, die Kachel funktioniert also auch ohne Internet.
+- Dafür fragt das Gerät einmal nach der Freigabe „Kalender: Vollzugriff“. Apple bietet zum Lesen keine schwächere Stufe an. [Vorschlag]
+
+### 4.3 Austauschablage (Meldungen der Apps an Mein Leben)
+
+Die Apps schreiben, Mein Leben liest nur. [Vorschlag, G7]
+
+**Tagesaufgabe** – für die Kachel „Tägliche Aufgaben“ (D012)
+
+| Feld | Bedeutung | Beispiel |
+|---|---|---|
+| Kennung | Eindeutige Nummer | – |
+| Von App | Welche App meldet die Aufgabe | Mein Garten |
+| Titel | Kurztext | „Gießen“ |
+| Fällig am | Datum | 13.12.2026 |
+| Erledigt | Ja/Nein. Wird nur von der meldenden App gesetzt (D018). | Nein |
+| Sprungziel | Wohin Mein Leben beim Antippen springt (technischer Weg O12, P7) | Mein Garten → Gartenarbeit |
+
+**Mitteilung** – für die Kachel „Nachrichten“ (D013, eigene Apps)
+
+| Feld | Bedeutung | Beispiel |
+|---|---|---|
+| Kennung | Eindeutige Nummer | – |
+| Von App | Welche App meldet | Mein Wetter |
+| Titel, Text | Inhalt | „Frostwarnung heute Nacht“ |
+| Erstellt am | Zeitpunkt | 13.12.2026, 16:00 |
+| Gültig bis | Danach wird sie nicht mehr gezeigt | 14.12.2026, 10:00 |
+| Sprungziel | Wie bei der Tagesaufgabe | Mein Wetter → Warnungen |
+
+**Wetter-Kurzinfo** – für die Kachel „Wetter“ (NAVIGATION.md 2.2), geschrieben von Mein Wetter
+
+| Feld | Bedeutung |
+|---|---|
+| Ort | Name des Wohnorts oder des aktuellen Standorts (nur der Name, keine Koordinaten) |
+| Temperatur, Wettersymbol, Höchst- und Tiefstwert | wie in Mein Wetter |
+| Aktive Warnung | Überschrift der schwersten Warnung, falls vorhanden |
+| Stand | Zeitpunkt der Daten |
+
+- Medien-Nachrichten (A12) kommen später dazu; ihr Format wird mit A12 festgelegt (O10).
+- Alte Meldungen (erledigt, abgelaufen oder älter als 7 Tage) werden von der meldenden App entfernt. [Vorschlag]
+- **Voraussetzung:** Die Austauschablage braucht ein kostenpflichtiges Apple-Entwicklerkonto (siehe O16).
+
+## 5. Weitere Apps (Überblick)
+
+Nur die Datenarten, die sich aus APP_KATALOG.md ergeben. Felder, Beziehungen und Einzelheiten werden vor dem Bau jeder App mit dem Auftraggeber festgelegt.
+
+| App | Eigene Daten | Liefert an andere Apps (Austauschablage) |
+|---|---|---|
+| A02 Mein Garten | Pflanzen, Beete, Gartenarbeiten mit Erinnerung, Ernten | Tagesaufgaben (z. B. gießen) → Mein Leben; Ernte → Meine Küche |
+| A05 Meine Küche | Rezepte, Vorrat, Essensplan | Fehlende Zutaten → Mein Einkauf |
+| A06 Mein Einkauf | Einkaufslisten mit Einträgen | Einkaufsausgaben → Meine Finanzen |
+| A07 Meine Finanzen | Einnahmen und Ausgaben (nur selbst eingetragen); Monatsübersicht wird berechnet, nicht gespeichert | – |
+| A04 Mein Sport | Trainings | Trainingsdaten → Meine Gesundheit |
+| A03 Meine Gesundheit | Medikamente, Arzttermine; Apple-Health-Werte nur anzeigen (G6) | – |
+| A08 Meine Reisen | Reisen mit Ziel, Datum, Orten; Packlisten | Reisetermine → Mein Leben |
+| A09 Meine Freizeit | Veranstaltungen, Ausflüge, Verweise auf Komoot-Touren | Veranstaltungen → Mein Leben |
+| A11–A16 | werden später festgelegt (D015) | – |
+
+Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Health in iCloud abzulegen. Das ist ein weiterer Grund, sie nur anzuzeigen und nicht zu kopieren. Genau geprüft wird das vor dem Bau von A03.
+
+## 6. Abgleich zwischen den eigenen Geräten (iCloud)
+
+| Punkt | Festlegung | Status |
+|---|---|---|
+| Weg | Private iCloud-Datenbank der Person (SwiftData mit CloudKit). Die Daten liegen im iCloud-Konto der Person, nicht beim Entwickler. | [bestätigt, 1a] |
+| Standard | Ausgeschaltet; je App in den Einstellungen einschaltbar. | [bestätigt, 2a] |
+| Was wird abgeglichen | Nur eigene Daten (z. B. Orte). Nicht: Zwischenspeicher, Austauschablage, Zugangsschlüssel. | [Vorschlag] |
+| Empfehlung | In den iCloud-Einstellungen des Geräts den „Erweiterten Datenschutz“ einschalten; dann kann auch Apple die Daten nicht lesen. | [Vorschlag, Hinweis in den App-Einstellungen] |
+| Voraussetzung | Kostenpflichtiges Apple-Entwicklerkonto (O16). | – |
+
+## 7. Sicherung und Wiederherstellung (LifeBackup)
+
+| Punkt | Festlegung | Status |
+|---|---|---|
+| Auslöser | Von Hand: „Sicherung erstellen“ in jeder App; „Alle Apps sichern“ in Mein Leben. | [bestätigt, 6a] |
+| Speicherort | Die Person wählt den Ort selbst (z. B. Ordner auf dem Mac über die App „Dateien“). | [bestätigt, 6a] |
+| Erinnerung | Mitteilung, wenn die letzte Sicherung älter als 30 Tage ist (über LifeNotify). | [bestätigt, 6a] |
+| Verschlüsselung | Mit einem Passwort, das die Person beim Sichern festlegt. Das Passwort wird nicht gespeichert. Ohne Passwort ist die Sicherung nicht lesbar. | [bestätigt, 7a] |
+| Inhalt | Eigene Daten der App mit Versionsnummer des Datenmodells. Nicht enthalten: Zwischenspeicher, Austauschablage, Zugangsschlüssel. | [Vorschlag] |
+| Dateiformat | Eine Datei je App, bei „Alle Apps sichern“ eine Sammeldatei. Innen ein lesbares Format (JSON), außen verschlüsselt. | [Vorschlag] |
+| Wiederherstellen | Datei und Passwort auswählen; nach Rückfrage **ersetzt** die Sicherung die aktuellen Daten der App. Ältere Sicherungen werden auf die aktuelle Modellversion umgestellt. | [Vorschlag] |
+| Auch für Umzug | Dieselbe Datei dient zum Übertragen auf ein neues Gerät (Export/Import). | [Vorschlag] |
+
+## 8. Daten löschen
+
+- In den Einstellungen jeder App: „Alle Daten dieser App löschen“ mit Rückfrage. Ist der iCloud-Abgleich eingeschaltet, wird gefragt, ob die Daten auch in iCloud gelöscht werden sollen. [Vorschlag]
+- Wird eine App vom Gerät entfernt, löscht das Betriebssystem ihre lokalen Daten.
+
+## 9. Offene Punkte
+
+| Nr. | Punkt | Phase |
+|---|---|---|
+| O16 | **Kostenpflichtiges Apple-Entwicklerkonto** (99 € im Jahr) fehlt bisher (Interview 3b). Ohne es gibt es keinen iCloud-Abgleich und keine Austauschablage; Mein Leben könnte dann das Wetter aus Mein Wetter nicht anzeigen, und selbst installierte Apps laufen nur 7 Tage. Entscheidung spätestens in P8. | P8 |
+| O7 | Datenquelle der Wettervorhersage | P6 |
+| O10 | Format der Medien-Nachrichten (A12) | später |
+| O11 | Weitere Inhalte der Einstellungen | P6 |
+| O12 | Technischer Weg der Sprungziele (Mein Leben öffnet andere Apps) | P7 |
+| O2 | Übernahme aus Obsidian – bleibt verschoben, bis Mein Wissen festgelegt ist [bestätigt, 9a] | später |
+| O17 | Datenmodelle von A02–A09 im Detail | P15, je App vor dem Bau |

@@ -73,8 +73,8 @@ Vom Auftraggeber bestätigt:
 
 | Nr. | Punkt | Phase |
 |---|---|---|
-| O1 | Weg des Datenabgleichs zwischen den eigenen Geräten (z. B. iCloud, lokales WLAN, Export/Import). Projektregel: iCloud nur mit ausdrücklicher Freigabe; LifeConnect-Vorgabe: „keine automatische Cloud-Synchronisation“. | P5 |
+| O1 | **Gelöst in P5 (D024): private iCloud, anfangs aus.** Weg des Datenabgleichs zwischen den eigenen Geräten (z. B. iCloud, lokales WLAN, Export/Import). Projektregel: iCloud nur mit ausdrücklicher Freigabe; LifeConnect-Vorgabe: „keine automatische Cloud-Synchronisation“. | P5 |
 | O2 | Welche Daten aus Obsidian und anderen Apps übernommen werden | P2/P5 |
-| O3 | Datenschutz bei LifeAI: welche Daten an Anthropic/OpenAI gehen dürfen; Schlüssel im Apple-Schlüsselbund | P5/P6 |
+| O3 | **Gelöst in P5 (D028): nur nach Bestätigung im Einzelfall.** Datenschutz bei LifeAI: welche Daten an Anthropic/OpenAI gehen dürfen; Schlüssel im Apple-Schlüsselbund | P5/P6 |
 | O4 | Woher die Termine kommen (z. B. Apple Kalender über LifeConnect) und welche App die „täglichen Aufgaben“ liefert | P2 |
 | O5 | Veröffentlichung im App Store ja oder nein | später |

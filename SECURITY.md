@@ -9,3 +9,32 @@
 - Externe Abhängigkeiten nur nach Begründung und Freigabe.
 
 Details zur Absicherung der einzelnen Apps werden in den Projektphasen ergänzt.
+
+## Ergänzungen aus Phase P5 (13.12.2026, abgenommen am 13.12.2026)
+
+Kennzeichnung wie in DATA_MODEL.md: **[bestätigt]** = vom Auftraggeber entschieden, **[Vorschlag]** = mit der Abnahme am 13.12.2026 bestätigt.
+
+### Zugangsschlüssel
+- API-Schlüssel für Anthropic oder OpenAI werden in der App eingegeben und im Apple-Schlüsselbund gespeichert. [bestätigt, 8a]
+- Sie bleiben **nur auf diesem Gerät** (nicht im iCloud-Schlüsselbund, nicht in Sicherungen) und müssen auf jedem Gerät einmal eingegeben werden. [Vorschlag]
+- Sie erscheinen nie im Programmcode, in Protokollen oder auf GitHub. [Projektregel]
+
+### Gespeicherte Daten auf dem Gerät
+- Die Daten liegen im geschützten Bereich der App und werden vom Betriebssystem verschlüsselt, solange das Gerät gesperrt ist (Apple-Datenschutzklassen). [Vorschlag; genaue Stufe in P7, weil Mein Wetter auch im Hintergrund aktualisieren können soll]
+- Ein Gerätecode bzw. ein Mac-Anmeldepasswort ist Voraussetzung für diesen Schutz. [Hinweis]
+
+### Sicherungsdateien
+- Verschlüsselung mit einem Passwort, das die Person beim Sichern festlegt (Apple-Bordmittel, z. B. CryptoKit, keine Fremdbibliothek). [bestätigt 7a; Verfahren Vorschlag]
+- Das Passwort wird nirgends gespeichert. Geht es verloren, ist die Sicherung nicht wiederherstellbar. Die App weist beim Sichern darauf hin. [bestätigt, 7a]
+- Beim Wiederherstellen wird die Datei vor dem Ersetzen der Daten vollständig geprüft; eine beschädigte oder falsche Datei ändert nichts. [Vorschlag]
+
+### Verbindungen ins Internet
+- Nur verschlüsselt (HTTPS). [Vorschlag, Apple-Standard]
+- Nur zu den in PRIVACY.md Abschnitt 1 genannten Empfängern. [Vorschlag]
+
+### iCloud
+- Nur die private Datenbank der Person, keine öffentliche oder geteilte Datenbank. [bestätigt 1a, D010]
+- Empfehlung an die Person: „Erweiterter Datenschutz“ für iCloud einschalten (Ende-zu-Ende-Verschlüsselung). [Vorschlag]
+
+### Voraussetzung
+- iCloud-Abgleich und Austauschablage (App Groups) brauchen ein kostenpflichtiges Apple-Entwicklerkonto (O16, DATA_MODEL.md).
