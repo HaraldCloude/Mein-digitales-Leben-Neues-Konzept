@@ -13,7 +13,7 @@ Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Phasen wurden a
 | P7 | Technische Architektur | Projektaufbau, MVVM, Testkonzept (ARCHITECTURE.md, TESTPLAN.md) | Abgenommen (13.12.2026) |
 | P8 | Entwicklungsumgebung | Xcode-Projekt, Swift-/Git-Prüfung, automatische Prüfungen | Abgenommen (13.12.2026) |
 | P9 | Prototyp Mein Leben und Mein Wetter | Grundgerüst, erste Kernfunktion | Abgenommen (13.12.2026) |
-| P10 | Funktionsentwicklung Mein Leben und Mein Wetter | Funktionen einzeln mit Tests | Zur Abnahme |
+| P10 | Funktionsentwicklung Mein Leben und Mein Wetter | Funktionen einzeln mit Tests | Abgenommen |
 | P11 | Gemeinsame Pakete umsetzen | Was Mein Leben und Mein Wetter brauchen, wird zum Paket | Offen |
 | P12 | Plattformintegration | iPad und Mac | Offen |
 | P13 | Qualitätssicherung | Tests, Datenschutz, Barrierefreiheit, Performance | Offen |

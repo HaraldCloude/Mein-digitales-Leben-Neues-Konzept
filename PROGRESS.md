@@ -31,7 +31,7 @@ Stand: 13.12.2026
 
 - P9 Prototyp: Mein Wetter zeigt echtes Wetter von Bright Sky für Berlin (aktuell, stündlich heute und morgen, 7 Tage, „Stand: …“, letzter Stand ohne Internet). Beide Apps mit ihren Bereichen (Tab-Leiste/Seitenleiste); Mein Leben öffnet Mein Wetter über `meinwetter://`. Abgenommen (13.12.2026). Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P09_*.png`.
 
-- P10 Funktionsentwicklung (zur Abnahme, 13.12.2026): Mein Wetter mit eigenen Orten, Wohnort, Wischen, aktuellem Standort, amtlichen Warnungen und Einstellungen; Mein Leben mit vier Kacheln (Termine aus dem Apple Kalender) und Einstellungen. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P10_*.png`.
+- P10 Funktionsentwicklung (abgenommen am 13.12.2026): Mein Wetter mit eigenen Orten, Wohnort, Wischen, aktuellem Standort, amtlichen Warnungen und Einstellungen; Mein Leben mit vier Kacheln (Termine aus dem Apple Kalender) und Einstellungen. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P10_*.png`.
 
 ## Noch nicht begonnen
 - Projektphasen P11 bis P16 (siehe ROADMAP.md).
