@@ -9,6 +9,7 @@ struct OrtWetterAnsicht: View {
     let istWohnort: Bool
     /// Nur beim Wohnort gesetzt: dorthin geht die Wetter-Kurzinfo für Mein Leben.
     var ablage: (any Austauschablage)? = nil
+    @Environment(Navigation.self) private var navigation
 
     var body: some View {
         Group {
@@ -32,58 +33,92 @@ struct OrtWetterAnsicht: View {
             await viewModel.aktualisieren(erzwingen: false)
             if let ablage { Austausch.meldeWohnort(viewModel, ablage: ablage) }
         }
+        // ⌘R (Mac, iPad mit Tastatur): sofort neu laden.
+        .onChange(of: navigation.aktualisierung) {
+            Task { await viewModel.aktualisieren(erzwingen: true) }
+        }
     }
 }
 
+/// iPhone: alles untereinander. iPad und Mac (ab etwa 700 Punkten Breite): links das aktuelle Wetter
+/// mit Warnung und stündlicher Vorhersage, rechts die 7 Tage (NAVIGATION.md 4).
 private struct WetterListe: View {
     let viewModel: WetterViewModel
     let anzeige: WetterAnzeige
     let istWohnort: Bool
+    @State private var istBreit = false
 
     var body: some View {
-        List {
-            if let hinweis = anzeige.hinweis {
-                Section {
-                    LifeNotice(.fehler, WetterViewModel.hinweisText(hinweis) + " Angezeigt wird der letzte Stand.")
-                        .accessibilityIdentifier("hinweis")
-                }
-            }
-
-            if let warnung = viewModel.warnungen.first {
-                Section {
-                    NavigationLink {
-                        WarnungDetailAnsicht(warnung: warnung, ortName: viewModel.ortName)
-                    } label: {
-                        WarnHinweis(warnung: warnung, weitere: viewModel.warnungen.count - 1)
+        Group {
+            if istBreit {
+                HStack(spacing: 0) {
+                    List {
+                        kopf
+                        stuendlich
+                        quelle
                     }
+                    List { tage }
                 }
-            }
-
-            Section {
-                AktuellKopf(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort)
-            }
-
-            Section("Stündlich") {
-                ScrollView(.horizontal) {
-                    LazyHStack(spacing: 20) {
-                        ForEach(viewModel.stunden, id: \.zeit) { StundenZelle(stunde: $0) }
-                    }
-                    .padding(.vertical, 4)
+            } else {
+                List {
+                    kopf
+                    stuendlich
+                    tage
+                    quelle
                 }
-                .scrollIndicators(.hidden)
-            }
-
-            Section("7 Tage") {
-                ForEach(viewModel.tage) { TagesZeile(tag: $0) }
-            }
-
-            Section {
-                Text(anzeige.vorhersage.quelle)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
             }
         }
+        .lifeBreite($istBreit)
         .refreshable { await viewModel.aktualisieren(erzwingen: true) }
+    }
+
+    @ViewBuilder private var kopf: some View {
+        if let hinweis = anzeige.hinweis {
+            Section {
+                LifeNotice(.fehler, WetterViewModel.hinweisText(hinweis) + " Angezeigt wird der letzte Stand.")
+                    .accessibilityIdentifier("hinweis")
+            }
+        }
+
+        if let warnung = viewModel.warnungen.first {
+            Section {
+                NavigationLink {
+                    WarnungDetailAnsicht(warnung: warnung, ortName: viewModel.ortName)
+                } label: {
+                    WarnHinweis(warnung: warnung, weitere: viewModel.warnungen.count - 1)
+                }
+            }
+        }
+
+        Section {
+            AktuellKopf(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort)
+        }
+    }
+
+    private var stuendlich: some View {
+        Section("Stündlich") {
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 20) {
+                    ForEach(viewModel.stunden, id: \.zeit) { StundenZelle(stunde: $0) }
+                }
+                .padding(.vertical, 4)
+            }
+            .scrollIndicators(.hidden)
+        }
+    }
+
+    private var tage: some View {
+        Section("7 Tage") {
+            ForEach(viewModel.tage) { TagesZeile(tag: $0) }
+        }
+    }
+
+    private var quelle: some View {
+        Section {
+            Text(anzeige.vorhersage.quelle)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
     }
 }
 

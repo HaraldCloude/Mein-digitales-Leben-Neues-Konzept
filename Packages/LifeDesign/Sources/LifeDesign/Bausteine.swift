@@ -27,7 +27,8 @@ public struct LifeCard<Inhalt: View>: View {
             inhalt
         }
         .padding()
-        .frame(maxWidth: .infinity, alignment: .leading)
+        // Im Raster (iPad, Mac) füllt die Karte die Höhe der Zeile, damit Karten nebeneinander gleich hoch sind.
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(.background.secondary, in: .rect(cornerRadius: LifeMass.kartenRadius, style: .continuous))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("kachel-\(titel)")
@@ -41,20 +42,24 @@ public struct LifeAppIcon: View {
     let name: String
     let thema: LifeTheme
     let verfuegbar: Bool
+    let groesse: CGFloat
 
-    public init(name: String, thema: LifeTheme, verfuegbar: Bool = true) {
+    /// - Parameter groesse: Kantenlänge der Fläche; auf iPad und Mac im Bereich „Apps“ größer.
+    public init(name: String, thema: LifeTheme, verfuegbar: Bool = true, groesse: CGFloat = LifeMass.symbolGroesse) {
         self.name = name
         self.thema = thema
         self.verfuegbar = verfuegbar
+        self.groesse = groesse
     }
 
     public var body: some View {
         VStack(spacing: 6) {
             Image(systemName: thema.symbol)
-                .font(.title)
+                .font(.system(size: groesse * 0.45))
                 .foregroundStyle(.white)
-                .frame(width: LifeMass.symbolGroesse, height: LifeMass.symbolGroesse)
-                .background(thema.farbe.gradient, in: .rect(cornerRadius: LifeMass.symbolRadius, style: .continuous))
+                .frame(width: groesse, height: groesse)
+                .background(thema.farbe.gradient, in: .rect(cornerRadius: groesse * LifeMass.symbolRadius / LifeMass.symbolGroesse,
+                                                             style: .continuous))
             Text(name)
                 .font(.caption)
                 .foregroundStyle(.primary)
@@ -199,5 +204,29 @@ public struct LifeEmptyState<Aktionen: View>: View {
 extension LifeEmptyState where Aktionen == EmptyView {
     public init(_ titel: String, symbol: String, text: String? = nil) {
         self.init(titel, symbol: symbol, text: text) { EmptyView() }
+    }
+}
+
+// MARK: - Breite (iPad, Mac)
+
+extension View {
+    /// Meldet, ob die Ansicht breit genug für zwei Spalten ist (iPad, Mac; nicht iPhone hochkant).
+    /// Gemessen wird die tatsächliche Breite, damit es auch bei geteiltem Bildschirm und kleinen Fenstern passt.
+    public func lifeBreite(_ istBreit: Binding<Bool>, ab grenze: CGFloat = LifeMass.zweiSpaltenAb) -> some View {
+        onGeometryChange(for: Bool.self) { $0.size.width >= grenze } action: { istBreit.wrappedValue = $0 }
+    }
+}
+
+// MARK: - Seitenleiste (iPad)
+
+extension View {
+    /// iPad: Bereiche von Anfang an als Seitenleiste zeigen statt als Leiste oben (NAVIGATION.md 1, D016).
+    /// iPhone (Tab-Leiste unten) und Mac (immer Seitenleiste) bleiben unverändert.
+    @ViewBuilder public func lifeSeitenleiste() -> some View {
+        #if os(iOS)
+        defaultAdaptableTabBarPlacement(.sidebar)
+        #else
+        self
+        #endif
     }
 }

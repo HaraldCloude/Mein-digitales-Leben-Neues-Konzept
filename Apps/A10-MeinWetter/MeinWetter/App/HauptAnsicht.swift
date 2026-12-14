@@ -1,6 +1,7 @@
 // Mein Wetter – Rahmen mit den Bereichen.
 // iPhone: Tab-Leiste unten. iPad und Mac: Seitenleiste links (D016).
 
+import LifeDesign
 import SwiftUI
 
 struct HauptAnsicht: View {
@@ -16,7 +17,9 @@ struct HauptAnsicht: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .lifeSeitenleiste()
         .tint(.blue)
+        .environment(navigation)
     }
 
     @ViewBuilder

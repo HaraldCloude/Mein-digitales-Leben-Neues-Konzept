@@ -7,12 +7,13 @@ import SwiftUI
 
 struct AppSymbol: View {
     let app: AppEintrag
+    var groesse: CGFloat = LifeMass.symbolGroesse
     @Environment(\.openURL) private var oeffnen
     @State private var nichtInstalliert = false
 
     var body: some View {
         Button(action: antippen) {
-            LifeAppIcon(name: app.name, thema: app.thema, verfuegbar: app.istGebaut)
+            LifeAppIcon(name: app.name, thema: app.thema, verfuegbar: app.istGebaut, groesse: groesse)
         }
         .buttonStyle(.plain)
         .disabled(!app.istGebaut || app.istMeinLeben)

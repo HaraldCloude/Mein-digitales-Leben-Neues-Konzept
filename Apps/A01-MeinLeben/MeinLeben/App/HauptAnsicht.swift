@@ -2,6 +2,7 @@
 // iPhone: Tab-Leiste unten. iPad und Mac: Seitenleiste links (D016).
 
 import LifeConnect
+import LifeDesign
 import SwiftUI
 
 struct HauptAnsicht: View {
@@ -22,6 +23,9 @@ struct HauptAnsicht: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        // iPad: Seitenleiste von Anfang an zeigen (NAVIGATION.md 1, D016).
+        .lifeSeitenleiste()
         .tint(.indigo)
+        .environment(navigation)
     }
 }

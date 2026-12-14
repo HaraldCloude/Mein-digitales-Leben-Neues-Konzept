@@ -13,20 +13,27 @@ import SwiftUI
 struct HeuteAnsicht: View {
     let kalender: any Kalenderleser
     let ablage: any Austauschablage
+    @Environment(Navigation.self) private var navigation
     private let spalten = [GridItem(.adaptive(minimum: 96), spacing: 16)]
+    /// iPhone: Kacheln untereinander. iPad und Mac: zwei Spalten, sobald Platz ist (NAVIGATION.md 4).
+    private let kachelSpalten = [GridItem(.adaptive(minimum: 320), spacing: LifeMass.kartenAbstand, alignment: .top)]
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: LifeMass.kartenAbstand) {
-                    WetterKachel(ablage: ablage)
-                    TermineKachel(kalender: kalender)
-                    LifeCard("Tägliche Aufgaben", symbol: "checklist", farbe: LifeTheme.meinLeben.farbe) {
-                        KachelHinweis("Noch keine Aufgaben. Aufgaben melden später die Apps, zum Beispiel „Gießen – Mein Garten“.")
+                    LazyVGrid(columns: kachelSpalten, spacing: LifeMass.kartenAbstand) {
+                        WetterKachel(ablage: ablage)
+                        TermineKachel(kalender: kalender)
+                        LifeCard("Tägliche Aufgaben", symbol: "checklist", farbe: LifeTheme.meinLeben.farbe) {
+                            KachelHinweis("Noch keine Aufgaben. Aufgaben melden später die Apps, zum Beispiel „Gießen – Mein Garten“.")
+                        }
+                        LifeCard("Nachrichten", symbol: "bell.badge", farbe: LifeTheme.meinLeben.farbe) {
+                            KachelHinweis("Noch keine Nachrichten. Hier erscheinen später Mitteilungen deiner Apps.")
+                        }
                     }
-                    LifeCard("Nachrichten", symbol: "bell.badge", farbe: LifeTheme.meinLeben.farbe) {
-                        KachelHinweis("Noch keine Nachrichten. Hier erscheinen später Mitteilungen deiner Apps.")
-                    }
+                    // ⌘R (Mac, iPad mit Tastatur): Kacheln neu laden.
+                    .id(navigation.aktualisierung)
 
                     Text("Apps")
                         .font(.headline)
@@ -36,7 +43,7 @@ struct HeuteAnsicht: View {
                     }
                 }
                 .padding()
-                .frame(maxWidth: 700)
+                .frame(maxWidth: LifeMass.inhaltBreiteMax)
                 .frame(maxWidth: .infinity)
             }
             .navigationTitle("Heute")
@@ -197,4 +204,5 @@ enum KalenderApp {
 
 #Preview {
     HeuteAnsicht(kalender: BeispielKalender(), ablage: OrdnerAblage(ordner: nil))
+        .environment(Navigation())
 }

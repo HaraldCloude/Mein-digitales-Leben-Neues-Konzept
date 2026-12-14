@@ -3,6 +3,7 @@
 import Foundation
 import LifeConnect
 import Observation
+import SwiftUI
 
 /// Die Bereiche von Mein Leben, in der Reihenfolge der Tab-Leiste.
 enum Bereich: String, CaseIterable, Identifiable, Sendable {
@@ -17,6 +18,9 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
         case .einstellungen: "Einstellungen"
         }
     }
+
+    /// Tastenkürzel ⌘1, ⌘2 … in der Reihenfolge der Bereiche (NAVIGATION.md 1).
+    var taste: KeyEquivalent { KeyEquivalent(Character(String((Bereich.allCases.firstIndex(of: self) ?? 0) + 1))) }
 
     var symbol: String {
         switch self {
@@ -37,6 +41,8 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
 @Observable
 final class Navigation {
     var bereich: Bereich = .heute
+    /// Wird bei „Aktualisieren“ (⌘R) hochgezählt; Ansichten laden dann neu.
+    var aktualisierung = 0
 
     func oeffne(_ url: URL) {
         bereich = Bereich.aus(url)

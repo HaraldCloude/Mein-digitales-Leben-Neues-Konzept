@@ -13,6 +13,9 @@ struct WarnungenAnsicht: View {
     @Query(sort: \Ort.reihenfolge) private var orte: [Ort]
     @State private var lagen: [UUID: WarnAnzeige] = [:]
     @State private var laedt = false
+    @State private var auswahl: WarnAuswahl?
+    @State private var spalte: NavigationSplitViewColumn = .sidebar
+    @Environment(Navigation.self) private var navigation
 
     /// Orte mit Warnungen, der Ort mit der schwersten Warnung zuerst.
     private var orteMitWarnungen: [(ort: Ort, warnungen: [Warnung])] {
@@ -25,8 +28,9 @@ struct WarnungenAnsicht: View {
 
     private var hinweis: WetterFehler? { lagen.values.compactMap(\.hinweis).first }
 
+    /// iPhone: Liste, Antippen zeigt den Text. iPad und Mac: Liste links, Text rechts (NAVIGATION.md 4).
     var body: some View {
-        NavigationStack {
+        NavigationSplitView(preferredCompactColumn: $spalte) {
             Group {
                 if orte.isEmpty {
                     LifeEmptyState("Noch kein Ort", symbol: "mappin.slash",
@@ -40,14 +44,12 @@ struct WarnungenAnsicht: View {
                         quelle
                     }
                 } else {
-                    List {
+                    List(selection: $auswahl) {
                         if let hinweis { hinweisZeile(hinweis) }
                         ForEach(orteMitWarnungen, id: \.ort.kennung) { eintrag in
                             Section(eintrag.ort.name) {
                                 ForEach(eintrag.warnungen) { warnung in
-                                    NavigationLink {
-                                        WarnungDetailAnsicht(warnung: warnung, ortName: eintrag.ort.name)
-                                    } label: {
+                                    NavigationLink(value: WarnAuswahl(ort: eintrag.ort.kennung, warnung: warnung.kennung)) {
                                         WarnungZeile(warnung: warnung)
                                     }
                                 }
@@ -60,8 +62,27 @@ struct WarnungenAnsicht: View {
             .overlay { if laedt && lagen.isEmpty { ProgressView() } }
             .refreshable { await laden(erzwingen: true) }
             .task(id: orte.map(\.kennung)) { await laden(erzwingen: false) }
+            .onChange(of: navigation.aktualisierung) { Task { await laden(erzwingen: true) } }
             .navigationTitle("Warnungen")
+            #if os(macOS)
+            .navigationSplitViewColumnWidth(min: 260, ideal: 320)
+            #endif
+        } detail: {
+            if let gewaehlt {
+                WarnungDetailAnsicht(warnung: gewaehlt.warnung, ortName: gewaehlt.ort.name)
+            } else if !orteMitWarnungen.isEmpty {
+                ContentUnavailableView("Warnung auswählen", systemImage: "exclamationmark.triangle",
+                                       description: Text("Wähle links eine Warnung, um den ganzen Text zu lesen."))
+            }
         }
+    }
+
+    private var gewaehlt: (ort: Ort, warnung: Warnung)? {
+        guard let auswahl else { return nil }
+        for eintrag in orteMitWarnungen where eintrag.ort.kennung == auswahl.ort {
+            if let warnung = eintrag.warnungen.first(where: { $0.kennung == auswahl.warnung }) { return (eintrag.ort, warnung) }
+        }
+        return nil
     }
 
     private func hinweisZeile(_ fehler: WetterFehler) -> some View {
@@ -90,6 +111,12 @@ struct WarnungenAnsicht: View {
         }
         laedt = false
     }
+}
+
+/// Ausgewählte Warnung: dieselbe Warnung kann bei mehreren Orten stehen.
+struct WarnAuswahl: Hashable {
+    let ort: UUID
+    let warnung: String
 }
 
 struct WarnungZeile: View {

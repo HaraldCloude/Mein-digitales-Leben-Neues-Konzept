@@ -44,4 +44,10 @@ public enum LifeMass {
     public static let kartenAbstand: CGFloat = 12
     public static let symbolRadius: CGFloat = 14
     public static let symbolGroesse: CGFloat = 60
+    /// App-Symbol im Bereich „Apps“ auf iPad und Mac.
+    public static let symbolGroesseGross: CGFloat = 84
+    /// Ab dieser Breite stehen Karten und Spalten nebeneinander (DESIGN.md 9).
+    public static let zweiSpaltenAb: CGFloat = 700
+    /// Größte Inhaltsbreite auf großen Bildschirmen.
+    public static let inhaltBreiteMax: CGFloat = 1100
 }
