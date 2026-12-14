@@ -158,8 +158,11 @@ struct ReiseAnsicht: View {
     private func laden(_ reise: ReiseEinstellungen.Reise) async {
         ergebnis = nil
         do {
-            ergebnis = .success(try await dienste.umwelt.reisewetter(fuer: reise.koordinate, von: reise.von, bis: reise.bis,
-                                                                     kalender: kalender))
+            let tage = try await dienste.umwelt.reisewetter(fuer: reise.koordinate, von: reise.von, bis: reise.bis, kalender: kalender)
+            ergebnis = .success(tage)
+            // Für Meine Reisen (Etappe W7).
+            Austausch.meldeReise(Austausch.reiseKurzinfo(ziel: reise.name, von: reise.von, bis: reise.bis, tage: tage, jetzt: Date()),
+                                 ablage: dienste.ablage)
         } catch {
             ergebnis = .failure(error as? UmweltDienst.Fehler ?? .laden(.antwortUnlesbar))
         }

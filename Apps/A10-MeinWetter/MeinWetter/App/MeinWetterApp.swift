@@ -28,6 +28,9 @@ struct MeinWetterApp: App {
             Self.beispielorteAnlegen(in: speicher)
         }
         dienste = Self.istOberflaechenTest ? .beispiel() : .echt { navigation.oeffne($0) }
+        // Kurzbefehle und Siri nutzen dieselben Dienste (Etappe W7).
+        KurzbefehlZugang.speicher = speicher
+        KurzbefehlZugang.dienste = dienste
     }
 
     var body: some Scene {

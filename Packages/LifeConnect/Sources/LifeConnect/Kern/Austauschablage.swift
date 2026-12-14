@@ -66,6 +66,76 @@ public struct WetterKurzinfo: Sendable, Codable, Hashable {
     }
 }
 
+/// Gießempfehlung eines Garten-Ortes für Mein Garten (Mein Wetter 2.0, Etappe W7). Nur der Name, keine Koordinaten.
+public struct GartenKurzinfo: Sendable, Codable, Hashable {
+    public var ort: String
+    /// Liter je m², die heute gegossen werden sollten; 0 = nicht gießen.
+    public var giessenLiter: Int
+    public var begruendung: String
+    /// z. B. „Frost bis −2°“; `nil` = kein Frost erwartet.
+    public var frost: String?
+    public var stand: Date
+
+    public init(ort: String, giessenLiter: Int, begruendung: String, frost: String?, stand: Date) {
+        self.ort = ort
+        self.giessenLiter = giessenLiter
+        self.begruendung = begruendung
+        self.frost = frost
+        self.stand = stand
+    }
+}
+
+/// Gute Zeit für Sport draußen am Wohnort, für Mein Sport (Etappe W7).
+public struct Trainingsfenster: Sendable, Codable, Hashable {
+    /// z. B. „Radfahren“.
+    public var sportart: String
+    public var ort: String
+    public var beginn: Date
+    public var ende: Date
+
+    public init(sportart: String, ort: String, beginn: Date, ende: Date) {
+        self.sportart = sportart
+        self.ort = ort
+        self.beginn = beginn
+        self.ende = ende
+    }
+}
+
+/// Wetter für das zuletzt gewählte Reiseziel, für Meine Reisen (Etappe W7).
+public struct ReiseKurzinfo: Sendable, Codable, Hashable {
+    public struct Tag: Sendable, Codable, Hashable {
+        /// „yyyy-MM-dd“ in der Zeitzone des Ziels.
+        public var tag: String
+        public var hoechst: Double?
+        public var tiefst: Double?
+        public var regen: Double?
+        /// `false` = Durchschnitt früherer Jahre, keine Vorhersage.
+        public var istVorhersage: Bool
+
+        public init(tag: String, hoechst: Double?, tiefst: Double?, regen: Double?, istVorhersage: Bool) {
+            self.tag = tag
+            self.hoechst = hoechst
+            self.tiefst = tiefst
+            self.regen = regen
+            self.istVorhersage = istVorhersage
+        }
+    }
+
+    public var ziel: String
+    public var von: Date
+    public var bis: Date
+    public var tage: [Tag]
+    public var stand: Date
+
+    public init(ziel: String, von: Date, bis: Date, tage: [Tag], stand: Date) {
+        self.ziel = ziel
+        self.von = von
+        self.bis = bis
+        self.tage = tage
+        self.stand = stand
+    }
+}
+
 /// Inhalt der Datei einer App.
 public struct Meldungen: Sendable, Codable, Hashable {
     /// Version des Formats. Neuere Felder werden von älteren Apps übersprungen.
@@ -77,6 +147,10 @@ public struct Meldungen: Sendable, Codable, Hashable {
     public var aufgaben: [Tagesaufgabe]
     public var mitteilungen: [Mitteilung]
     public var wetter: WetterKurzinfo?
+    /// Ab Mein Wetter 2.0 (W7); ältere Dateien haben diese Felder nicht.
+    public var garten: [GartenKurzinfo]?
+    public var trainingsfenster: [Trainingsfenster]?
+    public var reise: ReiseKurzinfo?
 
     public init(app: AppKennung, geschriebenAm: Date, aufgaben: [Tagesaufgabe] = [], mitteilungen: [Mitteilung] = [],
                 wetter: WetterKurzinfo? = nil) {
@@ -94,6 +168,9 @@ public struct Meldungen: Sendable, Codable, Hashable {
         var neu = self
         neu.aufgaben = aufgaben.filter { !$0.erledigt && $0.faelligAm >= grenze }
         neu.mitteilungen = mitteilungen.filter { ($0.gueltigBis ?? .distantFuture) > jetzt && $0.erstelltAm >= grenze }
+        neu.garten = garten?.filter { $0.stand >= jetzt.addingTimeInterval(-86_400) }
+        neu.trainingsfenster = trainingsfenster?.filter { $0.ende > jetzt }
+        if let reise, reise.bis < jetzt.addingTimeInterval(-86_400) { neu.reise = nil }
         return neu
     }
 }

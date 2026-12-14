@@ -305,3 +305,29 @@ private struct FesterAnbieter: Wetteranbieter {
     #expect(Route(linie: [a, b], laenge: 900_000, dauer: 36_000).wegpunkte(abstand: 1800).count == 12)
     #expect(abs(Route.abstand(a, b) - 91_000) < 3_000)
 }
+
+// MARK: - Neue Inhalte der Austauschablage (Etappe W7)
+
+@Test func neueInhalteWerdenGespeichertUndAufgeraeumt() throws {
+    let jetzt = Date(timeIntervalSince1970: 1_800_000_000)
+    var m = Meldungen(app: .meinWetter, geschriebenAm: jetzt)
+    m.garten = [GartenKurzinfo(ort: "Garten", giessenLiter: 10, begruendung: "trocken", frost: nil, stand: jetzt),
+                GartenKurzinfo(ort: "Alt", giessenLiter: 0, begruendung: "", frost: nil, stand: jetzt.addingTimeInterval(-2 * 86_400))]
+    m.trainingsfenster = [Trainingsfenster(sportart: "Radfahren", ort: "Zuhause", beginn: jetzt, ende: jetzt.addingTimeInterval(7200)),
+                          Trainingsfenster(sportart: "Wandern", ort: "Zuhause", beginn: jetzt.addingTimeInterval(-7200), ende: jetzt.addingTimeInterval(-60))]
+    m.reise = ReiseKurzinfo(ziel: "Barcelona", von: jetzt, bis: jetzt.addingTimeInterval(86_400),
+                            tage: [.init(tag: "2027-01-15", hoechst: 15, tiefst: 8, regen: 0.2, istVorhersage: true)], stand: jetzt)
+    let ordner = FileManager.default.temporaryDirectory.appending(path: "Ablage-\(UUID())")
+    let ablage = OrdnerAblage(ordner: ordner)
+    try ablage.schreiben(m.aufgeraeumt(jetzt: jetzt))
+    let gelesen = try #require(ablage.lesenAlle().first)
+    #expect(gelesen.garten?.map(\.ort) == ["Garten"])
+    #expect(gelesen.trainingsfenster?.map(\.sportart) == ["Radfahren"])
+    #expect(gelesen.reise?.tage.first?.hoechst == 15)
+    #expect(m.aufgeraeumt(jetzt: jetzt.addingTimeInterval(3 * 86_400)).reise == nil)
+    // Alte Datei ohne die neuen Felder bleibt lesbar.
+    let alt = #"{"version":1,"appNummer":"A10","geschriebenAm":"2026-12-01T10:00:00Z","aufgaben":[],"mitteilungen":[]}"#
+    try Data(alt.utf8).write(to: ordner.appending(path: "A10.json"))
+    #expect(ablage.lesenAlle().first?.garten == nil)
+    try? FileManager.default.removeItem(at: ordner)
+}

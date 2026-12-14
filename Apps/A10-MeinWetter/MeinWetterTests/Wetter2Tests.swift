@@ -795,3 +795,66 @@ private func radarbild(amOrt werte: [Int], ab start: Date) -> Radarbild {
     #expect(RoutenDienst.stunde(stunden, zu: beginn.addingTimeInterval(2 * 3600 + 600))?.temperatur == 2)
     #expect(RoutenDienst.stunde(stunden, zu: beginn.addingTimeInterval(10 * 3600)) == nil)
 }
+
+// MARK: - Kurzbefehle und Austausch (Etappe W7)
+
+private func zweiTage() -> Wettervorhersage {
+    let stunden: [Wetterstunde] = (0..<48).map { (h: Int) -> Wetterstunde in
+        let ersterTag = h < 24
+        let grad: Int = ersterTag ? 2 + h % 6 : 4 + h % 5
+        let symbol: Wettersymbol = ersterTag ? .bewoelkt : .regen
+        let regen: Int = ersterTag ? 10 : 70
+        return Wetterstunde(zeit: beginn.addingTimeInterval(TimeInterval(h) * 3600), temperatur: Double(grad),
+                            symbol: symbol, regenwahrscheinlichkeit: regen)
+    }
+    return Wettervorhersage(abgerufenAm: beginn, aktuell: AktuellesWetter(zeit: beginn, temperatur: 4.6, symbol: .bewoelkt),
+                            stunden: stunden, quelle: "Test")
+}
+
+@Test func kurzantwortenJetztUndMorgen() {
+    let jetzt = beginn.addingTimeInterval(9 * 3600)
+    let heute = Kurzantworten.jetzt(ort: "Musterstadt", vorhersage: zweiTage(), jetzt: jetzt, kalender: kalender)
+    #expect(heute == "In Musterstadt sind es gerade 5 Grad, bewölkt. Heute höchstens 7 Grad, tiefstens 2 Grad, Regen bis 10 Prozent.")
+    let morgen = Kurzantworten.morgen(ort: "Musterstadt", vorhersage: zweiTage(), jetzt: jetzt, kalender: kalender)
+    #expect(morgen == "Morgen in Musterstadt: Regen, höchstens 8 Grad, tiefstens 4 Grad, Regen bis 70 Prozent.")
+    let spaet = Kurzantworten.morgen(ort: "X", vorhersage: zweiTage(), jetzt: jetzt.addingTimeInterval(86_400), kalender: kalender)
+    #expect(spaet.contains("noch keine Vorhersage"))
+}
+
+@Test func kurzantwortGiessen() {
+    #expect(Kurzantworten.giessen([]).contains("Rolle Garten"))
+    let nass = Gartenrechnung.Giessempfehlung(regenVorher: 10, verdunstungVorher: 2, regenErwartet: 5, verdunstungErwartet: 2, menge: 0)
+    let trocken = Gartenrechnung.Giessempfehlung(regenVorher: 0, verdunstungVorher: 8, regenErwartet: 0, verdunstungErwartet: 5, menge: 15)
+    #expect(Kurzantworten.giessen([("Garten", trocken)]) == "Ja, heute etwa 15 Liter je Quadratmeter gießen. Es verdunstet mehr Wasser, als Regen fällt.")
+    let zwei = Kurzantworten.giessen([("Hof", nass), ("Datsche", nil)])
+    #expect(zwei.hasPrefix("Hof: Nein, heute nicht gießen. Es kommt genug Regen."))
+    #expect(zwei.contains("Datsche: Gerade keine Gießempfehlung möglich."))
+}
+
+@MainActor @Test func austauschFuerGartenSportReise() throws {
+    let ordner = FileManager.default.temporaryDirectory.appending(path: "W7-\(UUID())")
+    defer { try? FileManager.default.removeItem(at: ordner) }
+    let ablage = OrdnerAblage(ordner: ordner)
+    let jetzt = beginn.addingTimeInterval(8 * 3600)
+    Austausch.meldeGarten(GartenKurzinfo(ort: "Hof", giessenLiter: 10, begruendung: "trocken", frost: nil, stand: jetzt), ablage: ablage, jetzt: jetzt)
+    Austausch.meldeGarten(GartenKurzinfo(ort: "Hof", giessenLiter: 0, begruendung: "nass", frost: "Frost bis −1°", stand: jetzt), ablage: ablage, jetzt: jetzt)
+    let sport = SportEinstellungen(speicher: UserDefaults(suiteName: "W7-\(UUID())")!)
+    let warm = (0..<72).map { h in
+        Wetterstunde(zeit: beginn.addingTimeInterval(TimeInterval(h) * 3600), temperatur: 15, symbol: .klarTag, regenwahrscheinlichkeit: 0,
+                     details: Wetterdetails(windgeschwindigkeit: 5, boeen: 10))
+    }
+    let fenster = Austausch.trainingsfenster(stunden: warm, ort: "Zuhause", koordinate: berlin, sport: sport, jetzt: jetzt, kalender: kalender)
+    #expect(Set(fenster.map(\.sportart)) == ["Radfahren", "Wandern"])
+    Austausch.meldeTrainingsfenster(fenster, ablage: ablage, jetzt: jetzt)
+    let reise = Austausch.reiseKurzinfo(ziel: "Barcelona", von: jetzt, bis: jetzt.addingTimeInterval(86_400), tage: [
+        Reisetag(tag: "2026-12-13", hoechst: 15, tiefst: 8, regen: 0, regenwahrscheinlichkeit: nil, symbol: nil, art: .durchschnitt(jahre: 3))
+    ], jetzt: jetzt)
+    Austausch.meldeReise(reise, ablage: ablage, jetzt: jetzt)
+    let datei = try #require(ablage.lesenAlle().first)
+    #expect(datei.garten?.count == 1)
+    #expect(datei.garten?.first?.frost == "Frost bis −1°")
+    #expect(datei.trainingsfenster?.isEmpty == false)
+    #expect(datei.reise?.tage.first?.istVorhersage == false)
+    // Ohne App-Gruppe wird nichts geschrieben.
+    Austausch.meldeReise(reise, ablage: OrdnerAblage(ordner: nil), jetzt: jetzt)
+}

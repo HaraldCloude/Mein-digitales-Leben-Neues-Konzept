@@ -26,7 +26,7 @@ struct KachelAnsicht: View {
             case .himmel: HimmelKachel(koordinate: viewModel.abfrage.koordinate)
             case .pollen: PollenKachel(abfrage: viewModel.abfrage, umwelt: dienste.umwelt)
             case .luftqualitaet: LuftqualitaetKachel(koordinate: viewModel.abfrage.koordinate, umwelt: dienste.umwelt)
-            case .garten: GartenKachel(viewModel: viewModel, garten: dienste.garten)
+            case .garten: GartenKachel(viewModel: viewModel, garten: dienste.garten, ablage: dienste.ablage)
             case .sport: SportKachel(viewModel: viewModel, sport: dienste.sport)
             case .archiv: ArchivKachel(abfrage: viewModel.abfrage, archiv: dienste.archiv)
             case .modelle: ModellKachel(koordinate: viewModel.abfrage.koordinate, umwelt: dienste.umwelt)
@@ -358,6 +358,7 @@ private struct LuftqualitaetKachel: View {
 private struct GartenKachel: View {
     let viewModel: WetterViewModel
     let garten: GartenDienst
+    let ablage: any Austauschablage
     @Environment(\.calendar) private var kalender
     @State private var vergangen: Result<[Wetterstunde], WetterFehler>?
 
@@ -399,10 +400,25 @@ private struct GartenKachel: View {
         .task(id: viewModel.abfrage.koordinate) {
             do { vergangen = .success(try await garten.letzteTage(viewModel.abfrage.koordinate, kalender: kalender)) }
             catch { vergangen = .failure(error as? WetterFehler ?? .antwortUnlesbar) }
+            melden()
         }
         Text("Allgemeine Empfehlung für Rasen und Beete: Regen gegen Verdunstung (FAO-56) aus den Werten des DWD. 1 mm entspricht 1 l/m².")
             .font(.footnote).foregroundStyle(.secondary)
             .accessibilityIdentifier("kachel-garten")
+    }
+}
+
+extension GartenKachel {
+    /// Gießempfehlung für Mein Garten (Etappe W7).
+    fileprivate func melden() {
+        guard case .success(let stunden) = vergangen else { return }
+        let jetzt = Date()
+        let zukunft = viewModel.alleStunden
+        guard let e = Gartenrechnung.giessempfehlung(stunden: stunden + zukunft, heute: jetzt,
+                                                     breite: viewModel.abfrage.koordinate.breitengrad, kalender: kalender) else { return }
+        let frost = Gartenrechnung.frost(stunden: zukunft, jetzt: jetzt, kalender: kalender)
+        Austausch.meldeGarten(GartenKurzinfo(ort: viewModel.ortName, giessenLiter: e.menge, begruendung: e.begruendung,
+                                             frost: frost == .keiner ? nil : frost?.text, stand: jetzt), ablage: ablage)
     }
 }
 

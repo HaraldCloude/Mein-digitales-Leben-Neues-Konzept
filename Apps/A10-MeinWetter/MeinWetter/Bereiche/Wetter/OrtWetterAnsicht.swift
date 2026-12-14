@@ -35,7 +35,13 @@ struct OrtWetterAnsicht: View {
         }
         .task {
             await viewModel.aktualisieren(erzwingen: false)
-            if let ablage { Austausch.meldeWohnort(viewModel, ablage: ablage) }
+            if let ablage {
+                Austausch.meldeWohnort(viewModel, ablage: ablage)
+                // Trainingsfenster für Mein Sport (Etappe W7).
+                Austausch.meldeTrainingsfenster(
+                    Austausch.trainingsfenster(stunden: viewModel.alleStunden, ort: viewModel.ortName, koordinate: viewModel.abfrage.koordinate,
+                                               sport: dienste.sport, jetzt: Date(), kalender: .current), ablage: ablage)
+            }
         }
         // ⌘R (Mac, iPad mit Tastatur): sofort neu laden.
         .onChange(of: navigation.aktualisierung) {
