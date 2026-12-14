@@ -139,8 +139,9 @@ Offen nach P14:
 Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe W1 umgesetzt (D090), zur Abnahme:
 - Neu: `Dienste/Wetterrechnung.swift`, `Modelle/WetterKachel.swift`, `Modelle/OrtRolle.swift`, `Bereiche/Wetter/KachelAnsicht.swift`; LifeConnect `Wetterdetails`.
 - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W1_*.png`.
-- W1 abgenommen. Etappe W2 umgesetzt (D091), zur Abnahme:
+- W1 abgenommen. Etappe W2 umgesetzt (D091) und abgenommen (14.12.2026):
   - Neu: `Dienste/Astronomie.swift`, `Dienste/UmweltDienst.swift`; LifeConnect `Umwelt/Pollenflug.swift`, `Umwelt/Luftqualitaet.swift`, `Kern/Netz.swift`.
   - Kacheln „Sonne und Mond“, „Pollenflug“, „Luftqualität und UV“; Schalter je Quelle in den Einstellungen.
   - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W2_*.png`.
-- Nächste Etappe nach Abnahme: W3 (Garten, Sport, eigene Schwellen). Vorher Frage G2 (Beet-Liste) klären.
+- Harald hat seit 14.12.2026 ein bezahltes Apple-Konto: TestFlight und WeatherKit als eigene Entscheidung vorlegen (D088 überholt).
+- Nächste Etappe: W3 (Garten, Sport, eigene Schwellen). Vorher Frage G2 (Beet-Liste) klären.
