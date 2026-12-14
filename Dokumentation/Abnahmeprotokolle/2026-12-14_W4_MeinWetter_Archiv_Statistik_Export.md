@@ -2,7 +2,7 @@
 
 - Datum: 14.12.2026
 - Grundlage: Konzept Mein Wetter 2.0 (D089), Bereiche 9 und 11; Entscheidung D093
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen** (Entscheidung A von Harald, 14.12.2026)
 
 ## Umfang
 - Eigenes Archiv je gespeichertem Ort (Tageswerte: Höchst, Tiefst, Mittel, Regen, Sonne, stärkste Böe), rückwirkend bis 1. Januar des Vorjahres, Quelle Bright Sky (DWD-Stationen). Keine neue Datenquelle.
