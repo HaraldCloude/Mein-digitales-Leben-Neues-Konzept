@@ -13,6 +13,8 @@ struct WarnungenAnsicht: View {
     @Query(sort: \Ort.reihenfolge) private var orte: [Ort]
     @State private var lagen: [UUID: WarnAnzeige] = [:]
     @State private var laedt = false
+    /// Erreichte eigene Schwellen (Etappe W3), aus der Vorhersage.
+    @State private var schwellenTreffer: [(ort: String, treffer: Schwellenpruefung.Treffer)] = []
     @State private var auswahl: WarnAuswahl?
     @State private var spalte: NavigationSplitViewColumn = .sidebar
     @Environment(Navigation.self) private var navigation
@@ -41,6 +43,7 @@ struct WarnungenAnsicht: View {
                         LifeEmptyState("Keine Warnungen", symbol: "checkmark.shield",
                                        text: "Für deine Orte liegen gerade keine amtlichen Warnungen vor.")
                             .accessibilityIdentifier("keine-warnungen")
+                        schwellenAbschnitt
                         quelle
                     }
                 } else {
@@ -55,6 +58,7 @@ struct WarnungenAnsicht: View {
                                 }
                             }
                         }
+                        schwellenAbschnitt
                         quelle
                     }
                 }
@@ -89,6 +93,28 @@ struct WarnungenAnsicht: View {
         LifeNotice(.fehler, WetterViewModel.hinweisText(fehler) + " Angezeigt wird der letzte Stand.")
     }
 
+    @ViewBuilder private var schwellenAbschnitt: some View {
+        if !schwellenTreffer.isEmpty {
+            Section {
+                ForEach(Array(schwellenTreffer.enumerated()), id: \.offset) { _, eintrag in
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(eintrag.treffer.schwelle.titel) – \(eintrag.ort)")
+                            Text("Vorhersage: \(eintrag.treffer.wertText), \(Zeitangaben().tag(eintrag.treffer.zeitpunkt))")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    } icon: { Image(systemName: eintrag.treffer.schwelle.art.symbol) }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("schwelle-treffer")
+                }
+            } header: {
+                Text("Eigene Schwellen")
+            } footer: {
+                Text(Schwellenpruefung.hinweis)
+            }
+        }
+    }
+
     private var quelle: some View {
         Section {
             Text("Amtliche Warnungen des Deutschen Wetterdienstes, über Bright Sky. Nur für Orte in Deutschland.")
@@ -109,6 +135,17 @@ struct WarnungenAnsicht: View {
                 lagen[ort.kennung] = neu
             }
         }
+        var treffer: [(ort: String, treffer: Schwellenpruefung.Treffer)] = []
+        for ort in orte where !dienste.schwellen.fuer(ort: ort.kennung).isEmpty {
+            let abfrage = Ortsabfrage(ort)
+            guard let wetter = try? await dienst.wetter(abfrage, erzwingen: false) else { continue }
+            for schwelle in dienste.schwellen.fuer(ort: ort.kennung) {
+                if let t = Schwellenpruefung.pruefen(schwelle, stunden: wetter.vorhersage.stunden, jetzt: Date(), kalender: .current) {
+                    treffer.append((ort.name, t))
+                }
+            }
+        }
+        schwellenTreffer = treffer
         laedt = false
     }
 }

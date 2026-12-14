@@ -13,6 +13,22 @@ struct EinstellungenAnsicht: View {
 
     var body: some View {
         LifeEinstellungen(konfiguration) {
+            Section {
+                NavigationLink {
+                    SportGrenzwerteAnsicht(sport: dienste.sport)
+                } label: {
+                    Label("Sportwetter", systemImage: "figure.outdoor.cycle")
+                }
+                .accessibilityIdentifier("einstellung-sport")
+                NavigationLink {
+                    SchwellenAnsicht(schwellen: dienste.schwellen)
+                } label: {
+                    Label("Eigene Schwellen", systemImage: "bell.badge")
+                }
+                .accessibilityIdentifier("einstellung-schwellen")
+            } header: {
+                Text("Garten, Sport und Schwellen")
+            }
             QuellenAbschnitt(quellen: dienste.umwelt.quellen)
         }
     }

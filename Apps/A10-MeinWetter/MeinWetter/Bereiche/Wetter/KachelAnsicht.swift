@@ -4,13 +4,14 @@
 import Charts
 import LifeConnect
 import LifeDesign
+import LifeTime
 import SwiftData
 import SwiftUI
 
 struct KachelAnsicht: View {
     let kachel: WetterKachel
     let viewModel: WetterViewModel
-    let umwelt: UmweltDienst
+    let dienste: AppDienste
 
     var body: some View {
         Section {
@@ -23,8 +24,10 @@ struct KachelAnsicht: View {
             case .luft: LuftKachel(viewModel: viewModel)
             case .sonne: SonneKachel(viewModel: viewModel)
             case .himmel: HimmelKachel(koordinate: viewModel.abfrage.koordinate)
-            case .pollen: PollenKachel(abfrage: viewModel.abfrage, umwelt: umwelt)
-            case .luftqualitaet: LuftqualitaetKachel(koordinate: viewModel.abfrage.koordinate, umwelt: umwelt)
+            case .pollen: PollenKachel(abfrage: viewModel.abfrage, umwelt: dienste.umwelt)
+            case .luftqualitaet: LuftqualitaetKachel(koordinate: viewModel.abfrage.koordinate, umwelt: dienste.umwelt)
+            case .garten: GartenKachel(viewModel: viewModel, garten: dienste.garten)
+            case .sport: SportKachel(viewModel: viewModel, sport: dienste.sport)
             }
         } header: {
             Label(kachel.titel, systemImage: kachel.symbol)
@@ -346,6 +349,110 @@ private struct LuftqualitaetKachel: View {
             catch { ergebnis = .failure(error as? UmweltDienst.Fehler ?? .laden(.antwortUnlesbar)) }
         }
     }
+}
+
+/// Gartenwetter (Etappe W3): Gießempfehlung aus der Wasserbilanz, Frost in der Nacht.
+private struct GartenKachel: View {
+    let viewModel: WetterViewModel
+    let garten: GartenDienst
+    @Environment(\.calendar) private var kalender
+    @State private var vergangen: Result<[Wetterstunde], WetterFehler>?
+
+    var body: some View {
+        let jetzt = Date()
+        let zukunft = viewModel.alleStunden
+        if let frost = Gartenrechnung.frost(stunden: zukunft, jetzt: jetzt, kalender: kalender) {
+            Label(frost.text, systemImage: frost == .keiner ? "checkmark.circle.fill" : "thermometer.snowflake")
+                .foregroundStyle(frost == .keiner ? Color.primary : Color.blue)
+                .accessibilityIdentifier("garten-frost")
+        }
+        Group {
+            switch vergangen {
+            case nil:
+                ProgressView()
+            case .failure(let fehler):
+                Text("Gießempfehlung gerade nicht möglich: \(WetterViewModel.hinweisText(fehler))").foregroundStyle(.secondary)
+            case .success(let stunden):
+                if let empfehlung = Gartenrechnung.giessempfehlung(stunden: stunden + zukunft, heute: jetzt,
+                                                                   breite: viewModel.abfrage.koordinate.breitengrad,
+                                                                   kalender: kalender) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Label(empfehlung.text, systemImage: empfehlung.menge > 0 ? "drop.fill" : "drop")
+                            .font(.headline)
+                            .foregroundStyle(empfehlung.menge > 0 ? Color.blue : Color.primary)
+                        Text(empfehlung.begruendung).font(.caption).foregroundStyle(.secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("garten-giessen")
+                    LabeledContent("Regen, letzte 3 Tage", value: Anzeige.millimeter(empfehlung.regenVorher))
+                    LabeledContent("Verdunstung, letzte 3 Tage", value: Anzeige.millimeter(empfehlung.verdunstungVorher))
+                    LabeledContent("Regen heute und morgen", value: Anzeige.millimeter(empfehlung.regenErwartet))
+                    LabeledContent("Verdunstung heute und morgen", value: Anzeige.millimeter(empfehlung.verdunstungErwartet))
+                } else {
+                    Text("Für die Gießempfehlung fehlen Werte.").foregroundStyle(.secondary)
+                }
+            }
+        }
+        .task(id: viewModel.abfrage.koordinate) {
+            do { vergangen = .success(try await garten.letzteTage(viewModel.abfrage.koordinate, kalender: kalender)) }
+            catch { vergangen = .failure(error as? WetterFehler ?? .antwortUnlesbar) }
+        }
+        Text("Allgemeine Empfehlung für Rasen und Beete: Regen gegen Verdunstung (FAO-56) aus den Werten des DWD. 1 mm entspricht 1 l/m².")
+            .font(.footnote).foregroundStyle(.secondary)
+            .accessibilityIdentifier("kachel-garten")
+    }
+}
+
+/// Sportwetter (Etappe W3): beste Zeiten der nächsten 3 Tage für Radfahren und Wandern.
+private struct SportKachel: View {
+    let viewModel: WetterViewModel
+    let sport: SportEinstellungen
+    @Environment(\.calendar) private var kalender
+    @AppStorage("sportKachelAuswahl") private var sportart: Sportart = .radfahren
+
+    var body: some View {
+        Picker("Sportart", selection: $sportart) {
+            ForEach(Sportart.allCases) { Label($0.name, systemImage: $0.symbol).tag($0) }
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("sport-auswahl")
+        let grenzen = sport.werte(sportart)
+        let ergebnis = Sportrechnung.suche(stunden: viewModel.alleStunden, grenzen: grenzen, jetzt: Date(),
+                                           koordinate: viewModel.abfrage.koordinate, kalender: kalender)
+        if ergebnis.fenster.isEmpty {
+            Text("Keine passende Zeit in den nächsten 3 Tagen\(ergebnis.hauptgrund.map { " (meist \($0.rawValue))" } ?? "").")
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("sport-keinFenster")
+        }
+        ForEach(ergebnis.fenster) { fenster in
+            VStack(alignment: .leading, spacing: 2) {
+                Text(zeitraum(fenster)).font(.headline)
+                Text(werte(fenster)).font(.caption).foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("sport-fenster")
+        }
+        Text("\(grenzen.dauer) Std. am Stück, \(grenzen.temperaturMin) bis \(grenzen.temperaturMax)°, Wind bis \(grenzen.windMax) km/h, Regen bis \(grenzen.regenMax) %. Ändern in den Einstellungen.")
+            .font(.footnote).foregroundStyle(.secondary)
+            .accessibilityIdentifier("kachel-sport")
+    }
+
+    private func zeitraum(_ f: Sportrechnung.Fenster) -> String {
+        let tag = Zeitangaben().tag(f.beginn).capitalizedErsterBuchstabe
+        return "\(tag), \(kalender.component(.hour, from: f.beginn))–\(kalender.component(.hour, from: f.ende)) Uhr"
+    }
+
+    private func werte(_ f: Sportrechnung.Fenster) -> String {
+        let temperatur = Int(f.temperaturMin.rounded()) == Int(f.temperaturMax.rounded())
+            ? Anzeige.temperatur(f.temperaturMin)
+            : "\(Int(f.temperaturMin.rounded())) bis \(Anzeige.temperatur(f.temperaturMax))"
+        return [temperatur, f.windMax.map { "Wind bis \(Anzeige.kmh($0))" }, f.regenMax.map { "Regen \($0) %" }]
+            .compactMap { $0 }.joined(separator: ", ")
+    }
+}
+
+private extension String {
+    var capitalizedErsterBuchstabe: String { prefix(1).uppercased() + dropFirst() }
 }
 
 // MARK: - Verlauf (Diagramme)

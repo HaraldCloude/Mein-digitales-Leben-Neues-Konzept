@@ -198,5 +198,5 @@ Die Reihenfolge geht vom Einfachen und Nützlichen zum Aufwendigen. Die Karten (
 
 | Nr. | Frage | Vorschlag | Bis |
 |---|---|---|---|
-| G2 | Woher kennt Mein Wetter die Beete, solange es Mein Garten noch nicht gibt? | Einfache Beet-Liste in Mein Wetter (Name, Größe in m², sonnig/halbschattig/schattig, Wasserbedarf niedrig/mittel/hoch); Mein Garten übernimmt sie später | W3 |
+| G2 | Woher kennt Mein Wetter die Beete, solange es Mein Garten noch nicht gibt? | **Antwort 14.12.2026: b** – vorerst eine allgemeine Gießempfehlung je Garten-Ort; Beete kommen mit Mein Garten | W3 |
 | K2 | Welcher KI-Dienst, wer legt den Zugangsschlüssel an, welches Kostenlimit? | z. B. Claude über die Anthropic-API; den Schlüssel legst du selbst an, er liegt nur im Schlüsselbund des Geräts | W8 |

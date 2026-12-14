@@ -21,13 +21,20 @@ final class AppDienste {
     let kacheln: KachelEinstellungen
     /// Pollenflug und Luftqualität (Etappe W2).
     let umwelt: UmweltDienst
+    /// Werte der letzten Tage für Garten-Orte (Etappe W3).
+    let garten: GartenDienst
+    /// Sportarten mit Grenzwerten und eigene Schwellen (Etappe W3).
+    let sport: SportEinstellungen
+    let schwellen: SchwellenEinstellungen
 
     init(wetter: any Wetteranbieter, warnungen: any Warnungsanbieter,
          ortssuche: any Ortssuche, standort: any Standortanbieter, ablage: any Austauschablage,
          mitteilungen: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen,
          sicherungsStand: SicherungsStand = SicherungsStand(),
          kacheln: KachelEinstellungen = KachelEinstellungen(speicher: .standard),
-         umwelt: UmweltDienst? = nil) {
+         umwelt: UmweltDienst? = nil,
+         sport: SportEinstellungen = SportEinstellungen(speicher: .standard),
+         schwellen: SchwellenEinstellungen = SchwellenEinstellungen(speicher: .standard)) {
         self.wetter = wetter
         self.warnungen = warnungen
         self.ortssuche = ortssuche
@@ -39,6 +46,9 @@ final class AppDienste {
         self.kacheln = kacheln
         self.umwelt = umwelt ?? UmweltDienst(pollen: BeispielPollen(), luft: BeispielLuft(),
                                              quellen: QuellenEinstellungen(speicher: .standard))
+        self.garten = GartenDienst(anbieter: wetter)
+        self.sport = sport
+        self.schwellen = schwellen
     }
 
     /// Echte Dienste: Bright Sky, Apple-Ortssuche, Core Location, Apple-Mitteilungen.
@@ -61,7 +71,9 @@ final class AppDienste {
                    sicherungsStand: SicherungsStand(speicher: testSpeicher),
                    kacheln: KachelEinstellungen(speicher: testSpeicher),
                    umwelt: UmweltDienst(pollen: BeispielPollen(), luft: BeispielLuft(),
-                                        quellen: QuellenEinstellungen(speicher: testSpeicher)))
+                                        quellen: QuellenEinstellungen(speicher: testSpeicher)),
+                   sport: SportEinstellungen(speicher: testSpeicher),
+                   schwellen: SchwellenEinstellungen(speicher: testSpeicher))
     }
 
     /// Leerer Einstellungsspeicher nur für diesen Lauf.

@@ -107,10 +107,13 @@ public struct Wetterdetails: Sendable, Codable, Hashable {
     public var bewoelkung: Int?
     /// Sonnenschein in Minuten (Stunde; beim aktuellen Wetter: letzte 60 Minuten).
     public var sonnenschein: Double?
+    /// Sonneneinstrahlung der Stunde in kWh/m² (für die Verdunstung, ab Mein Wetter 2.0 W3).
+    public var einstrahlung: Double?
 
     public init(niederschlag: Double? = nil, windgeschwindigkeit: Double? = nil, windrichtung: Int? = nil,
                 boeen: Double? = nil, luftfeuchte: Int? = nil, taupunkt: Double? = nil, luftdruck: Double? = nil,
-                sicht: Int? = nil, bewoelkung: Int? = nil, sonnenschein: Double? = nil) {
+                sicht: Int? = nil, bewoelkung: Int? = nil, sonnenschein: Double? = nil,
+                einstrahlung: Double? = nil) {
         self.niederschlag = niederschlag
         self.windgeschwindigkeit = windgeschwindigkeit
         self.windrichtung = windrichtung
@@ -121,6 +124,7 @@ public struct Wetterdetails: Sendable, Codable, Hashable {
         self.sicht = sicht
         self.bewoelkung = bewoelkung
         self.sonnenschein = sonnenschein
+        self.einstrahlung = einstrahlung
     }
 }
 

@@ -2,6 +2,12 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W3)
+- Kachel „Garten heute“ (nur bei Orten mit der Rolle Garten): Gießempfehlung aus Regen und Verdunstung der letzten 3 Tage, heute und morgen; Frost und Bodenfrost in der Nacht
+- Kachel „Sportwetter“: beste Zeiten der nächsten 3 Tage für Radfahren und Wandern; Grenzwerte in den Einstellungen änderbar
+- Eigene Schwellen (Frost, Hitze, Sturmböen, Starkregen) je Ort oder für alle Orte, mit Mitteilung und Anzeige unter „Warnungen“; gekennzeichnet als „keine amtliche Warnung“
+- LifeConnect: Sonneneinstrahlung aus Bright Sky. Mein Wetter: 10 neue Logik-Tests, 1 neuer Oberflächen-Test
+
 ### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W2)
 - Kachel „Sonne und Mond“: Auf- und Untergang, Dämmerung, Tageslänge, Mondphase, nächster Voll- und Neumond; auf dem Gerät berechnet
 - Kachel „Pollenflug“ (DWD): acht Pollenarten für heute, morgen, übermorgen; Region aus dem Ort, Teilregion einmal wählbar

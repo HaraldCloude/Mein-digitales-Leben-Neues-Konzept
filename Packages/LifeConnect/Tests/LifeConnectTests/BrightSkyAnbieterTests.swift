@@ -187,6 +187,7 @@ actor Gesendet {
     #expect(stunde.sicht == 47310)
     #expect(stunde.bewoelkung == 100)
     #expect(stunde.sonnenschein == 0)
+    #expect(stunde.einstrahlung == 0)
 
     // Messung: Werte der letzten 10 bzw. 60 Minuten.
     let jetzt = try #require(vorhersage.aktuell.details)
@@ -197,6 +198,7 @@ actor Gesendet {
     #expect(jetzt.luftfeuchte == 99)
     #expect(jetzt.luftdruck == 1005.9)
     #expect(jetzt.sonnenschein == 0)
+    #expect(jetzt.einstrahlung == 0)
 }
 
 @Test func zwischenspeicherAusVersion1BleibtLesbar() throws {

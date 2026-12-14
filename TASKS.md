@@ -29,7 +29,9 @@
 - [x] Etappe W2: Quellen DWD-Pollenflug und Open-Meteo freigegeben (14.12.2026)
 - [x] Etappe W2 abgenommen (14.12.2026)
 - [ ] Entscheidung: TestFlight und Apple Wetter (WeatherKit) mit dem bezahlten Konto (seit 14.12.2026)
-- [ ] Vor W3: Frage G2 (Beet-Liste) klären · Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) klären
+- [x] Frage G2 beantwortet (b: allgemeine Gießempfehlung je Garten-Ort, 14.12.2026)
+- [ ] Etappe W3 abnehmen
+- [ ] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) klären
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)

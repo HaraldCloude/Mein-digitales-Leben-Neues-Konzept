@@ -175,7 +175,7 @@ public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
             case timestamp, temperature, icon, precipitation_probability
             case precipitation, precipitation_60, wind_speed, wind_speed_10, wind_direction, wind_direction_10
             case wind_gust_speed, wind_gust_speed_10, relative_humidity, dew_point, pressure_msl
-            case visibility, cloud_cover, sunshine, sunshine_60
+            case visibility, cloud_cover, sunshine, sunshine_60, solar, solar_60
         }
 
         init(from decoder: Decoder) throws {
@@ -200,7 +200,8 @@ public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
                 luftdruck: zahl(.pressure_msl),
                 sicht: zahl(.visibility).map { Int($0.rounded()) },
                 bewoelkung: zahl(.cloud_cover).map { Int($0.rounded()) },
-                sonnenschein: zahl(.sunshine, .sunshine_60)
+                sonnenschein: zahl(.sunshine, .sunshine_60),
+                einstrahlung: zahl(.solar, .solar_60)
             )
         }
     }

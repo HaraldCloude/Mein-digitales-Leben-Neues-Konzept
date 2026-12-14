@@ -7,6 +7,8 @@ import Observation
 
 enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
     case naechsteStunde
+    case garten
+    case sport
     case stuendlich
     case verlauf
     case tage
@@ -22,6 +24,8 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
     var titel: String {
         switch self {
         case .naechsteStunde: "Nächste Stunde"
+        case .garten: "Garten heute"
+        case .sport: "Sportwetter"
         case .stuendlich: "Stündlich"
         case .verlauf: "Verlauf"
         case .tage: "7 Tage"
@@ -37,6 +41,8 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
     var beschreibung: String {
         switch self {
         case .naechsteStunde: "Regen in der nächsten Stunde"
+        case .garten: "Gießen und Frost, nur bei Orten mit der Rolle „Garten“"
+        case .sport: "Beste Zeiten für Radfahren und Wandern"
         case .stuendlich: "Symbol und Temperatur je Stunde"
         case .verlauf: "Diagramme für Temperatur, Regen und Wind"
         case .tage: "Vorhersage für 7 Tage"
@@ -52,6 +58,8 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
     var symbol: String {
         switch self {
         case .naechsteStunde: "umbrella"
+        case .garten: "leaf"
+        case .sport: "figure.outdoor.cycle"
         case .stuendlich: "clock"
         case .verlauf: "chart.xyaxis.line"
         case .tage: "calendar"

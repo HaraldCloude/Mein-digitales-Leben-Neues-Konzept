@@ -327,3 +327,153 @@ private final class ZaehlenderPollen: Pollenanbieter, @unchecked Sendable {
     #expect(Anzeige.uv(3.2) == "3 (mäßig)")
     #expect(Anzeige.uv(nil) == "–")
 }
+
+// MARK: - Garten (Etappe W3)
+
+@Test func verdunstungWieImFAOBeispiel() {
+    // FAO-56, Beispiel 8: 20° Süd, 3. September → Ra 32,2 MJ/m².
+    #expect(abs(Gartenrechnung.strahlungObenAuf(breite: -20, tagImJahr: 246) - 32.2) < 0.2)
+    // FAO-56, Beispiel 18: Brüssel, 6. Juli → ET₀ 3,9 mm.
+    let et0 = Gartenrechnung.verdunstung(tmax: 21.5, tmin: 12.3, ea: 1.409, rs: 22.07, u2: 2.078,
+                                         breite: 50.8, tagImJahr: 187, druck: 100.1)
+    #expect(abs(et0 - 3.9) < 0.15)
+    // Ohne Einstrahlung: Hargreaves liefert einen Wert in derselben Größenordnung.
+    let geschaetzt = Gartenrechnung.verdunstungNachHargreaves(tmax: 21.5, tmin: 12.3, breite: 50.8, tagImJahr: 187)
+    #expect((2.5...5.5).contains(geschaetzt))
+}
+
+/// Fünf Sommertage ab drei Tagen vor `beginn`: warm, sonnig, Regen je Stunde wie angegeben.
+private func sommertage(regenJeStunde: Double) -> [Wetterstunde] {
+    (-72..<48).map { h in
+        let uhrzeit = ((h % 24) + 24) % 24
+        let tag = (6...19).contains(uhrzeit)
+        return Wetterstunde(zeit: beginn.addingTimeInterval(TimeInterval(h) * 3600), temperatur: tag ? 27 : 15,
+                            symbol: .klarTag, regenwahrscheinlichkeit: regenJeStunde > 0 ? 80 : 0,
+                            details: Wetterdetails(niederschlag: regenJeStunde, windgeschwindigkeit: 10, taupunkt: 10,
+                                                   luftdruck: 1015, einstrahlung: tag ? 0.55 : 0))
+    }
+}
+
+@Test func giessempfehlungNachWasserbilanz() throws {
+    let trocken = try #require(Gartenrechnung.giessempfehlung(stunden: sommertage(regenJeStunde: 0), heute: beginn,
+                                                              breite: 52.5, kalender: kalender))
+    #expect(trocken.regenVorher == 0)
+    #expect(trocken.verdunstungVorher > 5)
+    #expect(trocken.menge >= 10 && trocken.menge <= 25 && trocken.menge % 5 == 0)
+    #expect(trocken.text == "Heute gießen: etwa \(trocken.menge) l/m²")
+
+    let nass = try #require(Gartenrechnung.giessempfehlung(stunden: sommertage(regenJeStunde: 0.5), heute: beginn,
+                                                           breite: 52.5, kalender: kalender))
+    #expect(nass.menge == 0)
+    #expect(nass.text == "Heute nicht gießen")
+    #expect(nass.begruendung == "Es kommt genug Regen.")
+
+    // Ohne die vergangenen Tage gibt es keine Empfehlung.
+    let nurZukunft = sommertage(regenJeStunde: 0).filter { $0.zeit >= beginn }
+    #expect(Gartenrechnung.giessempfehlung(stunden: nurZukunft, heute: beginn, breite: 52.5, kalender: kalender) == nil)
+}
+
+@Test func frostUndBodenfrost() {
+    let abends = beginn.addingTimeInterval(18 * 3600)
+    func nacht(_ t: Double, taupunkt: Double) -> [Wetterstunde] {
+        (18..<36).map { Wetterstunde(zeit: beginn.addingTimeInterval(TimeInterval($0) * 3600), temperatur: $0 == 30 ? t : t + 3,
+                                     symbol: .klarNacht, regenwahrscheinlichkeit: 0, details: Wetterdetails(taupunkt: taupunkt)) }
+    }
+    #expect(Gartenrechnung.frost(stunden: nacht(-3, taupunkt: -5), jetzt: abends, kalender: kalender) == .frost(tiefstwert: -3))
+    #expect(Gartenrechnung.frost(stunden: nacht(2, taupunkt: -1), jetzt: abends, kalender: kalender) == .bodenfrost(tiefstwert: 2))
+    #expect(Gartenrechnung.frost(stunden: nacht(2, taupunkt: 1), jetzt: abends, kalender: kalender) == .keiner)
+    #expect(Gartenrechnung.Frost.frost(tiefstwert: -3).text == "Frost bis -3°")
+}
+
+@Test func gartenKachelNurBeiRolleGarten() {
+    #expect(WetterKachel.allCases.contains(.garten))
+    #expect(KachelAuswahl.standard.sichtbar.contains(.garten))
+    #expect(KachelAuswahl.standard.sichtbar.contains(.sport))
+}
+
+// MARK: - Sport (Etappe W3)
+
+/// Drei Tage ab `beginn` (13.12., Berlin): mild, Wind wie angegeben.
+private func sporttage(wind: Double, temperatur: Double = 8) -> [Wetterstunde] {
+    (0..<72).map { Wetterstunde(zeit: beginn.addingTimeInterval(TimeInterval($0) * 3600), temperatur: temperatur,
+                                symbol: .bewoelkt, regenwahrscheinlichkeit: 10,
+                                details: Wetterdetails(niederschlag: 0, windgeschwindigkeit: wind, boeen: wind + 10)) }
+}
+
+
+@Test func sportfensterBeiGutemWetterNurTagsueber() {
+    let ergebnis = Sportrechnung.suche(stunden: sporttage(wind: 10), grenzen: Sportart.radfahren.standard,
+                                       jetzt: beginn, koordinate: berlin, kalender: kalender)
+    #expect(ergebnis.fenster.count == 3)
+    #expect(ergebnis.fenster == ergebnis.fenster.sorted { $0.beginn < $1.beginn })
+    for f in ergebnis.fenster {
+        #expect(f.ende.timeIntervalSince(f.beginn) == 2 * 3600)
+        let start = kalender.component(.hour, from: f.beginn)
+        #expect(start >= 8 && kalender.component(.hour, from: f.ende) <= 17)   // Sonne im Dezember: etwa 8:15 bis 15:55
+    }
+    // Ohne Überschneidung.
+    for (a, b) in zip(ergebnis.fenster, ergebnis.fenster.dropFirst()) { #expect(a.ende <= b.beginn) }
+}
+
+@Test func keinSportfensterBeiSturmMitGrund() {
+    let ergebnis = Sportrechnung.suche(stunden: sporttage(wind: 50), grenzen: Sportart.wandern.standard,
+                                       jetzt: beginn, koordinate: berlin, kalender: kalender)
+    #expect(ergebnis.fenster.isEmpty)
+    #expect(ergebnis.hauptgrund == .wind)
+    let kalt = Sportrechnung.suche(stunden: sporttage(wind: 5, temperatur: -5), grenzen: Sportart.radfahren.standard,
+                                   jetzt: beginn, koordinate: berlin, kalender: kalender)
+    #expect(kalt.hauptgrund == .kalt)
+}
+
+@MainActor @Test func sportGrenzwerteWerdenGespeichert() {
+    let speicher = UserDefaults(suiteName: "Sport-\(UUID())")!
+    let sport = SportEinstellungen(speicher: speicher)
+    var werte = sport.werte(.radfahren)
+    werte.windMax = 15
+    sport.setze(werte, fuer: .radfahren)
+    #expect(SportEinstellungen(speicher: speicher).werte(.radfahren).windMax == 15)
+    #expect(SportEinstellungen(speicher: speicher).werte(.wandern) == Sportart.wandern.standard)
+    sport.zuruecksetzen(.radfahren)
+    #expect(SportEinstellungen(speicher: speicher).werte(.radfahren) == Sportart.radfahren.standard)
+    #expect(Sportart.allCases.allSatisfy { symbolVorhanden($0.symbol) })
+}
+
+// MARK: - Eigene Schwellen (Etappe W3)
+
+@Test func schwellenPruefen() throws {
+    var stunden: [Wetterstunde] = []
+    for h in 0..<48 {
+        let temperatur: Double = h == 30 ? -3.4 : (h == 14 ? 12 : 2)
+        let details = Wetterdetails(niederschlag: h < 24 ? 1.0 : 0.0, boeen: h == 20 ? 75.0 : 30.0)
+        stunden.append(Wetterstunde(zeit: beginn.addingTimeInterval(TimeInterval(h) * 3600), temperatur: temperatur,
+                                    symbol: .bewoelkt, regenwahrscheinlichkeit: 50, details: details))
+    }
+    let frost = try #require(Schwellenpruefung.pruefen(Schwelle(art: .frost, wert: -2), stunden: stunden, jetzt: beginn, kalender: kalender))
+    #expect(frost.wert == -3.4)
+    #expect(frost.tag == kalender.startOfDay(for: beginn.addingTimeInterval(30 * 3600)))
+    #expect(frost.wertText == "-3°")
+    #expect(Schwellenpruefung.pruefen(Schwelle(art: .frost, wert: -5), stunden: stunden, jetzt: beginn, kalender: kalender) == nil)
+    #expect(Schwellenpruefung.pruefen(Schwelle(art: .hitze, wert: 10), stunden: stunden, jetzt: beginn, kalender: kalender)?.wert == 12)
+    #expect(Schwellenpruefung.pruefen(Schwelle(art: .boeen, wert: 60), stunden: stunden, jetzt: beginn, kalender: kalender)?.wert == 75)
+    let regen = try #require(Schwellenpruefung.pruefen(Schwelle(art: .regen, wert: 20), stunden: stunden, jetzt: beginn, kalender: kalender))
+    #expect(regen.wert == 24)
+    #expect(regen.tag == beginn)
+    // Eine Mitteilung je Schwelle und Tag: gleiche Kennung bei gleichem Tag.
+    let spaeter = try #require(Schwellenpruefung.pruefen(Schwelle(id: frost.schwelle.id, art: .frost, wert: -2), stunden: stunden,
+                                                          jetzt: beginn.addingTimeInterval(3600), kalender: kalender))
+    #expect(spaeter.id == frost.id)
+    #expect(SchwellenArt.allCases.allSatisfy { symbolVorhanden($0.symbol) })
+}
+
+@MainActor @Test func schwellenWerdenGespeichert() {
+    let speicher = UserDefaults(suiteName: "Schwellen-\(UUID())")!
+    let schwellen = SchwellenEinstellungen(speicher: speicher)
+    let ort = UUID()
+    schwellen.hinzufuegen(Schwelle(art: .frost, wert: -2, ort: ort))
+    schwellen.hinzufuegen(Schwelle(art: .boeen, wert: 70))
+    #expect(SchwellenEinstellungen(speicher: speicher).liste.count == 2)
+    #expect(schwellen.fuer(ort: ort).count == 2)
+    #expect(schwellen.fuer(ort: UUID()).count == 1)
+    schwellen.entfernen([schwellen.liste[0].id])
+    #expect(SchwellenEinstellungen(speicher: speicher).liste.map(\.art) == [.boeen])
+}

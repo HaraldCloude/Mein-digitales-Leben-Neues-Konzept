@@ -9,7 +9,7 @@ struct OrtWetterAnsicht: View {
     let istWohnort: Bool
     var rolle: OrtRolle? = nil
     let kacheln: KachelEinstellungen
-    let umwelt: UmweltDienst
+    let dienste: AppDienste
     /// Nur beim Wohnort gesetzt: dorthin geht die Wetter-Kurzinfo für Mein Leben.
     var ablage: (any Austauschablage)? = nil
     @Environment(Navigation.self) private var navigation
@@ -30,7 +30,7 @@ struct OrtWetterAnsicht: View {
                 }
             case .bereit(let anzeige):
                 WetterListe(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort, rolle: rolle,
-                            auswahl: kacheln.auswahl, umwelt: umwelt)
+                            auswahl: kacheln.auswahl, dienste: dienste)
             }
         }
         .task {
@@ -53,7 +53,10 @@ private struct WetterListe: View {
     let istWohnort: Bool
     let rolle: OrtRolle?
     let auswahl: KachelAuswahl
-    let umwelt: UmweltDienst
+    let dienste: AppDienste
+
+    /// „Garten heute“ nur bei Orten mit der Rolle Garten (Etappe W3).
+    private var kacheln: [WetterKachel] { auswahl.sichtbar.filter { $0 != .garten || rolle == .garten } }
     @State private var istBreit = false
 
     var body: some View {
@@ -62,15 +65,15 @@ private struct WetterListe: View {
                 HStack(spacing: 0) {
                     List {
                         kopf
-                        ForEach(auswahl.sichtbar.filter { $0 != .tage }) { KachelAnsicht(kachel: $0, viewModel: viewModel, umwelt: umwelt) }
+                        ForEach(kacheln.filter { $0 != .tage }) { KachelAnsicht(kachel: $0, viewModel: viewModel, dienste: dienste) }
                         quelle
                     }
-                    List { KachelAnsicht(kachel: .tage, viewModel: viewModel, umwelt: umwelt) }
+                    List { KachelAnsicht(kachel: .tage, viewModel: viewModel, dienste: dienste) }
                 }
             } else {
                 List {
                     kopf
-                    ForEach(auswahl.sichtbar) { KachelAnsicht(kachel: $0, viewModel: viewModel, umwelt: umwelt) }
+                    ForEach(kacheln) { KachelAnsicht(kachel: $0, viewModel: viewModel, dienste: dienste) }
                     quelle
                 }
             }

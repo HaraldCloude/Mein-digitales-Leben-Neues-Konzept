@@ -473,3 +473,37 @@ private func melderAufbau(_ warnungen: TestWarnungen, mitteilungen: TestMitteilu
     let gesendet = await mitteilungen.gesendet
     #expect(gesendet.first?.sprungziel == URL(string: "meinwetter://einstellungen"))
 }
+
+// MARK: - Eigene Schwellen (Mein Wetter 2.0, Etappe W3)
+
+@MainActor @Test func eigeneSchwelleWirdEinmalJeOrtUndTagGemeldet() async throws {
+    // Frost bis −4 °C in der Nacht, keine amtliche Warnung.
+    let stunden = (0..<48).map {
+        Wetterstunde(zeit: tagesbeginn.addingTimeInterval(TimeInterval($0) * 3600),
+                     temperatur: $0 == 27 ? -4 : 3, symbol: .bewoelkt, regenwahrscheinlichkeit: 0)
+    }
+    let wetter = TestAnbieter(.success(Wettervorhersage(abgerufenAm: tagesbeginn,
+                                                         aktuell: AktuellesWetter(zeit: tagesbeginn, temperatur: 3, symbol: .bewoelkt),
+                                                         stunden: stunden, quelle: "Test")))
+    let kontext = neuerKontext()
+    let stadt = OrteDienst(kontext: kontext).hinzufuegen(musterstadt)
+    OrteDienst(kontext: kontext).hinzufuegen(musterdorf)
+    let speicher = UserDefaults(suiteName: "MeinWetterTests-\(UUID().uuidString)")!
+    let mitteilungen = TestMitteilungen()
+    let dienste = AppDienste(wetter: wetter, warnungen: TestWarnungen(.success(Warnlage(warngebiet: 1, warnungen: []))),
+                             ortssuche: BeispielOrtssuche(), standort: KeinStandort(), ablage: OrdnerAblage(ordner: nil),
+                             mitteilungen: mitteilungen, einstellungen: MitteilungsEinstellungen(speicher: speicher),
+                             kacheln: KachelEinstellungen(speicher: speicher),
+                             sport: SportEinstellungen(speicher: speicher), schwellen: SchwellenEinstellungen(speicher: speicher))
+    dienste.schwellen.hinzufuegen(Schwelle(art: .frost, wert: -2, ort: stadt.kennung))   // nur Musterstadt
+    dienste.schwellen.hinzufuegen(Schwelle(art: .hitze, wert: 30, ort: nil))             // nie erreicht
+
+    #expect(await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn) == 1)
+    #expect(await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn.addingTimeInterval(1800)) == 0)
+    let gesendet = await mitteilungen.gesendet
+    #expect(gesendet.count == 1)
+    let mitteilung = try #require(gesendet.first)
+    #expect(mitteilung.titel == "Frost unter -2° – Musterstadt")
+    #expect(mitteilung.text.contains("-4°"))
+    #expect(mitteilung.text.contains("keine amtliche Warnung"))
+}

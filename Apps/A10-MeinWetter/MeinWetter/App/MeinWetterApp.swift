@@ -61,7 +61,11 @@ struct MeinWetterApp: App {
         let orte = OrteDienst(kontext: speicher.mainContext)
         Task {
             for name in ["Musterstadt", "Musterdorf"] {
-                if let treffer = try? await BeispielOrtssuche().suche(name).first { orte.hinzufuegen(treffer) }
+                if let treffer = try? await BeispielOrtssuche().suche(name).first {
+                    let ort = orte.hinzufuegen(treffer)
+                    // Musterstadt ist zugleich Garten-Ort, damit die Kachel „Garten heute“ erscheint (Etappe W3).
+                    if name == "Musterstadt" { orte.setzeRolle(.garten, fuer: ort) }
+                }
             }
         }
     }

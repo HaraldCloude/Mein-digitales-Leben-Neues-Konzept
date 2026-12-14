@@ -91,7 +91,9 @@ final class MeinWetterUITests: XCTestCase {
         bereich("Einstellungen", in: app)
         // Gemeinsamer Grundblock: Sicherung und Mitteilungen sind da, „Alle Daten löschen“ steht weiter unten.
         XCTAssertTrue(app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.switches["mitteilungen-schalter"].exists)
+        let schalter = app.switches["mitteilungen-schalter"]
+        for _ in 0..<4 where !schalter.exists { app.swipeUp() }   // seit W3 stehen weitere Abschnitte davor
+        XCTAssertTrue(schalter.exists)
         let loeschen = app.buttons["alle-daten-loeschen"]
         for _ in 0..<6 where !loeschen.isHittable { app.swipeUp() }
         loeschen.tap()
@@ -229,11 +231,51 @@ final class MeinWetterUITests: XCTestCase {
 
     /// Neue Kacheln sind da; „Wind“ lässt sich ausblenden und kommt mit „Standard wiederherstellen“ zurück.
     @MainActor
+    /// Etappe W3: Garten- und Sportkachel, Sport-Grenzwerte, eigene Schwelle bis zur Anzeige unter „Warnungen“.
+    func testGartenSportUndSchwellen() throws {
+        let app = starteApp(beispielorte: true)
+        XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
+        XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-garten"].firstMatch, in: app), "Garten fehlt")
+        XCTAssertTrue(app.descendants(matching: .any)["garten-giessen"].firstMatch.waitForExistence(timeout: 5), "Gießempfehlung fehlt")
+        XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["garten-frost"].firstMatch, in: app), "Frostzeile fehlt")
+        bild("W3-Garten", in: app)
+        XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-sport"].firstMatch, in: app), "Sport fehlt")
+        bild("W3-Sport", in: app)
+
+        bereich("Einstellungen", in: app)
+        let sport = app.descendants(matching: .any)["einstellung-sport"].firstMatch
+        for _ in 0..<6 where !(sport.exists && sport.isHittable) { app.swipeUp() }
+        sport.tap()
+        XCTAssertTrue(app.staticTexts["Wind bis 25 km/h"].firstMatch.waitForExistence(timeout: 5), "Grenzwerte fehlen")
+        bild("W3-Sport-Grenzwerte", in: app)
+        app.navigationBars["Sportwetter"].buttons.firstMatch.tap()   // zurück
+
+        let schwellen = app.descendants(matching: .any)["einstellung-schwellen"].firstMatch
+        for _ in 0..<6 where !(schwellen.exists && schwellen.isHittable) { app.swipeUp() }
+        schwellen.tap()
+        app.buttons["schwelle-hinzufuegen"].firstMatch.tap()
+        let wert = app.steppers["schwelle-wert"].firstMatch
+        XCTAssertTrue(wert.waitForExistence(timeout: 5))
+        // Frost unter −2° auf unter 1° stellen: Die Beispieldaten haben nachts 0°.
+        for _ in 0..<3 { wert.buttons.element(boundBy: 1).tap() }
+        bild("W3-Schwelle-neu", in: app)
+        app.buttons["schwelle-sichern"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["schwelle-zeile"].firstMatch.waitForExistence(timeout: 5))
+        bild("W3-Schwellen", in: app)
+
+        bereich("Warnungen", in: app)
+        XCTAssertTrue(app.descendants(matching: .any)["schwelle-treffer"].firstMatch.waitForExistence(timeout: 10),
+                      "Erreichte Schwelle fehlt unter Warnungen")
+        XCTAssertTrue(app.staticTexts["Eigene Schwelle aus der Vorhersage, keine amtliche Warnung."].firstMatch.exists)
+        bild("W3-Warnungen", in: app)
+    }
+
+    @MainActor
     func testKachelnAnzeigenUndAnpassen() throws {
         let app = starteApp(beispielorte: true)
         XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
         bild("W1-Kopf", in: app)
-        for kachel in ["kachel-naechsteStunde", "kachel-verlauf", "kachel-wind", "kachel-luft", "kachel-sonne",
+        for kachel in ["kachel-naechsteStunde", "kachel-garten", "kachel-sport", "kachel-verlauf", "kachel-wind", "kachel-luft", "kachel-sonne",
                        "kachel-himmel"] {
             XCTAssertTrue(scrolleBis(app.descendants(matching: .any)[kachel].firstMatch, in: app), "\(kachel) fehlt")
             bild("W1-\(kachel)", in: app)
