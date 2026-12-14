@@ -36,7 +36,7 @@ Stand: 14.12.2026
 - P11 Gemeinsame Pakete (abgenommen am 13.12.2026): LifeDesign, LifeTime, LifeConnect-Kern, LifeNotify, LifeBackup und LifeSettings gebaut und in beide Apps eingebunden. Mein Wetter meldet neue Warnungen als Mitteilung (beim Öffnen und im Hintergrund), erinnert an die Sicherung, sichert seine Orte verschlüsselt und schreibt die Wetter-Kurzinfo für Mein Leben. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P11_*.png`.
 - P12 Plattformintegration (abgenommen am 14.12.2026): iPad und Mac zeigen „Heute“ in zwei Spalten, Mein Wetter mit 7-Tage-Vorhersage neben dem aktuellen Wetter, Warnungen mit Liste links und Text rechts, Seitenleiste auf dem iPad. Menüleiste und Tastenkürzel (⌘1–⌘4, ⌘, , ⌘R). Eigene Home-Bildschirm-Symbole für beide Apps. Prüfskript prüft zusätzlich auf dem iPad-Simulator. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P12_*.png`.
 - P13 Qualitätssicherung (abgenommen am 14.12.2026): Barrierefreiheits-Prüfung in den Tests, lesbare Schrift in Erkennungsfarben, Datenschutz-Manifest, Startzeit und Testabdeckung gemessen. Prüfbericht: `Dokumentation/Qualitaet/P13_Pruefbericht.md`.
-- P14 Veröffentlichung (zur Abnahme, 14.12.2026): Version 1.0 (1), Release-Bau für iPhone und Mac ohne Fehler und Warnungen, Versionshinweise, Anleitung zum Aufspielen. TestFlight später (kein bezahltes Konto).
+- P14 Veröffentlichung (abgenommen am 14.12.2026): Version 1.0 (1), Release-Bau für iPhone und Mac ohne Fehler und Warnungen, Versionshinweise, Anleitung zum Aufspielen. TestFlight später (kein bezahltes Konto).
 
 ## Noch nicht begonnen
 - Projektphasen P12 bis P16 (siehe ROADMAP.md).

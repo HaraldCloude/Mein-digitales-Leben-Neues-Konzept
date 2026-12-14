@@ -22,7 +22,7 @@
 - [ ] Oberflächen-Tests auf dem Mac zuverlässig machen (finden das Fenster bei drei Bildschirmen nicht; Erlaubnis ist erteilt)
 - [x] Phase P13 Qualitätssicherung abgenommen (14.12.2026)
 - [ ] VoiceOver und „Erhöhter Kontrast“ einmal am eigenen iPhone ausprobieren (P13)
-- [ ] Phase P14 abnehmen
+- [x] Phase P14 abgenommen (14.12.2026)
 - [ ] GitHub Release „v1.0“ auf `main` anlegen (nach Übernahme des P14-Pull-Requests)
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
