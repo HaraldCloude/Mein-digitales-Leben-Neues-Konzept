@@ -183,13 +183,20 @@ Jede Etappe endet mit Prüfskript, Tests, Dokumentation und deiner Abnahme (A–
 
 Die Reihenfolge geht vom Einfachen und Nützlichen zum Aufwendigen. Die Karten (W5) kommen erst später, weil sie am meisten Arbeit machen.
 
-## 5. Offene Fragen an den Auftraggeber
+## 5. Antworten des Auftraggebers (14.12.2026)
 
-| Nr. | Frage | Vorschlag |
-|---|---|---|
-| G1 | Gießempfehlung allgemein oder je Beet/Pflanze? | allgemein in Mein Wetter, je Beet später in Mein Garten |
-| R1 | Routenwetter für welche Verkehrsmittel? | Auto und Fahrrad |
-| S1 | Welche Sportarten? | bitte nennen, z. B. Laufen, Radfahren, Wandern |
-| K1 | KI auf dem Gerät oder online? | auf dem Gerät |
-| E1 | Etappenplan W1–W8 so recht? | ja |
-| Q1 | Neue Quellen: alle jetzt freigeben oder je Etappe? | je Etappe |
+| Nr. | Frage | Antwort | Folge |
+|---|---|---|---|
+| G1 | Gießempfehlung allgemein oder je Beet? | **je Beet** | Mein Wetter braucht Angaben je Beet, siehe G2 |
+| R1 | Routenwetter für welche Verkehrsmittel? | **Auto, Fahrrad, Wandern** | Apple Karten: Auto, dazu Fahrrad und zu Fuß **[Annahme, vor W6 prüfen]** |
+| S1 | Welche Sportarten? | **Radfahren, Wandern** | zwei Sportarten mit eigenen Grenzwerten |
+| K1 | KI auf dem Gerät oder online? | **online** | Dienst, Zugangsschlüssel und Kosten vor W8 klären (K2); jede Anfrage nur nach Bestätigung |
+| E1 | Etappenplan W1–W8 so recht? | **ja** | |
+| Q1 | Quellen je Etappe freigeben? | **ja** (gelesen als: je Etappe) | |
+
+## 6. Neue offene Fragen
+
+| Nr. | Frage | Vorschlag | Bis |
+|---|---|---|---|
+| G2 | Woher kennt Mein Wetter die Beete, solange es Mein Garten noch nicht gibt? | Einfache Beet-Liste in Mein Wetter (Name, Größe in m², sonnig/halbschattig/schattig, Wasserbedarf niedrig/mittel/hoch); Mein Garten übernimmt sie später | W3 |
+| K2 | Welcher KI-Dienst, wer legt den Zugangsschlüssel an, welches Kostenlimit? | z. B. Claude über die Anthropic-API; den Schlüssel legst du selbst an, er liegt nur im Schlüsselbund des Geräts | W8 |
