@@ -3,7 +3,7 @@
 - Datum: 14.12.2026
 - Grundlage: Konzept Mein Wetter 2.0 (D089), Bereich 6, Antworten R1 und O19; Entscheidung D095
 - Quellen: Apple Karten für die Routenberechnung von Harald freigegeben („apple karten freigegeben“); Open-Meteo seit W2 freigegeben
-- Status: **wartet auf Abnahme**
+- Status: **abgenommen** (Entscheidung A von Harald, 15.12.2026)
 
 ## Umfang
 - Reisewetter (unter „Orte“, Koffer-Symbol): Reiseziel weltweit, Zeitraum bis 60 Tage. Bis 16 Tage im Voraus Vorhersage, danach Durchschnitt derselben Tage der letzten drei Jahre, deutlich gekennzeichnet. Letztes Ziel bleibt auf dem Gerät.
