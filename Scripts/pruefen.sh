@@ -54,14 +54,18 @@ done
 # 2. Apps: jedes App-Projekt prüfen
 #    - Mac: Logik-Tests
 #    - iPhone-Simulator: Logik-Tests und Oberflächen-Tests
+#    - iPad-Simulator: Logik-Tests und Oberflächen-Tests (seit P12; festlegen mit PRUEF_IPAD=<Geräte-ID>)
 #    - Oberflächen-Tests auf dem Mac nur mit „--mac-oberflaeche“: Sie brauchen beim
 #      ersten Mal eine Erlaubnis in den Systemeinstellungen (Bedienungshilfen/
 #      Automation), die nur der Mensch am Mac geben kann.
 #    Der Simulator lässt sich mit PRUEF_SIMULATOR=<Geräte-ID> festlegen. Sonst nimmt
 #    das Skript das erste verfügbare iPhone mit der neuesten iOS-Version.
-waehle_simulator() {
-    if [ -n "${PRUEF_SIMULATOR:-}" ]; then echo "$PRUEF_SIMULATOR"; return; fi
-    xcrun simctl list devices available --json | python3 -c '
+waehle_simulator() { # Gerätetyp: iPhone oder iPad
+    local art="${1:-iPhone}"
+    if [ "$art" = "iPhone" ] && [ -n "${PRUEF_SIMULATOR:-}" ]; then echo "$PRUEF_SIMULATOR"; return; fi
+    if [ "$art" = "iPad" ] && [ -n "${PRUEF_IPAD:-}" ]; then echo "$PRUEF_IPAD"; return; fi
+    xcrun simctl list devices available --json | ART="$art" python3 -c '
+import os
 import json, re, sys
 geraete = json.load(sys.stdin)["devices"]
 def version(laufzeit):
@@ -70,7 +74,7 @@ def version(laufzeit):
 laufzeiten = sorted((l for l in geraete if version(l)), key=version, reverse=True)
 for l in laufzeiten:
     for g in geraete[l]:
-        if g["name"].startswith("iPhone"):
+        if g["name"].startswith(os.environ["ART"]):
             print(g["udid"]); sys.exit(0)
 sys.exit(1)
 '
@@ -80,12 +84,15 @@ MAC_OBERFLAECHE=0
 [ "${1:-}" = "--mac-oberflaeche" ] && MAC_OBERFLAECHE=1
 
 SIMULATOR=""
+IPAD=""
 for projekt in "$WURZEL"/Apps/*/*.xcodeproj; do
     [ -e "$projekt" ] || continue
     name="$(basename "${projekt%.*}")"
     if [ -z "$SIMULATOR" ]; then
         SIMULATOR="$(waehle_simulator)" || { echo "Kein iPhone-Simulator gefunden."; FEHLER=1; break; }
         melde "iPhone-Simulator: $(xcrun simctl list devices | grep "$SIMULATOR" | sed 's/^ *//')"
+        IPAD="$(waehle_simulator iPad)" || IPAD=""
+        [ -n "$IPAD" ] && melde "iPad-Simulator: $(xcrun simctl list devices | grep "$IPAD" | sed 's/^ *//')"
     fi
     if [ "$MAC_OBERFLAECHE" -eq 1 ]; then
         schritt "App $name: alle Tests (Mac)" \
@@ -100,6 +107,14 @@ for projekt in "$WURZEL"/Apps/*/*.xcodeproj; do
     schritt "App $name: alle Tests (iPhone-Simulator)" \
         xcodebuild test -project "$projekt" -scheme "$name" -destination "platform=iOS Simulator,id=$SIMULATOR" \
             -derivedDataPath "$WURZEL/build/xcode/$name"
+    # iPad (Phase P12): alle Tests, dazu die Tastenkürzel und die Ansicht in zwei Spalten.
+    if [ -n "$IPAD" ]; then
+        schritt "App $name: alle Tests (iPad-Simulator)" \
+            xcodebuild test -project "$projekt" -scheme "$name" -destination "platform=iOS Simulator,id=$IPAD" \
+                -derivedDataPath "$WURZEL/build/xcode/$name"
+    else
+        echo "    Kein iPad-Simulator gefunden."; ZUSAMMENFASSUNG+=("FEHLER  App $name: kein iPad-Simulator"); FEHLER=1
+    fi
 done
 
 melde "Zusammenfassung"

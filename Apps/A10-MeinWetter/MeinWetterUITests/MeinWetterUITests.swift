@@ -5,19 +5,43 @@
 import XCTest
 
 final class MeinWetterUITests: XCTestCase {
+    /// iPad quer: Seitenleiste und Inhalt stehen nebeneinander (hochkant liegt die Seitenleiste über dem Inhalt).
+    override func setUp() async throws {
+        #if os(iOS)
+        await MainActor.run {
+            if UIDevice.current.userInterfaceIdiom == .pad { XCUIDevice.shared.orientation = .landscapeLeft }
+        }
+        #endif
+    }
+
     @MainActor
     private func starteApp() -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-Oberflaechentest"]
+        #if os(macOS)
+        app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]   // Fenster nicht aus dem letzten Lauf wiederherstellen
+        #endif
         app.launch()
+        app.activate()   // Mac: Fenster nach vorn holen, damit Tastenkürzel und Klicks ankommen
         return app
     }
 
+    /// Wechselt den Bereich: iPhone über die Tab-Leiste, iPad und Mac über das Tastenkürzel (⌘1–⌘4),
+    /// weil die Seitenleiste je nach Drehung ein- oder ausgeblendet ist.
     @MainActor
     private func bereich(_ name: String, in app: XCUIApplication) {
-        let knopf = app.buttons[name].firstMatch
-        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "Bereich \(name) fehlt")
-        knopf.tap()
+        let reihenfolge = ["Wetter", "Orte", "Warnungen", "Einstellungen"]
+        #if os(iOS)
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            let knopf = app.buttons[name].firstMatch
+            XCTAssertTrue(knopf.waitForExistence(timeout: 10), "Bereich \(name) fehlt")
+            knopf.tap()
+            return
+        }
+        #endif
+        let nummer = (reihenfolge.firstIndex(of: name) ?? 0) + 1
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        app.typeKey(String(nummer), modifierFlags: .command)
     }
 
     /// Sucht „Muster“ und wählt den Treffer.
@@ -71,14 +95,64 @@ final class MeinWetterUITests: XCTestCase {
         let loeschen = app.buttons["alle-daten-loeschen"]
         for _ in 0..<6 where !loeschen.isHittable { app.swipeUp() }
         loeschen.tap()
-        let bestaetigen = app.buttons
+        // iPad: Rückfrage als Sprechblase; iPhone und Mac: Dialog.
+        let inSprechblase = app.popovers.buttons["Alle Daten löschen"].firstMatch
+        let bestaetigen = inSprechblase.waitForExistence(timeout: 2) ? inSprechblase : app.buttons
             .matching(NSPredicate(format: "label == %@ AND identifier != %@", "Alle Daten löschen", "alle-daten-loeschen"))
             .firstMatch
         XCTAssertTrue(bestaetigen.waitForExistence(timeout: 5))
         bestaetigen.tap()
-        XCTAssertTrue(app.staticTexts["Alle Daten wurden gelöscht."].waitForExistence(timeout: 5))
+        let erledigt = app.staticTexts["Alle Daten wurden gelöscht."]
+        if !erledigt.waitForExistence(timeout: 3) { app.swipeUp() }   // Hinweis steht unter dem Knopf, evtl. außerhalb
+        XCTAssertTrue(erledigt.waitForExistence(timeout: 5))
 
         bereich("Wetter", in: app)
         XCTAssertTrue(app.staticTexts["Noch kein Ort"].waitForExistence(timeout: 5))
+    }
+
+    /// iPad mit Tastatur und Mac: Tastenkürzel (Phase P12). Auf dem iPhone übersprungen.
+    @MainActor
+    private func tastaturVorhanden() throws {
+        #if os(iOS)
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "Tastenkürzel nur auf iPad und Mac")
+        #endif
+    }
+
+    @MainActor
+    private func bildschirmfoto(_ name: String, von app: XCUIApplication) {
+        let anhang = XCTAttachment(screenshot: app.screenshot())
+        anhang.name = name
+        anhang.lifetime = .keepAlways
+        add(anhang)
+    }
+
+    @MainActor
+    func testTastenkuerzelUndBreiteAnsicht() throws {
+        try tastaturVorhanden()
+        let app = XCUIApplication()
+        app.launchArguments = ["-Oberflaechentest", "-Beispielorte"]
+        #if os(macOS)
+        app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]   // Fenster nicht aus dem letzten Lauf wiederherstellen
+        #endif
+        app.launch()
+        app.activate()   // Mac: Fenster nach vorn holen, damit Tastenkürzel und Klicks ankommen
+        XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
+        bildschirmfoto("Wetter", von: app)
+
+        app.typeKey("3", modifierFlags: .command)                     // Warnungen
+        let frost = app.staticTexts["Frost"].firstMatch
+        XCTAssertTrue(frost.waitForExistence(timeout: 10))
+        frost.click()
+        XCTAssertTrue(app.staticTexts["Amtliche WARNUNG vor FROST"].waitForExistence(timeout: 5))
+        bildschirmfoto("Warnungen", von: app)
+
+        app.typeKey(",", modifierFlags: .command)                     // Einstellungen
+        XCTAssertTrue(app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5))
+        bildschirmfoto("Einstellungen", von: app)
+
+        app.typeKey("1", modifierFlags: .command)                     // zurück zum Wetter
+        XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 5))
+        app.typeKey("r", modifierFlags: .command)                     // Aktualisieren
+        XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
     }
 }
