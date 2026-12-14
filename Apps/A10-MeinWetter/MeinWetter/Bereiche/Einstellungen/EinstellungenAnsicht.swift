@@ -30,12 +30,14 @@ struct EinstellungenAnsicht: View {
                 Text("Garten, Sport und Schwellen")
             }
             QuellenAbschnitt(quellen: dienste.umwelt.quellen)
+            ExportAbschnitt()
         }
     }
 
     private var konfiguration: GrundblockKonfiguration {
         let kontext = kontext
         let standort = dienste.standort
+        let dienste = dienste
         return GrundblockKonfiguration(
             app: .meinWetter,
             datenquellen: [("Wetterdaten", "Deutscher Wetterdienst (DWD)"), ("Abruf über", "Bright Sky (brightsky.dev)"),
@@ -48,11 +50,45 @@ struct EinstellungenAnsicht: View {
             mitteilungen: (dienste.mitteilungen, dienste.einstellungen),
             sicherung: SicherungsAnbindung(
                 datenVersion: OrteSicherung.datenVersion,
-                exportieren: { try OrteSicherung.exportieren(kontext) },
-                wiederherstellen: { try OrteSicherung.wiederherstellen($0, datenVersion: $1, in: kontext) }),
+                exportieren: { try OrteSicherung.exportieren(kontext, dienste: dienste) },
+                wiederherstellen: { try OrteSicherung.wiederherstellen($0, datenVersion: $1, in: kontext, dienste: dienste) }),
             sicherungsStand: dienste.sicherungsStand,
-            loeschenText: "Löscht alle Orte und das gespeicherte Wetter auf diesem Gerät.",
+            loeschenText: "Löscht alle Orte, das gespeicherte Wetter und das Archiv auf diesem Gerät.",
             loeschen: { DatenLoeschen.alles(in: kontext) })
+    }
+}
+
+/// Export von Archiv und Orten (Etappe W4). Die Dateien entstehen erst beim Teilen.
+private struct ExportAbschnitt: View {
+    @Environment(\.modelContext) private var kontext
+    /// Erst beim Erscheinen des Abschnitts erstellt, nicht bei jedem Neuzeichnen.
+    @State private var archiv: ExportDatei?
+    @State private var orte: ExportDatei?
+
+    var body: some View {
+        Section {
+            if let archiv {
+                ShareLink(item: archiv, preview: SharePreview("Archiv als CSV")) {
+                    Label("Archiv als CSV exportieren", systemImage: "tablecells")
+                }
+                .accessibilityIdentifier("export-archiv")
+            }
+            if let orte {
+                ShareLink(item: orte, preview: SharePreview("Orte als JSON")) {
+                    Label("Orte als JSON exportieren", systemImage: "curlybraces")
+                }
+                .accessibilityIdentifier("export-orte")
+            }
+            if archiv == nil || orte == nil { ProgressView() }
+        } header: {
+            Text("Export")
+        } footer: {
+            Text("Der Export ist nicht verschlüsselt. Für eine geschützte Kopie nutze „Sicherung erstellen“.")
+        }
+        .task {
+            archiv = ExportDatei(name: "Mein Wetter Archiv.csv", daten: Data(("\u{FEFF}" + Export.archivCSV(kontext)).utf8))
+            orte = ExportDatei(name: "Mein Wetter Orte.json", daten: (try? Export.orteJSON(kontext)) ?? Data())
+        }
     }
 }
 
@@ -80,6 +116,7 @@ enum DatenLoeschen {
         try? kontext.delete(model: Ort.self)
         try? kontext.delete(model: Wetterstand.self)
         try? kontext.delete(model: Warnstand.self)
+        try? kontext.delete(model: Archivtag.self)
         try? kontext.save()
     }
 }

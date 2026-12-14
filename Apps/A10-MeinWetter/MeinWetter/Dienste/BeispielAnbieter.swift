@@ -4,9 +4,19 @@
 import Foundation
 import LifeConnect
 
-struct BeispielAnbieter: Wetteranbieter, Warnungsanbieter {
+struct BeispielAnbieter: Wetteranbieter, Warnungsanbieter, Archivanbieter {
     func vorhersage(fuer koordinate: Koordinate, ab: Date, tage: Int) async throws(WetterFehler) -> Wettervorhersage {
         Self.beispiel(ab: ab, tage: tage, jetzt: Date())
+    }
+
+    /// Erfundene Messwerte für das Archiv: dasselbe Muster wie die Vorhersage, Jahreszeit leicht berücksichtigt.
+    func messwerte(fuer koordinate: Koordinate, von: Date, bis: Date) async throws(WetterFehler) -> [Wetterstunde] {
+        let tage = max(1, Int((bis.timeIntervalSince(von) / 86_400).rounded(.up)))
+        let monat = Calendar.current.component(.month, from: von)
+        let jahreszeit = [0, -2, -1, 3, 8, 12, 16, 18, 17, 13, 8, 3, 0][monat]
+        return Self.beispiel(ab: von, tage: tage, jetzt: von).stunden
+            .filter { $0.zeit < bis }
+            .map { var s = $0; s.temperatur = s.temperatur.map { $0 + Double(jahreszeit) }; return s }
     }
 
     /// Eine erfundene Frostwarnung für jeden Ort.

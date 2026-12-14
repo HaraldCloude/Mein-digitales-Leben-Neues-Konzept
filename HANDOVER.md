@@ -149,5 +149,8 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Eigene Schwellen werden im `WarnungsMelder` mitgeprüft; Anzeige im Bereich „Warnungen“.
   - Beispielorte im Oberflächentest: Musterstadt hat die Rolle Garten.
   - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W3_*.png`.
-  - Offen für W4: Sport-Grenzwerte und Schwellen in die Sicherung aufnehmen (Konzept Bereich 11).
-- Nächste Etappe nach Abnahme: W4 (Archiv, Statistik, Export).
+- Etappe W4 umgesetzt (D093), zur Abnahme:
+  - Neu: `Modelle/Archivtag.swift` (eigener Speicher „Archiv“), `Dienste/ArchivDienst.swift`, `Dienste/Archivstatistik.swift`, `Dienste/Export.swift`, `Bereiche/Wetter/ArchivAnsicht.swift`; LifeConnect `Archivanbieter`.
+  - Sicherung (`OrteSicherung`) enthält Einstellungen und Archiv; Wiederherstellen braucht dafür `dienste`.
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W4_*.png`.
+- Nächste Etappe nach Abnahme: W5 (Radar- und Warnkarte, Modellvergleich). Vorher Quellen freigeben lassen (DWD-Kartendienst, Open-Meteo-Modelle) und die DWD-Nutzungsbedingungen lesen.

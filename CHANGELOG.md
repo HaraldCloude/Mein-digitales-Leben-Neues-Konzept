@@ -2,6 +2,13 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W4)
+- Eigenes Wetterarchiv je gespeichertem Ort, rückwirkend bis zum 1. Januar des Vorjahres (Messwerte der DWD-Stationen über Bright Sky)
+- Kachel „Archiv und Statistik“: dieser Monat bisher gegen das Vorjahr; Archiv-Ansicht mit Monat und Jahr, Diagrammen und Kenntagen (Frost-, Eis-, Sommer-, heiße Tage, Regentage, längste Trockenphase)
+- Export: Archiv als CSV (für Numbers und Excel), Orte als JSON, mit Hinweis „nicht verschlüsselt“
+- Sicherung umfasst jetzt auch Kachel-Auswahl, Sport-Grenzwerte, eigene Schwellen und das Archiv
+- LifeConnect: `Archivanbieter` (Messwerte ohne aktuelles Wetter), 1 neuer Test. Mein Wetter: 7 neue Logik-Tests, 1 neuer Oberflächen-Test
+
 ### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W3)
 - Kachel „Garten heute“ (nur bei Orten mit der Rolle Garten): Gießempfehlung aus Regen und Verdunstung der letzten 3 Tage, heute und morgen; Frost und Bodenfrost in der Nacht
 - Kachel „Sportwetter“: beste Zeiten der nächsten 3 Tage für Radfahren und Wandern; Grenzwerte in den Einstellungen änderbar

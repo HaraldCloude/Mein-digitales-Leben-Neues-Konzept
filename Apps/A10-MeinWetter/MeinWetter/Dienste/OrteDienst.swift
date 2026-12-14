@@ -47,6 +47,8 @@ struct OrteDienst {
         let kennung = ort.kennung.uuidString
         try? kontext.delete(model: Wetterstand.self, where: #Predicate { $0.ortKennung == kennung })
         try? kontext.delete(model: Warnstand.self, where: #Predicate { $0.ortKennung == kennung })
+        let ortKennung = ort.kennung
+        try? kontext.delete(model: Archivtag.self, where: #Predicate { $0.ort == ortKennung })   // Archiv des Ortes (W4)
         kontext.delete(ort)
         if warWohnort, let naechster = orte().first(where: { $0.kennung != ort.kennung }) {
             naechster.istWohnort = true

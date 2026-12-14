@@ -26,6 +26,8 @@ final class AppDienste {
     /// Sportarten mit Grenzwerten und eigene Schwellen (Etappe W3).
     let sport: SportEinstellungen
     let schwellen: SchwellenEinstellungen
+    /// Eigenes Wetterarchiv (Etappe W4).
+    let archiv: ArchivDienst
 
     init(wetter: any Wetteranbieter, warnungen: any Warnungsanbieter,
          ortssuche: any Ortssuche, standort: any Standortanbieter, ablage: any Austauschablage,
@@ -34,7 +36,8 @@ final class AppDienste {
          kacheln: KachelEinstellungen = KachelEinstellungen(speicher: .standard),
          umwelt: UmweltDienst? = nil,
          sport: SportEinstellungen = SportEinstellungen(speicher: .standard),
-         schwellen: SchwellenEinstellungen = SchwellenEinstellungen(speicher: .standard)) {
+         schwellen: SchwellenEinstellungen = SchwellenEinstellungen(speicher: .standard),
+         archiv: (any Archivanbieter)? = nil) {
         self.wetter = wetter
         self.warnungen = warnungen
         self.ortssuche = ortssuche
@@ -49,6 +52,7 @@ final class AppDienste {
         self.garten = GartenDienst(anbieter: wetter)
         self.sport = sport
         self.schwellen = schwellen
+        self.archiv = ArchivDienst(anbieter: archiv ?? BeispielAnbieter())
     }
 
     /// Echte Dienste: Bright Sky, Apple-Ortssuche, Core Location, Apple-Mitteilungen.
@@ -59,7 +63,8 @@ final class AppDienste {
                           ablage: OrdnerAblage.appGruppe(), mitteilungen: AppleMitteilungen(beimAntippen: beimAntippen),
                           einstellungen: MitteilungsEinstellungen(),
                           umwelt: UmweltDienst(pollen: DWDPollenAnbieter(), luft: OpenMeteoLuftAnbieter(),
-                                               quellen: QuellenEinstellungen(speicher: .standard)))
+                                               quellen: QuellenEinstellungen(speicher: .standard)),
+                          archiv: brightSky)
     }
 
     /// Erfundene Daten, kein Internet, kein Standort (Vorschauen, Oberflächen-Tests).

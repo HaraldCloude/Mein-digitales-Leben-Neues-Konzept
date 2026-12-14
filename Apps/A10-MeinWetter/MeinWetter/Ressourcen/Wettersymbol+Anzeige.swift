@@ -123,6 +123,20 @@ enum Anzeige {
         return "\(Int(wert.rounded())) (\(UVStufe(index: wert).bezeichnung))"
     }
 
+    /// „123 mm“ – ganze Millimeter für Monats- und Jahressummen.
+    static func millimeterGanz(_ wert: Double) -> String { "\(Int(wert.rounded())) mm" }
+
+    /// „48 Std.“
+    static func stundenGanz(_ wert: Double?) -> String {
+        guard let wert else { return "–" }
+        return "\(Int(wert.rounded())) Std."
+    }
+
+    /// „Dezember“.
+    static func monatsname(_ datum: Date) -> String {
+        datum.formatted(.dateTime.month(.wide).locale(Locale(identifier: "de_DE")))
+    }
+
     /// „85 %“.
     static func prozent(_ wert: Int?) -> String {
         guard let wert else { return "–" }

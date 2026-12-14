@@ -91,6 +91,12 @@ final class SchwellenEinstellungen {
         sichern()
     }
 
+    /// Beim Wiederherstellen einer Sicherung.
+    func ersetzen(_ neue: [Schwelle]) {
+        liste = neue
+        sichern()
+    }
+
     func entfernen(_ ids: Set<UUID>) {
         liste.removeAll { ids.contains($0.id) }
         sichern()

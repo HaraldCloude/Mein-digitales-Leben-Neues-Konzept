@@ -28,6 +28,7 @@ struct KachelAnsicht: View {
             case .luftqualitaet: LuftqualitaetKachel(koordinate: viewModel.abfrage.koordinate, umwelt: dienste.umwelt)
             case .garten: GartenKachel(viewModel: viewModel, garten: dienste.garten)
             case .sport: SportKachel(viewModel: viewModel, sport: dienste.sport)
+            case .archiv: ArchivKachel(abfrage: viewModel.abfrage, archiv: dienste.archiv)
             }
         } header: {
             Label(kachel.titel, systemImage: kachel.symbol)

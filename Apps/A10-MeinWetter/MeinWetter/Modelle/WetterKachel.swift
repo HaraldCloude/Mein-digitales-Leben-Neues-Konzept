@@ -18,6 +18,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
     case himmel
     case pollen
     case luftqualitaet
+    case archiv
 
     var id: String { rawValue }
 
@@ -35,6 +36,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .himmel: "Sonne und Mond"
         case .pollen: "Pollenflug"
         case .luftqualitaet: "Luftqualität und UV"
+        case .archiv: "Archiv und Statistik"
         }
     }
 
@@ -52,6 +54,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .himmel: "Auf- und Untergang, Dämmerung, Mondphase"
         case .pollen: "Pollenbelastung heute bis übermorgen (DWD)"
         case .luftqualitaet: "Feinstaub, Ozon, Stickstoffdioxid, UV-Index (Open-Meteo)"
+        case .archiv: "Gemessene Werte, Monat und Jahr, Vergleich mit dem Vorjahr"
         }
     }
 
@@ -69,6 +72,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .himmel: "sunrise"
         case .pollen: "allergens"
         case .luftqualitaet: "aqi.medium"
+        case .archiv: "archivebox"
         }
     }
 }

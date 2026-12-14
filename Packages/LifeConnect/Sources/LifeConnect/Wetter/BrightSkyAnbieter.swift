@@ -8,7 +8,7 @@ import Foundation
 public typealias Datenabruf = @Sendable (URLRequest) async throws -> (Data, URLResponse)
 
 /// Wetteranbieter für Bright Sky.
-public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
+public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter, Archivanbieter {
     /// Quellenangabe laut DWD-Nutzungsbedingungen (PACKAGES.md 4.2).
     public static let quelle = "Daten: Deutscher Wetterdienst, über Bright Sky"
 
@@ -24,6 +24,23 @@ public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
         self.basis = basis
         self.abruf = abruf
         self.jetzt = jetzt
+    }
+
+    /// Messwerte der DWD-Stationen für vergangene Tage: nur `/weather`, ohne aktuelles Wetter.
+    public func messwerte(fuer koordinate: Koordinate, von: Date, bis: Date) async throws(WetterFehler) -> [Wetterstunde] {
+        let antwort: StundenAntwort = try await lade(
+            "weather",
+            koordinate: koordinate,
+            weitere: [
+                URLQueryItem(name: "date", value: Self.zeitangabe(von)),
+                URLQueryItem(name: "last_date", value: Self.zeitangabe(bis)),
+            ]
+        )
+        return antwort.weather
+            .filter { $0.timestamp >= von && $0.timestamp < bis }
+            .map { Wetterstunde(zeit: $0.timestamp, temperatur: $0.temperature, symbol: $0.icon,
+                                regenwahrscheinlichkeit: $0.precipitation_probability, details: $0.details) }
+            .sorted { $0.zeit < $1.zeit }
     }
 
     public func vorhersage(fuer koordinate: Koordinate, ab: Date, tage: Int) async throws(WetterFehler) -> Wettervorhersage {

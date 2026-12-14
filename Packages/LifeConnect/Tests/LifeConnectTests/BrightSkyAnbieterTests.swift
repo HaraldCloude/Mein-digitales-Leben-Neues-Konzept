@@ -227,3 +227,23 @@ actor Gesendet {
     let vorhersage = try await anbieter.vorhersage(fuer: berlin, ab: beginn, tage: 1)
     #expect(vorhersage.stunden.first?.details == Wetterdetails())
 }
+
+// MARK: - Messwerte für das Archiv (Mein Wetter 2.0, W4)
+
+@Test func messwerteNurWeatherUndNurDerZeitraum() async throws {
+    let stunden = try beispiel("brightsky-weather")
+    let gesendet = Gesendet()
+    let anbieter = BrightSkyAnbieter(abruf: { anfrage in
+        await gesendet.merke(anfrage.url!)
+        return antwort(stunden, fuer: anfrage)
+    }, jetzt: { festeZeit })
+    let von = try #require(ISO8601DateFormatter().date(from: "2026-12-13T23:00:00Z"))
+    let bis = von.addingTimeInterval(24 * 3600)
+    let werte = try await anbieter.messwerte(fuer: berlin, von: von, bis: bis)
+    #expect(werte.count == 24)
+    #expect(werte.first?.zeit == von)
+    #expect(werte.allSatisfy { $0.zeit >= von && $0.zeit < bis })
+    let urls = await gesendet.urls
+    #expect(urls.count == 1)                                  // kein Abruf des aktuellen Wetters
+    #expect(urls.first?.path().hasSuffix("/weather") == true)
+}

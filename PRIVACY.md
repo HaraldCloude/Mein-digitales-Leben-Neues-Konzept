@@ -15,7 +15,7 @@ Ergänzt in Phase P5 (13.12.2026, abgenommen am 13.12.2026). Kennzeichnung wie i
 
 | Empfänger | Was | Wann | Status |
 |---|---|---|---|
-| Wetterdienst Bright Sky (DWD-Daten, D030) | Koordinaten der gespeicherten Orte; beim aktuellen Standort ein auf etwa 1 km gerundeter Ort | Beim Laden des Wetters. Ab Mein Wetter 2.0 werden aus derselben Antwort mehr Werte gelesen (Wind, Luftdruck usw.); die Anfrage selbst ist unverändert. Bei Garten-Orten zusätzlich eine gleiche Anfrage für die letzten 3 Tage (D092). | [bestätigt, Interview 4a] |
+| Wetterdienst Bright Sky (DWD-Daten, D030) | Koordinaten der gespeicherten Orte; beim aktuellen Standort ein auf etwa 1 km gerundeter Ort | Beim Laden des Wetters. Ab Mein Wetter 2.0 werden aus derselben Antwort mehr Werte gelesen (Wind, Luftdruck usw.); die Anfrage selbst ist unverändert. Bei Garten-Orten zusätzlich eine gleiche Anfrage für die letzten 3 Tage (D092). Für das Archiv gleiche Anfragen für vergangene Tage, beim ersten Mal bis zum 1. Januar des Vorjahres in Abschnitten von 31 Tagen, danach nur fehlende Tage (D093). | [bestätigt, Interview 4a] |
 | Deutscher Wetterdienst, Pollenflug-Index (D091) | Nichts Persönliches: Es wird eine Datei für ganz Deutschland geladen, ohne Ort | Beim Anzeigen der Kachel „Pollenflug“, höchstens alle 3 Stunden; abschaltbar | [bestätigt, 14.12.2026] |
 | Open-Meteo, Luftqualität und UV (D091) | Auf etwa 1 km gerundete Lage des angezeigten Ortes | Beim Anzeigen der Kachel „Luftqualität und UV“, höchstens stündlich je Ort; abschaltbar. Kostenfrei nur für nicht-kommerzielle Nutzung | [bestätigt, 14.12.2026] |
 | Apple-Ortssuche (D031) | Der eingegebene Ortsname | Beim Hinzufügen eines Ortes | [Vorschlag] |

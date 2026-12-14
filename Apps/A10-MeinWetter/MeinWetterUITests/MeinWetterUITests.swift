@@ -90,9 +90,13 @@ final class MeinWetterUITests: XCTestCase {
 
         bereich("Einstellungen", in: app)
         // Gemeinsamer Grundblock: Sicherung und Mitteilungen sind da, „Alle Daten löschen“ steht weiter unten.
-        XCTAssertTrue(app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5))
+        // Seit W3/W4 stehen eigene Abschnitte (Sport, Quellen, Export) vor dem Grundblock.
+        XCTAssertTrue(app.buttons["einstellung-sport"].waitForExistence(timeout: 5))
+        let sicherung = app.buttons["sicherung-erstellen"]
+        for _ in 0..<8 where !sicherung.exists { app.swipeUp() }
+        XCTAssertTrue(sicherung.exists)
         let schalter = app.switches["mitteilungen-schalter"]
-        for _ in 0..<4 where !schalter.exists { app.swipeUp() }   // seit W3 stehen weitere Abschnitte davor
+        for _ in 0..<8 where !schalter.exists { app.swipeUp() }   // seit W3/W4 stehen weitere Abschnitte davor
         XCTAssertTrue(schalter.exists)
         let loeschen = app.buttons["alle-daten-loeschen"]
         for _ in 0..<6 where !loeschen.isHittable { app.swipeUp() }
@@ -150,8 +154,8 @@ final class MeinWetterUITests: XCTestCase {
 
         // Einstellungen. Ein Tastendruck geht im Simulator gelegentlich verloren: dann einmal wiederholen.
         app.typeKey(",", modifierFlags: .command)
-        if !app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5) { app.typeKey(",", modifierFlags: .command) }
-        XCTAssertTrue(app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5))
+        if !app.buttons["einstellung-sport"].waitForExistence(timeout: 5) { app.typeKey(",", modifierFlags: .command) }
+        XCTAssertTrue(app.buttons["einstellung-sport"].waitForExistence(timeout: 5))
         bildschirmfoto("Einstellungen", von: app)
 
         app.typeKey("1", modifierFlags: .command)                     // zurück zum Wetter
@@ -229,9 +233,36 @@ final class MeinWetterUITests: XCTestCase {
         add(anhang)
     }
 
-    /// Neue Kacheln sind da; „Wind“ lässt sich ausblenden und kommt mit „Standard wiederherstellen“ zurück.
+    /// Etappe W4: Archiv-Kachel, Archiv-Ansicht mit Monat und Jahr, Export in den Einstellungen.
     @MainActor
+    func testArchivUndExport() throws {
+        let app = starteApp(beispielorte: true)
+        XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
+        let oeffnen = app.buttons["archiv-oeffnen"].firstMatch
+        XCTAssertTrue(scrolleBis(oeffnen, in: app), "Archiv-Kachel fehlt")
+        XCTAssertTrue(app.descendants(matching: .any)["archiv-vergleich"].firstMatch.waitForExistence(timeout: 20),
+                      "Vergleich mit dem Vorjahr fehlt")
+        bild("W4-Archiv-Kachel", in: app)
+        oeffnen.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["archiv-diagramm"].firstMatch.waitForExistence(timeout: 5), "Diagramm fehlt")
+        bild("W4-Archiv-Monat", in: app)
+        app.segmentedControls["archiv-zeitraum"].buttons["Jahr"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["archiv-diagramm"].firstMatch.waitForExistence(timeout: 5))
+        bild("W4-Archiv-Jahr", in: app)
+        app.buttons["Früher"].firstMatch.tap()
+        bild("W4-Archiv-Vorjahr", in: app)
+        app.buttons["archiv-fertig"].firstMatch.tap()
+
+        bereich("Einstellungen", in: app)
+        let export = app.descendants(matching: .any)["export-archiv"].firstMatch
+        for _ in 0..<8 where !(export.exists && export.isHittable) { app.swipeUp() }
+        XCTAssertTrue(export.exists, "Export fehlt")
+        XCTAssertTrue(app.descendants(matching: .any)["export-orte"].firstMatch.exists)
+        bild("W4-Export", in: app)
+    }
+
     /// Etappe W3: Garten- und Sportkachel, Sport-Grenzwerte, eigene Schwelle bis zur Anzeige unter „Warnungen“.
+    @MainActor
     func testGartenSportUndSchwellen() throws {
         let app = starteApp(beispielorte: true)
         XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
@@ -270,6 +301,7 @@ final class MeinWetterUITests: XCTestCase {
         bild("W3-Warnungen", in: app)
     }
 
+    /// Neue Kacheln sind da; „Wind“ lässt sich ausblenden und kommt mit „Standard wiederherstellen“ zurück.
     @MainActor
     func testKachelnAnzeigenUndAnpassen() throws {
         let app = starteApp(beispielorte: true)

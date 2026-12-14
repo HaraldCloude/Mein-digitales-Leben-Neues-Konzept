@@ -4,6 +4,7 @@
 import Foundation
 import LifeConnect
 import LifeBackup
+import LifeNotify
 import SwiftData
 import Testing
 @testable import MeinWetter
@@ -476,4 +477,165 @@ private func sporttage(wind: Double, temperatur: Double = 8) -> [Wetterstunde] {
     #expect(schwellen.fuer(ort: UUID()).count == 1)
     schwellen.entfernen([schwellen.liste[0].id])
     #expect(SchwellenEinstellungen(speicher: speicher).liste.map(\.art) == [.boeen])
+}
+
+// MARK: - Archiv, Statistik, Export, Sicherung (Etappe W4)
+
+private func tag(_ versatz: Int) -> Date { kalender.date(byAdding: .day, value: versatz, to: beginn)! }
+
+private func wert(_ versatz: Int, hoch: Double, tief: Double, regen: Double) -> Tageswert {
+    Tageswert(tag: tag(versatz), hoechst: hoch, tiefst: tief, mittel: (hoch + tief) / 2, regen: regen, sonne: 2, boee: 30, stunden: 24)
+}
+
+@Test func tageswertAusStunden() {
+    var stunden: [Wetterstunde] = []
+    for h in 0..<24 {
+        let regen: Double = h < 4 ? 0.5 : 0
+        let sonne: Double = h == 12 ? 30 : 0
+        let details = Wetterdetails(niederschlag: regen, boeen: Double(h), sonnenschein: sonne)
+        stunden.append(Wetterstunde(zeit: beginn.addingTimeInterval(TimeInterval(h) * 3600), temperatur: Double(h) - 5,
+                                    symbol: .bewoelkt, regenwahrscheinlichkeit: nil, details: details))
+    }
+    let w = ArchivDienst.tageswert(stunden, tag: beginn)
+    #expect(w.hoechst == 18 && w.tiefst == -5)
+    #expect(w.mittel == 6.5)
+    #expect(w.regen == 2)
+    #expect(w.sonne == 0.5)
+    #expect(w.boee == 23)
+    #expect(w.stunden == 24)
+}
+
+@MainActor @Test func fehlendeAbschnitteHoechstens31TageNeuesteZuerst() {
+    let von = tag(-100)
+    let bis = tag(0)
+    let alle = ArchivDienst.fehlendeAbschnitte(vorhanden: [], von: von, bis: bis, kalender: kalender)
+    #expect(alle.count == 4)                                 // 100 Tage: 31 + 31 + 31 + 7
+    #expect(alle.first?.upperBound == bis)
+    #expect(alle.last?.lowerBound == von)
+    #expect(alle.allSatisfy { kalender.dateComponents([.day], from: $0.lowerBound, to: $0.upperBound).day! <= 31 })
+    // Alles vorhanden: nur die letzten 3 Tage werden nachgeholt.
+    let vorhanden = Set((-100 ..< 0).map(tag))
+    let nachholen = ArchivDienst.fehlendeAbschnitte(vorhanden: vorhanden, von: von, bis: bis, kalender: kalender)
+    #expect(nachholen == [tag(-3) ..< bis])
+}
+
+private final class ZaehlenderArchivanbieter: Archivanbieter, @unchecked Sendable {
+    var abrufe: [Range<Date>] = []
+    func messwerte(fuer koordinate: Koordinate, von: Date, bis: Date) async throws(WetterFehler) -> [Wetterstunde] {
+        abrufe.append(von..<bis)
+        return try await BeispielAnbieter().messwerte(fuer: koordinate, von: von, bis: bis)
+    }
+}
+
+@MainActor @Test func archivWirdGefuelltUndDannNurErgaenzt() async throws {
+    let kontext = ModelContext(Speicher.erstellen(nurImArbeitsspeicher: true))
+    let ort = OrteDienst(kontext: kontext).hinzufuegen(Ortstreffer(name: "Musterstadt", zusatz: nil,
+                                                                   koordinate: Koordinate(breitengrad: 50.1, laengengrad: 8.7)))
+    let anbieter = ZaehlenderArchivanbieter()
+    let jetzt = beginn.addingTimeInterval(10 * 3600)                // 13.12.2026
+    let dienst = ArchivDienst(anbieter: anbieter, jetzt: { jetzt })
+    try await dienst.ergaenzen(ort, kontext: kontext, kalender: kalender)
+    let tage = ArchivDienst.tage(ort.kennung, kontext: kontext)
+    // 1.1.2025 bis 12.12.2026 = 365 + 346 Tage.
+    #expect(tage.count == 711)
+    #expect(tage.first?.tag == kalender.date(from: DateComponents(year: 2025, month: 1, day: 1)))
+    #expect(tage.last?.tag == tag(-1))
+    #expect(anbieter.abrufe.count == 23)
+    anbieter.abrufe = []
+    try await dienst.ergaenzen(ort, kontext: kontext, kalender: kalender)
+    #expect(anbieter.abrufe == [tag(-3) ..< tag(0)])
+    #expect(ArchivDienst.tage(ort.kennung, kontext: kontext).count == 711)
+    // Ort löschen löscht sein Archiv.
+    OrteDienst(kontext: kontext).entfernen(ort)
+    #expect(ArchivDienst.tage(ort.kennung, kontext: kontext).isEmpty)
+}
+
+@Test func statistikKenntageUndTrockenphase() {
+    let werte = [
+        wert(0, hoch: -1, tief: -6, regen: 0),      // Eis- und Frosttag, trocken
+        wert(1, hoch: 3, tief: -2, regen: 0.5),     // Frosttag, trocken
+        wert(2, hoch: 26, tief: 12, regen: 0),      // Sommertag, trocken
+        wert(3, hoch: 31, tief: 18, regen: 4),      // heißer Tag, Regentag
+        wert(5, hoch: 20, tief: 10, regen: 0),      // nach einer Lücke: neue Folge
+    ]
+    let s = Archivstatistik(werte, kalender: kalender)
+    #expect(s.tage == 5)
+    #expect(s.frosttage == 2 && s.eistage == 1)
+    #expect(s.sommertage == 2 && s.heisseTage == 1)
+    #expect(s.regentage == 1)
+    #expect(s.regen == 4.5)
+    #expect(s.laengsteTrockenphase == 3)
+    #expect(s.hoechst == 31 && s.tiefst == -6)
+    #expect(s.mittelHoechst == 15.8)
+}
+
+@Test func vorjahrNurDerGleicheZeitraum() {
+    let diesesJahr = [wert(0, hoch: 5, tief: 0, regen: 1), wert(1, hoch: 6, tief: 1, regen: 2)]
+    let vorjahrTage = (-2...3).map { v in
+        Tageswert(tag: kalender.date(byAdding: .year, value: -1, to: tag(v))!, hoechst: 1, tiefst: -1, mittel: 0,
+                  regen: 1, sonne: 1, boee: 10, stunden: 24)
+    }
+    let vorjahr = Archivstatistik.vorjahr(von: diesesJahr, alle: diesesJahr + vorjahrTage, kalender: kalender)
+    #expect(vorjahr.count == 2)
+    #expect(Archivstatistik.monat(diesesJahr + vorjahrTage, jahr: 2025, monat: 12, kalender: kalender).count == 6)
+}
+
+@MainActor @Test func exportAlsCSVUndJSON() throws {
+    let kontext = ModelContext(Speicher.erstellen(nurImArbeitsspeicher: true))
+    let ort = OrteDienst(kontext: kontext).hinzufuegen(Ortstreffer(name: "Muster; Stadt", zusatz: nil,
+                                                                   koordinate: Koordinate(breitengrad: 50.1, laengengrad: 8.7)))
+    kontext.insert(Archivtag(ort: ort.kennung, werte: wert(0, hoch: 4.25, tief: -1.5, regen: 0.3)))
+    try kontext.save()
+    let zeilen = Export.archivCSV(kontext, kalender: kalender).components(separatedBy: "\r\n")
+    #expect(zeilen[0].hasPrefix("Ort;Datum;Höchst °C;Tiefst °C"))
+    #expect(zeilen[1] == "\"Muster; Stadt\";2026-12-13;4,2;-1,5;1,4;0,3;2,0;30;24" || zeilen[1] == "\"Muster; Stadt\";2026-12-13;4,3;-1,5;1,4;0,3;2,0;30;24")
+    let json = String(decoding: try Export.orteJSON(kontext), as: UTF8.self)
+    #expect(json.contains("\"name\" : \"Muster; Stadt\""))
+    #expect(!json.contains("archiv"))
+}
+
+@MainActor @Test func sicherungMitEinstellungenUndArchiv() throws {
+    let kontext = ModelContext(Speicher.erstellen(nurImArbeitsspeicher: true))
+    let orte = OrteDienst(kontext: kontext)
+    _ = orte.hinzufuegen(Ortstreffer(name: "Musterstadt", zusatz: nil, koordinate: Koordinate(breitengrad: 50.1, laengengrad: 8.7)))
+    let garten = orte.hinzufuegen(Ortstreffer(name: "Musterdorf", zusatz: nil, koordinate: Koordinate(breitengrad: 51.2, laengengrad: 9.3)))
+    kontext.insert(Archivtag(ort: garten.kennung, werte: wert(-1, hoch: 5, tief: 0, regen: 1)))
+    try kontext.save()
+
+    let speicher = UserDefaults(suiteName: "W4-\(UUID())")!
+    let dienste = AppDienste(wetter: BeispielAnbieter(), warnungen: BeispielAnbieter(), ortssuche: BeispielOrtssuche(),
+                             standort: KeinStandort(), ablage: OrdnerAblage(ordner: nil), mitteilungen: TestMitteilungen(),
+                             einstellungen: MitteilungsEinstellungen(speicher: speicher),
+                             kacheln: KachelEinstellungen(speicher: speicher),
+                             sport: SportEinstellungen(speicher: speicher), schwellen: SchwellenEinstellungen(speicher: speicher))
+    dienste.schwellen.hinzufuegen(Schwelle(art: .frost, wert: -3, ort: garten.kennung))
+    dienste.schwellen.hinzufuegen(Schwelle(art: .boeen, wert: 70, ort: nil))
+    var rad = Sportart.radfahren.standard
+    rad.windMax = 15
+    dienste.sport.setze(rad, fuer: .radfahren)
+    dienste.kacheln.auswahl.setze(.wind, sichtbar: false)
+    let daten = try OrteSicherung.exportieren(kontext, dienste: dienste)
+
+    // Alles verändern, dann wiederherstellen.
+    dienste.schwellen.ersetzen([])
+    dienste.sport.zuruecksetzen(.radfahren)
+    dienste.kacheln.zuruecksetzen()
+    try OrteSicherung.wiederherstellen(daten, datenVersion: OrteSicherung.datenVersion, in: kontext, dienste: dienste)
+
+    let neueOrte = orte.orte()
+    #expect(neueOrte.map(\.name) == ["Musterstadt", "Musterdorf"])
+    let neuerGarten = try #require(neueOrte.last)
+    #expect(neuerGarten.kennung != garten.kennung)
+    #expect(ArchivDienst.tage(neuerGarten.kennung, kontext: kontext).count == 1)
+    #expect(dienste.schwellen.liste.count == 2)
+    #expect(dienste.schwellen.liste.first?.ort == neuerGarten.kennung)
+    #expect(dienste.schwellen.liste.last?.ort == nil)
+    #expect(dienste.sport.werte(.radfahren).windMax == 15)
+    #expect(!dienste.kacheln.auswahl.istSichtbar(.wind))
+
+    // Sicherung aus Version 1.0 (nur Orte) bleibt lesbar und lässt die Einstellungen in Ruhe.
+    let alt = #"{"orte":[{"name":"Altstadt","breitengrad":52,"laengengrad":13,"istWohnort":true,"reihenfolge":0,"ohneWarngebiet":false,"angelegtAm":"2026-12-01T10:00:00Z"}]}"#
+    try OrteSicherung.wiederherstellen(Data(alt.utf8), datenVersion: 1, in: kontext, dienste: dienste)
+    #expect(orte.orte().map(\.name) == ["Altstadt"])
+    #expect(dienste.schwellen.liste.count == 2)
 }
