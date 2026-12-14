@@ -2,18 +2,20 @@
 // iPhone: Tab-Leiste unten. iPad und Mac: Seitenleiste links (D016).
 
 import LifeConnect
+import LifeDesign
 import SwiftUI
 
 struct HauptAnsicht: View {
     @Bindable var navigation: Navigation
     let kalender: any Kalenderleser
+    let ablage: any Austauschablage
 
     var body: some View {
         TabView(selection: $navigation.bereich) {
             ForEach(Bereich.allCases) { bereich in
                 Tab(bereich.titel, systemImage: bereich.symbol, value: bereich) {
                     switch bereich {
-                    case .heute: HeuteAnsicht(kalender: kalender)
+                    case .heute: HeuteAnsicht(kalender: kalender, ablage: ablage)
                     case .apps: AppsAnsicht()
                     case .einstellungen: EinstellungenAnsicht(kalender: kalender)
                     }
@@ -21,6 +23,9 @@ struct HauptAnsicht: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        // iPad: Seitenleiste von Anfang an zeigen (NAVIGATION.md 1, D016).
+        .lifeSeitenleiste()
         .tint(.indigo)
+        .environment(navigation)
     }
 }

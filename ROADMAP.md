@@ -14,8 +14,8 @@ Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Phasen wurden a
 | P8 | Entwicklungsumgebung | Xcode-Projekt, Swift-/Git-Prüfung, automatische Prüfungen | Abgenommen (13.12.2026) |
 | P9 | Prototyp Mein Leben und Mein Wetter | Grundgerüst, erste Kernfunktion | Abgenommen (13.12.2026) |
 | P10 | Funktionsentwicklung Mein Leben und Mein Wetter | Funktionen einzeln mit Tests | Abgenommen |
-| P11 | Gemeinsame Pakete umsetzen | Was Mein Leben und Mein Wetter brauchen, wird zum Paket | Offen |
-| P12 | Plattformintegration | iPad und Mac | Offen |
+| P11 | Gemeinsame Pakete umsetzen | Was Mein Leben und Mein Wetter brauchen, wird zum Paket | Abgenommen |
+| P12 | Plattformintegration | iPad und Mac | In Arbeit |
 | P13 | Qualitätssicherung | Tests, Datenschutz, Barrierefreiheit, Performance | Offen |
 | P14 | Veröffentlichung Mein Leben und Mein Wetter | Version 1.0, GitHub Release, TestFlight | Offen |
 | P15 | Weitere Apps | Die übrigen 14 Apps nacheinander nach diesem Muster, Reihenfolge laut APP_KATALOG.md (zuerst Mein Garten) | Offen |

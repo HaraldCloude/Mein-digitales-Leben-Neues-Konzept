@@ -2,6 +2,8 @@
 // Aktive amtliche Warnungen für alle gespeicherten Orte, schwerste zuerst. Quelle: DWD über Bright Sky.
 
 import LifeConnect
+import LifeDesign
+import LifeTime
 import SwiftData
 import SwiftUI
 
@@ -11,6 +13,9 @@ struct WarnungenAnsicht: View {
     @Query(sort: \Ort.reihenfolge) private var orte: [Ort]
     @State private var lagen: [UUID: WarnAnzeige] = [:]
     @State private var laedt = false
+    @State private var auswahl: WarnAuswahl?
+    @State private var spalte: NavigationSplitViewColumn = .sidebar
+    @Environment(Navigation.self) private var navigation
 
     /// Orte mit Warnungen, der Ort mit der schwersten Warnung zuerst.
     private var orteMitWarnungen: [(ort: Ort, warnungen: [Warnung])] {
@@ -23,29 +28,28 @@ struct WarnungenAnsicht: View {
 
     private var hinweis: WetterFehler? { lagen.values.compactMap(\.hinweis).first }
 
+    /// iPhone: Liste, Antippen zeigt den Text. iPad und Mac: Liste links, Text rechts (NAVIGATION.md 4).
     var body: some View {
-        NavigationStack {
+        NavigationSplitView(preferredCompactColumn: $spalte) {
             Group {
                 if orte.isEmpty {
-                    ContentUnavailableView("Noch kein Ort", systemImage: "mappin.slash",
-                                           description: Text("Warnungen gibt es für deine gespeicherten Orte."))
+                    LifeEmptyState("Noch kein Ort", symbol: "mappin.slash",
+                                   text: "Warnungen gibt es für deine gespeicherten Orte.")
                 } else if orteMitWarnungen.isEmpty && !laedt {
                     List {
                         if let hinweis { hinweisZeile(hinweis) }
-                        ContentUnavailableView("Keine Warnungen", systemImage: "checkmark.shield",
-                                               description: Text("Für deine Orte liegen gerade keine amtlichen Warnungen vor."))
+                        LifeEmptyState("Keine Warnungen", symbol: "checkmark.shield",
+                                       text: "Für deine Orte liegen gerade keine amtlichen Warnungen vor.")
                             .accessibilityIdentifier("keine-warnungen")
                         quelle
                     }
                 } else {
-                    List {
+                    List(selection: $auswahl) {
                         if let hinweis { hinweisZeile(hinweis) }
                         ForEach(orteMitWarnungen, id: \.ort.kennung) { eintrag in
                             Section(eintrag.ort.name) {
                                 ForEach(eintrag.warnungen) { warnung in
-                                    NavigationLink {
-                                        WarnungDetailAnsicht(warnung: warnung, ortName: eintrag.ort.name)
-                                    } label: {
+                                    NavigationLink(value: WarnAuswahl(ort: eintrag.ort.kennung, warnung: warnung.kennung)) {
                                         WarnungZeile(warnung: warnung)
                                     }
                                 }
@@ -58,13 +62,31 @@ struct WarnungenAnsicht: View {
             .overlay { if laedt && lagen.isEmpty { ProgressView() } }
             .refreshable { await laden(erzwingen: true) }
             .task(id: orte.map(\.kennung)) { await laden(erzwingen: false) }
+            .onChange(of: navigation.aktualisierung) { Task { await laden(erzwingen: true) } }
             .navigationTitle("Warnungen")
+            #if os(macOS)
+            .navigationSplitViewColumnWidth(min: 260, ideal: 320)
+            #endif
+        } detail: {
+            if let gewaehlt {
+                WarnungDetailAnsicht(warnung: gewaehlt.warnung, ortName: gewaehlt.ort.name)
+            } else if !orteMitWarnungen.isEmpty {
+                ContentUnavailableView("Warnung auswählen", systemImage: "exclamationmark.triangle",
+                                       description: Text("Wähle links eine Warnung, um den ganzen Text zu lesen."))
+            }
         }
     }
 
+    private var gewaehlt: (ort: Ort, warnung: Warnung)? {
+        guard let auswahl else { return nil }
+        for eintrag in orteMitWarnungen where eintrag.ort.kennung == auswahl.ort {
+            if let warnung = eintrag.warnungen.first(where: { $0.kennung == auswahl.warnung }) { return (eintrag.ort, warnung) }
+        }
+        return nil
+    }
+
     private func hinweisZeile(_ fehler: WetterFehler) -> some View {
-        Label(WetterViewModel.hinweisText(fehler) + " Angezeigt wird der letzte Stand.", systemImage: "wifi.exclamationmark")
-            .foregroundStyle(.red)
+        LifeNotice(.fehler, WetterViewModel.hinweisText(fehler) + " Angezeigt wird der letzte Stand.")
     }
 
     private var quelle: some View {
@@ -89,6 +111,12 @@ struct WarnungenAnsicht: View {
         }
         laedt = false
     }
+}
+
+/// Ausgewählte Warnung: dieselbe Warnung kann bei mehreren Orten stehen.
+struct WarnAuswahl: Hashable {
+    let ort: UUID
+    let warnung: String
 }
 
 struct WarnungZeile: View {
@@ -136,12 +164,6 @@ struct WarnungDetailAnsicht: View {
     }
 
     static func zeitraum(_ warnung: Warnung) -> String? {
-        let format = Date.FormatStyle.dateTime.weekday(.abbreviated).day().month().hour().minute()
-        switch (warnung.gueltigVon, warnung.gueltigBis) {
-        case let (von?, bis?): return "\(von.formatted(format)) bis \(bis.formatted(format))"
-        case let (nil, bis?): return "bis \(bis.formatted(format))"
-        case let (von?, nil): return "ab \(von.formatted(format))"
-        case (nil, nil): return nil
-        }
+        Zeitangaben().zeitraum(von: warnung.gueltigVon, bis: warnung.gueltigBis)
     }
 }

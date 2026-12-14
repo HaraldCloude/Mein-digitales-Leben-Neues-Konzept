@@ -3,6 +3,8 @@
 
 import Foundation
 import LifeConnect
+import LifeBackup
+import LifeNotify
 import SwiftData
 import Testing
 @testable import MeinWetter
@@ -346,4 +348,128 @@ private func warnung(_ kennung: String, _ stufe: Warnstufe, bis: Date?) -> Warnu
 
 @Test func jedesSymbolHatEinSFSymbol() {
     #expect(Wettersymbol.allCases.allSatisfy { !$0.sfSymbol.isEmpty })
+}
+
+// MARK: - Austauschablage (Phase P11)
+
+@MainActor @Test func wohnortMeldetKurzinfoOhneKoordinaten() async throws {
+    let ordner = FileManager.default.temporaryDirectory.appending(path: "Ablage-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: ordner) }
+    let lage = Warnlage(warngebiet: 1, warnungen: [Warnung(kennung: "f", art: "Frost", stufe: .gering, ueberschrift: "Amtliche WARNUNG vor FROST",
+                                                           text: "", gueltigVon: nil, gueltigBis: nil)])
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn, temperatur: 3))),
+                                      warnungen: TestWarnungen(.success(lage)), jetzt: { tagesbeginn })
+    let viewModel = WetterViewModel(dienst: dienst, abfrage: abfrage, kalender: berlinKalender, jetzt: { tagesbeginn })
+    await viewModel.aktualisieren(erzwingen: false)
+
+    let ablage = OrdnerAblage(ordner: ordner)
+    Austausch.meldeWohnort(viewModel, ablage: ablage, jetzt: tagesbeginn)
+    let gelesen = try #require(ablage.lesenAlle().first)
+    #expect(gelesen.appNummer == "A10")
+    #expect(gelesen.wetter?.ort == "Musterstadt")
+    #expect(gelesen.wetter?.temperatur == 3)
+    #expect(gelesen.wetter?.warnung == "Amtliche WARNUNG vor FROST")
+    let datei = try String(contentsOf: ordner.appending(path: "A10.json"), encoding: .utf8)
+    #expect(!datei.contains("50.1") && !datei.contains("8.7"))       // keine Koordinaten
+}
+
+@MainActor @Test func ohneAblageWirdNichtsGemeldet() async {
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn))), jetzt: { tagesbeginn })
+    let viewModel = WetterViewModel(dienst: dienst, abfrage: abfrage, kalender: berlinKalender, jetzt: { tagesbeginn })
+    await viewModel.aktualisieren(erzwingen: false)
+    Austausch.meldeWohnort(viewModel, ablage: OrdnerAblage(ordner: nil))   // darf nicht abstürzen
+    #expect(Austausch.kurzinfo(viewModel) != nil)
+}
+
+// MARK: - Warnungs-Mitteilungen (Phase P11)
+
+@MainActor
+private func melderAufbau(_ warnungen: TestWarnungen, mitteilungen: TestMitteilungen, ablage: any Austauschablage = OrdnerAblage(ordner: nil))
+    -> (ModelContext, AppDienste) {
+    let kontext = neuerKontext()
+    OrteDienst(kontext: kontext).hinzufuegen(musterstadt)
+    OrteDienst(kontext: kontext).hinzufuegen(musterdorf)
+    let name = "MeinWetterTests-\(UUID().uuidString)"
+    let dienste = AppDienste(wetter: TestAnbieter(.failure(.keineVerbindung)), warnungen: warnungen,
+                             ortssuche: BeispielOrtssuche(), standort: KeinStandort(), ablage: ablage,
+                             mitteilungen: mitteilungen, einstellungen: MitteilungsEinstellungen(speicher: UserDefaults(suiteName: name)!))
+    return (kontext, dienste)
+}
+
+@MainActor @Test func neueWarnungWirdEinmalGemeldet() async {
+    let lage = Warnlage(warngebiet: 1, warnungen: [warnung("frost", .gering, bis: nil)])
+    let mitteilungen = TestMitteilungen()
+    let (kontext, dienste) = melderAufbau(TestWarnungen(.success(lage)), mitteilungen: mitteilungen)
+
+    // Gleiche Warnung an zwei Orten: eine Mitteilung.
+    #expect(await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn) == 1)
+    #expect(await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn.addingTimeInterval(3600)) == 0)
+    let gesendet = await mitteilungen.gesendet
+    #expect(gesendet.count == 1)
+    #expect(gesendet.first?.sprungziel == URL(string: "meinwetter://warnungen"))
+    #expect(gesendet.first?.appName == "Mein Wetter")
+}
+
+@MainActor @Test func ausgeschalteteMitteilungenMeldenNichts() async {
+    let lage = Warnlage(warngebiet: 1, warnungen: [warnung("sturm", .schwer, bis: nil)])
+    let mitteilungen = TestMitteilungen()
+    let (kontext, dienste) = melderAufbau(TestWarnungen(.success(lage)), mitteilungen: mitteilungen)
+    dienste.einstellungen.eingeschaltet = false
+    #expect(await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn) == 0)
+    #expect(await mitteilungen.gesendet.isEmpty)
+}
+
+@MainActor @Test func warnungenUndWetterTeilenSichDieAblage() async throws {
+    let ordner = FileManager.default.temporaryDirectory.appending(path: "Ablage-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: ordner) }
+    let ablage = OrdnerAblage(ordner: ordner)
+    let lage = Warnlage(warngebiet: 1, warnungen: [warnung("frost", .gering, bis: tagesbeginn.addingTimeInterval(86_400))])
+    let (kontext, dienste) = melderAufbau(TestWarnungen(.success(lage)), mitteilungen: TestMitteilungen(), ablage: ablage)
+    await WarnungsMelder.pruefen(kontext: kontext, dienste: dienste, jetzt: tagesbeginn)
+
+    // Danach die Wetter-Kurzinfo: die Mitteilung muss erhalten bleiben.
+    let (dienst, abfrage, _) = aufbau(TestAnbieter(.success(vorhersage(abgerufen: tagesbeginn))), jetzt: { tagesbeginn })
+    let viewModel = WetterViewModel(dienst: dienst, abfrage: abfrage, kalender: berlinKalender, jetzt: { tagesbeginn })
+    await viewModel.aktualisieren(erzwingen: false)
+    Austausch.meldeWohnort(viewModel, ablage: ablage, jetzt: tagesbeginn)
+
+    let eigene = try #require(ablage.lesenAlle().first)
+    #expect(eigene.mitteilungen.map(\.id) == ["frost"])
+    #expect(eigene.mitteilungen.first?.sprungziel?.adresse == URL(string: "meinwetter://warnungen"))
+    #expect(eigene.wetter != nil)
+}
+
+// MARK: - Sicherung (Phase P11)
+
+@MainActor @Test func orteSichernUndWiederherstellen() throws {
+    let kontext = neuerKontext()
+    let orte = OrteDienst(kontext: kontext)
+    orte.hinzufuegen(musterstadt)
+    orte.hinzufuegen(musterdorf)
+    let datei = try Sicherungsdatei.erstellen(inhalt: try OrteSicherung.exportieren(kontext), appNummer: "A10",
+                                              appName: "Mein Wetter", datenVersion: OrteSicherung.datenVersion,
+                                              passwort: "Testpasswort1", runden: 1_000)
+
+    DatenLoeschen.alles(in: kontext)
+    #expect(orte.orteZumWischen().isEmpty)
+
+    let gelesen = try Sicherungsdatei.lesen(datei, passwort: "Testpasswort1", appNummer: "A10", hoechsteDatenVersion: 1)
+    try OrteSicherung.wiederherstellen(gelesen.inhalt, datenVersion: gelesen.datenVersion, in: kontext)
+    let zurueck = orte.orteZumWischen()
+    #expect(zurueck.map(\.name) == ["Musterstadt", "Musterdorf"])
+    #expect(zurueck.filter(\.istWohnort).count == 1)
+}
+
+@MainActor @Test func sicherungsErinnerungKommtUeberDenDienst() async {
+    let mitteilungen = TestMitteilungen()
+    let name = "MeinWetterTests-\(UUID().uuidString)"
+    let speicher = UserDefaults(suiteName: name)!
+    let dienste = AppDienste(wetter: BeispielAnbieter(), warnungen: BeispielAnbieter(), ortssuche: BeispielOrtssuche(),
+                             standort: KeinStandort(), ablage: OrdnerAblage(ordner: nil), mitteilungen: mitteilungen,
+                             einstellungen: MitteilungsEinstellungen(speicher: speicher),
+                             sicherungsStand: SicherungsStand(speicher: speicher))
+    dienste.sicherungsStand.letzteSicherung = tagesbeginn.addingTimeInterval(-40 * 86_400)
+    await WarnungsMelder.sicherungPruefen(dienste: dienste, jetzt: tagesbeginn)
+    let gesendet = await mitteilungen.gesendet
+    #expect(gesendet.first?.sprungziel == URL(string: "meinwetter://einstellungen"))
 }

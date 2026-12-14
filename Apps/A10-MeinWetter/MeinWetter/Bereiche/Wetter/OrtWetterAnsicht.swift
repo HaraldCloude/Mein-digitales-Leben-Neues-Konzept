@@ -1,11 +1,15 @@
 // Mein Wetter – Wetter eines Ortes: Warnhinweis, aktuelles Wetter, stündlich, 7 Tage.
 
 import LifeConnect
+import LifeDesign
 import SwiftUI
 
 struct OrtWetterAnsicht: View {
     @State var viewModel: WetterViewModel
     let istWohnort: Bool
+    /// Nur beim Wohnort gesetzt: dorthin geht die Wetter-Kurzinfo für Mein Leben.
+    var ablage: (any Austauschablage)? = nil
+    @Environment(Navigation.self) private var navigation
 
     var body: some View {
         Group {
@@ -25,83 +29,109 @@ struct OrtWetterAnsicht: View {
                 WetterListe(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort)
             }
         }
-        .task { await viewModel.aktualisieren(erzwingen: false) }
+        .task {
+            await viewModel.aktualisieren(erzwingen: false)
+            if let ablage { Austausch.meldeWohnort(viewModel, ablage: ablage) }
+        }
+        // ⌘R (Mac, iPad mit Tastatur): sofort neu laden.
+        .onChange(of: navigation.aktualisierung) {
+            Task { await viewModel.aktualisieren(erzwingen: true) }
+        }
     }
 }
 
+/// iPhone: alles untereinander. iPad und Mac (ab etwa 700 Punkten Breite): links das aktuelle Wetter
+/// mit Warnung und stündlicher Vorhersage, rechts die 7 Tage (NAVIGATION.md 4).
 private struct WetterListe: View {
     let viewModel: WetterViewModel
     let anzeige: WetterAnzeige
     let istWohnort: Bool
+    @State private var istBreit = false
 
     var body: some View {
-        List {
-            if let hinweis = anzeige.hinweis {
-                Section {
-                    Label(WetterViewModel.hinweisText(hinweis) + " Angezeigt wird der letzte Stand.",
-                          systemImage: "wifi.exclamationmark")
-                        .foregroundStyle(.red)
-                        .accessibilityIdentifier("hinweis")
-                }
-            }
-
-            if let warnung = viewModel.warnungen.first {
-                Section {
-                    NavigationLink {
-                        WarnungDetailAnsicht(warnung: warnung, ortName: viewModel.ortName)
-                    } label: {
-                        WarnHinweis(warnung: warnung, weitere: viewModel.warnungen.count - 1)
+        Group {
+            if istBreit {
+                HStack(spacing: 0) {
+                    List {
+                        kopf
+                        stuendlich
+                        quelle
                     }
+                    List { tage }
                 }
-            }
-
-            Section {
-                AktuellKopf(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort)
-            }
-
-            Section("Stündlich") {
-                ScrollView(.horizontal) {
-                    LazyHStack(spacing: 20) {
-                        ForEach(viewModel.stunden, id: \.zeit) { StundenZelle(stunde: $0) }
-                    }
-                    .padding(.vertical, 4)
+            } else {
+                List {
+                    kopf
+                    stuendlich
+                    tage
+                    quelle
                 }
-                .scrollIndicators(.hidden)
-            }
-
-            Section("7 Tage") {
-                ForEach(viewModel.tage) { TagesZeile(tag: $0) }
-            }
-
-            Section {
-                Text(anzeige.vorhersage.quelle)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
             }
         }
+        .lifeBreite($istBreit)
         .refreshable { await viewModel.aktualisieren(erzwingen: true) }
+    }
+
+    @ViewBuilder private var kopf: some View {
+        if let hinweis = anzeige.hinweis {
+            Section {
+                LifeNotice(.fehler, WetterViewModel.hinweisText(hinweis) + " Angezeigt wird der letzte Stand.")
+                    .accessibilityIdentifier("hinweis")
+            }
+        }
+
+        if let warnung = viewModel.warnungen.first {
+            Section {
+                NavigationLink {
+                    WarnungDetailAnsicht(warnung: warnung, ortName: viewModel.ortName)
+                } label: {
+                    WarnHinweis(warnung: warnung, weitere: viewModel.warnungen.count - 1)
+                }
+            }
+        }
+
+        Section {
+            AktuellKopf(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort)
+        }
+    }
+
+    private var stuendlich: some View {
+        Section("Stündlich") {
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 20) {
+                    ForEach(viewModel.stunden, id: \.zeit) { StundenZelle(stunde: $0) }
+                }
+                .padding(.vertical, 4)
+            }
+            .scrollIndicators(.hidden)
+        }
+    }
+
+    private var tage: some View {
+        Section("7 Tage") {
+            ForEach(viewModel.tage) { TagesZeile(tag: $0) }
+        }
+    }
+
+    private var quelle: some View {
+        Section {
+            Text(anzeige.vorhersage.quelle)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
     }
 }
 
-/// Hinweis auf die schwerste aktive Warnung (DESIGN.md 2.3: Orange, Warndreieck und Text).
+/// Hinweis auf die schwerste aktive Warnung (LifeNotice: Orange, Warndreieck und Text).
 struct WarnHinweis: View {
     let warnung: Warnung
     var weitere: Int = 0
 
     var body: some View {
-        Label {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(warnung.ueberschrift).font(.subheadline.weight(.semibold))
-                if weitere > 0 {
-                    Text(weitere == 1 ? "und 1 weitere Warnung" : "und \(weitere) weitere Warnungen")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-        } icon: {
-            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-        }
-        .accessibilityIdentifier("warnhinweis")
+        LifeNotice(.warnung, warnung.ueberschrift,
+                   nebentext: weitere == 0 ? nil : weitere == 1 ? "und 1 weitere Warnung" : "und \(weitere) weitere Warnungen")
+            .font(.subheadline.weight(.semibold))
+            .accessibilityIdentifier("warnhinweis")
     }
 }
 
@@ -131,11 +161,11 @@ private struct AktuellKopf: View {
                 .accessibilityIdentifier("ort-temperatur")
             Text("H: \(Anzeige.temperatur(heute?.hoechstwert))  T: \(Anzeige.temperatur(heute?.tiefstwert))")
                 .foregroundStyle(.secondary)
-            if let stand = viewModel.standText {
-                Text(stand)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .accessibilityIdentifier("stand")
+            // Jede Minute neu, damit „vor … Min.“ stimmt.
+            TimelineView(.periodic(from: .now, by: 60)) { zeitpunkt in
+                if let stand = viewModel.standText(jetzt: zeitpunkt.date) {
+                    LifeStaleLabel(stand)
+                }
             }
         }
         .frame(maxWidth: .infinity)

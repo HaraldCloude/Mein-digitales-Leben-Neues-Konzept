@@ -11,9 +11,16 @@
 - [x] Phase P7 Technische Architektur abgenommen (13.12.2026)
 - [x] Bright Sky technisch geprüft (O18, P7, 13.12.2026); echter Abruf erfolgreich (P9, 13.12.2026)
 - [x] Phase P9 Prototyp abgenommen (13.12.2026)
-- [ ] Pull Request `feature/p9-prototyp` → `develop` übernehmen (enthält P8 und P9)
+- [x] Pull Request `feature/p9-prototyp` → `develop` übernommen
 - [x] Phase P10 abgenommen (13.12.2026)
-- [ ] Pull Request `feature/p10-funktionen` → `develop` übernehmen (enthält P8, P9 und P10)
+- [x] Pull Request `feature/p10-funktionen` → `develop` übernommen (13.12.2026)
+- [x] Phase P11 abgenommen (13.12.2026)
+- [ ] Pull Request `feature/p11-pakete` → `develop` übernehmen (nach Abnahme)
+- [ ] Phase P12 Plattformintegration abnehmen
+- [ ] Pull Request `feature/p12-plattformen` → `develop` übernehmen (nach Abnahme und nach P11)
+- [ ] Mein Leben und Mein Wetter einmal auf dem eigenen iPad bzw. Mac ansehen (Symbole, zwei Spalten, Tastenkürzel)
+- [ ] Oberflächen-Tests auf dem Mac zuverlässig machen (finden das Fenster bei drei Bildschirmen nicht; Erlaubnis ist erteilt)
+- [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)
 - [x] Präfix der App-Kennungen festgelegt: io.github.haraldcloude (O22, D047, 13.12.2026)
 - [x] App-Adressen (meinleben://, meinwetter://) geprüft: keine fremde App gefunden (P8, 13.12.2026)

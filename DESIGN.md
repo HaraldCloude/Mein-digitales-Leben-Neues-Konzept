@@ -157,5 +157,5 @@ Alle Geräte nutzen dieselben Farben, Schriften, Symbole und Bausteine. Untersch
 | Nr. | Punkt | Phase |
 |---|---|---|
 | O13 | Erkennungsfarben und Symbole für A11–A16 (Farben werden knapp: Apple hat 13 Systemfarben) | mit den Aufgaben von A11–A16 |
-| O14 | Gestaltung der Symbole auf dem Home-Bildschirm (App-Icons in den nötigen Größen) | P8/P9 |
+| O14 | **Gelöst in P12 für Mein Leben und Mein Wetter (D081);** weitere Apps mit ihrem Bau | P12 |
 | O15 | Prüfung der Kontraste aller Erkennungsfarben in Hell, Dunkel und „Erhöhter Kontrast“ am Gerät | P13 |

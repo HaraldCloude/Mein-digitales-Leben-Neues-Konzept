@@ -2,17 +2,29 @@
 
 import SwiftUI
 
+import LifeDesign
+
+/// iPhone: kleines Raster. iPad und Mac: größere Symbole (NAVIGATION.md 4).
 struct AppsAnsicht: View {
-    private let spalten = [GridItem(.adaptive(minimum: 96), spacing: 16)]
+    @State private var istBreit = false
+
+    private var spalten: [GridItem] {
+        [GridItem(.adaptive(minimum: istBreit ? 128 : 96), spacing: istBreit ? 24 : 16)]
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                LazyVGrid(columns: spalten, spacing: 20) {
-                    ForEach(AppKatalog.alle) { AppSymbol(app: $0) }
+                LazyVGrid(columns: spalten, spacing: istBreit ? 32 : 20) {
+                    ForEach(AppKatalog.alle) {
+                        AppSymbol(app: $0, groesse: istBreit ? LifeMass.symbolGroesseGross : LifeMass.symbolGroesse)
+                    }
                 }
-                .padding()
+                .padding(istBreit ? 32 : 16)
+                .frame(maxWidth: LifeMass.inhaltBreiteMax)
+                .frame(maxWidth: .infinity)
             }
+            .lifeBreite($istBreit)
             .navigationTitle("Apps")
         }
     }

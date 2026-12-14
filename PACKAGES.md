@@ -205,3 +205,15 @@ In P11 („Gemeinsame Pakete umsetzen“) wird genau dieser Umfang gebaut. Alles
 | O19 | Wetterdienst für Orte außerhalb Deutschlands (Reisewetter) | vor A08 |
 | O20 | KI-Funktionen je App; gemeinsamer oder getrennter KI-Schlüssel | mit der ersten KI-Funktion |
 | O21 | Genaue Schnittstellen von Erinnerungen, Health, Karten, Fotos, Komoot, Obsidian, Wiederholungen und Timern | P15, je App vor dem Bau |
+
+## Umsetzungsstand (Phase P11, 13.12.2026)
+
+| Paket | Gebaut in P11 | Noch nicht | 
+|---|---|---|
+| LifeDesign | Farben/Symbole je App, LifeCard, LifeAppIcon, LifeRow, LifeNotice, LifeStaleLabel, LifeEmptyState | Home-Bildschirm-Symbole (O14) |
+| LifeTime | Zeitangaben (Stand, Tag, Zeitraum, Fälligkeit, „älter als X Tage“) | Wiederholungen (z. B. „alle 3 Tage gießen“) – erst mit Mein Garten |
+| LifeConnect | Kern: App-Kennung, Sprungziele, Austauschablage mit Formaten und Aufräumen; Anbindungen aus P9/P10 | Austauschablage auf echten Geräten: braucht die App-Gruppe und damit das bezahlte Konto (O16) |
+| LifeNotify | Erlaubnis beim ersten Gebrauch, sofortige lokale Mitteilung, „nur einmal“, Ein/Aus, Sicherungs-Erinnerung, Antippen → Sprungziel | Geplante Mitteilungen zu einer Uhrzeit (erst mit Erinnerungen anderer Apps) |
+| LifeBackup | Verschlüsselte Sicherungsdatei je App (D073), Sichern unter/Öffnen, Datum der letzten Sicherung | „Alle Apps sichern“ (Sammeldatei) – braucht die Austauschablage (D074) |
+| LifeSettings | Gemeinsamer Grundblock (D075) | iCloud-Abgleich (nur Hinweis, O16) |
+| LifeAI | – | Erst mit der ersten KI-Funktion (D028) |
