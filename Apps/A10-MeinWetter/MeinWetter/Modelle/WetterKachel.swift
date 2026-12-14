@@ -13,6 +13,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
     case wind
     case luft
     case sonne
+    case himmel
 
     var id: String { rawValue }
 
@@ -24,7 +25,8 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .tage: "7 Tage"
         case .wind: "Wind"
         case .luft: "Luft"
-        case .sonne: "Sonne"
+        case .sonne: "Sonnenschein"
+        case .himmel: "Sonne und Mond"
         }
     }
 
@@ -36,7 +38,8 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .tage: "Vorhersage für 7 Tage"
         case .wind: "Wind, Böen und Richtung"
         case .luft: "Feuchte, Taupunkt, Luftdruck, Sicht, Wolken"
-        case .sonne: "Sonnenstunden heute"
+        case .sonne: "Sonnenstunden heute und morgen"
+        case .himmel: "Auf- und Untergang, Dämmerung, Mondphase"
         }
     }
 
@@ -49,6 +52,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .wind: "wind"
         case .luft: "humidity"
         case .sonne: "sun.max"
+        case .himmel: "sunrise"
         }
     }
 }

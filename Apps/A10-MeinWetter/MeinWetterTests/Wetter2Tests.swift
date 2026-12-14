@@ -206,3 +206,51 @@ private struct FesterAnbieter: Wetteranbieter {
     let vorhersage: Wettervorhersage
     func vorhersage(fuer koordinate: Koordinate, ab: Date, tage: Int) async throws(WetterFehler) -> Wettervorhersage { vorhersage }
 }
+
+// MARK: - Sonne und Mond (Etappe W2)
+
+private let berlin = Koordinate(breitengrad: 52.52, laengengrad: 13.405)
+
+private func zeit(_ text: String) -> Date { ISO8601DateFormatter().date(from: text)! }
+
+@Test func sonnenzeitenBerlinImSommerUndWinter() throws {
+    // Vergleichswerte (timeanddate.com, Berlin): 21.6.2026 Aufgang 04:43, Untergang 21:33 MESZ;
+    // 14.12.2026 Aufgang 08:10, Untergang 15:52 MEZ. Erlaubt: ±3 Minuten.
+    let sommer = Astronomie.sonne(am: zeit("2026-06-21T10:00:00Z"), koordinate: berlin, kalender: kalender)
+    #expect(abs(try #require(sommer.aufgang).timeIntervalSince(zeit("2026-06-21T02:43:00Z"))) < 180)
+    #expect(abs(try #require(sommer.untergang).timeIntervalSince(zeit("2026-06-21T19:33:00Z"))) < 180)
+
+    let winter = Astronomie.sonne(am: zeit("2026-12-14T10:00:00Z"), koordinate: berlin, kalender: kalender)
+    #expect(abs(try #require(winter.aufgang).timeIntervalSince(zeit("2026-12-14T07:10:00Z"))) < 180)
+    #expect(abs(try #require(winter.untergang).timeIntervalSince(zeit("2026-12-14T14:52:00Z"))) < 180)
+    #expect(try #require(winter.daemmerungBeginn) < winter.aufgang!)
+    #expect(try #require(winter.daemmerungEnde) > winter.untergang!)
+    #expect(try #require(sommer.tageslaenge) > 16 * 3600)
+}
+
+@Test func polarnachtOhneSonnenaufgang() {
+    let tromsoe = Koordinate(breitengrad: 69.65, laengengrad: 18.96)
+    let tag = Astronomie.sonne(am: zeit("2026-12-21T10:00:00Z"), koordinate: tromsoe, kalender: kalender)
+    #expect(tag.aufgang == nil)
+    #expect(tag.tageslaenge == nil)
+}
+
+@Test func mondphasenAnBekanntenTagen() {
+    // Vollmond 25.1.2024 17:54 UTC, Neumond 11.1.2024 11:57 UTC.
+    let voll = Astronomie.mond(am: zeit("2024-01-25T18:00:00Z"))
+    #expect(voll.phase == .vollmond)
+    #expect(voll.beleuchtung > 0.98)
+    let neu = Astronomie.mond(am: zeit("2024-01-11T12:00:00Z"))
+    #expect(neu.phase == .neumond)
+    #expect(neu.beleuchtung < 0.02)
+    #expect(abs(neu.naechsterVollmond.timeIntervalSince(zeit("2024-01-25T17:54:00Z"))) < 18 * 3600)
+    #expect(Astronomie.Mondphase.allCases.allSatisfy { symbolVorhanden($0.symbol) })
+}
+
+@Test func anzeigeVonUhrzeitUndDauer() {
+    var k = kalender
+    k.locale = Locale(identifier: "de_DE")
+    #expect(Anzeige.dauer(7 * 3600 + 42 * 60) == "7 Std. 42 Min.")
+    #expect(Anzeige.dauer(nil) == "–")
+    #expect(Anzeige.uhrzeit(nil) == "–")
+}

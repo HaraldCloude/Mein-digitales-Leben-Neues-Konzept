@@ -20,6 +20,7 @@ struct KachelAnsicht: View {
             case .wind: WindKachel(viewModel: viewModel)
             case .luft: LuftKachel(viewModel: viewModel)
             case .sonne: SonneKachel(viewModel: viewModel)
+            case .himmel: HimmelKachel(koordinate: viewModel.abfrage.koordinate)
             }
         } header: {
             Label(kachel.titel, systemImage: kachel.symbol)
@@ -149,6 +150,41 @@ private struct SonneKachel: View {
             LabeledContent("Sonnenschein morgen", value: Anzeige.stunden(viewModel.sonnenstundenMorgen))
         }
         .accessibilityIdentifier("kachel-sonne")
+    }
+}
+
+/// Sonne und Mond (Etappe W2): auf dem Gerät berechnet, jede Minute neu.
+private struct HimmelKachel: View {
+    let koordinate: Koordinate
+    @Environment(\.calendar) private var kalender
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 60)) { zeitpunkt in
+            let sonne = Astronomie.sonne(am: zeitpunkt.date, koordinate: koordinate, kalender: kalender)
+            let mond = Astronomie.mond(am: zeitpunkt.date)
+            Group {
+                LabeledContent("Sonnenaufgang", value: Anzeige.uhrzeit(sonne.aufgang))
+                LabeledContent("Sonnenuntergang", value: Anzeige.uhrzeit(sonne.untergang))
+                LabeledContent("Tageslänge", value: Anzeige.dauer(sonne.tageslaenge))
+                LabeledContent("Dämmerung", value: "\(Anzeige.uhrzeit(sonne.daemmerungBeginn)) bis \(Anzeige.uhrzeit(sonne.daemmerungEnde))")
+                    .accessibilityLabel("Dämmerung von \(Anzeige.uhrzeit(sonne.daemmerungBeginn)) bis \(Anzeige.uhrzeit(sonne.daemmerungEnde))")
+                HStack(spacing: 12) {
+                    Image(systemName: mond.phase.symbol)
+                        .font(.title2)
+                        .foregroundStyle(.indigo)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(mond.phase.bezeichnung)
+                        Text("\(Int((mond.beleuchtung * 100).rounded())) % beleuchtet")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityElement(children: .combine)
+                LabeledContent("Nächster Vollmond", value: Anzeige.tag(mond.naechsterVollmond))
+                LabeledContent("Nächster Neumond", value: Anzeige.tag(mond.naechsterNeumond))
+            }
+        }
+        .accessibilityIdentifier("kachel-himmel")
     }
 }
 

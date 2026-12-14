@@ -93,6 +93,24 @@ enum Anzeige {
         return wert.formatted(.number.precision(.fractionLength(0...1)).locale(Locale(identifier: "de_DE"))) + " Std."
     }
 
+    /// „08:12“ (Uhrzeit dieses Geräts), unbekannt: „–“.
+    static func uhrzeit(_ datum: Date?) -> String {
+        guard let datum else { return "–" }
+        return datum.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(Locale(identifier: "de_DE")))
+    }
+
+    /// „7 Std. 42 Min.“.
+    static func dauer(_ sekunden: TimeInterval?) -> String {
+        guard let sekunden else { return "–" }
+        let minuten = Int((sekunden / 60).rounded())
+        return "\(minuten / 60) Std. \(minuten % 60) Min."
+    }
+
+    /// „Fr. 25.12.“.
+    static func tag(_ datum: Date) -> String {
+        datum.formatted(.dateTime.weekday(.abbreviated).day(.twoDigits).month(.twoDigits).locale(Locale(identifier: "de_DE")))
+    }
+
     /// „85 %“.
     static func prozent(_ wert: Int?) -> String {
         guard let wert else { return "–" }
