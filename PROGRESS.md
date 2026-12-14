@@ -35,6 +35,7 @@ Stand: 14.12.2026
 
 - P11 Gemeinsame Pakete (abgenommen am 13.12.2026): LifeDesign, LifeTime, LifeConnect-Kern, LifeNotify, LifeBackup und LifeSettings gebaut und in beide Apps eingebunden. Mein Wetter meldet neue Warnungen als Mitteilung (beim Öffnen und im Hintergrund), erinnert an die Sicherung, sichert seine Orte verschlüsselt und schreibt die Wetter-Kurzinfo für Mein Leben. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P11_*.png`.
 - P12 Plattformintegration (abgenommen am 14.12.2026): iPad und Mac zeigen „Heute“ in zwei Spalten, Mein Wetter mit 7-Tage-Vorhersage neben dem aktuellen Wetter, Warnungen mit Liste links und Text rechts, Seitenleiste auf dem iPad. Menüleiste und Tastenkürzel (⌘1–⌘4, ⌘, , ⌘R). Eigene Home-Bildschirm-Symbole für beide Apps. Prüfskript prüft zusätzlich auf dem iPad-Simulator. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P12_*.png`.
+- P13 Qualitätssicherung (zur Abnahme, 14.12.2026): Barrierefreiheits-Prüfung in den Tests, lesbare Schrift in Erkennungsfarben, Datenschutz-Manifest, Startzeit und Testabdeckung gemessen. Prüfbericht: `Dokumentation/Qualitaet/P13_Pruefbericht.md`.
 
 ## Noch nicht begonnen
 - Projektphasen P12 bis P16 (siehe ROADMAP.md).
@@ -46,3 +47,4 @@ Stand: 14.12.2026
 - Oberflächen-Tests auf dem Mac noch nicht gelaufen: macOS wartet auf eine Erlaubnis des Auftraggebers.
 - 13.12.2026 (P11), `./Scripts/pruefen.sh`: 16 von 16 Schritten grün. Pakete: LifeConnect 19, LifeTime 6, LifeDesign 3, LifeNotify 5, LifeBackup 8, LifeSettings 3 Tests. Mein Wetter 32 Logik-Tests und 2 Oberflächen-Tests, Mein Leben 5 Logik-Tests und 3 Oberflächen-Tests.
 - 14.12.2026 (P12), `./Scripts/pruefen.sh`: 18 von 18 Schritten grün (neu: beide Apps auf dem iPad-Simulator). Pakete 44 Tests. Mein Wetter 32 Logik-Tests und 3 Oberflächen-Tests, Mein Leben 5 Logik-Tests und 4 Oberflächen-Tests (der Tastenkürzel-Test läuft nur auf iPad und Mac).
+- 14.12.2026 (P13), `./Scripts/pruefen.sh`: 18 von 18 Schritten grün. Pakete 52 Tests. Mein Wetter 32 Logik- und 5 Oberflächen-Tests, Mein Leben 5 Logik- und 6 Oberflächen-Tests (neu: Barrierefreiheit aller Bereiche, Startzeit).

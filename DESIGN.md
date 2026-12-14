@@ -158,4 +158,4 @@ Alle Geräte nutzen dieselben Farben, Schriften, Symbole und Bausteine. Untersch
 |---|---|---|
 | O13 | Erkennungsfarben und Symbole für A11–A16 (Farben werden knapp: Apple hat 13 Systemfarben) | mit den Aufgaben von A11–A16 |
 | O14 | **Gelöst in P12 für Mein Leben und Mein Wetter (D081);** weitere Apps mit ihrem Bau | P12 |
-| O15 | Prüfung der Kontraste aller Erkennungsfarben in Hell, Dunkel und „Erhöhter Kontrast“ am Gerät | P13 |
+| O15 | **Gelöst in P13 (D084):** gemessen, Schrift in Erkennungsfarbe automatisch lesbar; „Erhöhter Kontrast“ am Gerät noch ansehen | P13 |

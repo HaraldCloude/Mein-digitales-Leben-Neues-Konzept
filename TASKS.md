@@ -20,6 +20,8 @@
 - [ ] Pull Request `feature/p12-plattformen` → `develop` übernehmen (nach Abnahme und nach P11)
 - [ ] Mein Leben und Mein Wetter einmal auf dem eigenen iPad bzw. Mac ansehen (Symbole, zwei Spalten, Tastenkürzel)
 - [ ] Oberflächen-Tests auf dem Mac zuverlässig machen (finden das Fenster bei drei Bildschirmen nicht; Erlaubnis ist erteilt)
+- [ ] Phase P13 Qualitätssicherung abnehmen
+- [ ] VoiceOver und „Erhöhter Kontrast“ einmal am eigenen iPhone ausprobieren (P13)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)
 - [x] Präfix der App-Kennungen festgelegt: io.github.haraldcloude (O22, D047, 13.12.2026)

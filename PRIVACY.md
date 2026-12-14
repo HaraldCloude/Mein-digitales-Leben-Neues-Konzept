@@ -67,4 +67,6 @@ Bleibt verschoben, bis „Mein Wissen“ (A11) festgelegt ist (O2). [bestätigt,
 
 ## 7. Vor einer Veröffentlichung
 
-Falls die Apps in den App Store kommen (O5): Datenschutzangaben im App Store und Apples Datenschutz-Manifest je App erstellen (P13/P14). [Vorschlag]
+Falls die Apps in den App Store kommen (O5): Datenschutzangaben im App Store erstellen (P14). Das Datenschutz-Manifest je App ist seit P13 vorhanden (D087, `PrivacyInfo.xcprivacy`). [Vorschlag]
+
+Prüfung der Datenflüsse am 14.12.2026 (P13): Code stimmt mit Abschnitt 1–3 überein, siehe `Dokumentation/Qualitaet/P13_Pruefbericht.md`.
