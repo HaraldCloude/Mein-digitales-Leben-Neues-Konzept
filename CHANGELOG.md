@@ -2,6 +2,13 @@
 
 ## [Unveröffentlicht]
 
+## [1.0] – 14.12.2026 (Phase P14)
+Erste Version von Mein Leben und Mein Wetter (Version 1.0, Build 1). Versionshinweise: `Dokumentation/Veroeffentlichung/Versionshinweise_1.0.md`. Enthält alle Änderungen der Phasen P8 bis P13 (unten).
+
+### Hinzugefügt (14.12.2026, Phase P14)
+- Version 1.0 (1) in beiden Apps; Release-Bau für iPhone und Mac geprüft
+- Versionshinweise und Anleitung zum Aufspielen per Xcode (`Dokumentation/Veroeffentlichung/`)
+
 ### Hinzugefügt (14.12.2026, Phase P13)
 - Automatische Barrierefreiheits-Prüfung aller Bereiche in beiden Apps (iPhone und iPad)
 - Startzeit-Messung (iPhone), Testabdeckung ausgewertet, neue Tests für Standort-Rundung und Freigaben

@@ -125,3 +125,12 @@ Arbeitszweig: `feature/p13-qualitaet` aus `main` (D086: `develop` ruht, Pull Req
 
 Offen nach P13:
 - P13 abgenommen (Abnahmeprotokoll). Nächster Schritt: P14 Veröffentlichung, erst nach ausdrücklicher Freigabe.
+
+## P14 Veröffentlichung (zur Abnahme, 14.12.2026)
+Arbeitszweig: `feature/p14-version-1-0`. Entscheidung „1a, 2a, 3a“ (D088): kein bezahltes Konto, kein TestFlight, App Store offen.
+- Version 1.0 (1) in beiden Projekten (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`).
+- Versionshinweise und Anleitung: `Dokumentation/Veroeffentlichung/`.
+- GitHub Release „v1.0“ legt der Auftraggeber auf GitHub an (Tag auf `main` nach Übernahme).
+
+Offen nach P14:
+- Abnahme P14. Danach P15 (weitere Apps, zuerst Mein Garten), erst nach ausdrücklicher Freigabe.
