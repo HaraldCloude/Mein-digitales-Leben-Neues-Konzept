@@ -16,7 +16,7 @@
 - [x] Pull Request `feature/p10-funktionen` → `develop` übernommen (13.12.2026)
 - [x] Phase P11 abgenommen (13.12.2026)
 - [ ] Pull Request `feature/p11-pakete` → `develop` übernehmen (nach Abnahme)
-- [ ] Phase P12 Plattformintegration abnehmen
+- [x] Phase P12 Plattformintegration abgenommen (14.12.2026)
 - [ ] Pull Request `feature/p12-plattformen` → `develop` übernehmen (nach Abnahme und nach P11)
 - [ ] Mein Leben und Mein Wetter einmal auf dem eigenen iPad bzw. Mac ansehen (Symbole, zwei Spalten, Tastenkürzel)
 - [ ] Oberflächen-Tests auf dem Mac zuverlässig machen (finden das Fenster bei drei Bildschirmen nicht; Erlaubnis ist erteilt)

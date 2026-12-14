@@ -1,7 +1,7 @@
 # Abnahme: Phase P12 Plattformintegration
 
 - Datum: 14.12.2026
-- Entscheidung: offen (A–E, eine Abnahme am Ende, D076)
+- Entscheidung: A – Phase abgenommen (eine Abnahme am Ende, D076). Die als Vorschlag markierten Punkte (D077–D082) gelten mit der Abnahme als bestätigt.
 - Ergebnis Mein Leben: „Heute“ zeigt die Kacheln ab 700 Punkten Breite in zwei Spalten, Bereich „Apps“ mit größeren Symbolen, Seitenleiste auf dem iPad. Neues Home-Bildschirm-Symbol (aufgehende Sonne auf Indigo).
 - Ergebnis Mein Wetter: links aktuelles Wetter, Warnung und stündlich, rechts die 7 Tage. Warnungen mit Liste links und Text rechts. Neues Home-Bildschirm-Symbol (Sonne und Wolke auf Blau).
 - Beide Apps: Menü „Darstellung“ mit ⌘1–⌘4 für die Bereiche, ⌘, für „Einstellungen“, ⌘R für sofortiges Aktualisieren (Mac und iPad mit Tastatur).

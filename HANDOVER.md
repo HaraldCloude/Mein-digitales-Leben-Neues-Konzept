@@ -103,7 +103,7 @@ Offen nach P11:
 - Erlaubnis-Abfrage für Mitteilungen, Hintergrundaktualisierung und „Sichern unter“ nur von Hand auf einem Gerät prüfbar.
 - Austauschablage, iCloud und „Alle Apps sichern“ brauchen das bezahlte Apple-Entwicklerkonto (O16, D046).
 
-## P12 Plattformintegration (zur Abnahme, 14.12.2026)
+## P12 Plattformintegration (abgenommen am 14.12.2026)
 Arbeitszweig: `feature/p12-plattformen` (aus `feature/p11-pakete`). Entscheidung des Auftraggebers „1a, 2a, 3a“ (D076).
 - Zwei Spalten ab 700 Punkten tatsächlicher Breite (`lifeBreite` in LifeDesign), Seitenleiste auf dem iPad (`lifeSeitenleiste`), D077–D079.
 - Tastenkürzel in `App/Befehle.swift` beider Apps; ⌘R zählt `Navigation.aktualisierung` hoch, die Ansichten laden dann neu (D080).
@@ -113,4 +113,4 @@ Arbeitszweig: `feature/p12-plattformen` (aus `feature/p11-pakete`). Entscheidung
 - Mac-Oberflächentests (`./Scripts/pruefen.sh --mac-oberflaeche`): brauchen beim ersten Mal die Erlaubnis „Bedienungshilfen“ für Xcode Helper (nur der Auftraggeber bestätigt) Am 14.12.2026 erteilt; die Tests fanden das Fenster auf dem MacBook mit drei Bildschirmen trotzdem nicht zuverlässig (mit und ohne Stage Manager) – offene Aufgabe in TASKS.md.
 
 Offen nach P12:
-- Abnahme P12. Danach P13, erst nach ausdrücklicher Freigabe.
+- P12 abgenommen (Abnahmeprotokoll). Nächster Schritt: P13, erst nach ausdrücklicher Freigabe.
