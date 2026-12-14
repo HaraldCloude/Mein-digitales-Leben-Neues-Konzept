@@ -24,6 +24,8 @@ final class Ort {
     var angelegtAm: Date
     /// Rolle des Ortes (OrtRolle), ab Mein Wetter 2.0. Freiwillig, deshalb ohne Umstellung älterer Daten.
     var rolle: String?
+    /// Gewählte Teilregion des Pollenflug-Index (nur nötig, wo ein Bundesland mehrere hat), ab Mein Wetter 2.0.
+    var pollenregion: Int?
 
     init(name: String, zusatz: String?, koordinate: Koordinate, istWohnort: Bool, reihenfolge: Int, angelegtAm: Date) {
         self.kennung = UUID()

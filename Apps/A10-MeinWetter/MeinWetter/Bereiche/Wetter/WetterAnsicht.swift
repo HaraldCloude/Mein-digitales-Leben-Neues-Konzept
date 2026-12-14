@@ -98,6 +98,7 @@ struct WetterAnsicht: View {
                                  istWohnort: ort.istWohnort,
                                  rolle: ort.ortRolle,
                                  kacheln: dienste.kacheln,
+                                 umwelt: dienste.umwelt,
                                  ablage: ort.istWohnort ? dienste.ablage : nil)
             }
         }
@@ -145,7 +146,8 @@ private struct StandortSeite: View {
                         dienst: WetterDienst(anbieter: dienste.wetter, warnAnbieter: dienste.warnungen, kontext: kontext),
                         abfrage: Ortsabfrage(standort: koordinate)),
                     istWohnort: false,
-                    kacheln: dienste.kacheln)
+                    kacheln: dienste.kacheln,
+                    umwelt: dienste.umwelt)
                 .id(koordinate)
             } else if sucht {
                 ProgressView("Standort wird ermittelt …")

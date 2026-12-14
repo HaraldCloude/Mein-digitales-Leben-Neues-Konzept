@@ -254,3 +254,76 @@ private func zeit(_ text: String) -> Date { ISO8601DateFormatter().date(from: te
     #expect(Anzeige.dauer(nil) == "–")
     #expect(Anzeige.uhrzeit(nil) == "–")
 }
+
+// MARK: - Pollenflug und Luftqualität (Etappe W2)
+
+private final class ZaehlenderPollen: Pollenanbieter, @unchecked Sendable {
+    var abrufe = 0
+    var fehler: WetterFehler?
+    func pollenflug() async throws(WetterFehler) -> Pollenflug {
+        abrufe += 1
+        if let fehler { throw fehler }
+        return try await BeispielPollen().pollenflug()
+    }
+}
+
+@MainActor @Test func pollenWerdenZwischengespeichertUndBleibenOhneInternet() async throws {
+    var jetzt = beginn
+    let anbieter = ZaehlenderPollen()
+    let dienst = UmweltDienst(pollen: anbieter, luft: BeispielLuft(),
+                              quellen: QuellenEinstellungen(speicher: UserDefaults(suiteName: "Q-\(UUID())")!), jetzt: { jetzt })
+    _ = try await dienst.pollenflug()
+    _ = try await dienst.pollenflug()
+    #expect(anbieter.abrufe == 1)
+    jetzt = beginn.addingTimeInterval(4 * 3600)
+    anbieter.fehler = .keineVerbindung
+    let flug = try await dienst.pollenflug()          // alter Stand statt Fehler
+    #expect(anbieter.abrufe == 2)
+    #expect(flug.regionen.count == 3)
+}
+
+@MainActor @Test func ausgeschalteteQuelleWirdNichtAbgefragt() async {
+    let anbieter = ZaehlenderPollen()
+    let quellen = QuellenEinstellungen(speicher: UserDefaults(suiteName: "Q-\(UUID())")!)
+    quellen.pollenAn = false
+    quellen.luftAn = false
+    let dienst = UmweltDienst(pollen: anbieter, luft: BeispielLuft(), quellen: quellen)
+    await #expect(throws: UmweltDienst.Fehler.abgeschaltet) { try await dienst.pollenflug() }
+    await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
+        try await dienst.luftqualitaet(fuer: Koordinate(breitengrad: 50, laengengrad: 8), kalender: kalender)
+    }
+    #expect(anbieter.abrufe == 0)
+}
+
+@Test func pollenregionWahl() async throws {
+    let flug = try await BeispielPollen().pollenflug()
+    // Hessen hat zwei Teilregionen: erst Auswahl, nach der Wahl die Region.
+    guard case .auswahl(let moegliche) = UmweltDienst.region(in: flug, warngebiet: 806_412_000, gewaehlt: nil) else {
+        Issue.record("Auswahl erwartet"); return
+    }
+    #expect(moegliche.map(\.id) == [91, 92])
+    #expect(UmweltDienst.region(in: flug, warngebiet: 806_412_000, gewaehlt: 92) == .region(moegliche[1]))
+    // Berlin: nur eine Region.
+    guard case .region(let berlin) = UmweltDienst.region(in: flug, warngebiet: 711_000_101, gewaehlt: nil) else {
+        Issue.record("Region erwartet"); return
+    }
+    #expect(berlin.id == 50)
+    #expect(UmweltDienst.region(in: flug, warngebiet: nil, gewaehlt: nil) == .nichtInDeutschland)
+}
+
+@MainActor @Test func pollenregionWirdGemerktUndGesichert() throws {
+    let kontext = ModelContext(Speicher.erstellen(nurImArbeitsspeicher: true))
+    let orte = OrteDienst(kontext: kontext)
+    let ort = orte.hinzufuegen(Ortstreffer(name: "Musterstadt", zusatz: nil, koordinate: Koordinate(breitengrad: 50.1, laengengrad: 8.7)))
+    orte.setzePollenregion(92, fuerKennung: ort.kennung)
+    let daten = try OrteSicherung.exportieren(kontext)
+    DatenLoeschen.alles(in: kontext)
+    try OrteSicherung.wiederherstellen(daten, datenVersion: OrteSicherung.datenVersion, in: kontext)
+    #expect(orte.orteZumWischen().first?.pollenregion == 92)
+}
+
+@Test func anzeigeLuftUndUV() {
+    #expect(Anzeige.mikrogramm(14.4) == "14 µg/m³")
+    #expect(Anzeige.uv(3.2) == "3 (mäßig)")
+    #expect(Anzeige.uv(nil) == "–")
+}

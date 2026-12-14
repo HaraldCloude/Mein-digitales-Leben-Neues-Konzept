@@ -2,6 +2,13 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W2)
+- Kachel „Sonne und Mond“: Auf- und Untergang, Dämmerung, Tageslänge, Mondphase, nächster Voll- und Neumond; auf dem Gerät berechnet
+- Kachel „Pollenflug“ (DWD): acht Pollenarten für heute, morgen, übermorgen; Region aus dem Ort, Teilregion einmal wählbar
+- Kachel „Luftqualität und UV“ (Open-Meteo, Daten CAMS): Europäischer Luftqualitätsindex, Feinstaub, Stickstoffdioxid, Ozon, UV-Index heute und morgen
+- Einstellungen: Schalter je zusätzlicher Quelle; Quellenangaben ergänzt
+- LifeConnect: `DWDPollenAnbieter`, `OpenMeteoLuftAnbieter`, 8 neue Tests. Mein Wetter: 9 neue Logik-Tests, Oberflächen-Test erweitert
+
 ### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W1)
 - Konzept „Mein Wetter 2.0“ mit zwölf Bereichen und Etappenplan W1–W8 (`Dokumentation/Konzepte/MeinWetter-2.0_Konzept.md`)
 - Wetterseite aus Kacheln: Nächste Stunde, Stündlich, Verlauf (Diagramme Temperatur/Regen/Wind), 7 Tage, Wind, Luft, Sonne; Auswahl und Reihenfolge über „Kacheln anpassen“

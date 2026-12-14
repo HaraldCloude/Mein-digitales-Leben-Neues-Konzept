@@ -4,11 +4,13 @@
 import Charts
 import LifeConnect
 import LifeDesign
+import SwiftData
 import SwiftUI
 
 struct KachelAnsicht: View {
     let kachel: WetterKachel
     let viewModel: WetterViewModel
+    let umwelt: UmweltDienst
 
     var body: some View {
         Section {
@@ -21,6 +23,8 @@ struct KachelAnsicht: View {
             case .luft: LuftKachel(viewModel: viewModel)
             case .sonne: SonneKachel(viewModel: viewModel)
             case .himmel: HimmelKachel(koordinate: viewModel.abfrage.koordinate)
+            case .pollen: PollenKachel(abfrage: viewModel.abfrage, umwelt: umwelt)
+            case .luftqualitaet: LuftqualitaetKachel(koordinate: viewModel.abfrage.koordinate, umwelt: umwelt)
             }
         } header: {
             Label(kachel.titel, systemImage: kachel.symbol)
@@ -159,32 +163,188 @@ private struct HimmelKachel: View {
     @Environment(\.calendar) private var kalender
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 60)) { zeitpunkt in
-            let sonne = Astronomie.sonne(am: zeitpunkt.date, koordinate: koordinate, kalender: kalender)
-            let mond = Astronomie.mond(am: zeitpunkt.date)
-            Group {
-                LabeledContent("Sonnenaufgang", value: Anzeige.uhrzeit(sonne.aufgang))
-                LabeledContent("Sonnenuntergang", value: Anzeige.uhrzeit(sonne.untergang))
-                LabeledContent("Tageslänge", value: Anzeige.dauer(sonne.tageslaenge))
-                LabeledContent("Dämmerung", value: "\(Anzeige.uhrzeit(sonne.daemmerungBeginn)) bis \(Anzeige.uhrzeit(sonne.daemmerungEnde))")
-                    .accessibilityLabel("Dämmerung von \(Anzeige.uhrzeit(sonne.daemmerungBeginn)) bis \(Anzeige.uhrzeit(sonne.daemmerungEnde))")
-                HStack(spacing: 12) {
-                    Image(systemName: mond.phase.symbol)
-                        .font(.title2)
-                        .foregroundStyle(.indigo)
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(mond.phase.bezeichnung)
-                        Text("\(Int((mond.beleuchtung * 100).rounded())) % beleuchtet")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
+        let jetzt = Date()
+        let sonne = Astronomie.sonne(am: jetzt, koordinate: koordinate, kalender: kalender)
+        let mond = Astronomie.mond(am: jetzt)
+        Group {
+            LabeledContent("Sonnenaufgang", value: Anzeige.uhrzeit(sonne.aufgang))
+            LabeledContent("Sonnenuntergang", value: Anzeige.uhrzeit(sonne.untergang))
+            LabeledContent("Tageslänge", value: Anzeige.dauer(sonne.tageslaenge))
+            LabeledContent("Dämmerung", value: "\(Anzeige.uhrzeit(sonne.daemmerungBeginn)) bis \(Anzeige.uhrzeit(sonne.daemmerungEnde))")
+                .accessibilityLabel("Dämmerung von \(Anzeige.uhrzeit(sonne.daemmerungBeginn)) bis \(Anzeige.uhrzeit(sonne.daemmerungEnde))")
+            HStack(spacing: 12) {
+                Image(systemName: mond.phase.symbol)
+                    .font(.title2)
+                    .foregroundStyle(.indigo)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(mond.phase.bezeichnung)
+                    Text("\(Int((mond.beleuchtung * 100).rounded())) % beleuchtet")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
-                .accessibilityElement(children: .combine)
-                LabeledContent("Nächster Vollmond", value: Anzeige.tag(mond.naechsterVollmond))
-                LabeledContent("Nächster Neumond", value: Anzeige.tag(mond.naechsterNeumond))
             }
+            .accessibilityElement(children: .combine)
+            LabeledContent("Nächster Vollmond", value: Anzeige.tag(mond.naechsterVollmond))
+            LabeledContent("Nächster Neumond", value: Anzeige.tag(mond.naechsterNeumond))
         }
         .accessibilityIdentifier("kachel-himmel")
+    }
+}
+
+/// Hinweis, wenn eine Quelle aus ist oder nicht geladen werden konnte.
+private struct UmweltHinweis: View {
+    let fehler: UmweltDienst.Fehler
+
+    var body: some View {
+        switch fehler {
+        case .abgeschaltet:
+            Text("Diese Quelle ist in den Einstellungen ausgeschaltet.").foregroundStyle(.secondary)
+        case .laden(let grund):
+            Text(WetterViewModel.hinweisText(grund)).foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// Pollenflug des DWD (Etappe W2). Die Region ergibt sich aus dem Warngebiet des Ortes;
+/// hat das Bundesland mehrere Teilregionen, wählt der Nutzer einmal aus.
+private struct PollenKachel: View {
+    let abfrage: Ortsabfrage
+    let umwelt: UmweltDienst
+    @Environment(\.modelContext) private var kontext
+    /// Der gespeicherte Ort, live: Das Warngebiet wird beim ersten Laden der Warnungen nachgetragen.
+    @Query private var gespeichert: [Ort]
+    @State private var ergebnis: Result<Pollenflug, UmweltDienst.Fehler>?
+
+    init(abfrage: Ortsabfrage, umwelt: UmweltDienst) {
+        self.abfrage = abfrage
+        self.umwelt = umwelt
+        let kennung = abfrage.kennung ?? UUID()
+        _gespeichert = Query(filter: #Predicate<Ort> { $0.kennung == kennung })
+    }
+
+    private var warngebiet: Int? { gespeichert.first?.warngebiet ?? abfrage.warngebiet }
+    private var gewaehlt: Int? { gespeichert.first?.pollenregion }
+
+    var body: some View {
+        Group {
+            switch ergebnis {
+            case nil:
+                ProgressView().accessibilityIdentifier("kachel-pollen")
+            case .failure(let fehler):
+                UmweltHinweis(fehler: fehler).accessibilityIdentifier("kachel-pollen")
+            case .success(let flug):
+                inhalt(flug)
+            }
+        }
+        .task(id: abfrage) {
+            do { ergebnis = .success(try await umwelt.pollenflug()) }
+            catch { ergebnis = .failure(error as? UmweltDienst.Fehler ?? .laden(.antwortUnlesbar)) }
+        }
+    }
+
+    @ViewBuilder private func inhalt(_ flug: Pollenflug) -> some View {
+        switch UmweltDienst.region(in: flug, warngebiet: warngebiet, gewaehlt: gewaehlt) {
+        case .nichtInDeutschland:
+            Text(abfrage.kennung == nil
+                 ? "Für den Standort nicht verfügbar. Lege den Ort im Bereich „Orte“ an."
+                 : "Den Pollenflug-Index gibt es nur für Orte in Deutschland.")
+                .foregroundStyle(.secondary)
+        case .auswahl(let regionen):
+            Text("Wähle einmal die Teilregion für \(abfrage.name):").foregroundStyle(.secondary)
+                .accessibilityIdentifier("kachel-pollen")
+            ForEach(regionen) { region in
+                Button(region.name) {
+                    if let kennung = abfrage.kennung {
+                        OrteDienst(kontext: kontext).setzePollenregion(region.id, fuerKennung: kennung)
+                    }
+                }
+                .accessibilityIdentifier("pollenregion-\(region.id)")
+            }
+        case .region(let region):
+            let belastet = region.werte.filter { [$0.heute, $0.morgen, $0.uebermorgen].contains { ($0 ?? .keine) > .keine } }
+            if belastet.isEmpty {
+                Label("Keine Belastung heute bis übermorgen", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+            } else {
+                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
+                    GridRow {
+                        Text("")
+                        ForEach(["Heute", "Morgen", "Überm."], id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
+                    }
+                    .accessibilityHidden(true)
+                    ForEach(belastet, id: \.art) { wert in
+                        GridRow {
+                            Text(wert.art)
+                            ForEach([wert.heute, wert.morgen, wert.uebermorgen].indices, id: \.self) { i in
+                                PollenBalken(belastung: [wert.heute, wert.morgen, wert.uebermorgen][i])
+                            }
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(wert.art): heute \(wert.heute?.bezeichnung ?? "unbekannt"), morgen \(wert.morgen?.bezeichnung ?? "unbekannt"), übermorgen \(wert.uebermorgen?.bezeichnung ?? "unbekannt")")
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+            Text("\(region.name) · \(Pollenflug.quelle)").font(.footnote).foregroundStyle(.secondary)
+                .accessibilityIdentifier("kachel-pollen")
+        }
+    }
+}
+
+/// Belastung 0–3 als drei kleine Balken.
+private struct PollenBalken: View {
+    let belastung: Pollenbelastung?
+
+    var body: some View {
+        let stufe = belastung?.stufe ?? 0   // 0…6, also halbe Stufen
+        HStack(spacing: 2) {
+            ForEach(0..<3) { i in
+                RoundedRectangle(cornerRadius: 2)
+                    .fill(farbe(stufe).opacity(stufe >= (i + 1) * 2 - 1 ? 1 : 0.15))
+                    .frame(width: 8, height: 12)
+            }
+        }
+    }
+
+    private func farbe(_ stufe: Int) -> Color {
+        switch stufe {
+        case 0...2: .green
+        case 3...4: .orange
+        default: .red
+        }
+    }
+}
+
+/// Luftqualität und UV-Index von Open-Meteo (Etappe W2).
+private struct LuftqualitaetKachel: View {
+    let koordinate: Koordinate
+    let umwelt: UmweltDienst
+    @Environment(\.calendar) private var kalender
+    @State private var ergebnis: Result<Luftqualitaet, UmweltDienst.Fehler>?
+
+    var body: some View {
+        Group {
+            switch ergebnis {
+            case nil:
+                ProgressView()
+            case .failure(let fehler):
+                UmweltHinweis(fehler: fehler)
+            case .success(let luft):
+                LabeledContent("Luftqualität", value: luft.guete.map { "\($0.bezeichnung) (\(luft.index ?? 0))" } ?? "–")
+                LabeledContent("Feinstaub PM10", value: Anzeige.mikrogramm(luft.feinstaub10))
+                LabeledContent("Feinstaub PM2,5", value: Anzeige.mikrogramm(luft.feinstaub25))
+                LabeledContent("Stickstoffdioxid", value: Anzeige.mikrogramm(luft.stickstoffdioxid))
+                LabeledContent("Ozon", value: Anzeige.mikrogramm(luft.ozon))
+                LabeledContent("UV-Index heute", value: Anzeige.uv(luft.uvHeute))
+                LabeledContent("UV-Index morgen", value: Anzeige.uv(luft.uvMorgen))
+                Text(Luftqualitaet.quelle).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityIdentifier("kachel-luftqualitaet")
+        .task(id: koordinate) {
+            do { ergebnis = .success(try await umwelt.luftqualitaet(fuer: koordinate, kalender: kalender)) }
+            catch { ergebnis = .failure(error as? UmweltDienst.Fehler ?? .laden(.antwortUnlesbar)) }
+        }
     }
 }
 
@@ -302,6 +462,7 @@ struct KachelnAnpassenAnsicht: View {
                 }
                 Section {
                     Button("Standard wiederherstellen") { kacheln.zuruecksetzen() }
+                        .accessibilityIdentifier("kacheln-standard")
                 }
             }
             #if os(iOS)

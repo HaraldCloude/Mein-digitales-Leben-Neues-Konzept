@@ -16,6 +16,8 @@ Ergänzt in Phase P5 (13.12.2026, abgenommen am 13.12.2026). Kennzeichnung wie i
 | Empfänger | Was | Wann | Status |
 |---|---|---|---|
 | Wetterdienst Bright Sky (DWD-Daten, D030) | Koordinaten der gespeicherten Orte; beim aktuellen Standort ein auf etwa 1 km gerundeter Ort | Beim Laden des Wetters. Ab Mein Wetter 2.0 werden aus derselben Antwort mehr Werte gelesen (Wind, Luftdruck usw.); die Anfrage selbst ist unverändert. | [bestätigt, Interview 4a] |
+| Deutscher Wetterdienst, Pollenflug-Index (D091) | Nichts Persönliches: Es wird eine Datei für ganz Deutschland geladen, ohne Ort | Beim Anzeigen der Kachel „Pollenflug“, höchstens alle 3 Stunden; abschaltbar | [bestätigt, 14.12.2026] |
+| Open-Meteo, Luftqualität und UV (D091) | Auf etwa 1 km gerundete Lage des angezeigten Ortes | Beim Anzeigen der Kachel „Luftqualität und UV“, höchstens stündlich je Ort; abschaltbar. Kostenfrei nur für nicht-kommerzielle Nutzung | [bestätigt, 14.12.2026] |
 | Apple-Ortssuche (D031) | Der eingegebene Ortsname | Beim Hinzufügen eines Ortes | [Vorschlag] |
 | DWD-Warnungen über Bright Sky (D030) | Gespeicherte Orte: nur die Nummer des Warngebiets (einmal beim Anlegen des Ortes dessen Koordinaten); aktueller Standort: auf etwa 1 km gerundeter Ort | Beim Laden der Warnungen | [bestätigt P7, 5a, D042] |
 | Private iCloud der Person | Eigene Daten der App (z. B. Orte) | Nur wenn der Abgleich in der App eingeschaltet ist (anfangs aus) | [bestätigt, 1a, 2a] |

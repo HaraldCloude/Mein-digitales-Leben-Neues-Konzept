@@ -1,0 +1,102 @@
+// Tests für Pollenflug (DWD) und Luftqualität (Open-Meteo), Mein Wetter 2.0, Etappe W2.
+// Laufen ohne Internet. Beispieldaten: echte Abrufe vom 14.12.2026; in der Luftqualität sind die
+// aktuellen Messwerte für den Test geändert (der echte Abruf lieferte überall 0).
+
+import Foundation
+import Testing
+@testable import LifeConnect
+
+private func beispiel(_ name: String) throws -> Data {
+    let url = try #require(Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Beispieldaten"))
+    return try Data(contentsOf: url)
+}
+
+private var gmt: Calendar {
+    var k = Calendar(identifier: .gregorian)
+    k.timeZone = TimeZone(identifier: "GMT")!
+    return k
+}
+
+@Test func pollenflugWirdGelesen() throws {
+    let flug = try DWDPollenAnbieter.lesen(try beispiel("dwd-pollen"))
+    #expect(flug.regionen.count == 27)
+    let berlin = try #require(flug.region(50))
+    #expect(berlin.name == "Brandenburg und Berlin")
+    #expect(berlin.werte.count == 8)
+    #expect(berlin.werte.first?.art == "Hasel")                       // nach Blütezeit sortiert
+    #expect(berlin.werte.contains { $0.art == "Gräser" })              // Umlaute ergänzt
+    #expect(berlin.werte.allSatisfy { $0.heute != nil })
+    #expect(flug.region(62)?.name == "Harz")
+}
+
+@Test func pollenregionAusWarngebiet() throws {
+    let flug = try DWDPollenAnbieter.lesen(try beispiel("dwd-pollen"))
+    #expect(Pollenflug.bundesland(warngebiet: 711000101) == 11)       // Berlin
+    #expect(Pollenflug.bundesland(warngebiet: 803159016) == 3)        // Niedersachsen
+    #expect(Pollenflug.bundesland(warngebiet: 12345) == nil)
+    #expect(flug.regionen(bundesland: 11).map(\.id) == [50])
+    #expect(flug.regionen(bundesland: 3).map(\.id) == [31, 32])
+    #expect(flug.regionen(bundesland: 10).map(\.id) == [103])          // Saarland
+    #expect(flug.regionen(bundesland: 7).map(\.id) == [101, 102])      // Rheinland-Pfalz ohne Saarland
+    #expect(flug.regionen(bundesland: 99).isEmpty)
+}
+
+@Test func pollenbelastungStufen() {
+    #expect(Pollenbelastung(rawValue: "1-2") == .geringBisMittel)
+    #expect(Pollenbelastung.hoch > .mittel)
+    #expect(Pollenbelastung.keine.stufe == 0 && Pollenbelastung.hoch.stufe == 6)
+}
+
+@Test func pollenAbrufSendetNichtsPersoenliches() async throws {
+    let daten = try beispiel("dwd-pollen")
+    let gesendet = Gesendet()
+    let anbieter = DWDPollenAnbieter(abruf: { anfrage in
+        await gesendet.merke(anfrage.url!)
+        return (daten, HTTPURLResponse(url: anfrage.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+    })
+    _ = try await anbieter.pollenflug()
+    let urls = await gesendet.urls
+    #expect(urls == [DWDPollenAnbieter.adresse])
+    #expect(urls.first?.query() == nil)
+}
+
+@Test func luftqualitaetWirdGelesen() throws {
+    let abgerufen = try #require(ISO8601DateFormatter().date(from: "2026-12-14T16:30:00Z"))
+    let luft = try OpenMeteoLuftAnbieter.lesen(try beispiel("openmeteo-luft"), abgerufenAm: abgerufen, kalender: gmt)
+    #expect(luft.index == 27)
+    #expect(luft.guete == .ordentlich)
+    #expect(luft.feinstaub10 == 14.2)
+    #expect(luft.stickstoffdioxid == 21.5)
+    #expect(luft.uvHeute == 0.5)
+    #expect(luft.uvMorgen != nil)
+}
+
+@Test func luftAbrufSendetNurGerundeteKoordinate() async throws {
+    let daten = try beispiel("openmeteo-luft")
+    let gesendet = Gesendet()
+    let anbieter = OpenMeteoLuftAnbieter(abruf: { anfrage in
+        await gesendet.merke(anfrage.url!)
+        return (daten, HTTPURLResponse(url: anfrage.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+    })
+    _ = try await anbieter.luftqualitaet(fuer: Koordinate(breitengrad: 52.523456, laengengrad: 13.411111), kalender: gmt)
+    let url = try #require(await gesendet.urls.first)
+    let teile = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+    let gerundet = Koordinate(breitengrad: 52.523456, laengengrad: 13.411111).gerundet
+    #expect(teile.contains(URLQueryItem(name: "latitude", value: String(gerundet.breitengrad))))
+    #expect(teile.contains(URLQueryItem(name: "longitude", value: String(gerundet.laengengrad))))
+    #expect(url.host() == "air-quality-api.open-meteo.com")
+}
+
+@Test func stufenFuerLuftUndUV() {
+    #expect(Luftguete(index: 0) == .gut)
+    #expect(Luftguete(index: 45) == .maessig)
+    #expect(Luftguete(index: 130) == .extremSchlecht)
+    #expect(UVStufe(index: 2.4) == .niedrig)
+    #expect(UVStufe(index: 6.6) == .hoch)
+    #expect(UVStufe(index: 11) == .extrem)
+}
+
+@Test func umweltDienstFehlerOhneVerbindung() async {
+    let anbieter = DWDPollenAnbieter(abruf: { _ in throw URLError(.notConnectedToInternet) })
+    await #expect(throws: WetterFehler.keineVerbindung) { try await anbieter.pollenflug() }
+}

@@ -66,6 +66,13 @@ struct OrteDienst {
         try? kontext.save()
     }
 
+    /// Merkt sich die Teilregion für den Pollenflug.
+    func setzePollenregion(_ region: Int, fuerKennung kennung: UUID) {
+        guard let ort = orte().first(where: { $0.kennung == kennung }) else { return }
+        ort.pollenregion = region
+        try? kontext.save()
+    }
+
     func verschieben(von quellen: IndexSet, nach ziel: Int) {
         var liste = orte()
         liste.move(fromOffsets: quellen, toOffset: ziel)

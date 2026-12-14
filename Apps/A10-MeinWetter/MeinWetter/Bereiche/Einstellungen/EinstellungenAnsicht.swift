@@ -12,7 +12,9 @@ struct EinstellungenAnsicht: View {
     @Environment(\.modelContext) private var kontext
 
     var body: some View {
-        LifeEinstellungen(konfiguration)
+        LifeEinstellungen(konfiguration) {
+            QuellenAbschnitt(quellen: dienste.umwelt.quellen)
+        }
     }
 
     private var konfiguration: GrundblockKonfiguration {
@@ -21,6 +23,8 @@ struct EinstellungenAnsicht: View {
         return GrundblockKonfiguration(
             app: .meinWetter,
             datenquellen: [("Wetterdaten", "Deutscher Wetterdienst (DWD)"), ("Abruf über", "Bright Sky (brightsky.dev)"),
+                           ("Pollenflug", "Deutscher Wetterdienst (DWD)"),
+                           ("Luftqualität und UV", "Open-Meteo.com, Daten CAMS/Copernicus"),
                            ("Ortssuche", "Apple Karten")],
             freigaben: [FreigabeZeile(art: .standort, stand: { standort.freigabe },
                                       anfragen: { await standort.freigabeAnfragen() })],
@@ -33,6 +37,24 @@ struct EinstellungenAnsicht: View {
             sicherungsStand: dienste.sicherungsStand,
             loeschenText: "Löscht alle Orte und das gespeicherte Wetter auf diesem Gerät.",
             loeschen: { DatenLoeschen.alles(in: kontext) })
+    }
+}
+
+/// Schalter für die zusätzlichen Quellen (Mein Wetter 2.0, Etappe W2).
+private struct QuellenAbschnitt: View {
+    @Bindable var quellen: QuellenEinstellungen
+
+    var body: some View {
+        Section {
+            Toggle("Pollenflug (DWD)", isOn: $quellen.pollenAn)
+                .accessibilityIdentifier("quelle-pollen")
+            Toggle("Luftqualität und UV (Open-Meteo)", isOn: $quellen.luftAn)
+                .accessibilityIdentifier("quelle-luft")
+        } header: {
+            Text("Zusätzliche Datenquellen")
+        } footer: {
+            Text("Pollenflug: Die App lädt eine Datei für ganz Deutschland, ohne deinen Ort zu senden. Luftqualität: Die auf etwa 1 km gerundete Lage des Ortes geht an Open-Meteo. Ausgeschaltete Quellen werden nicht abgefragt.")
+        }
     }
 }
 

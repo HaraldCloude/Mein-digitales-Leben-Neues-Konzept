@@ -203,17 +203,18 @@ final class MeinWetterUITests: XCTestCase {
 
     // MARK: Kacheln (Mein Wetter 2.0, Etappe W1)
 
-    /// Scrollt die Wetterseite, bis das Element sichtbar ist (höchstens zehnmal).
+    /// Scrollt die Wetterseite, bis das Element sichtbar ist.
     /// iPad und Mac zeigen Seitenleiste und zwei Listen nebeneinander; gescrollt wird die Liste mit den Kacheln.
     @MainActor
     private func scrolleBis(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
         // Auch das Blättern zwischen den Orten ist eine Sammlung; sie enthält die Liste. Deshalb die schmalste nehmen.
         let kandidaten = app.collectionViews
             .containing(NSPredicate(format: "identifier BEGINSWITH 'kachel-' OR identifier == 'ort-name'"))
-        for _ in 0..<10 {
+        // Erst nach unten suchen, dann wieder nach oben.
+        for schritt in 0..<24 {
             if element.exists && element.isHittable { return true }
             let liste = kandidaten.allElementsBoundByIndex.min { $0.frame.width < $1.frame.width } ?? app.collectionViews.firstMatch
-            liste.swipeUp()
+            if schritt < 10 { liste.swipeUp() } else { liste.swipeDown() }
         }
         return element.exists
     }
@@ -232,10 +233,20 @@ final class MeinWetterUITests: XCTestCase {
         let app = starteApp(beispielorte: true)
         XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
         bild("W1-Kopf", in: app)
-        for kachel in ["kachel-naechsteStunde", "kachel-verlauf", "kachel-wind", "kachel-luft", "kachel-sonne"] {
+        for kachel in ["kachel-naechsteStunde", "kachel-verlauf", "kachel-wind", "kachel-luft", "kachel-sonne",
+                       "kachel-himmel"] {
             XCTAssertTrue(scrolleBis(app.descendants(matching: .any)[kachel].firstMatch, in: app), "\(kachel) fehlt")
             bild("W1-\(kachel)", in: app)
         }
+
+        // Pollenflug (Etappe W2): Musterstadt liegt erfunden in Hessen, dort ist einmal die Teilregion zu wählen.
+        let region = app.buttons["pollenregion-92"].firstMatch
+        XCTAssertTrue(scrolleBis(region, in: app), "Auswahl der Pollenregion fehlt")
+        region.tap()
+        XCTAssertTrue(app.staticTexts["Hasel"].firstMatch.waitForExistence(timeout: 5), "Pollenwerte fehlen")
+        bild("W2-Pollen", in: app)
+        XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-luftqualitaet"].firstMatch, in: app), "Luftqualität fehlt")
+        bild("W2-Luftqualitaet", in: app)
 
         app.buttons["kacheln-anpassen"].firstMatch.tap()
         let schalter = app.switches["schalter-wind"].firstMatch
@@ -252,7 +263,10 @@ final class MeinWetterUITests: XCTestCase {
         XCTAssertFalse(app.descendants(matching: .any)["kachel-wind"].firstMatch.exists, "Wind sollte ausgeblendet sein")
 
         app.buttons["kacheln-anpassen"].firstMatch.tap()
-        app.buttons["Standard wiederherstellen"].firstMatch.tap()
+        let standard = app.buttons["kacheln-standard"].firstMatch
+        XCTAssertTrue(app.buttons["kacheln-fertig"].waitForExistence(timeout: 5))
+        for _ in 0..<4 where !(standard.exists && standard.isHittable) { app.swipeUp() }
+        standard.tap()
         app.buttons["kacheln-fertig"].firstMatch.tap()
         XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-wind"].firstMatch, in: app))
     }

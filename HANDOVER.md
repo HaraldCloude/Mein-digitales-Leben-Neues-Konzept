@@ -139,4 +139,8 @@ Offen nach P14:
 Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe W1 umgesetzt (D090), zur Abnahme:
 - Neu: `Dienste/Wetterrechnung.swift`, `Modelle/WetterKachel.swift`, `Modelle/OrtRolle.swift`, `Bereiche/Wetter/KachelAnsicht.swift`; LifeConnect `Wetterdetails`.
 - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W1_*.png`.
-- Nächste Etappe nach Abnahme: W2 (Sonne und Mond, Pollen, Luftqualität). Vorher die neuen Quellen DWD-Pollenflug und Open-Meteo einzeln freigeben lassen (Q1).
+- W1 abgenommen. Etappe W2 umgesetzt (D091), zur Abnahme:
+  - Neu: `Dienste/Astronomie.swift`, `Dienste/UmweltDienst.swift`; LifeConnect `Umwelt/Pollenflug.swift`, `Umwelt/Luftqualitaet.swift`, `Kern/Netz.swift`.
+  - Kacheln „Sonne und Mond“, „Pollenflug“, „Luftqualität und UV“; Schalter je Quelle in den Einstellungen.
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W2_*.png`.
+- Nächste Etappe nach Abnahme: W3 (Garten, Sport, eigene Schwellen). Vorher Frage G2 (Beet-Liste) klären.

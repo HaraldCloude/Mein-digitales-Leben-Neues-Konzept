@@ -108,7 +108,7 @@ private func anbieterMitBeispieldaten() throws -> BrightSkyAnbieter {
     #expect(Wettersymbol.allCases.allSatisfy { !$0.bezeichnung.isEmpty })
 }
 
-private actor Gesendet {
+actor Gesendet {
     var urls: [URL] = []
     func merke(_ url: URL) { urls.append(url) }
 }

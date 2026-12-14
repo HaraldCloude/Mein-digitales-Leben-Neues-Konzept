@@ -12,7 +12,8 @@ struct BeispielAnbieter: Wetteranbieter, Warnungsanbieter {
     /// Eine erfundene Frostwarnung für jeden Ort.
     func warnlage(fuer ort: Warnort) async throws(WetterFehler) -> Warnlage {
         let jetzt = Date()
-        return Warnlage(warngebiet: 100_000_001, warnungen: [
+        return Warnlage(warngebiet: 806_412_000,   // erfundene Gemeinde in Hessen (für den Pollenflug)
+                        warnungen: [
             Warnung(kennung: "beispiel-frost", art: "Frost", stufe: .gering,
                     ueberschrift: "Amtliche WARNUNG vor FROST",
                     text: "Es tritt leichter Frost um -2 °C auf.\n\nGgf. Frostschutzmaßnahmen ergreifen.",

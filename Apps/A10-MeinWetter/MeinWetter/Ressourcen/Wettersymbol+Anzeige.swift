@@ -111,6 +111,18 @@ enum Anzeige {
         datum.formatted(.dateTime.weekday(.abbreviated).day(.twoDigits).month(.twoDigits).locale(Locale(identifier: "de_DE")))
     }
 
+    /// „14 µg/m³“.
+    static func mikrogramm(_ wert: Double?) -> String {
+        guard let wert else { return "–" }
+        return "\(Int(wert.rounded())) µg/m³"
+    }
+
+    /// „3 (mäßig)“.
+    static func uv(_ wert: Double?) -> String {
+        guard let wert else { return "–" }
+        return "\(Int(wert.rounded())) (\(UVStufe(index: wert).bezeichnung))"
+    }
+
     /// „85 %“.
     static func prozent(_ wert: Int?) -> String {
         guard let wert else { return "–" }

@@ -53,6 +53,7 @@ Die Austauschablage wird nicht über iCloud abgeglichen. Jede App schreibt ihre 
 | Warngebiet | Nummer des DWD-Warngebiets (Gemeinde), einmal beim Anlegen ermittelt; ergänzt in P7 (D042) | – |
 | Angelegt am | Datum | 13.12.2026 |
 | Rolle | Freiwillig: Zuhause, Garten, Ferienhaus, Arbeit oder Sonstiges; zeigt ein Symbol, ab Etappe W3 auch passende Kacheln (Mein Wetter 2.0, D090) | Garten |
+| Pollenregion | Freiwillig: gewählte Teilregion des DWD-Pollenflug-Index, nur wo ein Bundesland mehrere hat (Mein Wetter 2.0, D091); auch in der Sicherung | 92 (Rhein-Main) |
 
 - Orte werden über die Ortssuche hinzugefügt, entfernt, sortiert, und einer wird als Wohnort markiert (NAVIGATION.md 3.3).
 - Der **aktuelle Standort ist kein gespeicherter Ort**. Er wird nur zum Laden des Wetters verwendet und nicht gespeichert. [bestätigt, Interview 4a]

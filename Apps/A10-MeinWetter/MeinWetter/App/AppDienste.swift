@@ -19,12 +19,15 @@ final class AppDienste {
     let sicherungsStand: SicherungsStand
     /// Reihenfolge und Sichtbarkeit der Wetter-Kacheln.
     let kacheln: KachelEinstellungen
+    /// Pollenflug und Luftqualität (Etappe W2).
+    let umwelt: UmweltDienst
 
     init(wetter: any Wetteranbieter, warnungen: any Warnungsanbieter,
          ortssuche: any Ortssuche, standort: any Standortanbieter, ablage: any Austauschablage,
          mitteilungen: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen,
          sicherungsStand: SicherungsStand = SicherungsStand(),
-         kacheln: KachelEinstellungen = KachelEinstellungen(speicher: .standard)) {
+         kacheln: KachelEinstellungen = KachelEinstellungen(speicher: .standard),
+         umwelt: UmweltDienst? = nil) {
         self.wetter = wetter
         self.warnungen = warnungen
         self.ortssuche = ortssuche
@@ -34,6 +37,8 @@ final class AppDienste {
         self.einstellungen = einstellungen
         self.sicherungsStand = sicherungsStand
         self.kacheln = kacheln
+        self.umwelt = umwelt ?? UmweltDienst(pollen: BeispielPollen(), luft: BeispielLuft(),
+                                             quellen: QuellenEinstellungen(speicher: .standard))
     }
 
     /// Echte Dienste: Bright Sky, Apple-Ortssuche, Core Location, Apple-Mitteilungen.
@@ -42,7 +47,9 @@ final class AppDienste {
         let brightSky = BrightSkyAnbieter()
         return AppDienste(wetter: brightSky, warnungen: brightSky, ortssuche: AppleOrtssuche(), standort: AppleStandort(),
                           ablage: OrdnerAblage.appGruppe(), mitteilungen: AppleMitteilungen(beimAntippen: beimAntippen),
-                          einstellungen: MitteilungsEinstellungen())
+                          einstellungen: MitteilungsEinstellungen(),
+                          umwelt: UmweltDienst(pollen: DWDPollenAnbieter(), luft: OpenMeteoLuftAnbieter(),
+                                               quellen: QuellenEinstellungen(speicher: .standard)))
     }
 
     /// Erfundene Daten, kein Internet, kein Standort (Vorschauen, Oberflächen-Tests).
@@ -52,7 +59,9 @@ final class AppDienste {
                    ablage: OrdnerAblage(ordner: nil), mitteilungen: TestMitteilungen(),
                    einstellungen: MitteilungsEinstellungen(speicher: testSpeicher),
                    sicherungsStand: SicherungsStand(speicher: testSpeicher),
-                   kacheln: KachelEinstellungen(speicher: testSpeicher))
+                   kacheln: KachelEinstellungen(speicher: testSpeicher),
+                   umwelt: UmweltDienst(pollen: BeispielPollen(), luft: BeispielLuft(),
+                                        quellen: QuellenEinstellungen(speicher: testSpeicher)))
     }
 
     /// Leerer Einstellungsspeicher nur für diesen Lauf.

@@ -9,6 +9,7 @@ struct OrtWetterAnsicht: View {
     let istWohnort: Bool
     var rolle: OrtRolle? = nil
     let kacheln: KachelEinstellungen
+    let umwelt: UmweltDienst
     /// Nur beim Wohnort gesetzt: dorthin geht die Wetter-Kurzinfo für Mein Leben.
     var ablage: (any Austauschablage)? = nil
     @Environment(Navigation.self) private var navigation
@@ -29,7 +30,7 @@ struct OrtWetterAnsicht: View {
                 }
             case .bereit(let anzeige):
                 WetterListe(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort, rolle: rolle,
-                            auswahl: kacheln.auswahl)
+                            auswahl: kacheln.auswahl, umwelt: umwelt)
             }
         }
         .task {
@@ -52,6 +53,7 @@ private struct WetterListe: View {
     let istWohnort: Bool
     let rolle: OrtRolle?
     let auswahl: KachelAuswahl
+    let umwelt: UmweltDienst
     @State private var istBreit = false
 
     var body: some View {
@@ -60,15 +62,15 @@ private struct WetterListe: View {
                 HStack(spacing: 0) {
                     List {
                         kopf
-                        ForEach(auswahl.sichtbar.filter { $0 != .tage }) { KachelAnsicht(kachel: $0, viewModel: viewModel) }
+                        ForEach(auswahl.sichtbar.filter { $0 != .tage }) { KachelAnsicht(kachel: $0, viewModel: viewModel, umwelt: umwelt) }
                         quelle
                     }
-                    List { KachelAnsicht(kachel: .tage, viewModel: viewModel) }
+                    List { KachelAnsicht(kachel: .tage, viewModel: viewModel, umwelt: umwelt) }
                 }
             } else {
                 List {
                     kopf
-                    ForEach(auswahl.sichtbar) { KachelAnsicht(kachel: $0, viewModel: viewModel) }
+                    ForEach(auswahl.sichtbar) { KachelAnsicht(kachel: $0, viewModel: viewModel, umwelt: umwelt) }
                     quelle
                 }
             }
