@@ -115,7 +115,7 @@ Arbeitszweig: `feature/p12-plattformen` (aus `feature/p11-pakete`). Entscheidung
 Offen nach P12:
 - P12 abgenommen (Abnahmeprotokoll). Nächster Schritt: P13, erst nach ausdrücklicher Freigabe.
 
-## P13 Qualitätssicherung (zur Abnahme, 14.12.2026)
+## P13 Qualitätssicherung (abgenommen am 14.12.2026)
 Arbeitszweig: `feature/p13-qualitaet` aus `main` (D086: `develop` ruht, Pull Requests nach `main`). Entscheidung „1a, 2a, 3a“.
 - Prüfbericht mit allen Messwerten: `Dokumentation/Qualitaet/P13_Pruefbericht.md`.
 - Barrierefreiheit: `testBarrierefreiheitAllerBereiche` in beiden Apps (D083). Neue Ansichten müssen dort ohne harte Fehler durchlaufen.
@@ -124,4 +124,4 @@ Arbeitszweig: `feature/p13-qualitaet` aus `main` (D086: `develop` ruht, Pull Req
 - Mac-Oberflächentests weiter offen: Fenster steht richtig (D085), die Tests sehen es trotzdem nicht.
 
 Offen nach P13:
-- Abnahme P13. Danach P14, erst nach ausdrücklicher Freigabe.
+- P13 abgenommen (Abnahmeprotokoll). Nächster Schritt: P14 Veröffentlichung, erst nach ausdrücklicher Freigabe.
