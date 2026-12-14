@@ -2,6 +2,7 @@
 // Empfängt Sprungziele (meinleben://…). Bei Oberflächen-Tests erfundene Termine statt Apple Kalender.
 
 import LifeConnect
+import LifeDesign
 import SwiftUI
 
 @main
@@ -15,6 +16,7 @@ struct MeinLebenApp: App {
     var body: some Scene {
         WindowGroup {
             HauptAnsicht(navigation: navigation, kalender: kalender, ablage: ablage)
+                .lifeTestfenster(Self.istOberflaechenTest)
                 .onOpenURL { navigation.oeffne($0) }
         }
         .commands { Befehle(navigation: navigation) }

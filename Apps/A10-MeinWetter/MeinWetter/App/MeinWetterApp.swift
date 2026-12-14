@@ -3,6 +3,7 @@
 // beim Öffnen und bei Apples Hintergrundaktualisierung (iPhone/iPad).
 
 import SwiftData
+import LifeDesign
 import SwiftUI
 #if os(iOS)
 import BackgroundTasks
@@ -32,6 +33,7 @@ struct MeinWetterApp: App {
     var body: some Scene {
         WindowGroup {
             HauptAnsicht(navigation: navigation, dienste: dienste)
+                .lifeTestfenster(Self.istOberflaechenTest)
                 .onOpenURL { navigation.oeffne($0) }
         }
         .modelContainer(speicher)

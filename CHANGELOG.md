@@ -2,6 +2,18 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (14.12.2026, Phase P13)
+- Automatische Barrierefreiheits-Prüfung aller Bereiche in beiden Apps (iPhone und iPad)
+- Startzeit-Messung (iPhone), Testabdeckung ausgewertet, neue Tests für Standort-Rundung und Freigaben
+- `lifeLesbar` (LifeDesign): Schrift in Erkennungsfarbe immer mit mindestens 4,5 : 1 Kontrast; Test für alle 16 Farben
+- Datenschutz-Manifest `PrivacyInfo.xcprivacy` je App
+- Prüfbericht `Dokumentation/Qualitaet/P13_Pruefbericht.md`, Bildschirmfotos `P13_*.png`
+
+### Geändert (14.12.2026, Phase P13)
+- Nicht gebaute Apps im Bereich „Apps“: nur die Symbolfläche blass, Schrift voll lesbar und umbrechend
+- Mac: festes Testfenster bei Oberflächen-Tests
+- DECISIONS.md (D083–D087), DESIGN.md (O15), PRIVACY.md, TESTPLAN.md, ROADMAP, PROGRESS, TASKS, HANDOVER
+
 ### Hinzugefügt (14.12.2026, Phase P12)
 - iPad und Mac: Kacheln auf „Heute“ in zwei Spalten, größere Symbole im Bereich „Apps“, Wetter mit 7-Tage-Vorhersage daneben, Warnungen mit Liste links und Text rechts, Seitenleiste auf dem iPad von Anfang an
 - Menüleiste und Tastenkürzel (⌘1–⌘4, ⌘, , ⌘R) auf Mac und iPad mit Tastatur

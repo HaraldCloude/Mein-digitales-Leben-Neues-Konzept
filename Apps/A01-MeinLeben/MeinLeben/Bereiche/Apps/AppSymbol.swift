@@ -15,7 +15,7 @@ struct AppSymbol: View {
         Button(action: antippen) {
             LifeAppIcon(name: app.name, thema: app.thema, verfuegbar: app.istGebaut, groesse: groesse)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(LifeSymbolKnopfStil())
         .disabled(!app.istGebaut || app.istMeinLeben)
         .accessibilityLabel(app.istGebaut ? app.name : "\(app.name), noch nicht verfügbar")
         .accessibilityHint(app.istGebaut && !app.istMeinLeben ? "Öffnet \(app.name)" : "")
