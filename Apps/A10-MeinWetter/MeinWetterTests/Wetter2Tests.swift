@@ -742,3 +742,56 @@ private func radarbild(amOrt werte: [Int], ab start: Date) -> Radarbild {
     #expect(tage.filter { $0.art == .vorhersage }.count == 16)
     #expect(tage.last?.art == .durchschnitt(jahre: 3))
 }
+
+// MARK: - Routenwetter (Etappe W6)
+
+@MainActor @Test func routenwetterAnHaltenZurAnkunft() async throws {
+    let quellen = QuellenEinstellungen(speicher: UserDefaults(suiteName: "R-\(UUID())")!)
+    let dienst = RoutenDienst(routen: BeispielRoute(), wetter: BeispielAnbieter(), quellen: quellen)
+    let abfahrt = Date().addingTimeInterval(3600)
+    let start = Koordinate(breitengrad: 50.1, laengengrad: 8.7)
+    let ziel = Koordinate(breitengrad: 51.2, laengengrad: 9.3)          // gut 130 km
+    let auto = try await dienst.routenwetter(von: start, nach: ziel, mit: .auto, abfahrt: abfahrt, kalender: kalender)
+    #expect(auto.halte.count >= 3)
+    #expect(auto.halte.first?.ankunft == abfahrt)
+    #expect(auto.halte.last?.ankunft == abfahrt.addingTimeInterval(auto.route.dauer))
+    #expect(auto.halte.allSatisfy { $0.stunde != nil })
+    #expect(!auto.hinweise.isEmpty)
+    // Mit dem Rad dauert es länger, die Punkte liegen eine Stunde auseinander.
+    let rad = try await dienst.routenwetter(von: start, nach: ziel, mit: .fahrrad, abfahrt: abfahrt, kalender: kalender)
+    #expect(rad.route.dauer > auto.route.dauer)
+    #expect(abs(rad.halte[1].punkt.sekunden - 3600) < 180)          // gleichmäßig verteilt, etwa stündlich
+    quellen.routeAn = false
+    await #expect(throws: RoutenDienst.Fehler.abgeschaltet) {
+        try await dienst.routenwetter(von: start, nach: ziel, mit: .auto, abfahrt: abfahrt, kalender: kalender)
+    }
+    quellen.routeAn = true
+    await #expect(throws: RoutenDienst.Fehler.zuWeitInDerZukunft) {
+        try await dienst.routenwetter(von: start, nach: ziel, mit: .auto, abfahrt: Date().addingTimeInterval(20 * 86_400), kalender: kalender)
+    }
+}
+
+@Test func routenHinweise() {
+    func stunde(_ t: Double, regen: Double, boee: Double = 20, p: Int = 0) -> Wetterstunde {
+        Wetterstunde(zeit: beginn, temperatur: t, symbol: regen > 0 ? .regen : .bewoelkt, regenwahrscheinlichkeit: p,
+                     details: Wetterdetails(niederschlag: regen, boeen: boee))
+    }
+    func wetter(_ stunden: [Wetterstunde]) -> Routenwetter {
+        Routenwetter(route: Route(linie: [], laenge: 0, dauer: 0), halte: stunden.enumerated().map { i, s in
+            Routenwetter.Halt(punkt: Route.Punkt(koordinate: Koordinate(breitengrad: 50, laengengrad: 8), strecke: 0,
+                                                 sekunden: TimeInterval(i)), ankunft: beginn, stunde: s)
+        })
+    }
+    #expect(wetter([stunde(5, regen: 0), stunde(6, regen: 0)]).hinweise == ["Unterwegs kein Regen, keine Glätte, kein Sturm erwartet."])
+    let glatt = wetter([stunde(0.5, regen: 0.6), stunde(3, regen: 0, boee: 75)]).hinweise
+    #expect(glatt.contains("Glätte möglich: Niederschlag bei Temperaturen um 0°."))
+    #expect(glatt.contains("Starke Böen bis 75 km/h."))
+    #expect(glatt.contains("Unterwegs zeitweise Regen."))
+}
+
+@Test func stundeZurAnkunft() {
+    let stunden = (0..<5).map { Wetterstunde(zeit: beginn.addingTimeInterval(TimeInterval($0) * 3600), temperatur: Double($0),
+                                              symbol: .bewoelkt, regenwahrscheinlichkeit: nil) }
+    #expect(RoutenDienst.stunde(stunden, zu: beginn.addingTimeInterval(2 * 3600 + 600))?.temperatur == 2)
+    #expect(RoutenDienst.stunde(stunden, zu: beginn.addingTimeInterval(10 * 3600)) == nil)
+}

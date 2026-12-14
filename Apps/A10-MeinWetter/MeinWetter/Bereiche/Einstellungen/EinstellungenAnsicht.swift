@@ -110,10 +110,12 @@ private struct QuellenAbschnitt: View {
                 .accessibilityIdentifier("quelle-warnkarte")
             Toggle("Reisewetter und Orte im Ausland (Open-Meteo)", isOn: $quellen.weltweitAn)
                 .accessibilityIdentifier("quelle-weltweit")
+            Toggle("Routenwetter (Apple Karten)", isOn: $quellen.routeAn)
+                .accessibilityIdentifier("quelle-route")
         } header: {
             Text("Zusätzliche Datenquellen")
         } footer: {
-            Text("Pollenflug: Die App lädt eine Datei für ganz Deutschland, ohne deinen Ort zu senden. Luftqualität und Modellvergleich: Die auf etwa 1 km gerundete Lage des Ortes geht an Open-Meteo. Regenradar: Die gerundete Lage geht an Bright Sky. Warnkarte: Nur der sichtbare Kartenausschnitt geht an den DWD; die Grundkarte kommt von Apple Karten. Reisewetter und Orte ohne nahe DWD-Station: Die gerundete Lage und der Reisezeitraum gehen an Open-Meteo. Ausgeschaltete Quellen werden nicht abgefragt.")
+            Text("Pollenflug: Die App lädt eine Datei für ganz Deutschland, ohne deinen Ort zu senden. Luftqualität und Modellvergleich: Die auf etwa 1 km gerundete Lage des Ortes geht an Open-Meteo. Regenradar: Die gerundete Lage geht an Bright Sky. Warnkarte: Nur der sichtbare Kartenausschnitt geht an den DWD; die Grundkarte kommt von Apple Karten. Reisewetter und Orte ohne nahe DWD-Station: Die gerundete Lage und der Reisezeitraum gehen an Open-Meteo. Routenwetter: Start, Ziel und Verkehrsmittel gehen an Apple Karten. Ausgeschaltete Quellen werden nicht abgefragt.")
         }
     }
 }

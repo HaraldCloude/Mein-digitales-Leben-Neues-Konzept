@@ -188,7 +188,7 @@ Die Reihenfolge geht vom Einfachen und Nützlichen zum Aufwendigen. Die Karten (
 | Nr. | Frage | Antwort | Folge |
 |---|---|---|---|
 | G1 | Gießempfehlung allgemein oder je Beet? | **je Beet** | Mein Wetter braucht Angaben je Beet, siehe G2 |
-| R1 | Routenwetter für welche Verkehrsmittel? | **Auto, Fahrrad, Wandern** | Apple Karten: Auto, dazu Fahrrad und zu Fuß **[Annahme, vor W6 prüfen]** |
+| R1 | Routenwetter für welche Verkehrsmittel? | **Auto, Fahrrad, Wandern** | Apple Karten: Auto, Fahrrad und zu Fuß **[geprüft und umgesetzt in W6, 14.12.2026]** |
 | S1 | Welche Sportarten? | **Radfahren, Wandern** | zwei Sportarten mit eigenen Grenzwerten |
 | K1 | KI auf dem Gerät oder online? | **online** | Dienst, Zugangsschlüssel und Kosten vor W8 klären (K2); jede Anfrage nur nach Bestätigung |
 | E1 | Etappenplan W1–W8 so recht? | **ja** | |

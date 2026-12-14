@@ -30,6 +30,8 @@ final class AppDienste {
     let archiv: ArchivDienst
     /// Letztes Reiseziel (Etappe W6).
     let reise: ReiseEinstellungen
+    /// Routenwetter (Etappe W6).
+    let route: RoutenDienst
 
     init(wetter: any Wetteranbieter, warnungen: any Warnungsanbieter,
          ortssuche: any Ortssuche, standort: any Standortanbieter, ablage: any Austauschablage,
@@ -40,7 +42,8 @@ final class AppDienste {
          sport: SportEinstellungen = SportEinstellungen(speicher: .standard),
          schwellen: SchwellenEinstellungen = SchwellenEinstellungen(speicher: .standard),
          archiv: (any Archivanbieter)? = nil,
-         reise: ReiseEinstellungen = ReiseEinstellungen(speicher: .standard)) {
+         reise: ReiseEinstellungen = ReiseEinstellungen(speicher: .standard),
+         routen: (any Routenanbieter)? = nil) {
         self.wetter = wetter
         self.warnungen = warnungen
         self.ortssuche = ortssuche
@@ -57,6 +60,7 @@ final class AppDienste {
         self.schwellen = schwellen
         self.archiv = ArchivDienst(anbieter: archiv ?? BeispielAnbieter())
         self.reise = reise
+        self.route = RoutenDienst(routen: routen ?? BeispielRoute(), wetter: wetter, quellen: self.umwelt.quellen)
     }
 
     /// Echte Dienste: Bright Sky, Apple-Ortssuche, Core Location, Apple-Mitteilungen.
@@ -73,7 +77,7 @@ final class AppDienste {
                           umwelt: UmweltDienst(pollen: DWDPollenAnbieter(), luft: OpenMeteoLuftAnbieter(), modelle: OpenMeteoModellAnbieter(),
                                                radar: BrightSkyRadarAnbieter(), warnkachel: { DWDWarnkarte.kachel(x: $0, y: $1, z: $2) },
                                                reise: OpenMeteoReiseAnbieter(), quellen: quellen),
-                          archiv: brightSky)
+                          archiv: brightSky, routen: AppleRoutenanbieter())
     }
 
     /// Erfundene Daten, kein Internet, kein Standort (Vorschauen, Oberflächen-Tests).

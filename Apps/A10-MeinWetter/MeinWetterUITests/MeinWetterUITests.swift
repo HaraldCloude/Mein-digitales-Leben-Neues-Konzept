@@ -254,6 +254,31 @@ final class MeinWetterUITests: XCTestCase {
         treffer.tap()
         XCTAssertTrue(app.descendants(matching: .any)["reisetag"].firstMatch.waitForExistence(timeout: 10), "Reisetage fehlen")
         bild("W6-Reisewetter", in: app)
+
+        // Routenwetter: Start und Ziel wählen, Fahrrad, rechnen.
+        app.segmentedControls["reise-art"].buttons["Route"].tap()
+        for (knopf, name) in [("route-start", "Musterstadt"), ("route-ziel", "Musterdorf")] {
+            let wahl = app.buttons[knopf].firstMatch
+            XCTAssertTrue(wahl.waitForExistence(timeout: 5))
+            wahl.tap()
+            let feld = app.searchFields.firstMatch
+            XCTAssertTrue(feld.waitForExistence(timeout: 5))
+            feld.tap()
+            feld.typeText("Muster")
+            let eintrag = app.buttons["treffer-\(name)"].firstMatch
+            XCTAssertTrue(eintrag.waitForExistence(timeout: 5))
+            eintrag.tap()
+        }
+        app.buttons["route-rechnen"].firstMatch.tap()
+        let hinweis = app.descendants(matching: .any)["route-hinweis"].firstMatch
+        for _ in 0..<4 where !hinweis.waitForExistence(timeout: 4) { app.swipeUp() }
+        XCTAssertTrue(hinweis.exists, "Hinweise zur Route fehlen")
+        sleep(2)
+        bild("W6-Routenwetter", in: app)
+        let halt = app.descendants(matching: .any)["route-halt"].firstMatch
+        for _ in 0..<6 where !(halt.exists && halt.isHittable) { app.swipeUp() }
+        XCTAssertTrue(halt.exists, "Wetter entlang der Route fehlt")
+        bild("W6-Routenwetter-Halte", in: app)
         app.buttons["reise-fertig"].firstMatch.tap()
     }
 

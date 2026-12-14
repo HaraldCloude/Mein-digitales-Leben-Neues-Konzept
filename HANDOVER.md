@@ -157,4 +157,9 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Neu: LifeConnect `Wetter/Modellvergleich.swift`, `Karten/Regenradar.swift` (Radar und Warnkarten-Kacheln); App `Bereiche/Wetter/ModellKachel.swift`, `Bereiche/Wetter/RadarAnsicht.swift` (MapKit-Karte für iOS und macOS).
   - `UmweltDienst` lädt auch Modellvergleich und Radar; Warnkarte nur, wenn `warnkachel` gesetzt ist (nicht bei Beispieldaten).
   - Die Warnkarte wurde mit einer echten Kachel geprüft (curl), in der App nur mit Beispieldaten ohne Warnkarte.
-- Nächste Etappe nach Abnahme: W6 (Reise- und Routenwetter, Orte weltweit).
+- Etappe W6 umgesetzt (D095), wartet auf Abnahme:
+  - Neu: LifeConnect `Wetter/Reisewetter.swift`, `Wetter/OpenMeteoWetterAnbieter.swift` (mit `WeltweiterWetteranbieter`: Bright Sky, bei 404 Open-Meteo), `Orte/Route.swift` (MKDirections); App `Bereiche/Reise/ReiseAnsicht.swift` (mit `ReiseEinstellungen`), `Bereiche/Reise/RoutenAnsicht.swift`, `Dienste/RoutenDienst.swift`.
+  - Erreichbar über „Orte“ → Koffer-Symbol; Reise und Route als Umschalter.
+  - In der App nur mit Beispieldaten getestet (gerade Linie statt echter Route); Open-Meteo-Formate mit curl geprüft, Apple-Routen nicht automatisch getestet.
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W6_*.png`.
+- Nächste Etappe nach Abnahme: W7.

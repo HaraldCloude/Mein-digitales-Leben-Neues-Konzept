@@ -2,6 +2,13 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W6)
+- Reisewetter (unter „Orte“, Koffer-Symbol): Ziel weltweit und Zeitraum bis 60 Tage; Vorhersage bis 16 Tage, danach Durchschnitt der letzten 3 Jahre
+- Routenwetter: Start, Ziel, Auto, Fahrrad oder zu Fuß, Abfahrt; Karte der Strecke mit Wetter an Punkten entlang der Route zur Ankunftszeit, Hinweise auf Regen, Glätte und Sturm
+- Orte ohne nahe DWD-Station (z. B. Sahara, Neuseeland) zeigen Wetter von Open-Meteo
+- Zwei neue Schalter: „Reisewetter und Orte im Ausland (Open-Meteo)“, „Routenwetter (Apple Karten)“
+- LifeConnect: `OpenMeteoReiseAnbieter`, `OpenMeteoWetterAnbieter`, `WeltweiterWetteranbieter`, `Route`/`AppleRoutenanbieter`, 5 neue Tests. Mein Wetter: 5 neue Logik-Tests, 1 neuer Oberflächen-Test, ein bestehender erweitert
+
 ### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W5)
 - Kachel „Regenradar und Warnkarte“: „Regen ab etwa …“ für den Ort; Karte mit Regenradar (eine Stunde zurück, zwei Stunden voraus, abspielbar) und amtlichen Warngebieten des DWD
 - Kachel „Modellvergleich“: Temperatur und Regen von ICON, ECMWF, GFS und Météo-France übereinander, Einschätzung, wie sicher die Vorhersage ist

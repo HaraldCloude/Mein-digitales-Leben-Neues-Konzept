@@ -15,6 +15,7 @@ final class QuellenEinstellungen {
     static let radarSchluessel = "quelleRadarAn"
     static let warnkarteSchluessel = "quelleWarnkarteAn"
     static let weltweitSchluessel = "quelleWeltweitAn"
+    static let routeSchluessel = "quelleRouteAn"
     @ObservationIgnored private let speicher: UserDefaults
 
     var pollenAn: Bool { didSet { speicher.set(pollenAn, forKey: Self.pollenSchluessel) } }
@@ -26,6 +27,8 @@ final class QuellenEinstellungen {
     var warnkarteAn: Bool { didSet { speicher.set(warnkarteAn, forKey: Self.warnkarteSchluessel) } }
     /// Reisewetter und Orte ohne nahe DWD-Station über Open-Meteo (Etappe W6).
     var weltweitAn: Bool { didSet { speicher.set(weltweitAn, forKey: Self.weltweitSchluessel) } }
+    /// Routenberechnung über Apple Karten (Etappe W6).
+    var routeAn: Bool { didSet { speicher.set(routeAn, forKey: Self.routeSchluessel) } }
 
     init(speicher: UserDefaults) {
         self.speicher = speicher
@@ -35,6 +38,7 @@ final class QuellenEinstellungen {
         radarAn = speicher.object(forKey: Self.radarSchluessel) as? Bool ?? true
         warnkarteAn = speicher.object(forKey: Self.warnkarteSchluessel) as? Bool ?? true
         weltweitAn = speicher.object(forKey: Self.weltweitSchluessel) as? Bool ?? true
+        routeAn = speicher.object(forKey: Self.routeSchluessel) as? Bool ?? true
     }
 }
 

@@ -23,11 +23,31 @@ final class ReiseEinstellungen {
         var koordinate: Koordinate { Koordinate(breitengrad: breitengrad, laengengrad: laengengrad) }
     }
 
+    struct Wegziel: Codable, Equatable {
+        var name: String
+        var breitengrad: Double
+        var laengengrad: Double
+        var koordinate: Koordinate { Koordinate(breitengrad: breitengrad, laengengrad: laengengrad) }
+    }
+
+    struct RoutenWahl: Codable, Equatable {
+        var start: Wegziel?
+        var ziel: Wegziel?
+        var mittel: Verkehrsmittel = .auto
+    }
+
+    static let routenSchluessel = "routenwahl"
+
     var reise: Reise? { didSet { sichern() } }
+    var route: RoutenWahl {
+        didSet { speicher.set(try? JSONEncoder().encode(route), forKey: Self.routenSchluessel) }
+    }
 
     init(speicher: UserDefaults) {
         self.speicher = speicher
         reise = speicher.data(forKey: Self.schluessel).flatMap { try? JSONDecoder().decode(Reise.self, from: $0) }
+        route = speicher.data(forKey: Self.routenSchluessel).flatMap { try? JSONDecoder().decode(RoutenWahl.self, from: $0) }
+            ?? RoutenWahl()
     }
 
     private func sichern() {
@@ -46,11 +66,36 @@ struct ReiseAnsicht: View {
     @Environment(\.dismiss) private var schliessen
     @State private var suchtZiel = false
     @State private var ergebnis: Result<[Reisetag], UmweltDienst.Fehler>?
+    @State private var art = 0
 
     /// Höchstens 60 Tage, damit die Abfrage klein bleibt.
     static let hoechstTage = 60
 
     var body: some View {
+        VStack(spacing: 0) {
+            Picker("Art", selection: $art) {
+                Text("Reise").tag(0)
+                Text("Route").tag(1)
+            }
+            .pickerStyle(.segmented)
+            .padding(.horizontal)
+            .padding(.bottom, 6)
+            .accessibilityIdentifier("reise-art")
+            if art == 0 {
+                reiseForm
+            } else {
+                RoutenAnsicht(dienste: dienste, einstellungen: einstellungen)
+            }
+        }
+        .navigationTitle(art == 0 ? "Reisewetter" : "Routenwetter")
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Fertig") { schliessen() }.accessibilityIdentifier("reise-fertig")
+            }
+        }
+    }
+
+    private var reiseForm: some View {
         Form {
             Section("Reise") {
                 Button { suchtZiel = true } label: {
@@ -94,12 +139,6 @@ struct ReiseAnsicht: View {
                 .task(id: reise) { await laden(reise) }
             } else {
                 Text("Wähle ein Reiseziel, auch außerhalb Deutschlands.").foregroundStyle(.secondary)
-            }
-        }
-        .navigationTitle("Reisewetter")
-        .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Fertig") { schliessen() }.accessibilityIdentifier("reise-fertig")
             }
         }
         .sheet(isPresented: $suchtZiel) {

@@ -123,6 +123,17 @@ enum Anzeige {
         return "\(Int(wert.rounded())) (\(UVStufe(index: wert).bezeichnung))"
     }
 
+    /// „12 km“ bzw. „850 m“.
+    static func kilometer(_ meter: Double) -> String {
+        meter < 1000 ? "\(Int(meter.rounded())) m" : "\(Int((meter / 1000).rounded())) km"
+    }
+
+    /// „2 Std. 15 Min.“ bzw. „40 Min.“
+    static func dauer(_ sekunden: TimeInterval) -> String {
+        let minuten = Int((sekunden / 60).rounded())
+        return minuten < 60 ? "\(minuten) Min." : "\(minuten / 60) Std. \(minuten % 60) Min."
+    }
+
     /// „1,5“ – eine Nachkommastelle, deutsches Format.
     static func zahl(_ wert: Double) -> String {
         wert.formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "de_DE")))

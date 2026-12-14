@@ -286,3 +286,22 @@ private struct FesterAnbieter: Wetteranbieter {
                                        ersatz: FesterAnbieter(fehler: nil, quelle: "OM"), ersatzErlaubt: { false })
     await #expect(throws: WetterFehler.dienstNichtErreichbar(status: 404)) { try await aus.vorhersage(fuer: ort, ab: Date(), tage: 1) }
 }
+
+// MARK: - Route (Etappe W6)
+
+@Test func wegpunkteGleichmaessigUeberDieStrecke() {
+    // Gerade Linie Frankfurt → etwa Würzburg, 2 Stunden.
+    let a = Koordinate(breitengrad: 50.1, laengengrad: 8.7)
+    let b = Koordinate(breitengrad: 49.8, laengengrad: 9.9)
+    let mitte = Koordinate(breitengrad: 49.95, laengengrad: 9.3)
+    let route = Route(linie: [a, mitte, b], laenge: 100_000, dauer: 7200)
+    let punkte = route.wegpunkte(abstand: 1800)
+    #expect(punkte.count == 5)                               // Start, 30, 60, 90 Minuten, Ziel
+    #expect(punkte.first?.koordinate == a && punkte.last?.koordinate == b)
+    #expect(punkte.map(\.sekunden) == [0, 1800, 3600, 5400, 7200])
+    #expect(punkte[2].strecke == 50_000)
+    #expect(abs(punkte[2].koordinate.breitengrad - 49.95) < 0.01)
+    // Lange Strecke: höchstens 12 Punkte.
+    #expect(Route(linie: [a, b], laenge: 900_000, dauer: 36_000).wegpunkte(abstand: 1800).count == 12)
+    #expect(abs(Route.abstand(a, b) - 91_000) < 3_000)
+}
