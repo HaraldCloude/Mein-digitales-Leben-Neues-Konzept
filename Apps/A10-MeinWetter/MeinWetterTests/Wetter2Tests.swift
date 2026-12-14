@@ -290,6 +290,7 @@ private final class ZaehlenderPollen: Pollenanbieter, @unchecked Sendable {
     quellen.luftAn = false
     quellen.modelleAn = false
     quellen.radarAn = false
+    quellen.weltweitAn = false
     let dienst = UmweltDienst(pollen: anbieter, luft: BeispielLuft(), quellen: quellen)
     await #expect(throws: UmweltDienst.Fehler.abgeschaltet) { try await dienst.pollenflug() }
     await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
@@ -300,6 +301,9 @@ private final class ZaehlenderPollen: Pollenanbieter, @unchecked Sendable {
     }
     await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
         try await dienst.regenradar(um: Koordinate(breitengrad: 50, laengengrad: 8))
+    }
+    await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
+        try await dienst.reisewetter(fuer: Koordinate(breitengrad: 41, laengengrad: 2), von: beginn, bis: beginn, kalender: kalender)
     }
     #expect(anbieter.abrufe == 0)
 }
@@ -715,4 +719,26 @@ private func radarbild(amOrt werte: [Int], ab start: Date) -> Radarbild {
     #expect(bild.zeilen == 81 && bild.spalten == 81 && bild.aufnahmen.count == 25)
     #expect(bild.regenAmOrt(bild.aufnahmen[0]) == 0)
     #expect(bild.regenBeginn(ab: bild.aufnahmen[12].zeit) != nil)
+}
+
+// MARK: - Reisewetter (Etappe W6)
+
+@MainActor @Test func reisezielWirdGespeichert() {
+    let speicher = UserDefaults(suiteName: "Reise-\(UUID())")!
+    let einstellungen = ReiseEinstellungen(speicher: speicher)
+    #expect(einstellungen.reise == nil)
+    einstellungen.reise = ReiseEinstellungen.Reise(name: "Barcelona", zusatz: "Spanien", breitengrad: 41.39, laengengrad: 2.17,
+                                                   von: beginn, bis: beginn.addingTimeInterval(3 * 86_400))
+    #expect(ReiseEinstellungen(speicher: speicher).reise?.name == "Barcelona")
+    einstellungen.reise = nil
+    #expect(ReiseEinstellungen(speicher: speicher).reise == nil)
+}
+
+@MainActor @Test func beispielReiseHatVorhersageUndDurchschnitt() async throws {
+    let heute = kalender.startOfDay(for: Date())
+    let tage = try await BeispielReise().reisewetter(fuer: Koordinate(breitengrad: 41.39, laengengrad: 2.17), von: heute,
+                                                    bis: kalender.date(byAdding: .day, value: 19, to: heute)!, kalender: kalender)
+    #expect(tage.count == 20)
+    #expect(tage.filter { $0.art == .vorhersage }.count == 16)
+    #expect(tage.last?.art == .durchschnitt(jahre: 3))
 }

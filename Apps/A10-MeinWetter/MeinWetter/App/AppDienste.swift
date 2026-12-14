@@ -28,6 +28,8 @@ final class AppDienste {
     let schwellen: SchwellenEinstellungen
     /// Eigenes Wetterarchiv (Etappe W4).
     let archiv: ArchivDienst
+    /// Letztes Reiseziel (Etappe W6).
+    let reise: ReiseEinstellungen
 
     init(wetter: any Wetteranbieter, warnungen: any Warnungsanbieter,
          ortssuche: any Ortssuche, standort: any Standortanbieter, ablage: any Austauschablage,
@@ -37,7 +39,8 @@ final class AppDienste {
          umwelt: UmweltDienst? = nil,
          sport: SportEinstellungen = SportEinstellungen(speicher: .standard),
          schwellen: SchwellenEinstellungen = SchwellenEinstellungen(speicher: .standard),
-         archiv: (any Archivanbieter)? = nil) {
+         archiv: (any Archivanbieter)? = nil,
+         reise: ReiseEinstellungen = ReiseEinstellungen(speicher: .standard)) {
         self.wetter = wetter
         self.warnungen = warnungen
         self.ortssuche = ortssuche
@@ -53,18 +56,23 @@ final class AppDienste {
         self.sport = sport
         self.schwellen = schwellen
         self.archiv = ArchivDienst(anbieter: archiv ?? BeispielAnbieter())
+        self.reise = reise
     }
 
     /// Echte Dienste: Bright Sky, Apple-Ortssuche, Core Location, Apple-Mitteilungen.
     /// - Parameter beimAntippen: öffnet das Sprungziel einer angetippten Mitteilung.
     static func echt(beimAntippen: @escaping @MainActor @Sendable (URL) -> Void) -> AppDienste {
         let brightSky = BrightSkyAnbieter()
-        return AppDienste(wetter: brightSky, warnungen: brightSky, ortssuche: AppleOrtssuche(), standort: AppleStandort(),
+        let quellen = QuellenEinstellungen(speicher: .standard)
+        // Orte ohne nahe DWD-Station (z. B. im Ausland): Open-Meteo, wenn in den Einstellungen erlaubt (W6).
+        let wetter = WeltweiterWetteranbieter(haupt: brightSky, ersatz: OpenMeteoWetterAnbieter(),
+                                              ersatzErlaubt: { await quellen.weltweitAn })
+        return AppDienste(wetter: wetter, warnungen: brightSky, ortssuche: AppleOrtssuche(), standort: AppleStandort(),
                           ablage: OrdnerAblage.appGruppe(), mitteilungen: AppleMitteilungen(beimAntippen: beimAntippen),
                           einstellungen: MitteilungsEinstellungen(),
                           umwelt: UmweltDienst(pollen: DWDPollenAnbieter(), luft: OpenMeteoLuftAnbieter(), modelle: OpenMeteoModellAnbieter(),
                                                radar: BrightSkyRadarAnbieter(), warnkachel: { DWDWarnkarte.kachel(x: $0, y: $1, z: $2) },
-                                               quellen: QuellenEinstellungen(speicher: .standard)),
+                                               reise: OpenMeteoReiseAnbieter(), quellen: quellen),
                           archiv: brightSky)
     }
 
@@ -79,7 +87,8 @@ final class AppDienste {
                    umwelt: UmweltDienst(pollen: BeispielPollen(), luft: BeispielLuft(),
                                         quellen: QuellenEinstellungen(speicher: testSpeicher)),
                    sport: SportEinstellungen(speicher: testSpeicher),
-                   schwellen: SchwellenEinstellungen(speicher: testSpeicher))
+                   schwellen: SchwellenEinstellungen(speicher: testSpeicher),
+                   reise: ReiseEinstellungen(speicher: testSpeicher))
     }
 
     /// Leerer Einstellungsspeicher nur für diesen Lauf.

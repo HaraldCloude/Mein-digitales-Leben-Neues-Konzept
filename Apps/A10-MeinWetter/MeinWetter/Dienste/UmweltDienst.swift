@@ -14,6 +14,7 @@ final class QuellenEinstellungen {
     static let modelleSchluessel = "quelleModelleAn"
     static let radarSchluessel = "quelleRadarAn"
     static let warnkarteSchluessel = "quelleWarnkarteAn"
+    static let weltweitSchluessel = "quelleWeltweitAn"
     @ObservationIgnored private let speicher: UserDefaults
 
     var pollenAn: Bool { didSet { speicher.set(pollenAn, forKey: Self.pollenSchluessel) } }
@@ -23,6 +24,8 @@ final class QuellenEinstellungen {
     /// Regenradar über Bright Sky und Warnkarte vom DWD-Kartendienst (Etappe W5).
     var radarAn: Bool { didSet { speicher.set(radarAn, forKey: Self.radarSchluessel) } }
     var warnkarteAn: Bool { didSet { speicher.set(warnkarteAn, forKey: Self.warnkarteSchluessel) } }
+    /// Reisewetter und Orte ohne nahe DWD-Station über Open-Meteo (Etappe W6).
+    var weltweitAn: Bool { didSet { speicher.set(weltweitAn, forKey: Self.weltweitSchluessel) } }
 
     init(speicher: UserDefaults) {
         self.speicher = speicher
@@ -31,6 +34,7 @@ final class QuellenEinstellungen {
         modelleAn = speicher.object(forKey: Self.modelleSchluessel) as? Bool ?? true
         radarAn = speicher.object(forKey: Self.radarSchluessel) as? Bool ?? true
         warnkarteAn = speicher.object(forKey: Self.warnkarteSchluessel) as? Bool ?? true
+        weltweitAn = speicher.object(forKey: Self.weltweitSchluessel) as? Bool ?? true
     }
 }
 
@@ -55,13 +59,16 @@ final class UmweltDienst {
     private var radar: [Koordinate: (bild: Radarbild, geladen: Date)] = [:]
     /// Adresse einer Kachel der Warnkarte (x, y, Zoom); fehlt bei Beispieldaten, dann keine Warnkarte.
     let warnkachel: (@Sendable (Int, Int, Int) -> URL)?
+    private let reiseAnbieter: any Reiseanbieter
     private let jetzt: () -> Date
     private var pollen: (Pollenflug, Date)?
     private var luft: [Koordinate: Luftqualitaet] = [:]
 
     init(pollen: any Pollenanbieter, luft: any Luftanbieter, modelle: any Modellanbieter = BeispielModelle(),
          radar: any Radaranbieter = BeispielRadar(), warnkachel: (@Sendable (Int, Int, Int) -> URL)? = nil,
+         reise: any Reiseanbieter = BeispielReise(),
          quellen: QuellenEinstellungen, jetzt: @escaping () -> Date = { Date() }) {
+        self.reiseAnbieter = reise
         self.radarAnbieter = radar
         self.warnkachel = warnkachel
         self.pollenAnbieter = pollen
@@ -133,6 +140,16 @@ final class UmweltDienst {
             return neu
         } catch {
             if let gespeichert = radar[ort] { return gespeichert.bild }
+            throw .laden(error)
+        }
+    }
+
+    /// Reisewetter: ohne Zwischenspeicher, weil Ziel und Zeitraum sich ändern.
+    func reisewetter(fuer koordinate: Koordinate, von: Date, bis: Date, kalender: Calendar) async throws(Fehler) -> [Reisetag] {
+        guard quellen.weltweitAn else { throw .abgeschaltet }
+        do {
+            return try await reiseAnbieter.reisewetter(fuer: koordinate, von: von, bis: bis, kalender: kalender)
+        } catch {
             throw .laden(error)
         }
     }
@@ -231,6 +248,30 @@ struct BeispielRadar: Radaranbieter {
         let ecken = [Koordinate(breitengrad: b + grad, laengengrad: l - laenge), Koordinate(breitengrad: b - grad, laengengrad: l - laenge),
                      Koordinate(breitengrad: b - grad, laengengrad: l + laenge), Koordinate(breitengrad: b + grad, laengengrad: l + laenge)]
         return Radarbild(aufnahmen: aufnahmen, ecken: ecken, ort: (mitte, mitte))
+    }
+}
+
+/// Erfundenes Reisewetter: die ersten 16 Tage „Vorhersage“, danach „Durchschnitt“.
+struct BeispielReise: Reiseanbieter {
+    func reisewetter(fuer koordinate: Koordinate, von: Date, bis: Date, kalender: Calendar) async throws(WetterFehler) -> [Reisetag] {
+        let heute = kalender.startOfDay(for: Date())
+        var tage: [Reisetag] = []
+        var tag = kalender.startOfDay(for: von)
+        let symbole: [Wettersymbol] = [.klarTag, .teilsBewoelktTag, .regen, .bewoelkt, .klarTag]
+        while tag <= kalender.startOfDay(for: max(von, bis)) {
+            let nummer = kalender.dateComponents([.day], from: heute, to: tag).day ?? 0
+            let vorhersage = nummer < OpenMeteoReiseAnbieter.vorhersageTage
+            let welle = Double(nummer % 5)
+            do {
+                tage.append(Reisetag(tag: OpenMeteoReiseAnbieter.tagText(tag, kalender: kalender), hoechst: 14 + welle,
+                                     tiefst: 7 + welle / 2, regen: welle == 2 ? 4.5 : 0.2,
+                                     regenwahrscheinlichkeit: vorhersage ? (welle == 2 ? 70 : 10) : nil,
+                                     symbol: vorhersage ? symbole[nummer % 5] : nil,
+                                     art: vorhersage ? .vorhersage : .durchschnitt(jahre: 3)))
+            }
+            tag = kalender.date(byAdding: .day, value: 1, to: tag)!
+        }
+        return tage
     }
 }
 

@@ -10,6 +10,7 @@ struct OrteAnsicht: View {
     @Environment(\.modelContext) private var kontext
     @Query(sort: \Ort.reihenfolge) private var orte: [Ort]
     @State private var suchtOrt = false
+    @State private var reiseOffen = false
 
     private var dienst: OrteDienst { OrteDienst(kontext: kontext) }
 
@@ -36,11 +37,18 @@ struct OrteAnsicht: View {
                     Button { suchtOrt = true } label: { Label("Ort hinzufügen", systemImage: "plus") }
                         .accessibilityIdentifier("ort-hinzufuegen")
                 }
+                ToolbarItem(placement: .primaryAction) {
+                    Button { reiseOffen = true } label: { Label("Reise- und Routenwetter", systemImage: "suitcase") }
+                        .accessibilityIdentifier("reise-oeffnen")
+                }
                 #if os(iOS)
                 if !orte.isEmpty {
                     ToolbarItem(placement: .topBarLeading) { EditButton() }
                 }
                 #endif
+            }
+            .sheet(isPresented: $reiseOffen) {
+                NavigationStack { ReiseAnsicht(dienste: dienste, einstellungen: dienste.reise) }
             }
             .sheet(isPresented: $suchtOrt) {
                 OrtSucheAnsicht(ortssuche: dienste.ortssuche) { treffer in
@@ -137,6 +145,7 @@ private struct RollenMenue: View {
 /// Suche nach einem Ort per Name.
 struct OrtSucheAnsicht: View {
     let ortssuche: any Ortssuche
+    var titel = "Ort hinzufügen"
     let gewaehlt: (Ortstreffer) -> Void
     @Environment(\.dismiss) private var schliessen
     @State private var suchtext = ""
@@ -181,7 +190,7 @@ struct OrtSucheAnsicht: View {
                     fehler = suchtext.count >= 2
                 }
             }
-            .navigationTitle("Ort hinzufügen")
+            .navigationTitle(titel)
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif

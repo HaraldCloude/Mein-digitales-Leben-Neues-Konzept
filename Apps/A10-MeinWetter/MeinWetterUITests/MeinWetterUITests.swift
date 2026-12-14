@@ -233,6 +233,30 @@ final class MeinWetterUITests: XCTestCase {
         add(anhang)
     }
 
+    /// Etappe W6: Reisewetter mit Ziel und Zeitraum.
+    @MainActor
+    func testReisewetter() throws {
+        let app = starteApp(beispielorte: true)
+        XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
+        bereich("Orte", in: app)
+        let reise = app.buttons["reise-oeffnen"].firstMatch
+        XCTAssertTrue(reise.waitForExistence(timeout: 5), "Knopf Reisewetter fehlt")
+        reise.tap()
+        let ziel = app.buttons["reise-ziel"].firstMatch
+        XCTAssertTrue(ziel.waitForExistence(timeout: 5))
+        ziel.tap()
+        let suche = app.searchFields.firstMatch
+        XCTAssertTrue(suche.waitForExistence(timeout: 5))
+        suche.tap()
+        suche.typeText("Muster")
+        let treffer = app.buttons["treffer-Musterdorf"].firstMatch
+        XCTAssertTrue(treffer.waitForExistence(timeout: 5))
+        treffer.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["reisetag"].firstMatch.waitForExistence(timeout: 10), "Reisetage fehlen")
+        bild("W6-Reisewetter", in: app)
+        app.buttons["reise-fertig"].firstMatch.tap()
+    }
+
     /// Etappe W5: Radar-Kachel, Karte mit Abspielen.
     @MainActor
     func testRegenradar() throws {
