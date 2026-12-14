@@ -288,10 +288,14 @@ private final class ZaehlenderPollen: Pollenanbieter, @unchecked Sendable {
     let quellen = QuellenEinstellungen(speicher: UserDefaults(suiteName: "Q-\(UUID())")!)
     quellen.pollenAn = false
     quellen.luftAn = false
+    quellen.modelleAn = false
     let dienst = UmweltDienst(pollen: anbieter, luft: BeispielLuft(), quellen: quellen)
     await #expect(throws: UmweltDienst.Fehler.abgeschaltet) { try await dienst.pollenflug() }
     await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
         try await dienst.luftqualitaet(fuer: Koordinate(breitengrad: 50, laengengrad: 8), kalender: kalender)
+    }
+    await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
+        try await dienst.modellvergleich(fuer: Koordinate(breitengrad: 50, laengengrad: 8))
     }
     #expect(anbieter.abrufe == 0)
 }
@@ -638,4 +642,38 @@ private final class ZaehlenderArchivanbieter: Archivanbieter, @unchecked Sendabl
     try OrteSicherung.wiederherstellen(Data(alt.utf8), datenVersion: 1, in: kontext, dienste: dienste)
     #expect(orte.orte().map(\.name) == ["Altstadt"])
     #expect(dienste.schwellen.liste.count == 2)
+}
+
+// MARK: - Modellvergleich (Etappe W5)
+
+private final class ZaehlendeModelle: Modellanbieter, @unchecked Sendable {
+    var abrufe = 0
+    var fehler: WetterFehler?
+    func vergleich(fuer koordinate: Koordinate, tage: Int) async throws(WetterFehler) -> Modellvergleich {
+        abrufe += 1
+        if let fehler { throw fehler }
+        return try await BeispielModelle().vergleich(fuer: koordinate, tage: tage)
+    }
+}
+
+@MainActor @Test func modellvergleichWirdZwischengespeichert() async throws {
+    var jetzt = beginn
+    let anbieter = ZaehlendeModelle()
+    let dienst = UmweltDienst(pollen: BeispielPollen(), luft: BeispielLuft(), modelle: anbieter,
+                              quellen: QuellenEinstellungen(speicher: UserDefaults(suiteName: "Q-\(UUID())")!), jetzt: { jetzt })
+    let ort = Koordinate(breitengrad: 50.1, laengengrad: 8.7)
+    let erster = try await dienst.modellvergleich(fuer: ort)
+    _ = try await dienst.modellvergleich(fuer: ort)
+    #expect(anbieter.abrufe == 1)
+    #expect(erster.modelle.count == 4)
+    jetzt = beginn.addingTimeInterval(4 * 3600)
+    anbieter.fehler = .keineVerbindung
+    _ = try await dienst.modellvergleich(fuer: ort)          // alter Stand statt Fehler
+    #expect(anbieter.abrufe == 2)
+}
+
+@Test func einigkeitDerModelle() {
+    #expect(UmweltDienst.Einigkeit(spannweite: 0.8) == .gross)
+    #expect(UmweltDienst.Einigkeit(spannweite: 2.5) == .mittel)
+    #expect(UmweltDienst.Einigkeit(spannweite: 5) == .gering)
 }

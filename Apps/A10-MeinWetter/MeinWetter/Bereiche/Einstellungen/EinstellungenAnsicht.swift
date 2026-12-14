@@ -102,10 +102,12 @@ private struct QuellenAbschnitt: View {
                 .accessibilityIdentifier("quelle-pollen")
             Toggle("Luftqualität und UV (Open-Meteo)", isOn: $quellen.luftAn)
                 .accessibilityIdentifier("quelle-luft")
+            Toggle("Modellvergleich (Open-Meteo)", isOn: $quellen.modelleAn)
+                .accessibilityIdentifier("quelle-modelle")
         } header: {
             Text("Zusätzliche Datenquellen")
         } footer: {
-            Text("Pollenflug: Die App lädt eine Datei für ganz Deutschland, ohne deinen Ort zu senden. Luftqualität: Die auf etwa 1 km gerundete Lage des Ortes geht an Open-Meteo. Ausgeschaltete Quellen werden nicht abgefragt.")
+            Text("Pollenflug: Die App lädt eine Datei für ganz Deutschland, ohne deinen Ort zu senden. Luftqualität und Modellvergleich: Die auf etwa 1 km gerundete Lage des Ortes geht an Open-Meteo. Ausgeschaltete Quellen werden nicht abgefragt.")
         }
     }
 }

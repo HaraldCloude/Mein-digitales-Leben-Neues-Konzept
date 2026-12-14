@@ -29,6 +29,7 @@ struct KachelAnsicht: View {
             case .garten: GartenKachel(viewModel: viewModel, garten: dienste.garten)
             case .sport: SportKachel(viewModel: viewModel, sport: dienste.sport)
             case .archiv: ArchivKachel(abfrage: viewModel.abfrage, archiv: dienste.archiv)
+            case .modelle: ModellKachel(koordinate: viewModel.abfrage.koordinate, umwelt: dienste.umwelt)
             }
         } header: {
             Label(kachel.titel, systemImage: kachel.symbol)
@@ -196,7 +197,7 @@ private struct HimmelKachel: View {
 }
 
 /// Hinweis, wenn eine Quelle aus ist oder nicht geladen werden konnte.
-private struct UmweltHinweis: View {
+struct UmweltHinweis: View {
     let fehler: UmweltDienst.Fehler
 
     var body: some View {

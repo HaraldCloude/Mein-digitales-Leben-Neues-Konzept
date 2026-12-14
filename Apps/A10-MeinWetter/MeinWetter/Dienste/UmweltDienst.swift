@@ -11,15 +11,19 @@ import Observation
 final class QuellenEinstellungen {
     static let pollenSchluessel = "quellePollenAn"
     static let luftSchluessel = "quelleLuftAn"
+    static let modelleSchluessel = "quelleModelleAn"
     @ObservationIgnored private let speicher: UserDefaults
 
     var pollenAn: Bool { didSet { speicher.set(pollenAn, forKey: Self.pollenSchluessel) } }
     var luftAn: Bool { didSet { speicher.set(luftAn, forKey: Self.luftSchluessel) } }
+    /// Modellvergleich über Open-Meteo (Etappe W5).
+    var modelleAn: Bool { didSet { speicher.set(modelleAn, forKey: Self.modelleSchluessel) } }
 
     init(speicher: UserDefaults) {
         self.speicher = speicher
         pollenAn = speicher.object(forKey: Self.pollenSchluessel) as? Bool ?? true
         luftAn = speicher.object(forKey: Self.luftSchluessel) as? Bool ?? true
+        modelleAn = speicher.object(forKey: Self.modelleSchluessel) as? Bool ?? true
     }
 }
 
@@ -28,17 +32,24 @@ final class UmweltDienst {
     /// Der DWD gibt den Pollenflug einmal täglich aus; drei Stunden reichen.
     static let pollenHoechstalter: TimeInterval = 3 * 3600
     static let luftHoechstalter: TimeInterval = 3600
+    /// Die Modelle rechnen alle paar Stunden neu.
+    static let modelleHoechstalter: TimeInterval = 3 * 3600
+    static let modelleTage = 7
 
     let quellen: QuellenEinstellungen
     private let pollenAnbieter: any Pollenanbieter
     private let luftAnbieter: any Luftanbieter
+    private let modellAnbieter: any Modellanbieter
+    private var modelle: [Koordinate: (vergleich: Modellvergleich, geladen: Date)] = [:]
     private let jetzt: () -> Date
     private var pollen: (Pollenflug, Date)?
     private var luft: [Koordinate: Luftqualitaet] = [:]
 
-    init(pollen: any Pollenanbieter, luft: any Luftanbieter, quellen: QuellenEinstellungen, jetzt: @escaping () -> Date = { Date() }) {
+    init(pollen: any Pollenanbieter, luft: any Luftanbieter, modelle: any Modellanbieter = BeispielModelle(),
+         quellen: QuellenEinstellungen, jetzt: @escaping () -> Date = { Date() }) {
         self.pollenAnbieter = pollen
         self.luftAnbieter = luft
+        self.modellAnbieter = modelle
         self.quellen = quellen
         self.jetzt = jetzt
     }
@@ -77,6 +88,39 @@ final class UmweltDienst {
         }
     }
 
+    func modellvergleich(fuer koordinate: Koordinate) async throws(Fehler) -> Modellvergleich {
+        guard quellen.modelleAn else { throw .abgeschaltet }
+        let ort = koordinate.gerundet
+        if let gespeichert = modelle[ort], jetzt().timeIntervalSince(gespeichert.geladen) < Self.modelleHoechstalter {
+            return gespeichert.vergleich
+        }
+        do {
+            let neu = try await modellAnbieter.vergleich(fuer: ort, tage: Self.modelleTage)
+            modelle[ort] = (neu, jetzt())
+            return neu
+        } catch {
+            if let gespeichert = modelle[ort] { return gespeichert.vergleich }
+            throw .laden(error)
+        }
+    }
+
+    /// Wie einig sich die Modelle sind, nach mittlerer Spannweite der Temperatur.
+    nonisolated enum Einigkeit: Equatable, Sendable {
+        case gross, mittel, gering
+
+        init(spannweite: Double) {
+            self = spannweite < 2 ? .gross : spannweite < 4 ? .mittel : .gering
+        }
+
+        var text: String {
+            switch self {
+            case .gross: "Die Modelle sind sich einig, die Vorhersage ist recht sicher."
+            case .mittel: "Die Modelle weichen etwas voneinander ab."
+            case .gering: "Die Modelle liegen weit auseinander, die Vorhersage ist unsicher."
+            }
+        }
+    }
+
     /// Passende Pollenregion für einen Ort: aus dem Warngebiet das Bundesland, darin die gewählte Teilregion.
     /// Ergebnis: die Region, oder die Auswahl, wenn das Bundesland mehrere Teilregionen hat und keine gewählt ist.
     nonisolated enum Regionswahl: Equatable, Sendable {
@@ -107,6 +151,26 @@ struct BeispielPollen: Pollenanbieter {
             Pollenregion(id: 92, region: "Hessen", teilregion: "Rhein-Main", werte: werte),
             Pollenregion(id: 50, region: "Brandenburg und Berlin", teilregion: "", werte: werte),
         ])
+    }
+}
+
+/// Vier erfundene Modelle mit wachsender Abweichung in den späteren Tagen.
+struct BeispielModelle: Modellanbieter {
+    func vergleich(fuer koordinate: Koordinate, tage: Int) async throws(WetterFehler) -> Modellvergleich {
+        let beginn = Calendar.current.startOfDay(for: Date())
+        var modelle: [Wettermodell: [Modellstunde]] = [:]
+        for (nummer, modell) in Wettermodell.allCases.enumerated() {
+            let stunden = modell == .meteofrance ? min(tage * 24, 102) : tage * 24
+            modelle[modell] = (0..<stunden).map { h in
+                let tag = Double(h) / 24
+                let abweichung = (Double(nummer) - 1.5) * (0.3 + tag * 0.6)
+                let temperatur = 4 + 3 * sin((Double(h % 24) - 9) / 24 * 2 * .pi) + abweichung
+                let regen = (h / 24 == 2 && h % 24 >= 12 && h % 24 < 18) ? 0.4 + Double(nummer) * 0.2 : 0
+                return Modellstunde(zeit: beginn.addingTimeInterval(TimeInterval(h) * 3600),
+                                    temperatur: (temperatur * 10).rounded() / 10, niederschlag: regen)
+            }
+        }
+        return Modellvergleich(abgerufenAm: Date(), modelle: modelle)
     }
 }
 

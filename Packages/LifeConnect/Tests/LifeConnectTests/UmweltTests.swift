@@ -100,3 +100,43 @@ private var gmt: Calendar {
     let anbieter = DWDPollenAnbieter(abruf: { _ in throw URLError(.notConnectedToInternet) })
     await #expect(throws: WetterFehler.keineVerbindung) { try await anbieter.pollenflug() }
 }
+
+// MARK: - Modellvergleich (Etappe W5)
+
+@Test func modellvergleichWirdGelesen() throws {
+    let v = try OpenMeteoModellAnbieter.lesen(try beispiel("openmeteo-modelle"), abgerufenAm: Date())
+    #expect(Set(v.modelle.keys) == Set(Wettermodell.allCases))
+    #expect(v.modelle[.icon]?.count == 48)
+    #expect(v.modelle[.meteofrance]?.count == 40)            // reicht weniger weit, leere Stunden fallen weg
+    let erste = try #require(v.modelle[.gfs]?.first)
+    #expect(erste.zeit == ISO8601DateFormatter().date(from: "2026-12-14T00:00:00Z"))
+    // Die Modelle liegen im Beispiel je 0,5 Grad auseinander: Spannweite 1,5 Grad, ab Stunde 40 nur noch 1,0.
+    let spannweite = v.spannweite
+    #expect(spannweite.count == 48)
+    #expect(abs(spannweite[0].grad - 1.5) < 0.01)
+    #expect(abs(spannweite[45].grad - 1.0) < 0.01)
+    let mittel = try #require(v.mittlereSpannweite(von: erste.zeit, bis: erste.zeit.addingTimeInterval(24 * 3600)))
+    #expect(abs(mittel - 1.5) < 0.01)
+}
+
+@Test func modellAbrufSendetNurGerundeteKoordinateUndAlleModelle() async throws {
+    let daten = try beispiel("openmeteo-modelle")
+    let gesendet = Gesendet()
+    let anbieter = OpenMeteoModellAnbieter(abruf: { anfrage in
+        await gesendet.merke(anfrage.url!)
+        return (daten, HTTPURLResponse(url: anfrage.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+    })
+    _ = try await anbieter.vergleich(fuer: Koordinate(breitengrad: 52.523456, laengengrad: 13.411111), tage: 7)
+    let url = try #require(await gesendet.urls.first)
+    let teile = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+    let gerundet = Koordinate(breitengrad: 52.523456, laengengrad: 13.411111).gerundet
+    #expect(teile.contains(URLQueryItem(name: "latitude", value: String(gerundet.breitengrad))))
+    #expect(teile.contains(URLQueryItem(name: "models", value: "icon_seamless,ecmwf_ifs025,gfs_seamless,meteofrance_seamless")))
+    #expect(teile.contains(URLQueryItem(name: "forecast_days", value: "7")))
+    #expect(url.host() == "api.open-meteo.com")
+}
+
+@Test func modellvergleichOhneModelleIstUnlesbar() {
+    let leer = Data(#"{"hourly":{"time":["2026-12-14T00:00"]}}"#.utf8)
+    #expect(throws: (any Error).self) { try OpenMeteoModellAnbieter.lesen(leer, abgerufenAm: Date()) }
+}

@@ -62,7 +62,7 @@ final class AppDienste {
         return AppDienste(wetter: brightSky, warnungen: brightSky, ortssuche: AppleOrtssuche(), standort: AppleStandort(),
                           ablage: OrdnerAblage.appGruppe(), mitteilungen: AppleMitteilungen(beimAntippen: beimAntippen),
                           einstellungen: MitteilungsEinstellungen(),
-                          umwelt: UmweltDienst(pollen: DWDPollenAnbieter(), luft: OpenMeteoLuftAnbieter(),
+                          umwelt: UmweltDienst(pollen: DWDPollenAnbieter(), luft: OpenMeteoLuftAnbieter(), modelle: OpenMeteoModellAnbieter(),
                                                quellen: QuellenEinstellungen(speicher: .standard)),
                           archiv: brightSky)
     }

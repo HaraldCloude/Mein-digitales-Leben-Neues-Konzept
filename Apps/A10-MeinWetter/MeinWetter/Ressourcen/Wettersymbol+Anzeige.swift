@@ -123,6 +123,11 @@ enum Anzeige {
         return "\(Int(wert.rounded())) (\(UVStufe(index: wert).bezeichnung))"
     }
 
+    /// „1,5“ – eine Nachkommastelle, deutsches Format.
+    static func zahl(_ wert: Double) -> String {
+        wert.formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "de_DE")))
+    }
+
     /// „123 mm“ – ganze Millimeter für Monats- und Jahressummen.
     static func millimeterGanz(_ wert: Double) -> String { "\(Int(wert.rounded())) mm" }
 

@@ -321,6 +321,13 @@ final class MeinWetterUITests: XCTestCase {
         bild("W2-Pollen", in: app)
         XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-luftqualitaet"].firstMatch, in: app), "Luftqualität fehlt")
         bild("W2-Luftqualitaet", in: app)
+        // Modellvergleich (Etappe W5).
+        XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-modelle"].firstMatch, in: app), "Modellvergleich fehlt")
+        XCTAssertTrue(app.descendants(matching: .any)["modelle-diagramm"].firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any)["modelle-einigkeit"].firstMatch.exists)
+        bild("W5-Modelle", in: app)
+        app.segmentedControls["modelle-auswahl"].buttons["Regen"].tap()
+        bild("W5-Modelle-Regen", in: app)
 
         app.buttons["kacheln-anpassen"].firstMatch.tap()
         let schalter = app.switches["schalter-wind"].firstMatch
