@@ -59,7 +59,7 @@ Markierungen: **[vorhanden]** gibt es schon in 1.0 · **[neu]** · **[Frage]** b
   - Quelle: https://github.com/jdemaeyer/brightsky/issues/144
 - **Weitere Karten** **[geprüft, Nutzungsbedingungen noch zu lesen]**:
   - Der DWD stellt Kartenebenen als WMS-Dienst bereit (https://maps.dwd.de/geoserver/dwd/wms), zum Beispiel Warngebiete.
-  - Vor der Nutzung lese ich die Bedingungen unter https://www.dwd.de/copyright.
+  - Bedingungen gelesen am 14.12.2026 (https://www.dwd.de/copyright, https://www.dwd.de/DE/service/rechtliche_hinweise/vorlagen_quellenangabe.html): frei zugängliche Geodaten und Geodatendienste des DWD unter CC BY 4.0 mit Quellenvermerk „Quelle: Deutscher Wetterdienst“ direkt bei der Information; bei bildlicher Darstellung von Rasterdaten „Datenbasis: Deutscher Wetterdienst, Rasterdaten bildlich wiedergegeben“. Keine Einschränkung auf nicht-kommerzielle Nutzung genannt. Eigene Bedingungen oder Abrufgrenzen für maps.dwd.de nicht gefunden.
 - **Modellvergleich** **[geprüft]**:
   - Open-Meteo liefert Vorhersagen verschiedener Wettermodelle, darunter ICON vom DWD und GFS aus den USA, nebeneinander.
   - Die freie Nutzung ist nur nicht-kommerziell erlaubt (unter 10.000 Abrufe am Tag) und verlangt eine Quellenangabe. Die Daten stehen unter CC BY 4.0. Quelle: https://open-meteo.com/en/terms
