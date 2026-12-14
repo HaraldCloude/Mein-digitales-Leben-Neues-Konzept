@@ -104,10 +104,14 @@ private struct QuellenAbschnitt: View {
                 .accessibilityIdentifier("quelle-luft")
             Toggle("Modellvergleich (Open-Meteo)", isOn: $quellen.modelleAn)
                 .accessibilityIdentifier("quelle-modelle")
+            Toggle("Regenradar (DWD über Bright Sky)", isOn: $quellen.radarAn)
+                .accessibilityIdentifier("quelle-radar")
+            Toggle("Warnkarte (DWD-Kartendienst)", isOn: $quellen.warnkarteAn)
+                .accessibilityIdentifier("quelle-warnkarte")
         } header: {
             Text("Zusätzliche Datenquellen")
         } footer: {
-            Text("Pollenflug: Die App lädt eine Datei für ganz Deutschland, ohne deinen Ort zu senden. Luftqualität und Modellvergleich: Die auf etwa 1 km gerundete Lage des Ortes geht an Open-Meteo. Ausgeschaltete Quellen werden nicht abgefragt.")
+            Text("Pollenflug: Die App lädt eine Datei für ganz Deutschland, ohne deinen Ort zu senden. Luftqualität und Modellvergleich: Die auf etwa 1 km gerundete Lage des Ortes geht an Open-Meteo. Regenradar: Die gerundete Lage geht an Bright Sky. Warnkarte: Nur der sichtbare Kartenausschnitt geht an den DWD; die Grundkarte kommt von Apple Karten. Ausgeschaltete Quellen werden nicht abgefragt.")
         }
     }
 }

@@ -131,8 +131,8 @@ private func symbolVorhanden(_ name: String) -> Bool {
 }
 
 @Test func kachelnUnbekannteUndNeueKacheln() {
-    // „radar“ gibt es (noch) nicht; fehlende Kacheln kommen sichtbar ans Ende.
-    let auswahl = KachelAuswahl(text: "radar,-sonne,tage,tage")
+    // „gewitter“ gibt es nicht; fehlende Kacheln kommen sichtbar ans Ende.
+    let auswahl = KachelAuswahl(text: "gewitter,-sonne,tage,tage")
     #expect(auswahl.reihenfolge.first == .sonne)
     #expect(auswahl.reihenfolge[1] == .tage)
     #expect(auswahl.reihenfolge.count == WetterKachel.allCases.count)
@@ -289,6 +289,7 @@ private final class ZaehlenderPollen: Pollenanbieter, @unchecked Sendable {
     quellen.pollenAn = false
     quellen.luftAn = false
     quellen.modelleAn = false
+    quellen.radarAn = false
     let dienst = UmweltDienst(pollen: anbieter, luft: BeispielLuft(), quellen: quellen)
     await #expect(throws: UmweltDienst.Fehler.abgeschaltet) { try await dienst.pollenflug() }
     await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
@@ -296,6 +297,9 @@ private final class ZaehlenderPollen: Pollenanbieter, @unchecked Sendable {
     }
     await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
         try await dienst.modellvergleich(fuer: Koordinate(breitengrad: 50, laengengrad: 8))
+    }
+    await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
+        try await dienst.regenradar(um: Koordinate(breitengrad: 50, laengengrad: 8))
     }
     #expect(anbieter.abrufe == 0)
 }
@@ -676,4 +680,39 @@ private final class ZaehlendeModelle: Modellanbieter, @unchecked Sendable {
     #expect(UmweltDienst.Einigkeit(spannweite: 0.8) == .gross)
     #expect(UmweltDienst.Einigkeit(spannweite: 2.5) == .mittel)
     #expect(UmweltDienst.Einigkeit(spannweite: 5) == .gering)
+}
+
+// MARK: - Regenradar (Etappe W5)
+
+private func radarbild(amOrt werte: [Int], ab start: Date) -> Radarbild {
+    let aufnahmen = werte.enumerated().map { i, w in
+        Radarbild.Aufnahme(zeit: start.addingTimeInterval(TimeInterval(i) * 300), werte: [[0, 0, 0], [0, w, 0], [0, 0, 0]])
+    }
+    let ecken = [Koordinate(breitengrad: 50.2, laengengrad: 8.6), Koordinate(breitengrad: 50.0, laengengrad: 8.6),
+                 Koordinate(breitengrad: 50.0, laengengrad: 8.8), Koordinate(breitengrad: 50.2, laengengrad: 8.8)]
+    return Radarbild(aufnahmen: aufnahmen, ecken: ecken, ort: (1, 1))
+}
+
+@MainActor @Test func radarZusammenfassung() {
+    let jetzt = beginn
+    let trocken = radarbild(amOrt: [0, 0, 0, 0], ab: jetzt.addingTimeInterval(-600))
+    #expect(RadarKachel.zusammenfassung(trocken, jetzt: jetzt) == "Kein Regen in den nächsten zwei Stunden.")
+    let nass = radarbild(amOrt: [0, 0, 20, 30], ab: jetzt.addingTimeInterval(-600))   // 20 → 2,4 mm/h: mäßig
+    #expect(RadarKachel.zusammenfassung(nass, jetzt: jetzt) == "Es regnet gerade (mäßig).")
+    let spaeter = radarbild(amOrt: [0, 0, 0, 0, 0, 0, 5], ab: jetzt)                   // in 30 Minuten
+    #expect(RadarKachel.zusammenfassung(spaeter, jetzt: jetzt).hasPrefix("Regen ab etwa "))
+}
+
+@Test func regenstufen() {
+    #expect(Regenstufe(mmJeStunde: 0.05) == nil)
+    #expect(Regenstufe(mmJeStunde: 0.5) == .leicht)
+    #expect(Regenstufe(mmJeStunde: 7) == .stark)
+    #expect(Regenstufe(mmJeStunde: 40) == .extrem)
+}
+
+@MainActor @Test func beispielRadarZiehtHeran() async throws {
+    let bild = try await BeispielRadar().radar(um: Koordinate(breitengrad: 50.1, laengengrad: 8.7), umkreisMeter: 40_000)
+    #expect(bild.zeilen == 81 && bild.spalten == 81 && bild.aufnahmen.count == 25)
+    #expect(bild.regenAmOrt(bild.aufnahmen[0]) == 0)
+    #expect(bild.regenBeginn(ab: bild.aufnahmen[12].zeit) != nil)
 }

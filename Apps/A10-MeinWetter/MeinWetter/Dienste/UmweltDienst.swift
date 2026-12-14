@@ -12,18 +12,25 @@ final class QuellenEinstellungen {
     static let pollenSchluessel = "quellePollenAn"
     static let luftSchluessel = "quelleLuftAn"
     static let modelleSchluessel = "quelleModelleAn"
+    static let radarSchluessel = "quelleRadarAn"
+    static let warnkarteSchluessel = "quelleWarnkarteAn"
     @ObservationIgnored private let speicher: UserDefaults
 
     var pollenAn: Bool { didSet { speicher.set(pollenAn, forKey: Self.pollenSchluessel) } }
     var luftAn: Bool { didSet { speicher.set(luftAn, forKey: Self.luftSchluessel) } }
     /// Modellvergleich über Open-Meteo (Etappe W5).
     var modelleAn: Bool { didSet { speicher.set(modelleAn, forKey: Self.modelleSchluessel) } }
+    /// Regenradar über Bright Sky und Warnkarte vom DWD-Kartendienst (Etappe W5).
+    var radarAn: Bool { didSet { speicher.set(radarAn, forKey: Self.radarSchluessel) } }
+    var warnkarteAn: Bool { didSet { speicher.set(warnkarteAn, forKey: Self.warnkarteSchluessel) } }
 
     init(speicher: UserDefaults) {
         self.speicher = speicher
         pollenAn = speicher.object(forKey: Self.pollenSchluessel) as? Bool ?? true
         luftAn = speicher.object(forKey: Self.luftSchluessel) as? Bool ?? true
         modelleAn = speicher.object(forKey: Self.modelleSchluessel) as? Bool ?? true
+        radarAn = speicher.object(forKey: Self.radarSchluessel) as? Bool ?? true
+        warnkarteAn = speicher.object(forKey: Self.warnkarteSchluessel) as? Bool ?? true
     }
 }
 
@@ -35,18 +42,28 @@ final class UmweltDienst {
     /// Die Modelle rechnen alle paar Stunden neu.
     static let modelleHoechstalter: TimeInterval = 3 * 3600
     static let modelleTage = 7
+    /// Das Radar kommt alle 5 Minuten neu.
+    static let radarHoechstalter: TimeInterval = 5 * 60
+    static let radarUmkreis = 40_000
 
     let quellen: QuellenEinstellungen
     private let pollenAnbieter: any Pollenanbieter
     private let luftAnbieter: any Luftanbieter
     private let modellAnbieter: any Modellanbieter
     private var modelle: [Koordinate: (vergleich: Modellvergleich, geladen: Date)] = [:]
+    private let radarAnbieter: any Radaranbieter
+    private var radar: [Koordinate: (bild: Radarbild, geladen: Date)] = [:]
+    /// Adresse einer Kachel der Warnkarte (x, y, Zoom); fehlt bei Beispieldaten, dann keine Warnkarte.
+    let warnkachel: (@Sendable (Int, Int, Int) -> URL)?
     private let jetzt: () -> Date
     private var pollen: (Pollenflug, Date)?
     private var luft: [Koordinate: Luftqualitaet] = [:]
 
     init(pollen: any Pollenanbieter, luft: any Luftanbieter, modelle: any Modellanbieter = BeispielModelle(),
+         radar: any Radaranbieter = BeispielRadar(), warnkachel: (@Sendable (Int, Int, Int) -> URL)? = nil,
          quellen: QuellenEinstellungen, jetzt: @escaping () -> Date = { Date() }) {
+        self.radarAnbieter = radar
+        self.warnkachel = warnkachel
         self.pollenAnbieter = pollen
         self.luftAnbieter = luft
         self.modellAnbieter = modelle
@@ -100,6 +117,22 @@ final class UmweltDienst {
             return neu
         } catch {
             if let gespeichert = modelle[ort] { return gespeichert.vergleich }
+            throw .laden(error)
+        }
+    }
+
+    func regenradar(um koordinate: Koordinate) async throws(Fehler) -> Radarbild {
+        guard quellen.radarAn else { throw .abgeschaltet }
+        let ort = koordinate.gerundet
+        if let gespeichert = radar[ort], jetzt().timeIntervalSince(gespeichert.geladen) < Self.radarHoechstalter {
+            return gespeichert.bild
+        }
+        do {
+            let neu = try await radarAnbieter.radar(um: ort, umkreisMeter: Self.radarUmkreis)
+            radar[ort] = (neu, jetzt())
+            return neu
+        } catch {
+            if let gespeichert = radar[ort] { return gespeichert.bild }
             throw .laden(error)
         }
     }
@@ -171,6 +204,33 @@ struct BeispielModelle: Modellanbieter {
             }
         }
         return Modellvergleich(abgerufenAm: Date(), modelle: modelle)
+    }
+}
+
+/// Erfundenes Radar: ein Regenband zieht von Westen heran und erreicht den Ort nach etwa 40 Minuten.
+struct BeispielRadar: Radaranbieter {
+    func radar(um koordinate: Koordinate, umkreisMeter: Int) async throws(WetterFehler) -> Radarbild {
+        let n = 2 * (umkreisMeter / 1000) + 1
+        let mitte = Double(n / 2)
+        let jetzt = Date(timeIntervalSince1970: (Date().timeIntervalSince1970 / 300).rounded(.down) * 300)
+        let aufnahmen = (0..<25).map { schritt -> Radarbild.Aufnahme in
+            let front = Double(schritt - 12) * 2 + mitte - 8          // Spalte der Vorderkante
+            let werte = (0..<n).map { zeile in
+                (0..<n).map { spalte -> Int in
+                    let abstand = front - Double(spalte)
+                    guard abstand >= 0, abstand < 14 else { return 0 }
+                    let welle = 1 + sin(Double(zeile) / 5)
+                    return Int((abstand < 4 ? 30 : 12) * welle)
+                }
+            }
+            return Radarbild.Aufnahme(zeit: jetzt.addingTimeInterval(TimeInterval(schritt - 12) * 300), werte: werte)
+        }
+        let grad = Double(umkreisMeter) / 111_000
+        let laenge = grad / cos(koordinate.breitengrad * .pi / 180)
+        let b = koordinate.breitengrad, l = koordinate.laengengrad
+        let ecken = [Koordinate(breitengrad: b + grad, laengengrad: l - laenge), Koordinate(breitengrad: b - grad, laengengrad: l - laenge),
+                     Koordinate(breitengrad: b - grad, laengengrad: l + laenge), Koordinate(breitengrad: b + grad, laengengrad: l + laenge)]
+        return Radarbild(aufnahmen: aufnahmen, ecken: ecken, ort: (mitte, mitte))
     }
 }
 

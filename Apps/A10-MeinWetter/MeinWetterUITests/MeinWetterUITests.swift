@@ -233,6 +233,27 @@ final class MeinWetterUITests: XCTestCase {
         add(anhang)
     }
 
+    /// Etappe W5: Radar-Kachel, Karte mit Abspielen.
+    @MainActor
+    func testRegenradar() throws {
+        let app = starteApp(beispielorte: true)
+        XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
+        XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["radar-zusammenfassung"].firstMatch, in: app), "Radar-Kachel fehlt")
+        bild("W5-Radar-Kachel", in: app)
+        let oeffnen = app.buttons["radar-oeffnen"].firstMatch
+        XCTAssertTrue(scrolleBis(oeffnen, in: app), "Knopf zur Karte fehlt")
+        oeffnen.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["radar-karte"].firstMatch.waitForExistence(timeout: 10), "Karte fehlt")
+        XCTAssertTrue(app.descendants(matching: .any)["radar-zeit"].firstMatch.waitForExistence(timeout: 10), "Zeitleiste fehlt")
+        sleep(3)
+        bild("W5-Radar-Karte", in: app)
+        app.buttons["radar-abspielen"].firstMatch.tap()
+        sleep(2)
+        app.buttons["radar-abspielen"].firstMatch.tap()
+        bild("W5-Radar-Abgespielt", in: app)
+        app.buttons["karte-fertig"].firstMatch.tap()
+    }
+
     /// Etappe W4: Archiv-Kachel, Archiv-Ansicht mit Monat und Jahr, Export in den Einstellungen.
     @MainActor
     func testArchivUndExport() throws {
@@ -255,9 +276,10 @@ final class MeinWetterUITests: XCTestCase {
 
         bereich("Einstellungen", in: app)
         let export = app.descendants(matching: .any)["export-archiv"].firstMatch
-        for _ in 0..<8 where !(export.exists && export.isHittable) { app.swipeUp() }
+        let orteExport = app.descendants(matching: .any)["export-orte"].firstMatch
+        for _ in 0..<8 where !(orteExport.exists && orteExport.isHittable) { app.swipeUp() }
         XCTAssertTrue(export.exists, "Export fehlt")
-        XCTAssertTrue(app.descendants(matching: .any)["export-orte"].firstMatch.exists)
+        XCTAssertTrue(orteExport.exists)
         bild("W4-Export", in: app)
     }
 
@@ -317,7 +339,8 @@ final class MeinWetterUITests: XCTestCase {
         let region = app.buttons["pollenregion-92"].firstMatch
         XCTAssertTrue(scrolleBis(region, in: app), "Auswahl der Pollenregion fehlt")
         region.tap()
-        XCTAssertTrue(app.staticTexts["Hasel"].firstMatch.waitForExistence(timeout: 5), "Pollenwerte fehlen")
+        _ = app.staticTexts["Hasel"].firstMatch.waitForExistence(timeout: 5)
+        XCTAssertTrue(scrolleBis(app.staticTexts["Hasel"].firstMatch, in: app), "Pollenwerte fehlen")
         bild("W2-Pollen", in: app)
         XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-luftqualitaet"].firstMatch, in: app), "Luftqualität fehlt")
         bild("W2-Luftqualitaet", in: app)

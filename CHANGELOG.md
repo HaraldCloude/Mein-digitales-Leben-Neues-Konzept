@@ -2,6 +2,12 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W5)
+- Kachel „Regenradar und Warnkarte“: „Regen ab etwa …“ für den Ort; Karte mit Regenradar (eine Stunde zurück, zwei Stunden voraus, abspielbar) und amtlichen Warngebieten des DWD
+- Kachel „Modellvergleich“: Temperatur und Regen von ICON, ECMWF, GFS und Météo-France übereinander, Einschätzung, wie sicher die Vorhersage ist
+- Drei neue Schalter unter „Zusätzliche Datenquellen“: Modellvergleich, Regenradar, Warnkarte
+- LifeConnect: `OpenMeteoModellAnbieter`, `BrightSkyRadarAnbieter`, `DWDWarnkarte`, 6 neue Tests. Mein Wetter: 5 neue Logik-Tests, 1 neuer Oberflächen-Test, ein bestehender erweitert
+
 ### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W4)
 - Eigenes Wetterarchiv je gespeichertem Ort, rückwirkend bis zum 1. Januar des Vorjahres (Messwerte der DWD-Stationen über Bright Sky)
 - Kachel „Archiv und Statistik“: dieser Monat bisher gegen das Vorjahr; Archiv-Ansicht mit Monat und Jahr, Diagrammen und Kenntagen (Frost-, Eis-, Sommer-, heiße Tage, Regentage, längste Trockenphase)

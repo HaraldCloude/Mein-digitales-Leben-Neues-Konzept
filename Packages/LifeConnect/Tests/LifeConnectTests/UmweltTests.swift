@@ -140,3 +140,52 @@ private var gmt: Calendar {
     let leer = Data(#"{"hourly":{"time":["2026-12-14T00:00"]}}"#.utf8)
     #expect(throws: (any Error).self) { try OpenMeteoModellAnbieter.lesen(leer, abgerufenAm: Date()) }
 }
+
+// MARK: - Regenradar und Warnkarte (Etappe W5)
+
+@Test func radarWirdGelesen() throws {
+    let bild = try BrightSkyRadarAnbieter.lesen(try beispiel("brightsky-radar"))
+    #expect(bild.aufnahmen.count == 3)
+    #expect(bild.zeilen == 5 && bild.spalten == 5)
+    #expect(bild.ecken.first == Koordinate(breitengrad: 50.2, laengengrad: 8.6))
+    #expect(bild.ort.spalte == 2.1)
+    // Mitte des Rasters liegt in der Mitte der Ecken.
+    let mitte = bild.koordinate(spalte: 2, zeile: 2)
+    #expect(abs(mitte.breitengrad - 50.1) < 1e-9 && abs(mitte.laengengrad - 8.7) < 1e-9)
+    let suedost = bild.koordinate(spalte: 4, zeile: 4)
+    #expect(abs(suedost.breitengrad - 50.0) < 1e-9 && abs(suedost.laengengrad - 8.8) < 1e-9)
+    // Am Ort (2/2) regnet es erst in der dritten Aufnahme: 0,25 mm in 5 Minuten = 3 mm/h.
+    #expect(bild.regenAmOrt(bild.aufnahmen[0]) == 0)
+    #expect(abs(bild.regenAmOrt(bild.aufnahmen[2]) - 3) < 1e-9)
+    #expect(bild.regenBeginn(ab: bild.aufnahmen[0].zeit) == bild.aufnahmen[2].zeit)
+    #expect(bild.regenBeginn(ab: bild.aufnahmen[2].zeit.addingTimeInterval(600)) == nil)
+}
+
+@Test func radarAbrufSendetNurGerundeteKoordinate() async throws {
+    let daten = try beispiel("brightsky-radar")
+    let gesendet = Gesendet()
+    let anbieter = BrightSkyRadarAnbieter(abruf: { anfrage in
+        await gesendet.merke(anfrage.url!)
+        #expect(anfrage.value(forHTTPHeaderField: "Accept-Encoding")?.contains("gzip") == true)
+        return (daten, HTTPURLResponse(url: anfrage.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+    })
+    _ = try await anbieter.radar(um: Koordinate(breitengrad: 52.523456, laengengrad: 13.411111), umkreisMeter: 40_000)
+    let url = try #require(await gesendet.urls.first)
+    let teile = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+    let gerundet = Koordinate(breitengrad: 52.523456, laengengrad: 13.411111).gerundet
+    #expect(teile.contains(URLQueryItem(name: "lat", value: String(gerundet.breitengrad))))
+    #expect(teile.contains(URLQueryItem(name: "lon", value: String(gerundet.laengengrad))))
+    #expect(teile.contains(URLQueryItem(name: "distance", value: "40000")))
+    #expect(url.host() == "api.brightsky.dev")
+}
+
+@Test func warnkartenKachel() throws {
+    let url = DWDWarnkarte.kachel(x: 0, y: 0, z: 0)
+    let teile = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+    #expect(teile.contains(URLQueryItem(name: "bbox", value: "-20037508.343,-20037508.343,20037508.343,20037508.343")))
+    #expect(teile.contains(URLQueryItem(name: "layers", value: "dwd:Warnungen_Gemeinden_vereinigt")))
+    #expect(url.host() == "maps.dwd.de")
+    // Kachel 1/1 bei Zoom 1 ist die südöstliche Viertel-Welt.
+    let viertel = try #require(URLComponents(url: DWDWarnkarte.kachel(x: 1, y: 1, z: 1), resolvingAgainstBaseURL: false)?.queryItems)
+    #expect(viertel.contains(URLQueryItem(name: "bbox", value: "0.000,-20037508.343,20037508.343,0.000")))
+}

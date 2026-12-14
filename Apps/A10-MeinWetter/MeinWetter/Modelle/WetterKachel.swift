@@ -7,6 +7,7 @@ import Observation
 
 enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
     case naechsteStunde
+    case radar
     case garten
     case sport
     case stuendlich
@@ -39,6 +40,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .luftqualitaet: "Luftqualität und UV"
         case .archiv: "Archiv und Statistik"
         case .modelle: "Modellvergleich"
+        case .radar: "Regenradar und Warnkarte"
         }
     }
 
@@ -58,6 +60,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .luftqualitaet: "Feinstaub, Ozon, Stickstoffdioxid, UV-Index (Open-Meteo)"
         case .archiv: "Gemessene Werte, Monat und Jahr, Vergleich mit dem Vorjahr"
         case .modelle: "Temperatur und Regen von vier Wettermodellen, wie sicher die Vorhersage ist (Open-Meteo)"
+        case .radar: "Regen der letzten Stunde und der nächsten zwei Stunden auf der Karte, amtliche Warngebiete (DWD)"
         }
     }
 
@@ -77,6 +80,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .luftqualitaet: "aqi.medium"
         case .archiv: "archivebox"
         case .modelle: "chart.line.uptrend.xyaxis"
+        case .radar: "map"
         }
     }
 }

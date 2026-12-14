@@ -30,6 +30,7 @@ struct KachelAnsicht: View {
             case .sport: SportKachel(viewModel: viewModel, sport: dienste.sport)
             case .archiv: ArchivKachel(abfrage: viewModel.abfrage, archiv: dienste.archiv)
             case .modelle: ModellKachel(koordinate: viewModel.abfrage.koordinate, umwelt: dienste.umwelt)
+            case .radar: RadarKachel(koordinate: viewModel.abfrage.koordinate, name: viewModel.abfrage.name, umwelt: dienste.umwelt)
             }
         } header: {
             Label(kachel.titel, systemImage: kachel.symbol)

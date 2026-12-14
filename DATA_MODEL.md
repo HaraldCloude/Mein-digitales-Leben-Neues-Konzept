@@ -96,7 +96,7 @@ Die zuletzt geladene Vorhersage je gespeichertem Ort. [bestätigt, Interview 5a]
 - Die Standortfreigabe selbst verwaltet das Betriebssystem; die App zeigt nur an, ob sie erteilt ist, und führt zu den Systemeinstellungen. [Vorschlag]
 - Weitere Inhalte der Einstellungen folgen in P6 (O11).
 - Reihenfolge und Auswahl der Wetter-Kacheln (Mein Wetter 2.0, nur auf diesem Gerät, D090).
-- Schalter je zusätzlicher Quelle (Pollenflug, Luftqualität, D091); Sport-Grenzwerte und eigene Schwellen (D092).
+- Schalter je zusätzlicher Quelle (Pollenflug, Luftqualität, D091; Modellvergleich, Regenradar, Warnkarte, D094); Sport-Grenzwerte und eigene Schwellen (D092).
 
 ### 3.5 Archivtag (eigene Daten, eigener Speicher „Archiv“, nur auf diesem Gerät, Mein Wetter 2.0, D093)
 

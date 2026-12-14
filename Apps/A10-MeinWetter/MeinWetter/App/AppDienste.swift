@@ -63,6 +63,7 @@ final class AppDienste {
                           ablage: OrdnerAblage.appGruppe(), mitteilungen: AppleMitteilungen(beimAntippen: beimAntippen),
                           einstellungen: MitteilungsEinstellungen(),
                           umwelt: UmweltDienst(pollen: DWDPollenAnbieter(), luft: OpenMeteoLuftAnbieter(), modelle: OpenMeteoModellAnbieter(),
+                                               radar: BrightSkyRadarAnbieter(), warnkachel: { DWDWarnkarte.kachel(x: $0, y: $1, z: $2) },
                                                quellen: QuellenEinstellungen(speicher: .standard)),
                           archiv: brightSky)
     }
