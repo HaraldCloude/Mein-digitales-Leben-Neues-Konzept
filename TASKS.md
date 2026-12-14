@@ -16,6 +16,9 @@
 - [x] Pull Request `feature/p10-funktionen` → `develop` übernommen (13.12.2026)
 - [x] Phase P11 abgenommen (13.12.2026)
 - [ ] Pull Request `feature/p11-pakete` → `develop` übernehmen (nach Abnahme)
+- [ ] Phase P12 Plattformintegration abnehmen
+- [ ] Pull Request `feature/p12-plattformen` → `develop` übernehmen (nach Abnahme und nach P11)
+- [ ] Mein Leben und Mein Wetter einmal auf dem eigenen iPad bzw. Mac ansehen (Symbole, zwei Spalten, Tastenkürzel)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)
 - [x] Präfix der App-Kennungen festgelegt: io.github.haraldcloude (O22, D047, 13.12.2026)

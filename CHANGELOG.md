@@ -2,6 +2,17 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (14.12.2026, Phase P12)
+- iPad und Mac: Kacheln auf „Heute“ in zwei Spalten, größere Symbole im Bereich „Apps“, Wetter mit 7-Tage-Vorhersage daneben, Warnungen mit Liste links und Text rechts, Seitenleiste auf dem iPad von Anfang an
+- Menüleiste und Tastenkürzel (⌘1–⌘4, ⌘, , ⌘R) auf Mac und iPad mit Tastatur
+- Home-Bildschirm-Symbole für Mein Leben und Mein Wetter (`Scripts/app-symbole.swift`)
+- Oberflächen-Tests für Tastenkürzel und zwei Spalten; Prüfskript prüft zusätzlich auf dem iPad-Simulator
+- LifeDesign: `lifeBreite`, `lifeSeitenleiste`, App-Symbol in wählbarer Größe
+
+### Geändert (14.12.2026, Phase P12)
+- Oberflächen-Tests wechseln auf iPad und Mac die Bereiche per Tastenkürzel und drehen das iPad quer
+- DECISIONS.md (D076–D082), NAVIGATION.md, DESIGN.md (O14), TESTPLAN.md, ROADMAP, PROGRESS, TASKS, HANDOVER
+
 ### Hinzugefügt (13.12.2026, Phase P11)
 - LifeTime: deutsche Zeitangaben („gerade eben“, „vor 12 Min.“, „Heute“, „Morgen“, „So. 20.12.“, Zeiträume, Fälligkeit); 6 Tests
 - LifeDesign: Farben und Symbole je App, Bausteine Karte, App-Symbol, Zeile, Hinweis (Warnung/Fehler/Erledigt/Info), Stand-Anzeige, Leerzustand; 3 Tests

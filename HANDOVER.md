@@ -1,6 +1,6 @@
 # Übergabe an eine neue KI-Sitzung
 
-Stand: 13.12.2026
+Stand: 14.12.2026
 
 ## Bitte zuerst lesen
 CLAUDE.md, REQUIREMENTS.md, APP_KATALOG.md, NAVIGATION.md, DESIGN.md, DATA_MODEL.md, PRIVACY.md, SECURITY.md, PACKAGES.md, ARCHITECTURE.md, TESTPLAN.md, PROGRESS.md, TASKS.md, ROADMAP.md, DECISIONS.md.
@@ -102,3 +102,15 @@ Offen nach P11:
 - Pull Request `feature/p11-pakete` → `develop` (der Auftraggeber überträgt selbst).
 - Erlaubnis-Abfrage für Mitteilungen, Hintergrundaktualisierung und „Sichern unter“ nur von Hand auf einem Gerät prüfbar.
 - Austauschablage, iCloud und „Alle Apps sichern“ brauchen das bezahlte Apple-Entwicklerkonto (O16, D046).
+
+## P12 Plattformintegration (zur Abnahme, 14.12.2026)
+Arbeitszweig: `feature/p12-plattformen` (aus `feature/p11-pakete`). Entscheidung des Auftraggebers „1a, 2a, 3a“ (D076).
+- Zwei Spalten ab 700 Punkten tatsächlicher Breite (`lifeBreite` in LifeDesign), Seitenleiste auf dem iPad (`lifeSeitenleiste`), D077–D079.
+- Tastenkürzel in `App/Befehle.swift` beider Apps; ⌘R zählt `Navigation.aktualisierung` hoch, die Ansichten laden dann neu (D080).
+- App-Symbole: `swift Scripts/app-symbole.swift` zeichnet sie neu nach `Apps/<App>/<App>/Assets.xcassets/AppIcon.appiconset` (D081). Für neue Apps dort eine Zeichnung ergänzen.
+- Startoption `-Beispielorte` (nur mit `-Oberflaechentest`) legt Musterstadt und Musterdorf an (D082).
+- Oberflächen-Tests: auf iPad und Mac wechseln sie die Bereiche per Tastenkürzel, das iPad wird quer gedreht. Prüfskript: iPad-Simulator fest (`PRUEF_IPAD=<Geräte-ID>` zum Festlegen).
+- Mac-Oberflächentests (`./Scripts/pruefen.sh --mac-oberflaeche`): brauchen beim ersten Mal die Erlaubnis „Bedienungshilfen“ für Xcode Helper (nur der Auftraggeber bestätigt) und laufen nicht zuverlässig mit eingeschaltetem Stage Manager.
+
+Offen nach P12:
+- Abnahme P12. Danach P13, erst nach ausdrücklicher Freigabe.

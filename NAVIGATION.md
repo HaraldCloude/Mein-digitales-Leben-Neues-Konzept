@@ -95,7 +95,7 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 | Mein Wetter | Warnungen, Warnung im Detail | Bereich 3 | Seitenleiste, Liste links, Text rechts |
 | Mein Wetter | Einstellungen | Bereich 4 | Seitenleiste |
 
-Die Spaltenaufteilung auf iPad und Mac ist [Vorschlag]. Farben, Schriften und Symbole stehen in DESIGN.md (P4). Der Prototyp zeigt deshalb nur die Anordnung, nicht das endgültige Aussehen.
+Die Spaltenaufteilung auf iPad und Mac ist in P12 umgesetzt (D077, D078); Tastenkürzel siehe D080. Farben, Schriften und Symbole stehen in DESIGN.md (P4). Der Prototyp zeigt deshalb nur die Anordnung, nicht das endgültige Aussehen.
 
 ## 5. Offene Punkte
 
