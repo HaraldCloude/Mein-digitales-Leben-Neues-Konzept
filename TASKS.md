@@ -30,7 +30,8 @@
 - [x] Etappe W2 abgenommen (14.12.2026)
 - [ ] Entscheidung: TestFlight und Apple Wetter (WeatherKit) mit dem bezahlten Konto (seit 14.12.2026)
 - [x] Frage G2 beantwortet (b: allgemeine Gießempfehlung je Garten-Ort, 14.12.2026)
-- [ ] Etappe W3 abnehmen
+- [x] Etappe W3 abgenommen (14.12.2026)
+- [ ] Etappe W4: Archiv, Statistik, Export (dazu Sport-Grenzwerte und Schwellen in die Sicherung)
 - [ ] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) klären
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)

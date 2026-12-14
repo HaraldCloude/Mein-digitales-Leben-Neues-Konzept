@@ -144,7 +144,7 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Kacheln „Sonne und Mond“, „Pollenflug“, „Luftqualität und UV“; Schalter je Quelle in den Einstellungen.
   - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W2_*.png`.
 - Harald hat seit 14.12.2026 ein bezahltes Apple-Konto: TestFlight und WeatherKit als eigene Entscheidung vorlegen (D088 überholt).
-- Etappe W3 umgesetzt (D092), zur Abnahme:
+- Etappe W3 umgesetzt (D092) und abgenommen (14.12.2026):
   - Neu: `Dienste/Gartenrechnung.swift`, `Dienste/GartenDienst.swift`, `Dienste/Sportrechnung.swift`, `Modelle/Sport.swift`, `Modelle/Schwelle.swift`, `Bereiche/Einstellungen/SportUndSchwellenAnsicht.swift`.
   - Eigene Schwellen werden im `WarnungsMelder` mitgeprüft; Anzeige im Bereich „Warnungen“.
   - Beispielorte im Oberflächentest: Musterstadt hat die Rolle Garten.
