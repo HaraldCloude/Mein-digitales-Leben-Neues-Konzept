@@ -1,7 +1,7 @@
 # Abnahme: Mein Wetter 2.0 – Etappe W1 Dashboard und mehr Wetterwerte
 
 - Datum: 14.12.2026
-- Entscheidung: offen (A–E)
+- Entscheidung: A – Etappe abgenommen.
 - Grundlage: Konzept `Dokumentation/Konzepte/MeinWetter-2.0_Konzept.md` (abgenommen, D089), Bereiche 1 und 2.
 - Ergebnis:
   - Wetterseite aus Kacheln (Nächste Stunde, Stündlich, Verlauf, 7 Tage, Wind, Luft, Sonne), Auswahl und Reihenfolge einstellbar.

@@ -25,7 +25,8 @@
 - [x] Phase P14 abgenommen (14.12.2026)
 - [ ] GitHub Release „v1.0“ auf `main` anlegen (nach Übernahme des P14-Pull-Requests)
 - [x] Konzept „Mein Wetter 2.0“ abgenommen (14.12.2026)
-- [ ] Etappe W1 (Dashboard und mehr Wetterwerte) abnehmen
+- [x] Etappe W1 abgenommen (14.12.2026)
+- [ ] Etappe W2: Freigabe der Quellen DWD-Pollenflug und Open-Meteo
 - [ ] Vor W3: Frage G2 (Beet-Liste) klären · Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) klären
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
