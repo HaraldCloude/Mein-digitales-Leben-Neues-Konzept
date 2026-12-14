@@ -25,3 +25,27 @@ import Testing
     #expect(LifeNotice.Art.fehler.farbe == .red)
     #expect(LifeNotice.Art.erledigt.farbe == .green)
 }
+
+// MARK: - Kontrast (Phase P13, O15)
+
+@Test func kontrastVonSchwarzAufWeissIst21() {
+    let weiss = Color.Resolved(red: 1, green: 1, blue: 1), schwarz = Color.Resolved(red: 0, green: 0, blue: 0)
+    #expect(abs(LifeKontrast.verhaeltnis(weiss, schwarz) - 21) < 0.01)
+}
+
+@Test(arguments: [ColorScheme.light, .dark])
+func alleErkennungsfarbenAlsSchriftLesbar(_ schema: ColorScheme) {
+    var umgebung = EnvironmentValues()
+    umgebung.colorScheme = schema
+    for nummer in (1...16).map({ String(format: "A%02d", $0) }) {
+        let farbe = LifeTheme.fuer(nummer).farbe.resolve(in: umgebung)
+        let text = LifeKontrast.textfarbe(farbe, schema: schema)
+        let wert = LifeKontrast.verhaeltnis(text, LifeKontrast.kartenflaeche(schema))
+        #expect(wert >= LifeKontrast.mindestens, "\(nummer) \(schema): \(wert)")
+    }
+}
+
+@Test func lesbareFarbeBleibtUnveraendertWennSieSchonReicht() {
+    let schwarz = Color.Resolved(red: 0, green: 0, blue: 0)
+    #expect(LifeKontrast.textfarbe(schwarz, schema: .light) == schwarz)
+}

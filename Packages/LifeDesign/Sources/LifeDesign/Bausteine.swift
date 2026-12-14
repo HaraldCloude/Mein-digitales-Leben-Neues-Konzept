@@ -22,7 +22,7 @@ public struct LifeCard<Inhalt: View>: View {
         VStack(alignment: .leading, spacing: 10) {
             Label(titel, systemImage: symbol)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(farbe)
+                .lifeLesbar(farbe)                       // Erkennungsfarbe, aber lesbar (P13, D084)
                 .accessibilityAddTraits(.isHeader)
             inhalt
         }
@@ -60,19 +60,32 @@ public struct LifeAppIcon: View {
                 .frame(width: groesse, height: groesse)
                 .background(thema.farbe.gradient, in: .rect(cornerRadius: groesse * LifeMass.symbolRadius / LifeMass.symbolGroesse,
                                                              style: .continuous))
+                // Blass nur die Fläche: Schrift bleibt voll lesbar (Kontrast, Phase P13).
+                .saturation(verfuegbar ? 1 : 0)
+                .opacity(verfuegbar ? 1 : 0.45)
             Text(name)
                 .font(.caption)
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.center)
-                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)   // große Schrift: umbrechen statt abschneiden
             if !verfuegbar {
                 Text("noch nicht verfügbar")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.primary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .opacity(verfuegbar ? 1 : 0.4)
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// Knopf-Stil für App-Symbole: zeigt den Inhalt unverändert, auch wenn der Knopf gesperrt ist.
+/// Der übliche Stil macht gesperrte Knöpfe blass – dann wäre die Schrift zu schwach (Phase P13).
+public struct LifeSymbolKnopfStil: ButtonStyle {
+    public init() {}
+    public func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
 

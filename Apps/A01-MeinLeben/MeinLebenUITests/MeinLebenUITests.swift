@@ -116,4 +116,63 @@ final class MeinLebenUITests: XCTestCase {
         app.typeKey("r", modifierFlags: .command)                     // Aktualisieren: Kacheln laden neu
         XCTAssertTrue(app.staticTexts["Zahnarzt"].waitForExistence(timeout: 5))
     }
+
+    // MARK: Barrierefreiheit (Phase P13)
+
+    /// Apples automatische Prüfung: fehlende Beschriftungen, zu kleine Tippflächen, Kontrast,
+    /// abgeschnittener Text bei großer Schrift usw. Jeder Fund wird einzeln gemeldet.
+    @MainActor
+    private func pruefeBarrierefreiheit(_ ort: String, in app: XCUIApplication) throws {
+        try app.performAccessibilityAudit { fund in
+            let element = fund.element.map { "„\($0.label)“ [\($0.identifier)]" } ?? "–"
+            let text = "Barrierefreiheit (\(ort)): \(fund.compactDescription) – \(element)"
+            // Harte Fehler: fehlende Beschriftung, zu kleine Tippfläche, falsche Rolle usw.
+            // Nur Hinweise (D083), weil die automatische Prüfung hier unzuverlässig ist: Kontrast misst auch Text
+            // unter der durchscheinenden Tab- und Navigationsleiste und Apples eigene Systemfarben;
+            // „abgeschnitten“ und „Dynamic Type“ melden Text am Bildschirmrand. Diese drei prüfen wir stattdessen
+            // mit größter Schrift per Bildschirmfoto und messen die Farbkontraste rechnerisch (LifeDesign-Tests).
+            #if os(iOS)
+            let nurHinweis: XCUIAccessibilityAuditType = [.contrast, .textClipped, .dynamicType]
+            #else
+            let nurHinweis: XCUIAccessibilityAuditType = [.contrast]
+            #endif
+            if nurHinweis.contains(fund.auditType) {
+                print("HINWEIS " + text)
+            } else {
+                XCTFail(text)
+            }
+            return true   // selbst behandelt, Prüfung läuft weiter
+        }
+    }
+
+    @MainActor
+    func testBarrierefreiheitAllerBereiche() throws {
+        let app = starteApp()
+        XCTAssertTrue(app.otherElements["kachel-Wetter"].firstMatch.waitForExistence(timeout: 10))
+        try pruefeBarrierefreiheit("Heute", in: app)
+        for name in ["Apps", "Einstellungen"] {
+            bereich(name, in: app)
+            sleep(1)
+            try pruefeBarrierefreiheit(name, in: app)
+        }
+    }
+
+    // MARK: Startzeit (Phase P13)
+
+    /// Misst die Startzeit (fünf Starts). Nur auf dem iPhone-Simulator, um das Prüfskript nicht zu verlängern.
+    @MainActor
+    func testStartzeit() throws {
+        #if os(iOS)
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "Startzeit wird auf dem iPhone gemessen")
+        #else
+        throw XCTSkip("Startzeit wird auf dem iPhone gemessen")
+        #endif
+        let optionen = XCTMeasureOptions()
+        optionen.iterationCount = 5
+        measure(metrics: [XCTApplicationLaunchMetric()], options: optionen) {
+            let app = XCUIApplication()
+            app.launchArguments = ["-Oberflaechentest"]
+            app.launch()
+        }
+    }
 }
