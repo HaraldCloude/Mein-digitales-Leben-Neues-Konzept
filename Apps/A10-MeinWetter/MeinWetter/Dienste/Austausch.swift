@@ -3,6 +3,7 @@
 
 import Foundation
 import LifeConnect
+import WidgetKit
 
 @MainActor
 enum Austausch {
@@ -66,6 +67,8 @@ enum Austausch {
         aenderung(&eigene)
         eigene.geschriebenAm = jetzt
         try? ablage.schreiben(eigene.aufgeraeumt(jetzt: jetzt))
+        // Widget „Wetter am Wohnort“ liest dieselbe Datei (Etappe W7).
+        WidgetCenter.shared.reloadTimelines(ofKind: "WohnortWetter")
     }
 
     static func kurzinfo(_ viewModel: WetterViewModel) -> WetterKurzinfo? {

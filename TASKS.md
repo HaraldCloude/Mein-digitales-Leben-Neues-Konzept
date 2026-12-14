@@ -36,6 +36,9 @@
 - [x] Etappe W5 abgenommen (Regenradar, Warnkarte, Modellvergleich), 14.12.2026
 - [x] Apple Karten für das Routenwetter freigegeben, 14.12.2026
 - [x] Etappe W6 abgenommen (Reise- und Routenwetter, Orte weltweit), 15.12.2026
+- [ ] Etappe W7: Kurzbefehle, Austausch, Widget (umgesetzt, wartet auf Abnahme)
+- [ ] Team in Xcode setzen, damit App-Gruppe und Widget auf echten Geräten laufen (Harald)
+- [ ] Mein Leben in die App-Gruppe aufnehmen, damit es die Austauschablage liest
 - [ ] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) klären
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)

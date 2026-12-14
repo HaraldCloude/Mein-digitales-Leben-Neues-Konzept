@@ -162,4 +162,9 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Erreichbar über „Orte“ → Koffer-Symbol; Reise und Route als Umschalter.
   - In der App nur mit Beispieldaten getestet (gerade Linie statt echter Route); Open-Meteo-Formate mit curl geprüft, Apple-Routen nicht automatisch getestet.
   - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W6_*.png`.
-- Nächste Etappe nach Abnahme: W7.
+- Etappe W7 umgesetzt (D096), wartet auf Abnahme:
+  - Neu: `App/Kurzbefehle.swift` (App Intents, `KurzbefehlZugang` wird in `MeinWetterApp.init` gesetzt), `Dienste/Kurzantworten.swift`; Ziel `MeinWetterWidget` (Ordner `MeinWetterWidget/`, `MeinWetterWidget-Info.plist`, `MeinWetterWidget.entitlements`), eingebettet über die Phase „Embed Foundation Extensions“; `MeinWetter.entitlements` (App-Gruppe, nur `sdk=iphone*`).
+  - `Austausch` meldet Gießempfehlung (Garten-Kachel), Trainingsfenster (beim Laden des Wohnorts), Reisewetter (Reise-Ansicht) und lädt danach das Widget neu.
+  - Im Simulator geprüft: App-Gruppe vorhanden, `A10.json` mit echten Werten geschrieben, Widget zeigt sie, Kurzbefehle erscheinen in der App „Kurzbefehle“. Auf echten Geräten nicht geprüft (Team fehlt).
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W7_*.png`.
+- Nächste Etappe nach Abnahme: W8 (KI-Wetterassistent), vorher K2 klären.

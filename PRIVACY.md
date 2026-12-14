@@ -50,7 +50,7 @@ Sonst verlässt nichts das Gerät. Es gibt keine Werbung, kein Tracking, keine A
 |---|---|---|
 | Eigene Daten (z. B. Orte, Einstellungen) | Gerät; bei eingeschaltetem Abgleich zusätzlich private iCloud | Bis die Person sie löscht |
 | Zwischenspeicher (Vorhersage, Warnungen) | Nur Gerät | Bis zum nächsten erfolgreichen Laden bzw. Ablauf der Warnung |
-| Austauschablage (Meldungen an Mein Leben) | Nur Gerät | Bis erledigt, abgelaufen oder höchstens 7 Tage |
+| Austauschablage (Meldungen an Mein Leben; ab D096 auch Gießempfehlung, Trainingsfenster, Reisewetter; liest auch das Widget) | Nur Gerät, Ordner der App-Gruppe | Bis erledigt, abgelaufen oder höchstens 7 Tage; Gießempfehlung 1 Tag, Trainingsfenster bis zu ihrem Ende, Reisewetter bis 1 Tag nach Reiseende |
 | Termine aus dem Apple Kalender | Werden nicht gespeichert, nur angezeigt | – |
 | Zugangsschlüssel (KI-Dienste) | Apple-Schlüsselbund, nur dieses Gerät | Bis die Person sie entfernt |
 | Sicherungsdateien | Ort, den die Person wählt; mit Passwort verschlüsselt | Liegt in der Hand der Person |

@@ -2,6 +2,13 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Wetter 2.0, Etappe W7)
+- Kurzbefehle und Siri: „Wetter jetzt“, „Wetter morgen“, „Muss ich heute gießen?“ (erscheinen ohne Einrichten in der App „Kurzbefehle“)
+- Widget „Wetter am Wohnort“ für Home- und Sperrbildschirm (iPhone, iPad; Mac ohne Sperrbildschirm-Größen)
+- Austauschablage: Gießempfehlung (für Mein Garten), Trainingsfenster (für Mein Sport), Reisewetter (für Meine Reisen)
+- App-Gruppe für Mein Wetter und das Widget (iPhone, iPad)
+- LifeConnect: `GartenKurzinfo`, `Trainingsfenster`, `ReiseKurzinfo`, 1 neuer Test. Mein Wetter: 3 neue Logik-Tests
+
 ### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W6)
 - Reisewetter (unter „Orte“, Koffer-Symbol): Ziel weltweit und Zeitraum bis 60 Tage; Vorhersage bis 16 Tage, danach Durchschnitt der letzten 3 Jahre
 - Routenwetter: Start, Ziel, Auto, Fahrrad oder zu Fuß, Abfahrt; Karte der Strecke mit Wetter an Punkten entlang der Route zur Ankunftszeit, Hinweise auf Regen, Glätte und Sturm

@@ -150,7 +150,7 @@ Markierungen: **[vorhanden]** gibt es schon in 1.0 · **[neu]** · **[Frage]** b
   - Gartenwetter für Mein Garten;
   - Trainingsfenster für Mein Sport;
   - Reisewetter für Meine Reisen.
-- **[neu]** Kurzbefehle und Siri (App Intents), zum Beispiel „Wie wird das Wetter morgen?“ oder „Muss ich heute gießen?“. Das geht auch mit dem kostenlosen Konto **[Annahme, vor dem Bau prüfen]**.
+- **[neu]** Kurzbefehle und Siri (App Intents), zum Beispiel „Wie wird das Wetter morgen?“ oder „Muss ich heute gießen?“. Das geht auch mit dem kostenlosen Konto **[umgesetzt in W7, 15.12.2026; braucht keine App-Gruppe]**.
 - **[neu]** Widgets für den Home-Bildschirm. Sie brauchen für gemeinsame Daten ebenfalls App Groups, also das bezahlte Konto. Bis dahin kommen sie zurückgestellt auf die Liste.
 
 ## 3. Datenschutz: neue Wege nach außen
