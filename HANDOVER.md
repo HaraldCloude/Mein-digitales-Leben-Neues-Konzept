@@ -153,7 +153,7 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Neu: `Modelle/Archivtag.swift` (eigener Speicher „Archiv“), `Dienste/ArchivDienst.swift`, `Dienste/Archivstatistik.swift`, `Dienste/Export.swift`, `Bereiche/Wetter/ArchivAnsicht.swift`; LifeConnect `Archivanbieter`.
   - Sicherung (`OrteSicherung`) enthält Einstellungen und Archiv; Wiederherstellen braucht dafür `dienste`.
   - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W4_*.png`.
-- Etappe W5 umgesetzt (D094), zur Abnahme:
+- Etappe W5 umgesetzt (D094), abgenommen am 14.12.2026:
   - Neu: LifeConnect `Wetter/Modellvergleich.swift`, `Karten/Regenradar.swift` (Radar und Warnkarten-Kacheln); App `Bereiche/Wetter/ModellKachel.swift`, `Bereiche/Wetter/RadarAnsicht.swift` (MapKit-Karte für iOS und macOS).
   - `UmweltDienst` lädt auch Modellvergleich und Radar; Warnkarte nur, wenn `warnkachel` gesetzt ist (nicht bei Beispieldaten).
   - Die Warnkarte wurde mit einer echten Kachel geprüft (curl), in der App nur mit Beispieldaten ohne Warnkarte.

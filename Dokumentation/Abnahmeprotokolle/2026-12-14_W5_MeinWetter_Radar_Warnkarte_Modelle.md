@@ -3,7 +3,7 @@
 - Datum: 14.12.2026
 - Grundlage: Konzept Mein Wetter 2.0 (D089), Bereiche 3 und 4; Entscheidung D094
 - Quellen: Bright Sky Radar und DWD-Kartendienst von Harald freigegeben („alle freigegeben“); Open-Meteo seit W2 freigegeben
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen** (Entscheidung A von Harald, 14.12.2026)
 
 ## Umfang
 - Kachel „Regenradar und Warnkarte“: „Kein Regen in den nächsten zwei Stunden“, „Es regnet gerade“ oder „Regen ab etwa …“ für den Ort.

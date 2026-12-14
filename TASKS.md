@@ -33,7 +33,8 @@
 - [x] Etappe W3 abgenommen (14.12.2026)
 - [x] Etappe W4 abgenommen (Archiv, Statistik, Export, erweiterte Sicherung), 14.12.2026
 - [x] Quellen für W5 freigegeben (Bright Sky Radar, DWD-Kartendienst), 14.12.2026
-- [ ] Etappe W5 abnehmen (Regenradar, Warnkarte, Modellvergleich)
+- [x] Etappe W5 abgenommen (Regenradar, Warnkarte, Modellvergleich), 14.12.2026
+- [ ] Etappe W6: Reise- und Routenwetter, Orte weltweit
 - [ ] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) klären
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
