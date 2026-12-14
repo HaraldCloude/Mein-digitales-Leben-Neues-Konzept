@@ -68,6 +68,47 @@ final class WetterViewModel {
 
     var heute: Wettertag? { tage.first }
 
+    /// Alle Stunden der Vorhersage (für Tagessummen).
+    var alleStunden: [Wetterstunde] { anzeige?.vorhersage.stunden ?? [] }
+
+    /// Weitere Werte für „jetzt“: die Messung, sonst die laufende Stunde der Vorhersage.
+    var jetztDetails: Wetterdetails? {
+        guard let anzeige else { return nil }
+        if let gemessen = anzeige.vorhersage.aktuell.details, gemessen != Wetterdetails() { return gemessen }
+        let beginn = kalender.dateInterval(of: .hour, for: jetzt())?.start
+        return anzeige.vorhersage.stunden.first { $0.zeit == beginn }?.details
+    }
+
+    var gefuehlteTemperatur: Double? {
+        Wetterrechnung.gefuehlteTemperatur(temperatur: anzeige?.vorhersage.aktuell.temperatur,
+                                           wind: jetztDetails?.windgeschwindigkeit, luftfeuchte: jetztDetails?.luftfeuchte)
+    }
+
+    var naechsteStunde: Wetterrechnung.NaechsteStunde? {
+        Wetterrechnung.naechsteStunde(stunden: alleStunden, jetzt: jetzt(), kalender: kalender)
+    }
+
+    var drucktendenz: Wetterrechnung.Drucktendenz? {
+        Wetterrechnung.drucktendenz(stunden: alleStunden, jetzt: jetzt(), kalender: kalender)
+    }
+
+    var sonnenstundenHeute: Double? {
+        Wetterrechnung.sonnenstunden(stunden: alleStunden, am: jetzt(), kalender: kalender)
+    }
+
+    var sonnenstundenMorgen: Double? {
+        guard let morgen = kalender.date(byAdding: .day, value: 1, to: jetzt()) else { return nil }
+        return Wetterrechnung.sonnenstunden(stunden: alleStunden, am: morgen, kalender: kalender)
+    }
+
+    var niederschlagHeute: Double? {
+        Wetterrechnung.niederschlagssumme(stunden: alleStunden, am: jetzt(), kalender: kalender)
+    }
+
+    var staerksteBoeeHeute: Double? {
+        Wetterrechnung.staerksteBoee(stunden: alleStunden, am: jetzt(), kalender: kalender)
+    }
+
     var stunden: [Wetterstunde] {
         guard let anzeige else { return [] }
         return Tageswerte.stundenHeuteUndMorgen(aus: anzeige.vorhersage.stunden, jetzt: jetzt(), kalender: kalender)

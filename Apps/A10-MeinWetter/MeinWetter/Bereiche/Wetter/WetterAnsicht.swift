@@ -12,6 +12,7 @@ struct WetterAnsicht: View {
     @Environment(\.modelContext) private var kontext
     @Query(sort: \Ort.reihenfolge) private var orte: [Ort]
     @State private var standortFreigabe: Freigabe = .nichtGefragt
+    @State private var passtKachelnAn = false
 
     /// Wohnort zuerst, dann die übrigen Orte.
     private var gespeicherte: [Ort] { orte.filter(\.istWohnort) + orte.filter { !$0.istWohnort } }
@@ -50,6 +51,15 @@ struct WetterAnsicht: View {
                 }
             }
             .navigationTitle("Wetter")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { passtKachelnAn = true } label: {
+                        Label("Kacheln anpassen", systemImage: "square.grid.2x2")
+                    }
+                    .accessibilityIdentifier("kacheln-anpassen")
+                }
+            }
+            .sheet(isPresented: $passtKachelnAn) { KachelnAnpassenAnsicht(kacheln: dienste.kacheln) }
         }
         .onAppear { standortFreigabe = dienste.standort.freigabe }
     }
@@ -86,6 +96,8 @@ struct WetterAnsicht: View {
             if let ort = orte.first(where: { $0.kennung == kennung }) {
                 OrtWetterAnsicht(viewModel: WetterViewModel(dienst: wetterDienst, abfrage: Ortsabfrage(ort)),
                                  istWohnort: ort.istWohnort,
+                                 rolle: ort.ortRolle,
+                                 kacheln: dienste.kacheln,
                                  ablage: ort.istWohnort ? dienste.ablage : nil)
             }
         }
@@ -132,7 +144,8 @@ private struct StandortSeite: View {
                     viewModel: WetterViewModel(
                         dienst: WetterDienst(anbieter: dienste.wetter, warnAnbieter: dienste.warnungen, kontext: kontext),
                         abfrage: Ortsabfrage(standort: koordinate)),
-                    istWohnort: false)
+                    istWohnort: false,
+                    kacheln: dienste.kacheln)
                 .id(koordinate)
             } else if sucht {
                 ProgressView("Standort wird ermittelt …")

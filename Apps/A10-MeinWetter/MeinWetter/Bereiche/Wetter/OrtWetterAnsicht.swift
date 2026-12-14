@@ -7,6 +7,8 @@ import SwiftUI
 struct OrtWetterAnsicht: View {
     @State var viewModel: WetterViewModel
     let istWohnort: Bool
+    var rolle: OrtRolle? = nil
+    let kacheln: KachelEinstellungen
     /// Nur beim Wohnort gesetzt: dorthin geht die Wetter-Kurzinfo für Mein Leben.
     var ablage: (any Austauschablage)? = nil
     @Environment(Navigation.self) private var navigation
@@ -26,7 +28,8 @@ struct OrtWetterAnsicht: View {
                     Button("Erneut versuchen") { Task { await viewModel.aktualisieren(erzwingen: true) } }
                 }
             case .bereit(let anzeige):
-                WetterListe(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort)
+                WetterListe(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort, rolle: rolle,
+                            auswahl: kacheln.auswahl)
             }
         }
         .task {
@@ -40,30 +43,32 @@ struct OrtWetterAnsicht: View {
     }
 }
 
-/// iPhone: alles untereinander. iPad und Mac (ab etwa 700 Punkten Breite): links das aktuelle Wetter
-/// mit Warnung und stündlicher Vorhersage, rechts die 7 Tage (NAVIGATION.md 4).
+/// Kopf (Ort, Temperatur, Warnung) und darunter die Kacheln in der gewählten Reihenfolge.
+/// iPhone: alles untereinander. iPad und Mac (ab etwa 700 Punkten Breite): rechts die 7 Tage,
+/// links alles andere (NAVIGATION.md 4).
 private struct WetterListe: View {
     let viewModel: WetterViewModel
     let anzeige: WetterAnzeige
     let istWohnort: Bool
+    let rolle: OrtRolle?
+    let auswahl: KachelAuswahl
     @State private var istBreit = false
 
     var body: some View {
         Group {
-            if istBreit {
+            if istBreit && auswahl.istSichtbar(.tage) {
                 HStack(spacing: 0) {
                     List {
                         kopf
-                        stuendlich
+                        ForEach(auswahl.sichtbar.filter { $0 != .tage }) { KachelAnsicht(kachel: $0, viewModel: viewModel) }
                         quelle
                     }
-                    List { tage }
+                    List { KachelAnsicht(kachel: .tage, viewModel: viewModel) }
                 }
             } else {
                 List {
                     kopf
-                    stuendlich
-                    tage
+                    ForEach(auswahl.sichtbar) { KachelAnsicht(kachel: $0, viewModel: viewModel) }
                     quelle
                 }
             }
@@ -91,25 +96,7 @@ private struct WetterListe: View {
         }
 
         Section {
-            AktuellKopf(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort)
-        }
-    }
-
-    private var stuendlich: some View {
-        Section("Stündlich") {
-            ScrollView(.horizontal) {
-                LazyHStack(spacing: 20) {
-                    ForEach(viewModel.stunden, id: \.zeit) { StundenZelle(stunde: $0) }
-                }
-                .padding(.vertical, 4)
-            }
-            .scrollIndicators(.hidden)
-        }
-    }
-
-    private var tage: some View {
-        Section("7 Tage") {
-            ForEach(viewModel.tage) { TagesZeile(tag: $0) }
+            AktuellKopf(viewModel: viewModel, anzeige: anzeige, istWohnort: istWohnort, rolle: rolle)
         }
     }
 
@@ -139,6 +126,7 @@ private struct AktuellKopf: View {
     let viewModel: WetterViewModel
     let anzeige: WetterAnzeige
     let istWohnort: Bool
+    let rolle: OrtRolle?
 
     var body: some View {
         let aktuell = anzeige.vorhersage.aktuell
@@ -149,6 +137,8 @@ private struct AktuellKopf: View {
                     Image(systemName: "location.fill").foregroundStyle(.blue).accessibilityHidden(true)
                 } else if istWohnort {
                     Image(systemName: "house.fill").foregroundStyle(.blue).accessibilityHidden(true)
+                } else if let rolle {
+                    Image(systemName: rolle.symbolGefuellt).foregroundStyle(.blue).accessibilityHidden(true)
                 }
                 Text(viewModel.ortName)
                     .font(.title2.weight(.semibold))
@@ -161,6 +151,12 @@ private struct AktuellKopf: View {
                 .accessibilityIdentifier("ort-temperatur")
             Text("H: \(Anzeige.temperatur(heute?.hoechstwert))  T: \(Anzeige.temperatur(heute?.tiefstwert))")
                 .foregroundStyle(.secondary)
+            if let gefuehlt = viewModel.gefuehlteTemperatur,
+               Int(gefuehlt.rounded()) != aktuell.temperatur.map({ Int($0.rounded()) }) {
+                Text("Gefühlt \(Anzeige.temperatur(gefuehlt))")
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("ort-gefuehlt")
+            }
             // Jede Minute neu, damit „vor … Min.“ stimmt.
             TimelineView(.periodic(from: .now, by: 60)) { zeitpunkt in
                 if let stand = viewModel.standText(jetzt: zeitpunkt.date) {
@@ -172,14 +168,16 @@ private struct AktuellKopf: View {
         .padding(.vertical, 8)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
-            "\(viewModel.ortName)\(istWohnort ? ", Wohnort" : ""), \(Anzeige.temperaturGesprochen(aktuell.temperatur)), "
+            "\(viewModel.ortName)\(istWohnort ? ", Wohnort" : rolle.map { ", \($0.bezeichnung)" } ?? ""), "
+            + "\(Anzeige.temperaturGesprochen(aktuell.temperatur)), "
+            + (viewModel.gefuehlteTemperatur.map { "gefühlt \(Anzeige.temperaturGesprochen($0)), " } ?? "")
             + "\(aktuell.symbol.bezeichnung), Höchstwert \(Anzeige.temperaturGesprochen(heute?.hoechstwert)), "
             + "Tiefstwert \(Anzeige.temperaturGesprochen(heute?.tiefstwert)). \(viewModel.standText ?? "")"
         )
     }
 }
 
-private struct StundenZelle: View {
+struct StundenZelle: View {
     let stunde: Wetterstunde
 
     var body: some View {
@@ -200,7 +198,7 @@ private struct StundenZelle: View {
     }
 }
 
-private struct TagesZeile: View {
+struct TagesZeile: View {
     let tag: Wettertag
     @Environment(\.calendar) private var kalender
 

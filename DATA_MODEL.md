@@ -52,6 +52,7 @@ Die Austauschablage wird nicht über iCloud abgeglichen. Jede App schreibt ihre 
 | Reihenfolge | Position in der Liste „Orte“ und beim Wischen | 1 |
 | Warngebiet | Nummer des DWD-Warngebiets (Gemeinde), einmal beim Anlegen ermittelt; ergänzt in P7 (D042) | – |
 | Angelegt am | Datum | 13.12.2026 |
+| Rolle | Freiwillig: Zuhause, Garten, Ferienhaus, Arbeit oder Sonstiges; zeigt ein Symbol, ab Etappe W3 auch passende Kacheln (Mein Wetter 2.0, D090) | Garten |
 
 - Orte werden über die Ortssuche hinzugefügt, entfernt, sortiert, und einer wird als Wohnort markiert (NAVIGATION.md 3.3).
 - Der **aktuelle Standort ist kein gespeicherter Ort**. Er wird nur zum Laden des Wetters verwendet und nicht gespeichert. [bestätigt, Interview 4a]
@@ -66,7 +67,7 @@ Die zuletzt geladene Vorhersage je gespeichertem Ort. [bestätigt, Interview 5a]
 | Abgerufen am | Zeitpunkt des Ladens, angezeigt als „Stand: Uhrzeit“ |
 | Quelle | Name des Wetterdienstes (Datenquelle noch offen, O7) |
 | Aktuell | Temperatur, Wettersymbol, Höchst- und Tiefstwert des Tages |
-| Stündlich | Je Stunde für heute und morgen: Uhrzeit, Temperatur, Wettersymbol, Regenwahrscheinlichkeit [Vorschlag für die Werte] |
+| Stündlich | Je Stunde für heute und morgen: Uhrzeit, Temperatur, Wettersymbol, Regenwahrscheinlichkeit; ab Mein Wetter 2.0 zusätzlich Niederschlag, Wind, Böen, Windrichtung, Luftfeuchte, Taupunkt, Luftdruck, Sicht, Bewölkung, Sonnenschein (alle freiwillig, D090) |
 | Täglich | Je Tag für 7 Tage: Datum, Wettersymbol, Höchst- und Tiefstwert, Regenwahrscheinlichkeit [Vorschlag für die Werte] |
 
 - Beim nächsten erfolgreichen Laden wird der alte Stand ersetzt. Es wird kein Wetterverlauf aufbewahrt. [Vorschlag]
@@ -93,6 +94,7 @@ Die zuletzt geladene Vorhersage je gespeichertem Ort. [bestätigt, Interview 5a]
 - Datum der letzten Sicherung (für die Erinnerung nach 30 Tagen). [bestätigt, 6a]
 - Die Standortfreigabe selbst verwaltet das Betriebssystem; die App zeigt nur an, ob sie erteilt ist, und führt zu den Systemeinstellungen. [Vorschlag]
 - Weitere Inhalte der Einstellungen folgen in P6 (O11).
+- Reihenfolge und Auswahl der Wetter-Kacheln (Mein Wetter 2.0, nur auf diesem Gerät, D090).
 
 ## 4. Mein Leben (A01)
 

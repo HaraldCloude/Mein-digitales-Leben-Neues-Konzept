@@ -2,6 +2,13 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W1)
+- Konzept „Mein Wetter 2.0“ mit zwölf Bereichen und Etappenplan W1–W8 (`Dokumentation/Konzepte/MeinWetter-2.0_Konzept.md`)
+- Wetterseite aus Kacheln: Nächste Stunde, Stündlich, Verlauf (Diagramme Temperatur/Regen/Wind), 7 Tage, Wind, Luft, Sonne; Auswahl und Reihenfolge über „Kacheln anpassen“
+- Gefühlte Temperatur, Wind mit Richtung und Böen, Luftfeuchte, Taupunkt, Luftdruck mit Tendenz, Sicht, Bewölkung, Sonnenstunden
+- Rolle je Ort (Zuhause, Garten, Ferienhaus, Arbeit, Sonstiges), auch in der Sicherung
+- LifeConnect: `Wetterdetails`; Bright Sky liefert die weiteren Werte; 3 neue Tests. Mein Wetter: 16 neue Logik-Tests, 1 neuer Oberflächen-Test
+
 ## [1.0] – 14.12.2026 (Phase P14)
 Erste Version von Mein Leben und Mein Wetter (Version 1.0, Build 1). Versionshinweise: `Dokumentation/Veroeffentlichung/Versionshinweise_1.0.md`. Enthält alle Änderungen der Phasen P8 bis P13 (unten).
 

@@ -19,6 +19,8 @@ enum OrteSicherung {
         var warngebiet: Int?
         var ohneWarngebiet: Bool
         var angelegtAm: Date
+        /// Ab Mein Wetter 2.0; fehlt in älteren Sicherungen.
+        var rolle: String?
     }
 
     struct Inhalt: Codable {
@@ -30,7 +32,7 @@ enum OrteSicherung {
         let inhalt = Inhalt(orte: orte.map {
             GesicherterOrt(name: $0.name, zusatz: $0.zusatz, breitengrad: $0.breitengrad, laengengrad: $0.laengengrad,
                            istWohnort: $0.istWohnort, reihenfolge: $0.reihenfolge, warngebiet: $0.warngebiet,
-                           ohneWarngebiet: $0.ohneWarngebiet, angelegtAm: $0.angelegtAm)
+                           ohneWarngebiet: $0.ohneWarngebiet, angelegtAm: $0.angelegtAm, rolle: $0.rolle)
         })
         let kodierer = JSONEncoder()
         kodierer.dateEncodingStrategy = .iso8601
@@ -50,6 +52,7 @@ enum OrteSicherung {
                           istWohnort: gesichert.istWohnort, reihenfolge: stelle, angelegtAm: gesichert.angelegtAm)
             ort.warngebiet = gesichert.warngebiet
             ort.ohneWarngebiet = gesichert.ohneWarngebiet
+            ort.rolle = gesichert.rolle
             kontext.insert(ort)
         }
         // Genau ein Wohnort.

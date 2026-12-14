@@ -83,6 +83,47 @@ public enum Wettersymbol: String, Sendable, Codable, CaseIterable {
     }
 }
 
+/// Weitere Messwerte einer Stunde oder des aktuellen Wetters (ab Mein Wetter 2.0, Etappe W1).
+/// Alle Werte sind freiwillig: Fehlt ein Wert beim Dienst oder in einem älteren Zwischenspeicher, ist er `nil`.
+/// Einheiten wie bei Bright Sky: mm, km/h, Grad, %, °C, hPa, m, Minuten.
+public struct Wetterdetails: Sendable, Codable, Hashable {
+    /// Niederschlag in mm (Stunde; beim aktuellen Wetter: letzte 60 Minuten).
+    public var niederschlag: Double?
+    /// Mittlerer Wind in km/h.
+    public var windgeschwindigkeit: Double?
+    /// Woher der Wind weht, in Grad (0 = Nord, 90 = Ost).
+    public var windrichtung: Int?
+    /// Stärkste Böe in km/h.
+    public var boeen: Double?
+    /// Relative Luftfeuchte in Prozent.
+    public var luftfeuchte: Int?
+    /// Taupunkt in °C.
+    public var taupunkt: Double?
+    /// Luftdruck auf Meereshöhe in hPa.
+    public var luftdruck: Double?
+    /// Sichtweite in Metern.
+    public var sicht: Int?
+    /// Bewölkung in Prozent.
+    public var bewoelkung: Int?
+    /// Sonnenschein in Minuten (Stunde; beim aktuellen Wetter: letzte 60 Minuten).
+    public var sonnenschein: Double?
+
+    public init(niederschlag: Double? = nil, windgeschwindigkeit: Double? = nil, windrichtung: Int? = nil,
+                boeen: Double? = nil, luftfeuchte: Int? = nil, taupunkt: Double? = nil, luftdruck: Double? = nil,
+                sicht: Int? = nil, bewoelkung: Int? = nil, sonnenschein: Double? = nil) {
+        self.niederschlag = niederschlag
+        self.windgeschwindigkeit = windgeschwindigkeit
+        self.windrichtung = windrichtung
+        self.boeen = boeen
+        self.luftfeuchte = luftfeuchte
+        self.taupunkt = taupunkt
+        self.luftdruck = luftdruck
+        self.sicht = sicht
+        self.bewoelkung = bewoelkung
+        self.sonnenschein = sonnenschein
+    }
+}
+
 /// Wetter einer Stunde.
 public struct Wetterstunde: Sendable, Codable, Hashable {
     public var zeit: Date
@@ -91,12 +132,16 @@ public struct Wetterstunde: Sendable, Codable, Hashable {
     public var symbol: Wettersymbol
     /// Regenwahrscheinlichkeit in Prozent, falls bekannt.
     public var regenwahrscheinlichkeit: Int?
+    /// Weitere Werte; `nil` in Zwischenspeichern aus Version 1.0.
+    public var details: Wetterdetails?
 
-    public init(zeit: Date, temperatur: Double?, symbol: Wettersymbol, regenwahrscheinlichkeit: Int?) {
+    public init(zeit: Date, temperatur: Double?, symbol: Wettersymbol, regenwahrscheinlichkeit: Int?,
+                details: Wetterdetails? = nil) {
         self.zeit = zeit
         self.temperatur = temperatur
         self.symbol = symbol
         self.regenwahrscheinlichkeit = regenwahrscheinlichkeit
+        self.details = details
     }
 }
 
@@ -105,11 +150,14 @@ public struct AktuellesWetter: Sendable, Codable, Hashable {
     public var zeit: Date
     public var temperatur: Double?
     public var symbol: Wettersymbol
+    /// Weitere Werte; `nil` in Zwischenspeichern aus Version 1.0.
+    public var details: Wetterdetails?
 
-    public init(zeit: Date, temperatur: Double?, symbol: Wettersymbol) {
+    public init(zeit: Date, temperatur: Double?, symbol: Wettersymbol, details: Wetterdetails? = nil) {
         self.zeit = zeit
         self.temperatur = temperatur
         self.symbol = symbol
+        self.details = details
     }
 }
 

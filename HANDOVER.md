@@ -134,3 +134,9 @@ Arbeitszweig: `feature/p14-version-1-0`. Entscheidung „1a, 2a, 3a“ (D088): k
 
 Offen nach P14:
 - P14 abgenommen (Abnahmeprotokoll). Nächster Schritt: P15 (weitere Apps, zuerst Mein Garten), erst nach ausdrücklicher Freigabe.
+
+## Mein Wetter 2.0 (ab 14.12.2026)
+Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe W1 umgesetzt (D090), zur Abnahme:
+- Neu: `Dienste/Wetterrechnung.swift`, `Modelle/WetterKachel.swift`, `Modelle/OrtRolle.swift`, `Bereiche/Wetter/KachelAnsicht.swift`; LifeConnect `Wetterdetails`.
+- Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W1_*.png`.
+- Nächste Etappe nach Abnahme: W2 (Sonne und Mond, Pollen, Luftqualität). Vorher die neuen Quellen DWD-Pollenflug und Open-Meteo einzeln freigeben lassen (Q1).

@@ -1,0 +1,121 @@
+// Mein Wetter – Kacheln der Wetterseite (Mein Wetter 2.0, Etappe W1, Konzept Bereich 1).
+// Welche Kacheln sichtbar sind und in welcher Reihenfolge, legt der Nutzer fest.
+// Gespeichert in den Einstellungen dieses Geräts (UserDefaults), nicht in iCloud.
+
+import Foundation
+import Observation
+
+enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
+    case naechsteStunde
+    case stuendlich
+    case verlauf
+    case tage
+    case wind
+    case luft
+    case sonne
+
+    var id: String { rawValue }
+
+    var titel: String {
+        switch self {
+        case .naechsteStunde: "Nächste Stunde"
+        case .stuendlich: "Stündlich"
+        case .verlauf: "Verlauf"
+        case .tage: "7 Tage"
+        case .wind: "Wind"
+        case .luft: "Luft"
+        case .sonne: "Sonne"
+        }
+    }
+
+    var beschreibung: String {
+        switch self {
+        case .naechsteStunde: "Regen in der nächsten Stunde"
+        case .stuendlich: "Symbol und Temperatur je Stunde"
+        case .verlauf: "Diagramme für Temperatur, Regen und Wind"
+        case .tage: "Vorhersage für 7 Tage"
+        case .wind: "Wind, Böen und Richtung"
+        case .luft: "Feuchte, Taupunkt, Luftdruck, Sicht, Wolken"
+        case .sonne: "Sonnenstunden heute"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .naechsteStunde: "umbrella"
+        case .stuendlich: "clock"
+        case .verlauf: "chart.xyaxis.line"
+        case .tage: "calendar"
+        case .wind: "wind"
+        case .luft: "humidity"
+        case .sonne: "sun.max"
+        }
+    }
+}
+
+/// Reihenfolge und Sichtbarkeit der Kacheln.
+struct KachelAuswahl: Equatable, Sendable {
+    /// Alle Kacheln in der gewählten Reihenfolge.
+    var reihenfolge: [WetterKachel]
+    var ausgeblendet: Set<WetterKachel>
+
+    static let standard = KachelAuswahl(reihenfolge: WetterKachel.allCases, ausgeblendet: [])
+
+    var sichtbar: [WetterKachel] { reihenfolge.filter { !ausgeblendet.contains($0) } }
+
+    func istSichtbar(_ kachel: WetterKachel) -> Bool { !ausgeblendet.contains(kachel) }
+
+    mutating func setze(_ kachel: WetterKachel, sichtbar: Bool) {
+        if sichtbar { ausgeblendet.remove(kachel) } else { ausgeblendet.insert(kachel) }
+    }
+
+    mutating func verschiebe(von quellen: IndexSet, nach ziel: Int) {
+        reihenfolge.move(fromOffsets: quellen, toOffset: ziel)
+    }
+
+    /// Gespeicherte Form: „stuendlich,-wind,tage“ – ein Minus heißt ausgeblendet.
+    var text: String {
+        reihenfolge.map { (ausgeblendet.contains($0) ? "-" : "") + $0.rawValue }.joined(separator: ",")
+    }
+
+    /// Liest die gespeicherte Form. Unbekannte Namen werden übergangen, neue Kacheln (aus späteren Versionen)
+    /// kommen sichtbar ans Ende.
+    init(text: String) {
+        var reihenfolge: [WetterKachel] = []
+        var ausgeblendet: Set<WetterKachel> = []
+        for teil in text.split(separator: ",") {
+            let versteckt = teil.hasPrefix("-")
+            guard let kachel = WetterKachel(rawValue: String(versteckt ? teil.dropFirst() : teil)),
+                  !reihenfolge.contains(kachel) else { continue }
+            reihenfolge.append(kachel)
+            if versteckt { ausgeblendet.insert(kachel) }
+        }
+        reihenfolge += WetterKachel.allCases.filter { !reihenfolge.contains($0) }
+        self.init(reihenfolge: reihenfolge, ausgeblendet: ausgeblendet)
+    }
+
+    init(reihenfolge: [WetterKachel], ausgeblendet: Set<WetterKachel>) {
+        self.reihenfolge = reihenfolge
+        self.ausgeblendet = ausgeblendet
+    }
+}
+
+/// Hält die Kachel-Auswahl und speichert jede Änderung sofort.
+@MainActor
+@Observable
+final class KachelEinstellungen {
+    static let schluessel = "wetterKacheln"
+
+    @ObservationIgnored private let speicher: UserDefaults
+
+    var auswahl: KachelAuswahl {
+        didSet { speicher.set(auswahl.text, forKey: Self.schluessel) }
+    }
+
+    init(speicher: UserDefaults) {
+        self.speicher = speicher
+        auswahl = speicher.string(forKey: Self.schluessel).map(KachelAuswahl.init(text:)) ?? .standard
+    }
+
+    func zuruecksetzen() { auswahl = .standard }
+}

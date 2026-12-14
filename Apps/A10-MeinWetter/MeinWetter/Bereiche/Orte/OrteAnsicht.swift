@@ -68,6 +68,7 @@ struct OrteAnsicht: View {
                             if !ort.istWohnort {
                                 Button { dienst.alsWohnort(ort) } label: { Label("Als Wohnort festlegen", systemImage: "house") }
                             }
+                            RollenMenue(ort: ort, dienst: dienst)
                             Button(role: .destructive) { dienst.entfernen(ort) } label: { Label("Entfernen", systemImage: "trash") }
                         }
                 }
@@ -76,7 +77,7 @@ struct OrteAnsicht: View {
                 }
                 .onMove { quellen, ziel in dienst.verschieben(von: quellen, nach: ziel) }
             } footer: {
-                Text("Zum Entfernen nach links wischen, zum Festlegen als Wohnort nach rechts. Im Bereich „Wetter“ kommt der Wohnort zuerst, danach die Orte in dieser Reihenfolge.")
+                Text("Zum Entfernen nach links wischen, zum Festlegen als Wohnort nach rechts. Lange drücken (Mac: rechte Maustaste) für die Rolle des Ortes, z. B. Garten. Im Bereich „Wetter“ kommt der Wohnort zuerst, danach die Orte in dieser Reihenfolge.")
             }
         }
     }
@@ -94,15 +95,42 @@ private struct OrtZeile: View {
                 }
             }
             Spacer()
-            if ort.istWohnort {
-                Label("Wohnort", systemImage: "house.fill")
-                    .labelStyle(.titleAndIcon)
-                    .font(.caption)
-                    .foregroundStyle(.blue)
+            VStack(alignment: .trailing, spacing: 2) {
+                if ort.istWohnort {
+                    Label("Wohnort", systemImage: "house.fill")
+                        .labelStyle(.titleAndIcon)
+                        .font(.caption)
+                        .foregroundStyle(.blue)
+                }
+                if let rolle = ort.ortRolle {
+                    Label(rolle.bezeichnung, systemImage: rolle.symbol)
+                        .labelStyle(.titleAndIcon)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("ort-\(ort.name)")
+    }
+}
+
+/// Auswahl der Rolle eines Ortes (Kontextmenü).
+private struct RollenMenue: View {
+    let ort: Ort
+    let dienst: OrteDienst
+
+    var body: some View {
+        Menu {
+            Picker("Rolle", selection: Binding(get: { ort.ortRolle }, set: { dienst.setzeRolle($0, fuer: ort) })) {
+                Text("Keine").tag(OrtRolle?.none)
+                ForEach(OrtRolle.allCases) { rolle in
+                    Label(rolle.bezeichnung, systemImage: rolle.symbol).tag(Optional(rolle))
+                }
+            }
+        } label: {
+            Label("Rolle", systemImage: "tag")
+        }
     }
 }
 

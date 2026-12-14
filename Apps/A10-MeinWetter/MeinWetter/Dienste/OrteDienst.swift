@@ -60,6 +60,12 @@ struct OrteDienst {
     }
 
     /// Verschiebt Orte wie in einer Liste (Positionen wie bei `onMove`).
+    /// Legt die Rolle fest (`nil` = keine).
+    func setzeRolle(_ rolle: OrtRolle?, fuer ort: Ort) {
+        ort.ortRolle = rolle
+        try? kontext.save()
+    }
+
     func verschieben(von quellen: IndexSet, nach ziel: Int) {
         var liste = orte()
         liste.move(fromOffsets: quellen, toOffset: ziel)

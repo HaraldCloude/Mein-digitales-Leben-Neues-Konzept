@@ -18,6 +18,7 @@ Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Phasen wurden a
 | P12 | Plattformintegration | iPad und Mac | Abgenommen (14.12.2026) |
 | P13 | Qualitätssicherung | Tests, Datenschutz, Barrierefreiheit, Performance | Abgenommen (14.12.2026) |
 | P14 | Veröffentlichung Mein Leben und Mein Wetter | Version 1.0, GitHub Release, TestFlight | Abgenommen (14.12.2026; TestFlight später, D088) |
+| W1–W8 | Mein Wetter 2.0 (vor P15, D089) | Konzept `Dokumentation/Konzepte/MeinWetter-2.0_Konzept.md`; acht Etappen mit eigener Abnahme | W1 zur Abnahme (14.12.2026) |
 | P15 | Weitere Apps | Die übrigen 14 Apps nacheinander nach diesem Muster, Reihenfolge laut APP_KATALOG.md (zuerst Mein Garten) | Offen |
 | P16 | Pflege und Weiterentwicklung | Updates, neue Apps, Fehlerbehebung | Offen |
 

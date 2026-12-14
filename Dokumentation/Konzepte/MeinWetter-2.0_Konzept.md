@@ -1,6 +1,6 @@
 # Konzept „Mein Wetter 2.0“
 
-- Stand: 14.12.2026, Entwurf zur Abnahme
+- Stand: 14.12.2026, abgenommen (Entscheidung A). Etappe W1 umgesetzt, zur Abnahme.
 - Auftrag des Auftraggebers: Mein Wetter soll zwölf Funktionsbereiche umfassen (Nachricht vom 14.12.2026).
 - Vorgaben („1a, 2a, 3a, 4a“, D089):
   - zuerst das Konzept, danach Bau in Etappen mit je eigener Abnahme;

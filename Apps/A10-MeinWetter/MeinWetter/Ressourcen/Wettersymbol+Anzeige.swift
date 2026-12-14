@@ -63,4 +63,39 @@ enum Anzeige {
         guard let wert else { return "Temperatur unbekannt" }
         return "\(Int(wert.rounded())) Grad"
     }
+
+    /// „0,4 mm“ – eine Nachkommastelle, deutsches Komma.
+    static func millimeter(_ wert: Double) -> String {
+        wert.formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: "de_DE"))) + " mm"
+    }
+
+    /// „12 km/h“.
+    static func kmh(_ wert: Double?) -> String {
+        guard let wert else { return "–" }
+        return "\(Int(wert.rounded())) km/h"
+    }
+
+    /// „1013 hPa“.
+    static func hektopascal(_ wert: Double?) -> String {
+        guard let wert else { return "–" }
+        return "\(Int(wert.rounded())) hPa"
+    }
+
+    /// Sicht: unter 1 km in Metern, sonst ganze Kilometer („800 m“, „24 km“).
+    static func sicht(_ meter: Int?) -> String {
+        guard let meter else { return "–" }
+        return meter < 1000 ? "\(meter) m" : "\(Int((Double(meter) / 1000).rounded())) km"
+    }
+
+    /// „2,5 Std.“.
+    static func stunden(_ wert: Double?) -> String {
+        guard let wert else { return "–" }
+        return wert.formatted(.number.precision(.fractionLength(0...1)).locale(Locale(identifier: "de_DE"))) + " Std."
+    }
+
+    /// „85 %“.
+    static func prozent(_ wert: Int?) -> String {
+        guard let wert else { return "–" }
+        return "\(wert) %"
+    }
 }

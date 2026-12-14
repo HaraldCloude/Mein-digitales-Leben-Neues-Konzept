@@ -24,7 +24,9 @@
 - [ ] VoiceOver und „Erhöhter Kontrast“ einmal am eigenen iPhone ausprobieren (P13)
 - [x] Phase P14 abgenommen (14.12.2026)
 - [ ] GitHub Release „v1.0“ auf `main` anlegen (nach Übernahme des P14-Pull-Requests)
-- [ ] Konzept „Mein Wetter 2.0“ abnehmen (offene Fragen G1, R1, S1, K1, E1, Q1)
+- [x] Konzept „Mein Wetter 2.0“ abgenommen (14.12.2026)
+- [ ] Etappe W1 (Dashboard und mehr Wetterwerte) abnehmen
+- [ ] Vor W3: Frage G2 (Beet-Liste) klären · Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) klären
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)

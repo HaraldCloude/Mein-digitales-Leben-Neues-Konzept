@@ -21,22 +21,40 @@ struct BeispielAnbieter: Wetteranbieter, Warnungsanbieter {
     }
 
     /// Erfundene Vorhersage: 4 °C, bewölkt; tagsüber wärmer, ab dem dritten Tag Regen.
+    /// Wind aus Südwest um 12 km/h (Böen 25), tagsüber etwas Sonne, Luftdruck steigt langsam.
     static func beispiel(ab: Date, tage: Int, jetzt: Date) -> Wettervorhersage {
         let symbole: [Wettersymbol] = [.bewoelkt, .teilsBewoelktTag, .regen, .regen, .bewoelkt, .klarTag, .schnee]
         let stunden = (0..<(tage * 24)).map { stunde in
             let tag = stunde / 24
             let uhrzeit = stunde % 24
             let tagsueber = (6...21).contains(uhrzeit)
+            let symbol = tagsueber ? symbole[tag % symbole.count] : .teilsBewoelktNacht
+            let regnet = symbole[tag % symbole.count] == .regen
             return Wetterstunde(
                 zeit: ab.addingTimeInterval(TimeInterval(stunde) * 3600),
                 temperatur: Double(tag % 3) + (tagsueber ? 4 : 0),
-                symbol: tagsueber ? symbole[tag % symbole.count] : .teilsBewoelktNacht,
-                regenwahrscheinlichkeit: symbole[tag % symbole.count] == .regen ? 70 : 10
+                symbol: symbol,
+                regenwahrscheinlichkeit: regnet ? 70 : 10,
+                details: Wetterdetails(
+                    niederschlag: regnet && tagsueber ? 0.4 : 0,
+                    windgeschwindigkeit: 8 + Double(uhrzeit % 6),
+                    windrichtung: 250,
+                    boeen: 20 + Double(uhrzeit % 6),
+                    luftfeuchte: tagsueber ? 80 : 92,
+                    taupunkt: tagsueber ? 1 : -1,
+                    luftdruck: 1005 + Double(stunde) * 0.5,
+                    sicht: 20_000,
+                    bewoelkung: symbol == .klarTag ? 10 : 75,
+                    sonnenschein: tagsueber && (10...15).contains(uhrzeit) ? 20 : 0
+                )
             )
         }
         return Wettervorhersage(
             abgerufenAm: jetzt,
-            aktuell: AktuellesWetter(zeit: jetzt, temperatur: 4, symbol: .bewoelkt),
+            aktuell: AktuellesWetter(zeit: jetzt, temperatur: 4, symbol: .bewoelkt,
+                                     details: Wetterdetails(niederschlag: 0, windgeschwindigkeit: 12, windrichtung: 250,
+                                                            boeen: 25, luftfeuchte: 85, taupunkt: 1.5, luftdruck: 1012,
+                                                            sicht: 24_000, bewoelkung: 75, sonnenschein: 0)),
             stunden: stunden,
             quelle: BrightSkyAnbieter.quelle
         )

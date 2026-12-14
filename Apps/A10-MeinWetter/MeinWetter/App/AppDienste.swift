@@ -17,11 +17,14 @@ final class AppDienste {
     let mitteilungen: any Mitteilungsdienst
     let einstellungen: MitteilungsEinstellungen
     let sicherungsStand: SicherungsStand
+    /// Reihenfolge und Sichtbarkeit der Wetter-Kacheln.
+    let kacheln: KachelEinstellungen
 
     init(wetter: any Wetteranbieter, warnungen: any Warnungsanbieter,
          ortssuche: any Ortssuche, standort: any Standortanbieter, ablage: any Austauschablage,
          mitteilungen: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen,
-         sicherungsStand: SicherungsStand = SicherungsStand()) {
+         sicherungsStand: SicherungsStand = SicherungsStand(),
+         kacheln: KachelEinstellungen = KachelEinstellungen(speicher: .standard)) {
         self.wetter = wetter
         self.warnungen = warnungen
         self.ortssuche = ortssuche
@@ -30,6 +33,7 @@ final class AppDienste {
         self.mitteilungen = mitteilungen
         self.einstellungen = einstellungen
         self.sicherungsStand = sicherungsStand
+        self.kacheln = kacheln
     }
 
     /// Echte Dienste: Bright Sky, Apple-Ortssuche, Core Location, Apple-Mitteilungen.
@@ -47,7 +51,8 @@ final class AppDienste {
                    ortssuche: BeispielOrtssuche(), standort: KeinStandort(),
                    ablage: OrdnerAblage(ordner: nil), mitteilungen: TestMitteilungen(),
                    einstellungen: MitteilungsEinstellungen(speicher: testSpeicher),
-                   sicherungsStand: SicherungsStand(speicher: testSpeicher))
+                   sicherungsStand: SicherungsStand(speicher: testSpeicher),
+                   kacheln: KachelEinstellungen(speicher: testSpeicher))
     }
 
     /// Leerer Einstellungsspeicher nur für diesen Lauf.

@@ -15,9 +15,9 @@ final class MeinWetterUITests: XCTestCase {
     }
 
     @MainActor
-    private func starteApp() -> XCUIApplication {
+    private func starteApp(beispielorte: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-Oberflaechentest"]
+        app.launchArguments = ["-Oberflaechentest"] + (beispielorte ? ["-Beispielorte"] : [])
         #if os(macOS)
         app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]   // Fenster nicht aus dem letzten Lauf wiederherstellen
         #endif
@@ -146,11 +146,14 @@ final class MeinWetterUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Amtliche WARNUNG vor FROST"].waitForExistence(timeout: 5))
         bildschirmfoto("Warnungen", von: app)
 
-        app.typeKey(",", modifierFlags: .command)                     // Einstellungen
+        // Einstellungen. Ein Tastendruck geht im Simulator gelegentlich verloren: dann einmal wiederholen.
+        app.typeKey(",", modifierFlags: .command)
+        if !app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5) { app.typeKey(",", modifierFlags: .command) }
         XCTAssertTrue(app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5))
         bildschirmfoto("Einstellungen", von: app)
 
         app.typeKey("1", modifierFlags: .command)                     // zurück zum Wetter
+        if !app.staticTexts["ort-name"].waitForExistence(timeout: 5) { app.typeKey("1", modifierFlags: .command) }
         XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 5))
         app.typeKey("r", modifierFlags: .command)                     // Aktualisieren
         XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
@@ -196,6 +199,62 @@ final class MeinWetterUITests: XCTestCase {
             sleep(1)
             try pruefeBarrierefreiheit(name, in: app)
         }
+    }
+
+    // MARK: Kacheln (Mein Wetter 2.0, Etappe W1)
+
+    /// Scrollt die Wetterseite, bis das Element sichtbar ist (höchstens zehnmal).
+    /// iPad und Mac zeigen Seitenleiste und zwei Listen nebeneinander; gescrollt wird die Liste mit den Kacheln.
+    @MainActor
+    private func scrolleBis(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        // Auch das Blättern zwischen den Orten ist eine Sammlung; sie enthält die Liste. Deshalb die schmalste nehmen.
+        let kandidaten = app.collectionViews
+            .containing(NSPredicate(format: "identifier BEGINSWITH 'kachel-' OR identifier == 'ort-name'"))
+        for _ in 0..<10 {
+            if element.exists && element.isHittable { return true }
+            let liste = kandidaten.allElementsBoundByIndex.min { $0.frame.width < $1.frame.width } ?? app.collectionViews.firstMatch
+            liste.swipeUp()
+        }
+        return element.exists
+    }
+
+    @MainActor
+    private func bild(_ name: String, in app: XCUIApplication) {
+        let anhang = XCTAttachment(screenshot: app.screenshot())
+        anhang.name = name
+        anhang.lifetime = .keepAlways
+        add(anhang)
+    }
+
+    /// Neue Kacheln sind da; „Wind“ lässt sich ausblenden und kommt mit „Standard wiederherstellen“ zurück.
+    @MainActor
+    func testKachelnAnzeigenUndAnpassen() throws {
+        let app = starteApp(beispielorte: true)
+        XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
+        bild("W1-Kopf", in: app)
+        for kachel in ["kachel-naechsteStunde", "kachel-verlauf", "kachel-wind", "kachel-luft", "kachel-sonne"] {
+            XCTAssertTrue(scrolleBis(app.descendants(matching: .any)[kachel].firstMatch, in: app), "\(kachel) fehlt")
+            bild("W1-\(kachel)", in: app)
+        }
+
+        app.buttons["kacheln-anpassen"].firstMatch.tap()
+        let schalter = app.switches["schalter-wind"].firstMatch
+        XCTAssertTrue(schalter.waitForExistence(timeout: 5))
+        bild("W1-Anpassen", in: app)
+        // Den Schalter selbst treffen (rechts in der Zeile, vor dem Griff zum Verschieben), nicht den Text.
+        let innen = schalter.switches.firstMatch
+        if innen.exists { innen.tap() } else { schalter.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)).tap() }
+        if (schalter.value as? String) != "0" { schalter.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.5)).tap() }
+        XCTAssertEqual(schalter.value as? String, "0", "Schalter Wind sollte aus sein")
+        app.buttons["kacheln-fertig"].firstMatch.tap()
+
+        XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-sonne"].firstMatch, in: app))
+        XCTAssertFalse(app.descendants(matching: .any)["kachel-wind"].firstMatch.exists, "Wind sollte ausgeblendet sein")
+
+        app.buttons["kacheln-anpassen"].firstMatch.tap()
+        app.buttons["Standard wiederherstellen"].firstMatch.tap()
+        app.buttons["kacheln-fertig"].firstMatch.tap()
+        XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-wind"].firstMatch, in: app))
     }
 
     // MARK: Startzeit (Phase P13)
