@@ -34,7 +34,7 @@ Stand: 14.12.2026
 - P10 Funktionsentwicklung (abgenommen am 13.12.2026): Mein Wetter mit eigenen Orten, Wohnort, Wischen, aktuellem Standort, amtlichen Warnungen und Einstellungen; Mein Leben mit vier Kacheln (Termine aus dem Apple Kalender) und Einstellungen. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P10_*.png`.
 
 - P11 Gemeinsame Pakete (abgenommen am 13.12.2026): LifeDesign, LifeTime, LifeConnect-Kern, LifeNotify, LifeBackup und LifeSettings gebaut und in beide Apps eingebunden. Mein Wetter meldet neue Warnungen als Mitteilung (beim Öffnen und im Hintergrund), erinnert an die Sicherung, sichert seine Orte verschlüsselt und schreibt die Wetter-Kurzinfo für Mein Leben. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P11_*.png`.
-- P12 Plattformintegration (zur Abnahme, 14.12.2026): iPad und Mac zeigen „Heute“ in zwei Spalten, Mein Wetter mit 7-Tage-Vorhersage neben dem aktuellen Wetter, Warnungen mit Liste links und Text rechts, Seitenleiste auf dem iPad. Menüleiste und Tastenkürzel (⌘1–⌘4, ⌘, , ⌘R). Eigene Home-Bildschirm-Symbole für beide Apps. Prüfskript prüft zusätzlich auf dem iPad-Simulator. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P12_*.png`.
+- P12 Plattformintegration (abgenommen am 14.12.2026): iPad und Mac zeigen „Heute“ in zwei Spalten, Mein Wetter mit 7-Tage-Vorhersage neben dem aktuellen Wetter, Warnungen mit Liste links und Text rechts, Seitenleiste auf dem iPad. Menüleiste und Tastenkürzel (⌘1–⌘4, ⌘, , ⌘R). Eigene Home-Bildschirm-Symbole für beide Apps. Prüfskript prüft zusätzlich auf dem iPad-Simulator. Bildschirmfotos: `Dokumentation/Konzepte/Prototyp/P12_*.png`.
 
 ## Noch nicht begonnen
 - Projektphasen P12 bis P16 (siehe ROADMAP.md).
