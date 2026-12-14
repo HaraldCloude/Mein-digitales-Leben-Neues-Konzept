@@ -90,3 +90,4 @@
 | D086 | 14.12.2026 | Arbeitszweige entstehen aus `main`, Pull Requests gehen nach `main`; `develop` ruht vorerst | Entscheidung des Auftraggebers in P13 (3a) |
 | D087 | 14.12.2026 | Datenschutz-Manifest je App; Mein Wetter meldet „ungefährer Standort, nicht verknüpft, nur App-Funktion“ wegen des Abrufs bei Bright Sky | Vorschlag in P13 (1a) |
 | D088 | 14.12.2026 | P14 ohne bezahltes Apple-Entwicklerkonto: Version 1.0, Release-Bau, Versionshinweise, GitHub Release „v1.0“ (legt der Auftraggeber an), Anleitung zum Aufspielen per Xcode; TestFlight später; App Store bleibt offen (O5) | Entscheidung des Auftraggebers in P14 („1a, 2a, 3a“) |
+| D089 | 14.12.2026 | Ausbau „Mein Wetter 2.0“ mit zwölf Bereichen: erst Konzept (`Dokumentation/Konzepte/MeinWetter-2.0_Konzept.md`), dann Etappen mit eigener Abnahme; kostenlose Quellen, jede einzeln freigeben; KI-Assistent als letzte Etappe; vor Mein Garten | Entscheidung des Auftraggebers („1a, 2a, 3a, 4a“) |
