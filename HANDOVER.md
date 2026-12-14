@@ -110,7 +110,7 @@ Arbeitszweig: `feature/p12-plattformen` (aus `feature/p11-pakete`). Entscheidung
 - App-Symbole: `swift Scripts/app-symbole.swift` zeichnet sie neu nach `Apps/<App>/<App>/Assets.xcassets/AppIcon.appiconset` (D081). Für neue Apps dort eine Zeichnung ergänzen.
 - Startoption `-Beispielorte` (nur mit `-Oberflaechentest`) legt Musterstadt und Musterdorf an (D082).
 - Oberflächen-Tests: auf iPad und Mac wechseln sie die Bereiche per Tastenkürzel, das iPad wird quer gedreht. Prüfskript: iPad-Simulator fest (`PRUEF_IPAD=<Geräte-ID>` zum Festlegen).
-- Mac-Oberflächentests (`./Scripts/pruefen.sh --mac-oberflaeche`): brauchen beim ersten Mal die Erlaubnis „Bedienungshilfen“ für Xcode Helper (nur der Auftraggeber bestätigt) und laufen nicht zuverlässig mit eingeschaltetem Stage Manager.
+- Mac-Oberflächentests (`./Scripts/pruefen.sh --mac-oberflaeche`): brauchen beim ersten Mal die Erlaubnis „Bedienungshilfen“ für Xcode Helper (nur der Auftraggeber bestätigt) Am 14.12.2026 erteilt; die Tests fanden das Fenster auf dem MacBook mit drei Bildschirmen trotzdem nicht zuverlässig (mit und ohne Stage Manager) – offene Aufgabe in TASKS.md.
 
 Offen nach P12:
 - Abnahme P12. Danach P13, erst nach ausdrücklicher Freigabe.

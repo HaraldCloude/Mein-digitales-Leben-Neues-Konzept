@@ -58,7 +58,7 @@ GitHub führt dasselbe Skript nur bei Pull Requests mit Code-Änderungen aus (`.
 | Migrations-Tests | Daten einer älteren Modellversion werden korrekt übernommen | ab der ersten Modelländerung | [Vorschlag] |
 | Sicherungs-Tests | Sichern und Wiederherstellen mit Testdaten; falsches Passwort oder beschädigte Datei ändert nichts (SECURITY.md) | bei Änderung an LifeBackup | [Vorschlag] |
 | Oberflächen-Tests | Wenige Hauptwege (Abschnitt 4) auf iPhone-Simulator und Mac | vor jeder Abnahme | [bestätigt 7a] |
-| Plattform-Tests | iPad-Simulator im Prüfskript (alle Tests, Tastenkürzel, zwei Spalten); Mac mit `--mac-oberflaeche` | ab P12 | [bestätigt 3a in P12] |
+| Plattform-Tests | iPad-Simulator im Prüfskript (alle Tests, Tastenkürzel, zwei Spalten); Mac mit `--mac-oberflaeche` (läuft am 14.12.2026 noch nicht zuverlässig, siehe TASKS.md) | ab P12 | [bestätigt 3a in P12] |
 | Barrierefreiheit, Datenschutz, Sicherheit, Leistung | Apples automatische Barrierefreiheits-Prüfung, VoiceOver und große Schrift von Hand, Durchsicht der Datenflüsse gegen PRIVACY.md | P13 | [Roadmap] |
 | Prüfung am echten Dienst | Ein Abruf bei Bright Sky von Hand, um die Testdaten mit der echten Antwort abzugleichen | P9 und vor jeder Veröffentlichung | [Vorschlag] |
 
