@@ -108,8 +108,11 @@ final class MeinLebenUITests: XCTestCase {
         bildschirmfoto("Apps", von: app)
 
         app.typeKey(",", modifierFlags: .command)                     // Einstellungen
-        XCTAssertTrue(app.buttons["alle-daten-loeschen"].waitForExistence(timeout: 5))
+        let loeschen = app.buttons["alle-daten-loeschen"]
+        if !loeschen.waitForExistence(timeout: 5) { app.swipeUp() }   // steht weiter unten in der Liste
+        XCTAssertTrue(loeschen.waitForExistence(timeout: 5))
         app.typeKey("1", modifierFlags: .command)
+        XCTAssertTrue(wetter.waitForExistence(timeout: 5))
         app.typeKey("r", modifierFlags: .command)                     // Aktualisieren: Kacheln laden neu
         XCTAssertTrue(app.staticTexts["Zahnarzt"].waitForExistence(timeout: 5))
     }
