@@ -2,7 +2,7 @@
 
 - Datum: 15.12.2026
 - Grundlage: Wunsch des Auftraggebers, Festlegungen D115
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen am 15.12.2026**
 
 ## Umfang
 - Neue Kachel „Polarlicht“, nur bei Orten nördlich des 60. Breitengrads
@@ -22,4 +22,4 @@
 - Keine Mitteilung bei guter Aussicht.
 
 ## Entscheidung
-Offen.
+**A, abgenommen** durch den Auftraggeber am 15.12.2026.
