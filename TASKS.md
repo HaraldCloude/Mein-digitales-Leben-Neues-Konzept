@@ -2,10 +2,14 @@
 
 ## Offen
 - [x] Mein Leben: Datum und Uhr auf „Heute“ abgenommen (D103, 15.12.2026)
+- [ ] P15 Mein Garten, Etappe MG3 (Austausch) abnehmen
+- [ ] Pull Request `feature/mein-garten-mg2` → `main` übernehmen (Auftraggeber)
 - [x] P15 Mein Garten, Etappe MG2 abgenommen (15.12.2026)
 - [x] P15 Mein Garten, Etappe MG1 abgenommen (15.12.2026)
-- [ ] P15 Mein Garten, vor MG4: Quelle der Aussaat- und Erntemonate zeigen und freigeben lassen
-- [ ] P15 Mein Garten: App-Kennung bei Apple anmelden (vorher fragen), danach auf dem iPhone installierbar
+- [x] P15 Mein Garten: Umsetzungsplan nach Modulkonzept M02 abgenommen, D107 (`Dokumentation/Konzepte/MeinGarten_Umsetzungsplan.md`)
+- [ ] P15 Mein Garten, vor MG6: bei Pl@ntNet deutsche Namen und Aufruf direkt aus der App prüfen; Konto legt der Auftraggeber an
+- [ ] P15 Mein Garten, vor MG5 und MG8: Quellen der Pflanzendaten, Aussaat- und Erntemonate zeigen und freigeben lassen
+- [ ] P15 Mein Garten: App-Kennung samt App-Gruppe bei Apple anmelden (vorher fragen), danach auf dem iPhone installierbar
 - [ ] Mein Wetter und Mein Leben auf dem iPhone 13 Pro Max installieren (Auftraggeber, über `MeinDigitalesLeben.xcworkspace`)
 - [x] P15 Mein Garten: Konzept abgenommen (15.12.2026, D101)
 - [x] Swift- und Git-Version auf dem MacBook geprüft: Swift 6.4.2, Git 2.54.0 (P8, 13.12.2026)

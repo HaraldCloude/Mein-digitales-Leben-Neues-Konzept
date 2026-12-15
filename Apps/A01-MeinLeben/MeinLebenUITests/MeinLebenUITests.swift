@@ -49,7 +49,10 @@ final class MeinLebenUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Zahnarzt"].exists)               // Termin aus dem Beispielkalender
         XCTAssertTrue(app.staticTexts["Geburtstag Musterfrau"].exists)
         XCTAssertTrue(app.staticTexts["Tägliche Aufgaben"].exists)
+        XCTAssertTrue(app.buttons["aufgabe-Hochbeet gießen"].firstMatch.exists)      // gemeldet von Mein Garten
+        XCTAssertFalse(app.buttons["aufgabe-Hecke schneiden"].firstMatch.exists)     // erst in 5 Tagen fällig
         XCTAssertTrue(app.staticTexts["Nachrichten"].exists)
+        bildschirmfoto("Aufgaben", von: app)
         app.swipeUp()
         XCTAssertTrue(app.buttons["app-A10"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["app-A03"].exists)   // nicht gebaute Apps nicht auf „Heute“

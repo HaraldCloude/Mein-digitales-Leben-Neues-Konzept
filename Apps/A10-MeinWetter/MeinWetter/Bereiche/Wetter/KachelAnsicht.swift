@@ -412,13 +412,10 @@ extension GartenKachel {
     /// Gießempfehlung für Mein Garten (Etappe W7).
     fileprivate func melden() {
         guard case .success(let stunden) = vergangen else { return }
-        let jetzt = Date()
-        let zukunft = viewModel.alleStunden
-        guard let e = Gartenrechnung.giessempfehlung(stunden: stunden + zukunft, heute: jetzt,
-                                                     breite: viewModel.abfrage.koordinate.breitengrad, kalender: kalender) else { return }
-        let frost = Gartenrechnung.frost(stunden: zukunft, jetzt: jetzt, kalender: kalender)
-        Austausch.meldeGarten(GartenKurzinfo(ort: viewModel.ortName, giessenLiter: e.menge, begruendung: e.begruendung,
-                                             frost: frost == .keiner ? nil : frost?.text, stand: jetzt), ablage: ablage)
+        guard let info = Austausch.gartenKurzinfo(ort: viewModel.ortName, vergangen: stunden, zukunft: viewModel.alleStunden,
+                                                  breite: viewModel.abfrage.koordinate.breitengrad, jetzt: Date(), kalender: kalender)
+        else { return }
+        Austausch.meldeGarten(info, ablage: ablage)
     }
 }
 

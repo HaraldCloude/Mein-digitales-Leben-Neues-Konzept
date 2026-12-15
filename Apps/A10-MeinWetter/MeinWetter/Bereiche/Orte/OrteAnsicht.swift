@@ -32,6 +32,10 @@ struct OrteAnsicht: View {
                 }
             }
             .navigationTitle("Orte")
+            // Rolle „Garten“ vergeben oder entfernt: Mein Garten soll es gleich wissen.
+            .onChange(of: orte.map(\.rolle)) {
+                Task { await Austausch.meldeAlleGaerten(kontext: kontext, dienste: dienste) }
+            }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button { suchtOrt = true } label: { Label("Ort hinzufügen", systemImage: "plus") }

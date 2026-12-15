@@ -47,6 +47,7 @@ struct MeinWetterApp: App {
                 dienste.ki.verbrauch.abgleichen()
                 Task {
                     await WarnungsMelder.pruefen(kontext: speicher.mainContext, dienste: dienste)
+                    await Austausch.meldeAlleGaerten(kontext: speicher.mainContext, dienste: dienste)
                     await WarnungsMelder.sicherungPruefen(dienste: dienste)
                 }
             case .background: Self.hintergrundPlanen()
@@ -78,6 +79,7 @@ struct MeinWetterApp: App {
     private static func imHintergrund(speicher: ModelContainer, dienste: AppDienste) async {
         hintergrundPlanen()
         await WarnungsMelder.pruefen(kontext: speicher.mainContext, dienste: dienste)
+        await Austausch.meldeAlleGaerten(kontext: speicher.mainContext, dienste: dienste)
     }
 
     /// Bittet Apple, frühestens in einer Stunde wieder im Hintergrund nachzusehen.

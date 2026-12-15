@@ -2,6 +2,12 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Garten, Etappe MG3)
+- Mein Garten zeigt das Gartenwetter aus Mein Wetter: heute gießen oder nicht, Begründung, Frost und Stand
+- Frostempfindliche Pflanzen werden bei Frost hervorgehoben
+- Mein Leben zeigt unter „Tägliche Aufgaben“ fällige und überfällige Gartenarbeiten; ein Tipp öffnet Mein Garten
+- Mein Wetter gibt das Gartenwetter schon beim Öffnen weiter, nicht erst beim Ansehen der Garten-Kachel
+
 ### Hinzugefügt (15.12.2026, Mein Leben)
 - „Heute“ zeigt ganz oben Wochentag, Datum, Kalenderwoche und Uhrzeit, digital oder analog (Wahl in den Einstellungen)
 

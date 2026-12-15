@@ -57,6 +57,9 @@ struct PflanzenAnsicht: View {
 struct PflanzenZeile: View {
     let pflanze: Pflanze
     var mitBeet = true
+    @Environment(\.gartenWetter) private var wetter
+
+    private var frostGefahr: Bool { wetter.frost && pflanze.frostempfindlich && pflanze.pflanzenStatus == .aktiv }
 
     private var untertitel: String {
         var teile: [String] = []
@@ -77,9 +80,15 @@ struct PflanzenZeile: View {
             }
             Spacer()
             if pflanze.frostempfindlich {
-                Image(systemName: "snowflake")
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel("frostempfindlich")
+                if frostGefahr {
+                    Label("Frost", systemImage: "snowflake")
+                        .font(.subheadline.weight(.semibold))
+                        .accessibilityLabel("frostempfindlich, heute Frost erwartet")
+                } else {
+                    Image(systemName: "snowflake")
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("frostempfindlich")
+                }
             }
         }
         .accessibilityElement(children: .combine)

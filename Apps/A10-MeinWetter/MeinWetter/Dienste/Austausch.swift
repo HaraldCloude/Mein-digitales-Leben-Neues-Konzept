@@ -3,6 +3,7 @@
 
 import Foundation
 import LifeConnect
+import SwiftData
 import WidgetKit
 
 @MainActor
@@ -33,6 +34,37 @@ enum Austausch {
     static func meldeGarten(_ info: GartenKurzinfo, ablage: any Austauschablage, jetzt: Date = Date()) {
         guard ablage.istVerfuegbar else { return }
         aendern(ablage, jetzt: jetzt) { $0.garten = ($0.garten ?? []).filter { $0.ort != info.ort } + [info] }
+    }
+
+    static func gartenKurzinfo(ort: String, vergangen: [Wetterstunde], zukunft: [Wetterstunde], breite: Double,
+                               jetzt: Date, kalender: Calendar) -> GartenKurzinfo? {
+        guard let e = Gartenrechnung.giessempfehlung(stunden: vergangen + zukunft, heute: jetzt, breite: breite, kalender: kalender)
+        else { return nil }
+        let frost = Gartenrechnung.frost(stunden: zukunft, jetzt: jetzt, kalender: kalender)
+        return GartenKurzinfo(ort: ort, giessenLiter: e.menge, begruendung: e.begruendung,
+                              frost: frost == .keiner ? nil : frost?.text, stand: jetzt)
+    }
+
+    /// Meldet alle Garten-Orte, auch ohne dass ihre Garten-Kachel zu sehen war (Mein Garten, Etappe MG3).
+    /// Gleiche Anfragen und gleicher Zwischenspeicher wie die Kachel. Orte ohne die Rolle „Garten“ fallen weg;
+    /// klappt das Laden nicht, bleibt die letzte Angabe.
+    static func meldeAlleGaerten(kontext: ModelContext, dienste: AppDienste, jetzt: Date = Date(), kalender: Calendar = .current) async {
+        guard dienste.ablage.istVerfuegbar else { return }
+        let dienst = WetterDienst(anbieter: dienste.wetter, warnAnbieter: dienste.warnungen, kontext: kontext,
+                                  jetzt: { jetzt }, kalender: kalender)
+        let abfragen = OrteDienst(kontext: kontext).orte().filter { $0.ortRolle == .garten }.map { Ortsabfrage($0) }
+        var neu: [GartenKurzinfo] = []
+        for abfrage in abfragen {
+            guard let zukunft = try? await dienst.wetter(abfrage, erzwingen: false).vorhersage.stunden,
+                  let vergangen = try? await dienste.garten.letzteTage(abfrage.koordinate, kalender: kalender),
+                  let info = gartenKurzinfo(ort: abfrage.name, vergangen: vergangen, zukunft: zukunft,
+                                            breite: abfrage.koordinate.breitengrad, jetzt: jetzt, kalender: kalender) else { continue }
+            neu.append(info)
+        }
+        let namen = Set(abfragen.map(\.name)), geladen = Set(neu.map(\.ort))
+        aendern(dienste.ablage, jetzt: jetzt) {
+            $0.garten = ($0.garten ?? []).filter { namen.contains($0.ort) && !geladen.contains($0.ort) } + neu
+        }
     }
 
     /// Die besten Zeiten der nächsten 3 Tage am Wohnort für jede Sportart.

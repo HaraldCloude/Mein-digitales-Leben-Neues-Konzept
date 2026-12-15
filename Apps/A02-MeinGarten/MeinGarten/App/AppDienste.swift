@@ -9,17 +9,28 @@ import LifeNotify
 struct AppDienste {
     let mitteilungen: any Mitteilungsdienst
     let speicher: UserDefaults
+    let ablage: any Austauschablage
 
     var einstellungen: MitteilungsEinstellungen { MitteilungsEinstellungen(speicher: speicher) }
     var sicherungsStand: SicherungsStand { SicherungsStand(speicher: speicher) }
 
     static func echt(beimAntippen: @escaping @MainActor @Sendable (URL) -> Void) -> AppDienste {
-        AppDienste(mitteilungen: AppleMitteilungen(beimAntippen: beimAntippen), speicher: .standard)
+        AppDienste(mitteilungen: AppleMitteilungen(beimAntippen: beimAntippen), speicher: .standard,
+                   ablage: OrdnerAblage.appGruppe())
     }
 
-    static func test() -> AppDienste {
-        AppDienste(mitteilungen: TestMitteilungen(),
-                   speicher: UserDefaults(suiteName: "Oberflaechentest-\(ProcessInfo.processInfo.processIdentifier)")!)
+    /// - Parameter beispiel: Legt erfundenes Gartenwetter in die Ablage.
+    static func test(beispiel: Bool = false) -> AppDienste {
+        let ablage = OrdnerAblage(ordner: FileManager.default.temporaryDirectory
+            .appending(path: "Austausch-\(UUID().uuidString)", directoryHint: .isDirectory))
+        if beispiel {
+            var wetter = Meldungen(app: .meinWetter, geschriebenAm: Date())
+            wetter.garten = [GartenKurzinfo(ort: "Musterstadt", giessenLiter: 10, begruendung: "Es verdunstet mehr Wasser, als Regen fällt.",
+                                            frost: "Frost bis −2°", stand: Date())]
+            try? ablage.schreiben(wetter)
+        }
+        return AppDienste(mitteilungen: TestMitteilungen(),
+                   speicher: UserDefaults(suiteName: "Oberflaechentest-\(ProcessInfo.processInfo.processIdentifier)")!, ablage: ablage)
     }
 
     /// Plant die Erinnerungen neu. Beim ersten Mal fragt das System nach der Erlaubnis.

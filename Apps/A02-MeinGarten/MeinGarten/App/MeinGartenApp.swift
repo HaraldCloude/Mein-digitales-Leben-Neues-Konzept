@@ -20,7 +20,7 @@ struct MeinGartenApp: App {
         self.speicher = speicher
         let navigation = Navigation()
         _navigation = State(initialValue: navigation)
-        dienste = Self.istOberflaechenTest ? .test() : .echt { navigation.oeffne($0) }
+        dienste = Self.istOberflaechenTest ? .test(beispiel: Self.argumente.contains("-Beispielgarten")) : .echt { navigation.oeffne($0) }
         _speicherFehlt = State(initialValue: !dauerhaft)
         if Self.istOberflaechenTest && Self.argumente.contains("-Beispielgarten") {
             Beispielgarten.anlegen(in: speicher.mainContext)

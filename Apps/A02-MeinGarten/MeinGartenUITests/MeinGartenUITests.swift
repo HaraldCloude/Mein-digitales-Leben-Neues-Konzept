@@ -149,10 +149,22 @@ final class MeinGartenUITests: XCTestCase {
         XCTAssertTrue(app.buttons["rueckgaengig"].firstMatch.waitForExistence(timeout: 5))
         tippe("arbeit-Hochbeet gießen", in: app)                        // bleibt in der Liste, jetzt in 3 Tagen
         zeigt("alle 3 Tage", in: app)
-        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Heute'")).firstMatch.exists)
+        let heuteFaellig = app.staticTexts.matching(NSPredicate(
+            format: "label == 'Heute' OR (label BEGINSWITH 'Fällig' AND (label CONTAINS 'Heute' OR value CONTAINS 'Heute'))")).firstMatch
+        XCTAssertFalse(heuteFaellig.exists)
         bildschirmfoto("Arbeit", von: app)
         tippe("letztes-rueckgaengig", in: app)
-        zeigt("Heute", in: app)
+        XCTAssertTrue(heuteFaellig.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testGartenwetterUndFrost() throws {
+        let app = starteApp(beispiel: true)
+        zeigt("Heute gießen: etwa 10 l/m²", in: app)
+        zeigt("Frostempfindlich: Tomate", in: app)
+        bereich("Pflanzen", in: app)
+        XCTAssertTrue(app.buttons["pflanze-Tomate"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("PflanzenFrost", von: app)
     }
 
     @MainActor

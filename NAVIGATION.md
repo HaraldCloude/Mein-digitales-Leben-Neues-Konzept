@@ -42,7 +42,7 @@ Darunter vier Kacheln untereinander, in dieser Reihenfolge [bestätigt]:
 |---|---|---|
 | **Wetter** | Ort, Temperatur, Wettersymbol, Höchst- und Tiefstwert, eine aktive DWD-Warnung falls vorhanden [bestätigt] | Mein Wetter [bestätigt] |
 | **Termine** | Die heutigen Termine aus dem Apple Kalender, nur Anzeige (D012) | Apple Kalender [Vorschlag, da die Termine von dort kommen] |
-| **Tägliche Aufgaben** | Aufgaben, die die Apps melden, mit Name der App (z. B. „Gießen – Mein Garten“) | Die App, die die Aufgabe gemeldet hat. Abgehakt wird dort, nicht in Mein Leben [bestätigt] |
+| **Tägliche Aufgaben** | Aufgaben, die die Apps melden, mit Name der App (z. B. „Gießen – Mein Garten“) | Die App, die die Aufgabe gemeldet hat. Abgehakt wird dort, nicht in Mein Leben [bestätigt]. Gebaut mit Mein Garten MG3: heute Fälliges und Überfälliges, höchstens 6 Zeilen |
 | **Nachrichten** | Mitteilungen der eigenen Apps und Medien-Nachrichten (D013) | Mitteilung: die meldende App [Vorschlag]. Medien-Nachricht: offen, hängt an Meine Nachrichten (A12, verschoben) |
 
 Unter den Kacheln: **App-Symbole** zum direkten Öffnen [bestätigt]. Dort stehen alle verfügbaren Apps (O9, entschieden in P4, siehe DESIGN.md).
@@ -85,9 +85,10 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 - Liste der aktiven DWD-Warnungen für alle gespeicherten Orte, die schwerste zuerst. Tippen zeigt den vollständigen Warntext. [Vorschlag]
 - Ohne Warnung: Hinweis „Keine Warnungen“. [Vorschlag]
 
-## 3a. Mein Garten (A02), Stand MG2
+## 3a. Mein Garten (A02), Stand MG3
 - Bereiche: **Arbeiten** (Start), **Beete**, **Pflanzen**, **Einstellungen**. „Ernte“ folgt in MG4.
 - Arbeiten: Überfällig, Heute, Demnächst; von dort zum Verlauf und zur einzelnen Arbeit. Beet- und Pflanzenseiten zeigen ihre Arbeiten.
+- Arbeiten beginnt mit dem Gartenwetter aus Mein Wetter (gießen oder nicht, Frost). Fehlt eine Angabe von heute, führt ein Knopf zu Mein Wetter. Auf der Seite einer Gießarbeit steht es ebenfalls.
 - App-Adresse `meingarten://` mit `arbeiten`, `beete`, `pflanzen`, `einstellungen`.
 
 ## 4. Bildschirmübersicht (erste Referenz)

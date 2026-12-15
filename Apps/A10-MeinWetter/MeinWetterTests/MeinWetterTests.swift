@@ -507,3 +507,30 @@ private func melderAufbau(_ warnungen: TestWarnungen, mitteilungen: TestMitteilu
     #expect(mitteilung.text.contains("-4°"))
     #expect(mitteilung.text.contains("keine amtliche Warnung"))
 }
+
+/// Mein Garten braucht die Angaben, auch wenn die Garten-Kachel nicht zu sehen war (Mein Garten, Etappe MG3).
+@MainActor @Test func alleGartenOrteWerdenGemeldet() async throws {
+    let ordner = FileManager.default.temporaryDirectory.appending(path: "MG3-\(UUID().uuidString)", directoryHint: .isDirectory)
+    defer { try? FileManager.default.removeItem(at: ordner) }
+    let ablage = OrdnerAblage(ordner: ordner)
+    let kontext = neuerKontext()
+    let orte = OrteDienst(kontext: kontext)
+    orte.hinzufuegen(musterstadt)
+    let garten = orte.hinzufuegen(musterdorf)
+    orte.setzeRolle(.garten, fuer: garten)
+    func dienste(_ wetter: any Wetteranbieter) -> AppDienste {
+        AppDienste(wetter: wetter, warnungen: BeispielAnbieter(), ortssuche: BeispielOrtssuche(), standort: KeinStandort(),
+                   ablage: ablage, mitteilungen: TestMitteilungen(),
+                   einstellungen: MitteilungsEinstellungen(speicher: UserDefaults(suiteName: "MG3-\(UUID().uuidString)")!))
+    }
+    func gemeldet() -> [GartenKurzinfo]? { ablage.lesenAlle().first?.garten }
+
+    await Austausch.meldeAlleGaerten(kontext: kontext, dienste: dienste(BeispielAnbieter()))
+    #expect(gemeldet()?.map(\.ort) == [garten.name])
+    // Ohne Verbindung bleibt die letzte Angabe, ohne die Rolle fällt sie weg.
+    await Austausch.meldeAlleGaerten(kontext: kontext, dienste: dienste(TestAnbieter(.failure(.keineVerbindung))))
+    #expect(gemeldet()?.count == 1)
+    orte.setzeRolle(nil, fuer: garten)
+    await Austausch.meldeAlleGaerten(kontext: kontext, dienste: dienste(BeispielAnbieter()))
+    #expect(gemeldet()?.isEmpty == true)
+}

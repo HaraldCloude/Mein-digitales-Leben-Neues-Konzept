@@ -179,9 +179,15 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
 - Mein Garten, Etappe MG1 (abgenommen am 15.12.2026): `Apps/A02-MeinGarten`, Zweig `feature/mein-garten-mg1`.
   - Bereiche Beete, Pflanzen, Einstellungen. „Ernte“ kommt in MG4.
   - Logik in `Dienste/GartenDienst.swift`, Eingabe über Entwürfe (`Modelle/Entwurf.swift`), Sicherung in `Dienste/GartenSicherung.swift` (datenVersion 1). Seiten merken sich nur Kennungen (`Ziel`).
-  - Team ist eingetragen, die App-Kennung aber nicht bei Apple angemeldet. Vor dem ersten Build mit `-allowProvisioningUpdates` fragen. Keine App-Gruppe bis MG3.
+  - Team ist eingetragen, die App-Kennung aber nicht bei Apple angemeldet. Vor dem ersten Build mit `-allowProvisioningUpdates` fragen.
 - Mein Garten, Etappe MG2 (abgenommen am 15.12.2026): Zweig `feature/mein-garten-mg2`, enthält auch `feature/mein-leben-uhr` (D103).
   - `Erinnerungsplan` berechnet die Mitteilungen (D104), `HauptAnsicht` plant sie bei jeder Änderung und beim Öffnen neu. Wird die App länger als 30 Tage nicht geöffnet, kommen nur noch Mitteilungen an neuen Fälligkeitstagen.
   - Neue Modelle ohne Umstellungsplan ergänzt; ein Test öffnet einen MG1-Speicher.
   - Testargumente: `-Oberflaechentest`, `-Beispielgarten`.
+- Mein Garten, Etappe MG3 (zur Abnahme, 15.12.2026): Zweig `feature/mein-garten-mg3`.
+  - `Dienste/Austausch.swift` liest das Gartenwetter aus `A10.json` und schreibt `A02.json`; Anzeige in `Bereiche/Arbeiten/WetterHinweis.swift`. `HauptAnsicht` meldet bei jeder Änderung und beim Öffnen.
+  - Mein Wetter: `Austausch.meldeAlleGaerten` läuft beim Öffnen, im Hintergrund und wenn sich eine Rolle ändert.
+  - Mein Leben: `Bereiche/Heute/AufgabenKachel.swift`. Testargument `-OhneAustausch`.
+  - Neue Apps mit App-Gruppe: im Speicher immer `groupContainer: .none` angeben (D106). Den Speicherort von Mein Wetter nicht ändern, sonst sind die Orte weg.
+  - Die App-Kennung von Mein Garten braucht bei der Anmeldung jetzt auch die App-Gruppe.
 - Xcode immer über `MeinDigitalesLeben.xcworkspace` öffnen. Sind zwei App-Projekte einzeln offen, meldet Xcode „Missing package product“.

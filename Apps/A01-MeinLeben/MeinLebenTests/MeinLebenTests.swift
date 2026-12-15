@@ -1,6 +1,7 @@
 // Logik-Tests für Mein Leben (Swift Testing), Phase P9.
 
 import Foundation
+import LifeConnect
 import Testing
 @testable import MeinLeben
 
@@ -36,4 +37,24 @@ import Testing
     #expect(AnalogUhr.winkel(stunde: 15, minute: 0) == (90, 0))
     #expect(AnalogUhr.winkel(stunde: 0, minute: 30) == (15, 180))
     #expect(AnalogUhr.winkel(stunde: 23, minute: 59).stunde < 360)
+}
+
+// MARK: - Tägliche Aufgaben
+
+@Test func aufgabenNurFaelligeAllerApps() {
+    let jetzt = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: Date())!
+    func aufgabe(_ titel: String, tage: Double, erledigt: Bool = false) -> Tagesaufgabe {
+        Tagesaufgabe(id: titel, titel: titel, faelligAm: jetzt.addingTimeInterval(tage * 86_400), erledigt: erledigt)
+    }
+    var unbekannt = Meldungen(app: .meinWetter, geschriebenAm: jetzt, aufgaben: [aufgabe("fremd", tage: 0)])
+    unbekannt.appNummer = "A99"
+    let auswahl = FaelligeAufgabe.auswahl([
+        Meldungen(app: .meinWetter, geschriebenAm: jetzt),
+        Meldungen(app: .meinGarten, geschriebenAm: jetzt, aufgaben: [
+            aufgabe("heute", tage: 0), aufgabe("alt", tage: -20), aufgabe("morgen", tage: 1), aufgabe("fertig", tage: 0, erledigt: true)]),
+        unbekannt,
+    ], jetzt: jetzt)
+    #expect(auswahl.map(\.aufgabe.titel) == ["alt", "heute"])
+    #expect(auswahl[0].untertitel(jetzt: jetzt).hasPrefix("Mein Garten · überfällig seit "))
+    #expect(auswahl[1].untertitel(jetzt: jetzt) == "Mein Garten")
 }

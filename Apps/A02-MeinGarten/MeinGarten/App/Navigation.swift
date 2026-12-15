@@ -46,6 +46,8 @@ final class Navigation {
     var bereich: Bereich = .arbeiten
     /// Wird beim Öffnen der App und um Mitternacht erneuert, damit „Heute“ stimmt.
     var jetzt = Date()
+    /// Aus Mein Wetter; wird beim Öffnen der App gelesen.
+    var wetter = GartenWetter.keinZugang
 
     func oeffne(_ url: URL) {
         bereich = Bereich.aus(url)

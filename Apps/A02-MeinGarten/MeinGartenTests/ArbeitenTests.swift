@@ -1,6 +1,7 @@
 // Logik-Tests für Gartenarbeiten, Verlauf und Erinnerungen (Etappe MG2). Nur erfundene Daten.
 
 import Foundation
+import LifeConnect
 import LifeNotify
 import LifeTime
 import SwiftData
@@ -209,4 +210,46 @@ private enum StandMG1 {
     #expect(try dienst.pflanzen().first?.beet?.name == "Altes Beet")
     try dienst.sichern(entwurf("Gießen", am: tag(15)))
     #expect(try dienst.arbeiten().count == 1)
+}
+
+// MARK: - Austausch mit Mein Wetter und Mein Leben (Etappe MG3)
+
+private func testAblage() -> OrdnerAblage {
+    OrdnerAblage(ordner: FileManager.default.temporaryDirectory.appending(path: "Garten-\(UUID().uuidString)", directoryHint: .isDirectory))
+}
+
+@Test func gartenwetterGiltNurHeute() throws {
+    let ablage = testAblage()
+    #expect(GartenWetter.lesen(OrdnerAblage(ordner: nil)) == .keinZugang)
+    #expect(GartenWetter.lesen(ablage, jetzt: tag(15), zeit: zeit) == .nichtAktuell)
+    var m = Meldungen(app: .meinWetter, geschriebenAm: tag(15))
+    m.garten = [GartenKurzinfo(ort: "B", giessenLiter: 0, begruendung: "nass", frost: "Frost", stand: tag(15, stunde: 7)),
+                GartenKurzinfo(ort: "A", giessenLiter: 10, begruendung: "trocken", frost: nil, stand: tag(14, stunde: 20))]
+    try ablage.schreiben(m)
+    let heute = GartenWetter.lesen(ablage, jetzt: tag(15), zeit: zeit)
+    #expect(heute.infos.map(\.ort) == ["B"])
+    #expect(heute.frost)
+    #expect(GartenWetter.lesen(ablage, jetzt: tag(16), zeit: zeit) == .nichtAktuell)
+}
+
+@MainActor @Test func arbeitenAnMeinLebenMelden() throws {
+    let dienst = neuerDienst(), ablage = testAblage()
+    var b = BeetEntwurf(); b.name = "Hochbeet"
+    var giessen = entwurf("Gießen", am: tag(1)); giessen.zuordnung = .beet(try dienst.sichern(b).kennung)   // lange überfällig
+    try dienst.sichern(giessen)
+    try dienst.sichern(entwurf("Jäten", am: tag(20)))
+    try dienst.sichern(entwurf("Hecke", am: tag(1, 3, jahr: 2027)))                                         // zu weit weg
+    try dienst.abhaken(dienst.sichern(entwurf("Fertig", am: tag(15))), jetzt: tag(15))
+    Aufgabenmeldung.melden(Aufgabenmeldung.aufgaben(try dienst.arbeiten(), jetzt: tag(15), zeit: zeit), ablage: ablage, jetzt: tag(15))
+    let datei = try #require(ablage.lesenAlle().first)
+    #expect(datei.appNummer == "A02")
+    #expect(datei.aufgaben.map(\.titel) == ["Gießen (Hochbeet)", "Jäten"])
+    #expect(datei.aufgaben.first?.sprungziel?.adresse?.absoluteString == "meingarten://arbeiten")
+}
+
+/// Im Ordner der App-Gruppe läge die Datei neben der gleichnamigen von Mein Wetter (D106).
+@Test func speicherLiegtNichtInDerAppGruppe() {
+    let pfad = Speicher.konfiguration(fluechtig: false).url.path()
+    #expect(pfad.hasPrefix(URL.applicationSupportDirectory.path()))
+    #expect(!pfad.contains("AppGroup") && !pfad.contains("Group%20Containers"))
 }

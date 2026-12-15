@@ -1,6 +1,6 @@
 # Konzept „Mein Garten“ (A02)
 
-- Stand: 15.12.2026, **abgenommen** mit den Antworten 1a, 2a, 3a, 4a, 5a (D101). Etappen MG1 und MG2 sind gebaut.
+- Stand: 15.12.2026, **abgenommen** mit den Antworten 1a, 2a, 3a, 4a, 5a (D101). Etappen MG1 bis MG3 sind gebaut. Ab MG4 gilt `MeinGarten_Umsetzungsplan.md` (D107); bei Abweichungen geht er vor.
 - Auftrag: „Weiter mit MeinGarten“ (15.12.2026), Beginn der Phase P15.
 
 Markierungen: **[festgelegt]** steht schon in den abgenommenen Dokumenten · **[Vorschlag]** von Claude, gilt erst mit deiner Abnahme · **[Frage]** braucht deine Entscheidung (Abschnitt 8).
@@ -17,7 +17,9 @@ Markierungen: **[festgelegt]** steht schon in den abgenommenen Dokumenten · **[
 | Geerntetes an Meine Küche melden | [festgelegt]; wird gebaut, sobald es Meine Küche gibt |
 | Pflanzensteckbriefe aus Mein Wissen | später, A11 ist noch nicht festgelegt |
 
-Nicht geplant: Pflanzen per Foto erkennen, Gartenplan zum Zeichnen, KI-Funktionen, Einkauf von Saatgut.
+Nachträglich gewünscht (15.12.2026): Pflanzen per Foto bestimmen, siehe Abschnitt 9.
+
+Nicht geplant: Gartenplan zum Zeichnen, weitere KI-Funktionen, Einkauf von Saatgut.
 
 ## 2. Bereiche
 
@@ -60,7 +62,7 @@ Alle Felder sind Vorschläge. Nur Name und Titel sind Pflicht, alles andere ist 
 
 **Mein Wetter → Mein Garten**
 - Mein Wetter legt für Orte mit der Rolle „Garten“ die Gießempfehlung (Liter je m²) und Frost ab. Mein Garten liest nur.
-- Grenze: Die Angabe wird nur erneuert, wenn Mein Wetter die Garten-Kachel lädt, und gilt einen Tag. Mein Garten zeigt deshalb immer den Stand an und sagt, wenn nichts Aktuelles da ist.
+- Grenze: Die Angabe wird nur erneuert, wenn Mein Wetter geöffnet wird oder im Hintergrund lädt, und gilt an diesem Tag (D105). Mein Garten zeigt deshalb immer den Stand an und sagt, wenn nichts Aktuelles da ist.
 - Frostempfindliche Pflanzen werden bei Frost in der App hervorgehoben. Die Frost-Mitteilung selbst kommt weiter nur von Mein Wetter, damit du nicht doppelt gewarnt wirst.
 
 **Mein Garten → Mein Leben**
@@ -95,3 +97,28 @@ Empfohlen ist jeweils **a**.
 3. **Fotos von Pflanzen:** a) Ja, verkleinert und nur in der App gespeichert; die Sicherungsdatei wird dadurch größer. b) Keine Fotos.
 4. **Gießen nach Wetter:** a) Die App zeigt die Empfehlung bei der Gießarbeit, du entscheidest selbst. b) Bei genug Regen verschiebt die App das Gießen von allein.
 5. **Mehrere Geräte:** a) Abgleich über deine private iCloud, anfangs ausgeschaltet, gebaut in MG5. b) Kein Abgleich; jedes Gerät hat seinen eigenen Stand.
+
+## 9. Nachtrag: Pflanzen per Foto bestimmen
+
+Wunsch des Auftraggebers vom 15.12.2026 („pflanzenbestimmung mit ki (plantsnap)“). Dienst und Etappe sind abgenommen (D107), der Ablauf ist **[Vorschlag]**.
+
+**Ablauf**
+- Im Bereich Pflanzen: Foto aufnehmen oder auswählen. Die App zeigt das verkleinerte Foto und den Empfänger und sendet erst nach Bestätigung (wie D028).
+- Standort und andere Zusatzangaben werden vorher aus dem Foto entfernt.
+- Ergebnis: einige Vorschläge mit Wahrscheinlichkeit. Ein Tipp übernimmt den Namen in eine neue oder vorhandene Pflanze. Die Person entscheidet, die App trägt nichts von allein ein.
+- Hinweis in der App: Das Ergebnis kann falsch sein und taugt nicht, um Essbares von Giftigem zu unterscheiden.
+- Der Zugangsschlüssel liegt im Apple-Schlüsselbund. Ohne Schlüssel oder Internet bleibt alles andere nutzbar.
+
+**Dienste** (Webseiten der Anbieter, Stand 15.12.2026)
+
+| Dienst | Für eigene Apps nutzbar | Kosten | Fotos |
+|---|---|---|---|
+| PlantSnap | Auf der Webseite ist keine Schnittstelle für andere Apps zu finden | keine Angabe | nicht geprüft (Datenschutztext war nicht lesbar) |
+| **Pl@ntNet** (empfohlen) | Ja, mit kostenlosem Konto und Schlüssel | Kostenlos bis 500 Bestimmungen am Tag | Laut Anbieter nicht gespeichert und nicht zum Training genutzt; Datum und Uhrzeit der Anfragen werden gespeichert |
+| Plant.id (Kindwise) | Ja, rät aber davon ab, den Dienst direkt aus einer App aufzurufen | 100 Bestimmungen zum Testen frei, danach etwa 5 Cent je Bestimmung | Werden gespeichert, Dauer nicht geprüft |
+
+Vor dem Bau noch zu prüfen: deutsche Pflanzennamen bei Pl@ntNet und ob der Schlüssel direkt aus der App benutzt werden darf.
+
+**Einordnung:** eigene Etappe MG6 nach dem Umsetzungsplan zum Modulkonzept M02 (`MeinGarten_Umsetzungsplan.md`, D107), mit Pl@ntNet.
+
+Quellen: https://my.plantnet.org/pricing, https://my.plantnet.org/doc/faq, https://my.plantnet.org/terms_of_use, https://www.plantsnap.com, https://www.kindwise.com/faq, https://kindwise.com/pricing

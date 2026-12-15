@@ -4,7 +4,7 @@
 //
 // Wetter: kommt über die Austauschablage (LifeConnect) von Mein Wetter, seit D100 über die App-Gruppe.
 // Ohne Zugang zur App-Gruppe zeigt die Kachel einen Hinweis (D032).
-// Aufgaben und Nachrichten: Es gibt noch keine App, die etwas meldet (D014).
+// Aufgaben: meldet Mein Garten (AufgabenKachel.swift). Nachrichten werden noch nicht angezeigt.
 
 import LifeConnect
 import LifeDesign
@@ -27,9 +27,7 @@ struct HeuteAnsicht: View {
                     LazyVGrid(columns: kachelSpalten, spacing: LifeMass.kartenAbstand) {
                         WetterKachel(ablage: ablage)
                         TermineKachel(kalender: kalender)
-                        LifeCard("Tägliche Aufgaben", symbol: "checklist", farbe: LifeTheme.meinLeben.farbe) {
-                            KachelHinweis("Noch keine Aufgaben. Aufgaben melden später die Apps, zum Beispiel „Gießen – Mein Garten“.")
-                        }
+                        AufgabenKachel(ablage: ablage)
                         LifeCard("Nachrichten", symbol: "bell.badge", farbe: LifeTheme.meinLeben.farbe) {
                             KachelHinweis("Noch keine Nachrichten. Hier erscheinen später Mitteilungen deiner Apps.")
                         }

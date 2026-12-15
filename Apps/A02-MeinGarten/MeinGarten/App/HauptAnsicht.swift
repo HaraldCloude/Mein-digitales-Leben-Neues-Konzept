@@ -1,6 +1,7 @@
 // Mein Garten – Rahmen mit den Bereichen.
 // iPhone: Tab-Leiste unten. iPad und Mac: Seitenleiste links (D016).
 
+import LifeConnect
 import LifeDesign
 import LifeNotify
 import SwiftData
@@ -10,7 +11,7 @@ struct HauptAnsicht: View {
     @Bindable var navigation: Navigation
     let dienste: AppDienste
     @Environment(\.scenePhase) private var phase
-    @Query(filter: #Predicate<Gartenarbeit> { !$0.abgeschlossen && $0.erinnern }) private var arbeiten: [Gartenarbeit]
+    @Query(filter: #Predicate<Gartenarbeit> { !$0.abgeschlossen }) private var arbeiten: [Gartenarbeit]
     @AppStorage private var mitteilungenAn: Bool
     @AppStorage private var erinnerungsZeit: Int
 
@@ -30,8 +31,23 @@ struct HauptAnsicht: View {
 
     private var planung: Planung {
         Planung(plan: mitteilungenAn ? Erinnerungsplan.berechnen(
-            arbeiten.map { .init(titel: $0.titel, faelligAm: $0.faelligAm) },
+            arbeiten.filter(\.erinnern).map { .init(titel: $0.titel, faelligAm: $0.faelligAm) },
             uhrzeitMinuten: erinnerungsZeit, jetzt: navigation.jetzt) : [], jetzt: navigation.jetzt)
+    }
+
+    private struct Meldung: Equatable {
+        var aufgaben: [Tagesaufgabe]
+        var jetzt: Date
+    }
+
+    private var meldung: Meldung {
+        Meldung(aufgaben: Aufgabenmeldung.aufgaben(arbeiten, jetzt: navigation.jetzt), jetzt: navigation.jetzt)
+    }
+
+    /// „Heute“ und das Gartenwetter neu bestimmen.
+    private func erneuern() {
+        navigation.jetzt = Date()
+        navigation.wetter = GartenWetter.lesen(dienste.ablage)
     }
 
     var body: some View {
@@ -50,14 +66,16 @@ struct HauptAnsicht: View {
         .tabViewStyle(.sidebarAdaptable)
         .lifeSeitenleiste()
         .lifeAkzent(LifeTheme.meinGarten.farbe)
+        .environment(\.gartenWetter, navigation.wetter)
+        .task(id: meldung) { Aufgabenmeldung.melden(meldung.aufgaben, ablage: dienste.ablage) }
         .task(id: planung) { await dienste.planen(planung.plan) }
         .onChange(of: phase, initial: true) {
             guard phase == .active else { return }
-            navigation.jetzt = Date()
+            erneuern()
             Task { await dienste.sicherungPruefen() }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
-            navigation.jetzt = Date()
+            erneuern()
         }
     }
 }

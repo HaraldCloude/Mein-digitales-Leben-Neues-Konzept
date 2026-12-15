@@ -12,6 +12,7 @@ struct ArbeitenAnsicht: View {
            sort: [SortDescriptor(\Gartenarbeit.faelligAm), SortDescriptor(\Gartenarbeit.titel)])
     private var arbeiten: [Gartenarbeit]
     @Query(sort: \Erledigung.erledigtAm, order: .reverse) private var verlauf: [Erledigung]
+    @Environment(\.gartenWetter) private var wetter
     @State private var neu = false
     /// Gerade abgehakt; dafür bietet die Leiste unten „Rückgängig“ an.
     @State private var zuletzt: UUID?
@@ -21,7 +22,7 @@ struct ArbeitenAnsicht: View {
         let zeit = Zeitangaben()
         NavigationStack {
             Group {
-                if arbeiten.isEmpty {
+                if arbeiten.isEmpty && wetter.infos.isEmpty {
                     LifeEmptyState(verlauf.isEmpty ? "Noch keine Arbeit" : "Alles erledigt", symbol: "checklist",
                                    text: "Trage ein, was im Garten zu tun ist, zum Beispiel gießen alle 3 Tage.") {
                         Button("Arbeit eintragen") { neu = true }
@@ -30,6 +31,13 @@ struct ArbeitenAnsicht: View {
                     }
                 } else {
                     List {
+                        WetterHinweis()
+                        if arbeiten.isEmpty {
+                            Section {
+                                Text(verlauf.isEmpty ? "Noch keine Arbeit eingetragen." : "Alles erledigt").foregroundStyle(.secondary)
+                                Button("Arbeit eintragen") { neu = true }
+                            }
+                        }
                         abschnitt("Überfällig", arbeiten.filter { zeit.faelligkeit($0.faelligAm, jetzt: jetzt) == .ueberfaellig })
                         abschnitt("Heute", arbeiten.filter { zeit.faelligkeit($0.faelligAm, jetzt: jetzt) == .heute })
                         abschnitt("Demnächst", arbeiten.filter { zeit.faelligkeit($0.faelligAm, jetzt: jetzt) == .spaeter })

@@ -51,6 +51,7 @@ private struct ArbeitInhalt: View {
                     .accessibilityIdentifier("letztes-rueckgaengig")
                 }
             }
+            if arbeit.arbeitsArt == .giessen, !arbeit.abgeschlossen { WetterHinweis(mitFrost: false) }
             if !verlauf.isEmpty {
                 Section("Zuletzt erledigt") {
                     ForEach(verlauf.prefix(10)) { Text($0.erledigtAm.formatted(date: .long, time: .omitted)) }
