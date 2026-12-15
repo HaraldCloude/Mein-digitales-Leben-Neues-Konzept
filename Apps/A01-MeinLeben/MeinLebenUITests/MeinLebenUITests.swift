@@ -72,8 +72,10 @@ final class MeinLebenUITests: XCTestCase {
         let app = starteApp()
         bereich("Einstellungen", in: app)
         XCTAssertTrue(app.staticTexts["Freigaben"].waitForExistence(timeout: 5) || app.staticTexts["FREIGABEN"].exists)
-        XCTAssertTrue(app.staticTexts["Über die App"].exists || app.staticTexts["ÜBER DIE APP"].exists)
         XCTAssertTrue(app.buttons["alle-daten-loeschen"].exists)
+        let ueber = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Über die App'")).firstMatch
+        for _ in 0..<3 where !ueber.waitForExistence(timeout: 2) { app.swipeUp() }   // auf kleinen Geräten weiter unten
+        XCTAssertTrue(ueber.exists)
     }
 
     /// Ganz oben stehen Wochentag, Datum, Kalenderwoche und Uhrzeit; digital oder analog wählt man in den Einstellungen.
