@@ -93,6 +93,19 @@ public struct Zeitangaben: Sendable {
         zeit.formatted(stil.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits))
     }
 
+    /// Kalenderwoche nach deutscher Regel (DIN/ISO 8601): Die Woche beginnt am Montag, KW 1 enthält den 4. Januar.
+    public func kalenderwoche(_ datum: Date) -> Int {
+        var iso = Calendar(identifier: .iso8601)
+        iso.timeZone = kalender.timeZone
+        return iso.component(.weekOfYear, from: datum)
+    }
+
+    /// „Dienstag“
+    public func wochentag(_ datum: Date) -> String { datum.formatted(stil.weekday(.wide)) }
+
+    /// „15. Dezember 2026“
+    public func datumLang(_ datum: Date) -> String { datum.formatted(stil.day().month(.wide).year()) }
+
     /// „12.12.“
     public func datumKurz(_ datum: Date) -> String {
         datum.formatted(stil.day(.twoDigits).month(.twoDigits))

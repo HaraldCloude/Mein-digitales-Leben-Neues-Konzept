@@ -1,6 +1,7 @@
 # Aufgaben
 
 ## Offen
+- [ ] Mein Leben: Datum und Uhr auf „Heute“ abnehmen (D103)
 - [x] P15 Mein Garten, Etappe MG1 abgenommen (15.12.2026)
 - [ ] P15 Mein Garten, vor MG4: Quelle der Aussaat- und Erntemonate zeigen und freigeben lassen
 - [ ] P15 Mein Garten: App-Kennung bei Apple anmelden (vorher fragen), danach auf dem iPhone installierbar

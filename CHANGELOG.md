@@ -2,6 +2,9 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Leben)
+- „Heute“ zeigt ganz oben Wochentag, Datum, Kalenderwoche und Uhrzeit, digital oder analog (Wahl in den Einstellungen)
+
 ### Hinzugefügt (15.12.2026, Mein Garten, Etappe MG1)
 - Neue App „Mein Garten“ für iPhone, iPad und Mac: Beete und Pflanzen anlegen, ändern, löschen und suchen
 - Verschlüsselte Sicherung, Wiederherstellen und „Alle Daten löschen“ in den Einstellungen
