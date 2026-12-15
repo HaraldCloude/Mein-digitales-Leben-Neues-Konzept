@@ -3,7 +3,7 @@
 - Datum: 15.12.2026
 - Grundlage: Konzept Mein Wetter 2.0 (D089), Bereich 12; Entscheidung D096
 - Quellen: keine neue
-- Status: **wartet auf Abnahme**
+- Status: **abgenommen** (Entscheidung A von Harald, 15.12.2026)
 
 ## Umfang
 - Kurzbefehle und Siri: „Wetter jetzt“ und „Wetter morgen“ für den Wohnort, „Muss ich heute gießen?“ für alle Garten-Orte. Sie erscheinen ohne Einrichten in der App „Kurzbefehle“.

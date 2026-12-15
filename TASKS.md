@@ -36,7 +36,8 @@
 - [x] Etappe W5 abgenommen (Regenradar, Warnkarte, Modellvergleich), 14.12.2026
 - [x] Apple Karten für das Routenwetter freigegeben, 14.12.2026
 - [x] Etappe W6 abgenommen (Reise- und Routenwetter, Orte weltweit), 15.12.2026
-- [ ] Etappe W7: Kurzbefehle, Austausch, Widget (umgesetzt, wartet auf Abnahme)
+- [x] Etappe W7 abgenommen (Kurzbefehle, Austausch, Widget), 15.12.2026
+- [ ] Etappe W8: KI-Wetterassistent (vorher K2 klären: Dienst, Zugangsschlüssel, Kostenlimit)
 - [ ] Team in Xcode setzen, damit App-Gruppe und Widget auf echten Geräten laufen (Harald)
 - [ ] Mein Leben in die App-Gruppe aufnehmen, damit es die Austauschablage liest
 - [ ] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) klären
