@@ -49,6 +49,7 @@ private struct BeetInhalt: View {
                 Button { neuePflanze = true } label: { Label("Pflanze hinzufügen", systemImage: "plus") }
                     .accessibilityIdentifier("pflanze-in-beet")
             }
+            ArbeitenAbschnitt(arbeiten: beet.arbeiten ?? [], zuordnung: .beet(beet.kennung))
             Section {
                 Button("Beet löschen", role: .destructive) { fragtLoeschen = true }
                     .accessibilityIdentifier("beet-loeschen")
@@ -71,7 +72,7 @@ private struct BeetInhalt: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Die Pflanzen bleiben ohne Beet erhalten. Das Löschen lässt sich nicht rückgängig machen.")
+            Text("Pflanzen und Arbeiten bleiben ohne Beet erhalten. Das Löschen lässt sich nicht rückgängig machen.")
         }
         .fehlerHinweis($fehler)
     }

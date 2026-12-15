@@ -85,9 +85,10 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 - Liste der aktiven DWD-Warnungen für alle gespeicherten Orte, die schwerste zuerst. Tippen zeigt den vollständigen Warntext. [Vorschlag]
 - Ohne Warnung: Hinweis „Keine Warnungen“. [Vorschlag]
 
-## 3a. Mein Garten (A02), Stand MG1
-- Bereiche: **Beete**, **Pflanzen**, **Einstellungen**. „Arbeiten“ folgt in MG2, „Ernte“ in MG4.
-- App-Adresse `meingarten://` mit `beete`, `pflanzen`, `einstellungen`.
+## 3a. Mein Garten (A02), Stand MG2
+- Bereiche: **Arbeiten** (Start), **Beete**, **Pflanzen**, **Einstellungen**. „Ernte“ folgt in MG4.
+- Arbeiten: Überfällig, Heute, Demnächst; von dort zum Verlauf und zur einzelnen Arbeit. Beet- und Pflanzenseiten zeigen ihre Arbeiten.
+- App-Adresse `meingarten://` mit `arbeiten`, `beete`, `pflanzen`, `einstellungen`.
 
 ## 4. Bildschirmübersicht (erste Referenz)
 

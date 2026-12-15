@@ -2,19 +2,47 @@
 // iPhone: Tab-Leiste unten. iPad und Mac: Seitenleiste links (D016).
 
 import LifeDesign
+import LifeNotify
+import SwiftData
 import SwiftUI
 
 struct HauptAnsicht: View {
     @Bindable var navigation: Navigation
+    let dienste: AppDienste
+    @Environment(\.scenePhase) private var phase
+    @Query(filter: #Predicate<Gartenarbeit> { !$0.abgeschlossen && $0.erinnern }) private var arbeiten: [Gartenarbeit]
+    @AppStorage private var mitteilungenAn: Bool
+    @AppStorage private var erinnerungsZeit: Int
+
+    init(navigation: Navigation, dienste: AppDienste) {
+        self.navigation = navigation
+        self.dienste = dienste
+        _mitteilungenAn = AppStorage(wrappedValue: true, Einstellung.mitteilungen, store: dienste.speicher)
+        _erinnerungsZeit = AppStorage(wrappedValue: Einstellung.erinnerungsZeitAnfangs, Einstellung.erinnerungsZeit,
+                                      store: dienste.speicher)
+    }
+
+    /// Ändert sich eine Arbeit oder eine Einstellung oder kommt die App nach vorn, wird neu geplant.
+    private struct Planung: Equatable {
+        var plan: [GeplanteMitteilung]
+        var jetzt: Date
+    }
+
+    private var planung: Planung {
+        Planung(plan: mitteilungenAn ? Erinnerungsplan.berechnen(
+            arbeiten.map { .init(titel: $0.titel, faelligAm: $0.faelligAm) },
+            uhrzeitMinuten: erinnerungsZeit, jetzt: navigation.jetzt) : [], jetzt: navigation.jetzt)
+    }
 
     var body: some View {
         TabView(selection: $navigation.bereich) {
             ForEach(Bereich.allCases) { bereich in
                 Tab(bereich.titel, systemImage: bereich.symbol, value: bereich) {
                     switch bereich {
+                    case .arbeiten: ArbeitenAnsicht(jetzt: navigation.jetzt)
                     case .beete: BeeteAnsicht()
                     case .pflanzen: PflanzenAnsicht()
-                    case .einstellungen: EinstellungenAnsicht()
+                    case .einstellungen: EinstellungenAnsicht(dienste: dienste)
                     }
                 }
             }
@@ -22,6 +50,15 @@ struct HauptAnsicht: View {
         .tabViewStyle(.sidebarAdaptable)
         .lifeSeitenleiste()
         .lifeAkzent(LifeTheme.meinGarten.farbe)
+        .task(id: planung) { await dienste.planen(planung.plan) }
+        .onChange(of: phase, initial: true) {
+            guard phase == .active else { return }
+            navigation.jetzt = Date()
+            Task { await dienste.sicherungPruefen() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+            navigation.jetzt = Date()
+        }
     }
 }
 

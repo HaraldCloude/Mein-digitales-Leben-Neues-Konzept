@@ -145,7 +145,11 @@ func ungueltigeZahlen(text: String) { #expect(Zahleneingabe.lesen(text) == nil) 
     let dienst = GartenDienst(kontext: kontext)
     #expect(try dienst.beete().count == 2)
     #expect(try dienst.pflanzen().count == 4)
+    #expect(try dienst.arbeiten().count == 3)
+    try dienst.abhaken(dienst.arbeiten()[0])
     try dienst.allesLoeschen()
+    #expect(try dienst.arbeiten().isEmpty)
+    #expect(try dienst.erledigungen().isEmpty)
     #expect(try dienst.beete().isEmpty)
     #expect(try dienst.pflanzen().isEmpty)
 }
@@ -154,6 +158,6 @@ func ungueltigeZahlen(text: String) { #expect(Zahleneingabe.lesen(text) == nil) 
 
 @Test func sprungziele() throws {
     #expect(Bereich.aus(try #require(URL(string: "meingarten://Pflanzen"))) == .pflanzen)
-    #expect(Bereich.aus(try #require(URL(string: "meingarten://irgendwas"))) == .beete)
-    #expect(Bereich.aus(try #require(URL(string: "meinwetter://pflanzen"))) == .beete)
+    #expect(Bereich.aus(try #require(URL(string: "meingarten://irgendwas"))) == .arbeiten)
+    #expect(Bereich.aus(try #require(URL(string: "meinwetter://pflanzen"))) == .arbeiten)
 }

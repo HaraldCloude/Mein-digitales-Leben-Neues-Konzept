@@ -41,6 +41,7 @@ private struct PflanzeInhalt: View {
                 LabeledContent("Frostempfindlich", value: pflanze.frostempfindlich ? "Ja" : "Nein")
             }
             if !pflanze.notiz.isEmpty { Section("Notiz") { Text(pflanze.notiz) } }
+            ArbeitenAbschnitt(arbeiten: pflanze.arbeiten ?? [], zuordnung: .pflanze(pflanze.kennung))
             Section {
                 Button("Pflanze löschen", role: .destructive) { fragtLoeschen = true }
                     .accessibilityIdentifier("pflanze-loeschen")
@@ -62,7 +63,7 @@ private struct PflanzeInhalt: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Das lässt sich nicht rückgängig machen. Wächst sie nur nicht mehr, kannst du stattdessen den Status ändern.")
+            Text("Ihre Arbeiten bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen. Wächst sie nur nicht mehr, kannst du stattdessen den Status ändern.")
         }
         .fehlerHinweis($fehler)
     }

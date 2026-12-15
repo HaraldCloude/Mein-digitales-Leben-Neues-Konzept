@@ -26,10 +26,10 @@ final class MeinGartenUITests: XCTestCase {
         return app
     }
 
-    /// Wechselt den Bereich: iPhone über die Tab-Leiste, iPad und Mac über das Tastenkürzel (⌘1–⌘3).
+    /// Wechselt den Bereich: iPhone über die Tab-Leiste, iPad und Mac über das Tastenkürzel (⌘1–⌘4).
     @MainActor
     private func bereich(_ name: String, in app: XCUIApplication) {
-        let reihenfolge = ["Beete", "Pflanzen", "Einstellungen"]
+        let reihenfolge = ["Arbeiten", "Beete", "Pflanzen", "Einstellungen"]
         #if os(iOS)
         if UIDevice.current.userInterfaceIdiom == .phone {
             let knopf = app.tabBars.buttons[name].firstMatch
@@ -75,6 +75,7 @@ final class MeinGartenUITests: XCTestCase {
     @MainActor
     func testBeetUndPflanzeAnlegenDannBeetLoeschen() throws {
         let app = starteApp()
+        bereich("Beete", in: app)
         tippe("beet-anlegen-leer", in: app)
         XCTAssertTrue(app.buttons["sichern"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["sichern"].firstMatch.isEnabled)      // ohne Namen kein Sichern
@@ -102,6 +103,7 @@ final class MeinGartenUITests: XCTestCase {
     @MainActor
     func testPflanzeSuchenUndBearbeiten() throws {
         let app = starteApp(beispiel: true)
+        bereich("Beete", in: app)
         XCTAssertTrue(app.buttons["beet-Hochbeet Süd"].firstMatch.waitForExistence(timeout: 10))
         bildschirmfoto("Beete", von: app)
         bereich("Pflanzen", in: app)
@@ -123,9 +125,40 @@ final class MeinGartenUITests: XCTestCase {
     }
 
     @MainActor
+    func testArbeitEintragenAbhakenRueckgaengig() throws {
+        let app = starteApp()
+        tippe("arbeit-anlegen-leer", in: app)
+        schreibe("Zaun streichen", in: "feld-titel", app: app)
+        bildschirmfoto("NeueArbeit", von: app)
+        tippe("sichern", in: app)
+        tippe("abhaken-Zaun streichen", in: app)
+        XCTAssertTrue(app.staticTexts["Alles erledigt"].waitForExistence(timeout: 5))
+        tippe("rueckgaengig", in: app)
+        XCTAssertTrue(app.buttons["arbeit-Zaun streichen"].firstMatch.waitForExistence(timeout: 5))
+        tippe("abhaken-Zaun streichen", in: app)
+        tippe("verlauf", in: app)
+        zeigt("Zaun streichen", in: app)
+    }
+
+    @MainActor
+    func testWiederholteArbeitBekommtNaechstenTermin() throws {
+        let app = starteApp(beispiel: true)
+        XCTAssertTrue(app.buttons["abhaken-Hochbeet gießen"].firstMatch.waitForExistence(timeout: 10))
+        bildschirmfoto("Arbeiten", von: app)
+        tippe("abhaken-Hochbeet gießen", in: app)
+        XCTAssertTrue(app.buttons["rueckgaengig"].firstMatch.waitForExistence(timeout: 5))
+        tippe("arbeit-Hochbeet gießen", in: app)                        // bleibt in der Liste, jetzt in 3 Tagen
+        zeigt("alle 3 Tage", in: app)
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Heute'")).firstMatch.exists)
+        bildschirmfoto("Arbeit", von: app)
+        tippe("letztes-rueckgaengig", in: app)
+        zeigt("Heute", in: app)
+    }
+
+    @MainActor
     func testEinstellungenUndAllesLoeschen() throws {
         let app = starteApp(beispiel: true)
-        XCTAssertTrue(app.buttons["beet-Hochbeet Süd"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["arbeit-Hochbeet gießen"].firstMatch.waitForExistence(timeout: 10))
         bereich("Einstellungen", in: app)
         XCTAssertTrue(app.buttons["sicherung-erstellen"].firstMatch.waitForExistence(timeout: 5))
         let loeschen = app.buttons["alle-daten-loeschen"].firstMatch
@@ -143,8 +176,8 @@ final class MeinGartenUITests: XCTestCase {
     func testBarrierefreiheitAllerBereiche() throws {
         continueAfterFailure = true
         let app = starteApp(beispiel: true)
-        XCTAssertTrue(app.buttons["beet-Hochbeet Süd"].firstMatch.waitForExistence(timeout: 10))
-        for name in ["Beete", "Pflanzen", "Einstellungen"] {
+        XCTAssertTrue(app.buttons["arbeit-Hochbeet gießen"].firstMatch.waitForExistence(timeout: 10))
+        for name in ["Arbeiten", "Beete", "Pflanzen", "Einstellungen"] {
             bereich(name, in: app)
             sleep(1)
             try app.performAccessibilityAudit { fund in

@@ -5,6 +5,14 @@
 ### Hinzugefügt (15.12.2026, Mein Leben)
 - „Heute“ zeigt ganz oben Wochentag, Datum, Kalenderwoche und Uhrzeit, digital oder analog (Wahl in den Einstellungen)
 
+### Hinzugefügt (15.12.2026, Mein Garten, Etappe MG2)
+- Neuer Startbereich „Arbeiten“ mit Überfällig, Heute und Demnächst: Arbeiten für den ganzen Garten, ein Beet oder eine Pflanze eintragen
+- Wiederholung: alle x Tage oder Wochen, feste Wochentage, jedes Jahr
+- Abhaken mit „Rückgängig“ und Verlauf aller erledigten Arbeiten
+- Tägliche Erinnerung an fällige Arbeiten, Uhrzeit einstellbar; Erinnerung an die Sicherung
+- Sicherung enthält Arbeiten und Verlauf; Sicherungen aus MG1 bleiben lesbar
+- LifeTime: `Wiederholung`. LifeNotify: geplante Mitteilungen
+
 ### Hinzugefügt (15.12.2026, Mein Garten, Etappe MG1)
 - Neue App „Mein Garten“ für iPhone, iPad und Mac: Beete und Pflanzen anlegen, ändern, löschen und suchen
 - Verschlüsselte Sicherung, Wiederherstellen und „Alle Daten löschen“ in den Einstellungen

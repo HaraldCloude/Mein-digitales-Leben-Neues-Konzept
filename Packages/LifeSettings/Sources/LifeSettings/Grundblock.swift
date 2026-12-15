@@ -55,6 +55,8 @@ public struct GrundblockKonfiguration {
     public let freigabenHinweis: String?
     /// `nil`: Die App hat keine Mitteilungen.
     public let mitteilungen: (dienst: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen)?
+    /// Satz unter dem Schalter: wann die App sich meldet.
+    public let mitteilungsHinweis: String
     /// `nil`: Die App hat keine eigenen Daten zum Sichern.
     public let sicherung: SicherungsAnbindung?
     public let sicherungsStand: SicherungsStand
@@ -66,6 +68,7 @@ public struct GrundblockKonfiguration {
                 datenHinweis: String = "Deine Daten bleiben auf diesem Gerät. Es gibt kein Konto, keine Werbung und keine Auswertung.",
                 freigaben: [FreigabeZeile], freigabenHinweis: String? = nil,
                 mitteilungen: (dienst: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen)?,
+                mitteilungsHinweis: String = "Zum Beispiel bei neuen Warnungen oder wenn die letzte Sicherung älter als 30 Tage ist.",
                 sicherung: SicherungsAnbindung?, sicherungsStand: SicherungsStand = SicherungsStand(),
                 loeschenText: String, loeschen: @escaping @MainActor () -> Void) {
         self.app = app
@@ -74,6 +77,7 @@ public struct GrundblockKonfiguration {
         self.freigaben = freigaben
         self.freigabenHinweis = freigabenHinweis
         self.mitteilungen = mitteilungen
+        self.mitteilungsHinweis = mitteilungsHinweis
         self.sicherung = sicherung
         self.sicherungsStand = sicherungsStand
         self.loeschenText = loeschenText
@@ -98,7 +102,8 @@ public struct LifeEinstellungen<Eigenes: View>: View {
                 ICloudAbschnitt()
                 SicherungsAbschnitt(konfiguration: konfiguration)
                 if let mitteilungen = konfiguration.mitteilungen {
-                    MitteilungsAbschnitt(dienst: mitteilungen.dienst, einstellungen: mitteilungen.einstellungen)
+                    MitteilungsAbschnitt(dienst: mitteilungen.dienst, einstellungen: mitteilungen.einstellungen,
+                                         hinweis: konfiguration.mitteilungsHinweis)
                 }
                 FreigabenAbschnitt(freigaben: konfiguration.freigaben, hinweis: konfiguration.freigabenHinweis)
                 LoeschenAbschnitt(text: konfiguration.loeschenText, loeschen: konfiguration.loeschen)
@@ -131,6 +136,7 @@ struct ICloudAbschnitt: View {
 struct MitteilungsAbschnitt: View {
     let dienst: any Mitteilungsdienst
     let einstellungen: MitteilungsEinstellungen
+    let hinweis: String
     @State private var eingeschaltet = true
     @State private var erlaubnis: MitteilungsErlaubnis = .nichtGefragt
 
@@ -150,7 +156,7 @@ struct MitteilungsAbschnitt: View {
         } header: {
             Text("Mitteilungen")
         } footer: {
-            Text("Zum Beispiel bei neuen Warnungen oder wenn die letzte Sicherung älter als 30 Tage ist.")
+            Text(hinweis)
         }
         .task {
             eingeschaltet = einstellungen.eingeschaltet

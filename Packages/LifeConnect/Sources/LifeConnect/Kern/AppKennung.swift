@@ -27,7 +27,7 @@ public struct AppKennung: Sendable, Hashable, Identifiable {
     }
 
     public static let meinLeben = AppKennung(nummer: "A01", name: "Mein Leben", schema: "meinleben", startbereich: "heute")
-    public static let meinGarten = AppKennung(nummer: "A02", name: "Mein Garten", schema: "meingarten", startbereich: "beete")
+    public static let meinGarten = AppKennung(nummer: "A02", name: "Mein Garten", schema: "meingarten", startbereich: "arbeiten")
     public static let meinWetter = AppKennung(nummer: "A10", name: "Mein Wetter", schema: "meinwetter", startbereich: "wetter")
 
     /// Alle Apps nach Nummer (APP_KATALOG.md).

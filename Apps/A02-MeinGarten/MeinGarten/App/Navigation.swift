@@ -1,5 +1,5 @@
 // Mein Garten – Bereiche und Sprungziele (Konzept Abschnitt 2).
-// „Arbeiten“ und „Ernte“ kommen mit ihren Etappen (MG2, MG4) dazu.
+// „Ernte“ kommt mit Etappe MG4 dazu.
 
 import Foundation
 import LifeConnect
@@ -8,12 +8,13 @@ import SwiftUI
 
 /// Die Bereiche von Mein Garten, in der Reihenfolge der Tab-Leiste.
 enum Bereich: String, CaseIterable, Identifiable, Sendable {
-    case beete, pflanzen, einstellungen
+    case arbeiten, beete, pflanzen, einstellungen
 
     var id: String { rawValue }
 
     var titel: String {
         switch self {
+        case .arbeiten: "Arbeiten"
         case .beete: "Beete"
         case .pflanzen: "Pflanzen"
         case .einstellungen: "Einstellungen"
@@ -25,6 +26,7 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
 
     var symbol: String {
         switch self {
+        case .arbeiten: "checklist"
         case .beete: "square.split.2x2"
         case .pflanzen: "leaf.fill"
         case .einstellungen: "gear"
@@ -34,14 +36,16 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
     /// Bereich zu einer App-Adresse, z. B. `meingarten://pflanzen`.
     /// Unbekannte oder fremde Adressen öffnen den ersten Bereich, nie einen Fehler.
     static func aus(_ url: URL) -> Bereich {
-        Sprungziel.aus(url, fuer: .meinGarten).flatMap { Bereich(rawValue: $0.bereich) } ?? .beete
+        Sprungziel.aus(url, fuer: .meinGarten).flatMap { Bereich(rawValue: $0.bereich) } ?? .arbeiten
     }
 }
 
 @MainActor
 @Observable
 final class Navigation {
-    var bereich: Bereich = .beete
+    var bereich: Bereich = .arbeiten
+    /// Wird beim Öffnen der App und um Mitternacht erneuert, damit „Heute“ stimmt.
+    var jetzt = Date()
 
     func oeffne(_ url: URL) {
         bereich = Bereich.aus(url)
@@ -53,6 +57,8 @@ final class Navigation {
 enum Ziel: Hashable {
     case beet(UUID)
     case pflanze(UUID)
+    case arbeit(UUID)
+    case verlauf
 }
 
 extension View {
@@ -61,6 +67,8 @@ extension View {
             switch ziel {
             case .beet(let kennung): BeetSeite(kennung: kennung)
             case .pflanze(let kennung): PflanzeSeite(kennung: kennung)
+            case .arbeit(let kennung): ArbeitSeite(kennung: kennung)
+            case .verlauf: VerlaufSeite()
             }
         }
     }
