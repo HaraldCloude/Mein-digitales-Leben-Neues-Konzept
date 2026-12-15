@@ -68,3 +68,4 @@
 - [x] Branch `develop` angelegt (13.12.2026)
 - [x] Xcode-Version erfasst: 27.2 (13.12.2026)
 - [x] Projektphasen P1 bis P16 benannt (13.12.2026)
+- [ ] P15 Mein Garten: Konzept abnehmen und Fragen 1–5 beantworten (`Dokumentation/Konzepte/MeinGarten_Konzept.md`)

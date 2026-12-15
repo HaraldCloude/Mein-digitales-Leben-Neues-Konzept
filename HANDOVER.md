@@ -175,4 +175,4 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Oberflächen-Test: `-KIFastHalb` startet mit 4,99 Euro Verbrauch.
   - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W8_*.png`.
 - Datenaustausch (D100): Mein Leben liest über die App-Gruppe `A10.json` und zeigt das Wetter auf „Heute“. Trainingsfenster, Gießempfehlung und Reisewetter liegen in der Ablage, werden von Mein Leben aber noch nicht angezeigt.
-- Mein Wetter 2.0 (W1–W8) ist vollständig abgenommen. Als Nächstes folgt P15 (Mein Garten), erst nach ausdrücklicher Freigabe.
+- Mein Wetter 2.0 (W1–W8) ist vollständig abgenommen. P15 (Mein Garten) ist seit 15.12.2026 begonnen: Das Konzept `Dokumentation/Konzepte/MeinGarten_Konzept.md` liegt zur Abnahme vor, noch kein Programmcode.
