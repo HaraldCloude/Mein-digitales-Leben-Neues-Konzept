@@ -2,7 +2,7 @@
 
 - Datum: 15.12.2026
 - Grundlage: Konzept Mein Garten (D101)
-- Status: **liegt zur Abnahme vor**
+- Status: **abgenommen** (Entscheidung A von Harald, 15.12.2026)
 
 ## Umfang
 - Neue App für iPhone, iPad und Mac mit den Bereichen Beete, Pflanzen und Einstellungen.

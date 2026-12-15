@@ -1,6 +1,6 @@
 # A02 – Mein Garten
 
-Status: Etappe MG1 gebaut (15.12.2026), Abnahme offen. Konzept: `Dokumentation/Konzepte/MeinGarten_Konzept.md`.
+Status: Etappe MG1 abgenommen (15.12.2026). Konzept: `Dokumentation/Konzepte/MeinGarten_Konzept.md`.
 
 - Beete und Pflanzen anlegen, ändern, löschen und suchen
 - Einstellungen mit verschlüsselter Sicherung
