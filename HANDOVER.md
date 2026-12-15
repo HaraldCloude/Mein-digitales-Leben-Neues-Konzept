@@ -194,3 +194,10 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Neue Apps mit App-Gruppe: im Speicher immer `groupContainer: .none` angeben (D106). Den Speicherort von Mein Wetter nicht ändern, sonst sind die Orte weg.
   - Die App-Kennung von Mein Garten braucht bei der Anmeldung jetzt auch die App-Gruppe.
 - Xcode immer über `MeinDigitalesLeben.xcworkspace` öffnen. Sind zwei App-Projekte einzeln offen, meldet Xcode „Missing package product“.
+
+## Modulkonzepte (15.12.2026, Plan zur Abnahme)
+Arbeitszweig: `feature/planung-module` (abgezweigt von `feature/mein-garten-mg4`, nur Dokumente, nicht auf GitHub).
+- Quelle: `/Volumes/SSD Eins Brain/Developer/Planung` (`02_Fachmodule`, `03_Gemeinsame_Dienste`), nur lesen. Nicht ins Repository kopieren, es ist öffentlich sichtbar.
+- Ergebnis: `Fachmodule_Vergleich.md`, `Gesamtplan_Module.md`, APP_KATALOG.md Abschnitt 7, D109.
+- Vor jeder Etappe die passenden Teilkonzepte lesen, dort stehen die Einzelheiten (Funktionen, Auswahl des Auftraggebers, Prüfkriterien).
+- Offen: Abnahme des Plans, O24 (Rolle von Mein Leben), O23 (Kontoauszüge). MG4 ist ebenfalls noch nicht abgenommen.

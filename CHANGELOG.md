@@ -2,6 +2,9 @@
 
 ## [Unveröffentlicht]
 
+### Geplant (15.12.2026, Modulkonzepte)
+- Konzepte aller 16 Apps und der 20 gemeinsamen Dienste in die Planung übernommen: Vergleich mit den fertigen Apps, Gesamtplan mit Etappen, App-Katalog mit den Aufgaben von A11 bis A16. Kein Programmcode geändert
+
 ### Hinzugefügt (15.12.2026, Mein Garten, Etappe MG4)
 - Mehrere Gärten mit Arten, Standort, Wetterort, Favorit, Duplizieren und Archiv; der Bereich „Beete“ heißt jetzt „Garten“
 - Bereiche im Garten (24 Arten), auch ineinander, mit Flächenübersicht und Hinweis, wenn die Teile größer sind als das Ganze

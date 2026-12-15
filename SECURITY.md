@@ -4,7 +4,7 @@
 - Keine Zugangsdaten, API-Schlüssel oder Zertifikate im Repository.
 - Zugangsdaten der Apps werden im Apple Keychain gespeichert.
 - Lokale Datenbanken und persönliche App-Daten werden nicht versioniert (siehe `.gitignore`).
-- Das GitHub-Repository ist privat.
+- Das GitHub-Repository soll privat sein. Geprüft am 15.12.2026: Es ist öffentlich sichtbar. Umstellen kann es nur der Auftraggeber; bis dahin kommen keine persönlichen Vorgaben hinein.
 - Keine Force-Pushes, keine destruktiven Git-Befehle.
 - Externe Abhängigkeiten nur nach Begründung und Freigabe.
 

@@ -218,3 +218,7 @@ In P11 („Gemeinsame Pakete umsetzen“) wird genau dieser Umfang gebaut. Alles
 | LifeBackup | Verschlüsselte Sicherungsdatei je App (D073), Sichern unter/Öffnen, Datum der letzten Sicherung | „Alle Apps sichern“ (Sammeldatei) – braucht die Austauschablage (D074) |
 | LifeSettings | Gemeinsamer Grundblock (D075) | iCloud-Abgleich (nur Hinweis, O16) |
 | LifeAI | – | Erst mit der ersten KI-Funktion (D028) |
+
+## Gemeinsame Dienste D01 bis D20 (15.12.2026, zur Abnahme)
+
+Welcher Dienst aus den Modulkonzepten in welches Paket gehört und wann er gebaut wird, steht in `Dokumentation/Konzepte/Gesamtplan_Module.md`, Abschnitt 5. Es entsteht kein neues Paket ohne Freigabe (R7). Zuerst kommen Ruhezeit und verdeckte Vorschau (LifeNotify) sowie Sperre der App und wählbare Sicherungs-Erinnerung (LifeSettings) mit der Etappe GD1.

@@ -15,6 +15,8 @@ Stand: 14.12.2026
 - P1 Anforderungsanalyse abgenommen (13.12.2026), siehe REQUIREMENTS.md.
 
 ## In Arbeit
+- 15.12.2026: Modulkonzepte aller 16 Apps und 20 Dienste in die Planung übernommen und mit den fertigen Apps verglichen (D109), zur Abnahme. Nur Dokumente geändert, kein Build und kein Test ausgeführt.
+
 - P2 App-Katalog: APP_KATALOG.md erstellt und abgenommen (13.12.2026). A11–A16 auf Wunsch des Auftraggebers verschoben.
 
 - P3 App-Struktur und Navigation: NAVIGATION.md und klickbarer Prototyp (Dokumentation/Konzepte/Prototyp/) erstellt und abgenommen (13.12.2026).
