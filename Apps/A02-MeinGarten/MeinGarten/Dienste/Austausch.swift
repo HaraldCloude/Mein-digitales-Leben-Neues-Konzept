@@ -26,6 +26,14 @@ enum GartenWetter: Equatable {
     }
 
     var frost: Bool { infos.contains { $0.frost != nil } }
+
+    /// Angaben für einen Garten: die seines Wetterorts, ohne Zuordnung alle.
+    func infos(fuer garten: Garten?) -> [GartenKurzinfo] {
+        guard let ort = garten?.wetterort else { return infos }
+        return infos.filter { $0.ort == ort }
+    }
+
+    func frost(fuer garten: Garten?) -> Bool { infos(fuer: garten).contains { $0.frost != nil } }
 }
 
 /// Was Mein Garten an Mein Leben meldet.
@@ -36,7 +44,7 @@ enum Aufgabenmeldung {
 
     static func aufgaben(_ arbeiten: [Gartenarbeit], jetzt: Date, zeit: Zeitangaben = Zeitangaben()) -> [Tagesaufgabe] {
         let grenze = zeit.kalender.date(byAdding: .day, value: tageVoraus, to: zeit.kalender.startOfDay(for: jetzt)) ?? jetzt
-        return arbeiten.filter { !$0.abgeschlossen && $0.faelligAm < grenze }
+        return arbeiten.filter { !$0.abgeschlossen && !$0.ruht && $0.faelligAm < grenze }
             .sorted { ($0.faelligAm, $0.titel) < ($1.faelligAm, $1.titel) }
             .map { arbeit in
                 Tagesaufgabe(id: arbeit.kennung.uuidString,

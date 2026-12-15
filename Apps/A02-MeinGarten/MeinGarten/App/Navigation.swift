@@ -1,5 +1,5 @@
 // Mein Garten – Bereiche und Sprungziele (Konzept Abschnitt 2).
-// „Ernte“ kommt mit Etappe MG4 dazu.
+// „Ernte“ kommt mit Etappe MG7 dazu.
 
 import Foundation
 import LifeConnect
@@ -8,14 +8,14 @@ import SwiftUI
 
 /// Die Bereiche von Mein Garten, in der Reihenfolge der Tab-Leiste.
 enum Bereich: String, CaseIterable, Identifiable, Sendable {
-    case arbeiten, beete, pflanzen, einstellungen
+    case arbeiten, garten, pflanzen, einstellungen
 
     var id: String { rawValue }
 
     var titel: String {
         switch self {
         case .arbeiten: "Arbeiten"
-        case .beete: "Beete"
+        case .garten: "Garten"
         case .pflanzen: "Pflanzen"
         case .einstellungen: "Einstellungen"
         }
@@ -27,7 +27,7 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
     var symbol: String {
         switch self {
         case .arbeiten: "checklist"
-        case .beete: "square.split.2x2"
+        case .garten: "map"
         case .pflanzen: "leaf.fill"
         case .einstellungen: "gear"
         }
@@ -57,6 +57,10 @@ final class Navigation {
 /// Eine Seite innerhalb eines Bereichs. Gemerkt wird nur die Kennung: Ist der Eintrag gelöscht oder durch eine
 /// Sicherung ersetzt, zeigt die Seite einen Hinweis statt alter Daten.
 enum Ziel: Hashable {
+    case garten(UUID)
+    case bereich(UUID)
+    case archiv
+    case vorlagen
     case beet(UUID)
     case pflanze(UUID)
     case arbeit(UUID)
@@ -67,6 +71,10 @@ extension View {
     func gartenZiele() -> some View {
         navigationDestination(for: Ziel.self) { ziel in
             switch ziel {
+            case .garten(let kennung): GartenSeite(kennung: kennung)
+            case .bereich(let kennung): BereichSeite(kennung: kennung)
+            case .archiv: ArchivSeite()
+            case .vorlagen: VorlagenSeite()
             case .beet(let kennung): BeetSeite(kennung: kennung)
             case .pflanze(let kennung): PflanzeSeite(kennung: kennung)
             case .arbeit(let kennung): ArbeitSeite(kennung: kennung)

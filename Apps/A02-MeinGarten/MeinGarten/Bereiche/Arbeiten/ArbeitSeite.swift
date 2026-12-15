@@ -34,7 +34,8 @@ private struct ArbeitInhalt: View {
         List {
             Section("Angaben") {
                 LabeledContent("Art", value: arbeit.arbeitsArt.bezeichnung)
-                LabeledContent("Für", value: arbeit.wofuer ?? "Ganzer Garten")
+                LabeledContent("Für", value: arbeit.wofuer ?? "Alle Gärten")
+                if let garten = arbeit.imGarten, arbeit.garten == nil { LabeledContent("Garten", value: garten.name) }
                 LabeledContent("Fällig", value: arbeit.abgeschlossen ? "erledigt" : faelligText(arbeit.faelligAm, jetzt: Date()))
                 LabeledContent("Wiederholung", value: arbeit.rhythmus.text)
                 LabeledContent("Erinnerung", value: arbeit.erinnern ? "Ja" : "Nein")
@@ -51,7 +52,7 @@ private struct ArbeitInhalt: View {
                     .accessibilityIdentifier("letztes-rueckgaengig")
                 }
             }
-            if arbeit.arbeitsArt == .giessen, !arbeit.abgeschlossen { WetterHinweis(mitFrost: false) }
+            if arbeit.arbeitsArt == .giessen, !arbeit.abgeschlossen { WetterHinweis(mitFrost: false, garten: arbeit.imGarten) }
             if !verlauf.isEmpty {
                 Section("Zuletzt erledigt") {
                     ForEach(verlauf.prefix(10)) { Text($0.erledigtAm.formatted(date: .long, time: .omitted)) }
@@ -70,7 +71,7 @@ private struct ArbeitInhalt: View {
                     .accessibilityIdentifier("bearbeiten")
             }
         }
-        .sheet(isPresented: $bearbeitet) { ArbeitFormular(arbeit: arbeit, zuordnung: .garten) }
+        .sheet(isPresented: $bearbeitet) { ArbeitFormular(arbeit: arbeit, zuordnung: .ueberall) }
         .confirmationDialog("„\(arbeit.titel)“ löschen?", isPresented: $fragtLoeschen, titleVisibility: .visible) {
             Button("Löschen", role: .destructive) {
                 versuche { try $0.loeschen(arbeit); schliessen() }

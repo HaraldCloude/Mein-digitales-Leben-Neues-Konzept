@@ -184,6 +184,9 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - `Erinnerungsplan` berechnet die Mitteilungen (D104), `HauptAnsicht` plant sie bei jeder Änderung und beim Öffnen neu. Wird die App länger als 30 Tage nicht geöffnet, kommen nur noch Mitteilungen an neuen Fälligkeitstagen.
   - Neue Modelle ohne Umstellungsplan ergänzt; ein Test öffnet einen MG1-Speicher.
   - Testargumente: `-Oberflaechentest`, `-Beispielgarten`.
+- Mein Garten, Etappe MG4 (zur Abnahme, 15.12.2026): Zweig `feature/mein-garten-mg4`.
+  - Modelle `Garten`, `Gartenbereich`, `Beetvorlage`; `GartenDienst+Gaerten.swift` mit Übernahme alter Beete (`ergaenzen`), Archiv, Duplizieren; Flächen in `Flaechen.swift`; Oberfläche in `Bereiche/Garten`.
+  - Noch offen aus M02.01 und M02.03: Saison, Pflegeziele und Profile (MG9), Fotos (MG5), Beetformen und Pflanzplan (MG10), Mischkultur und Fruchtfolge (MG8), Historie (MG12), Statistik und Export (MG14).
 - Mein Garten, Etappe MG3 (abgenommen am 15.12.2026): Zweig `feature/mein-garten-mg3`.
   - `Dienste/Austausch.swift` liest das Gartenwetter aus `A10.json` und schreibt `A02.json`; Anzeige in `Bereiche/Arbeiten/WetterHinweis.swift`. `HauptAnsicht` meldet bei jeder Änderung und beim Öffnen.
   - Mein Wetter: `Austausch.meldeAlleGaerten` läuft beim Öffnen, im Hintergrund und wenn sich eine Rolle ändert.

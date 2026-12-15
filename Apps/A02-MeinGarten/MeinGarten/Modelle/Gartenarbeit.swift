@@ -18,6 +18,9 @@ final class Gartenarbeit {
     /// Einmalige Arbeit, die abgehakt ist. Sie steht nur noch im Verlauf.
     var abgeschlossen: Bool = false
     var angelegtAm: Date = Date.now
+    /// Höchstens eines davon ist gesetzt; keines = alle Gärten.
+    var garten: Garten?
+    var bereich: Gartenbereich?
     var beet: Beet?
     var pflanze: Pflanze?
     /// Wird die Arbeit gelöscht, bleibt der Verlauf mit ihrem Titel erhalten.
@@ -30,8 +33,12 @@ final class Gartenarbeit {
 
     var arbeitsArt: ArbeitsArt { ArbeitsArt(rawValue: art) ?? .sonstiges }
     var rhythmus: Wiederholung { Wiederholung(rawValue: wiederholung) ?? .einmalig }
-    /// „Tomate“, „Hochbeet Süd“ oder `nil` für den ganzen Garten.
-    var wofuer: String? { pflanze?.name ?? beet?.name }
+    /// „Tomate“, „Hochbeet Süd“, „Rasen“, „Hausgarten“ oder `nil` für alle Gärten.
+    var wofuer: String? { pflanze?.name ?? beet?.name ?? bereich?.name ?? garten?.name }
+    /// Der Garten, in dem die Arbeit anfällt; `nil`, wenn er nicht feststeht.
+    var imGarten: Garten? { pflanze?.beet?.garten ?? beet?.garten ?? bereich?.garten ?? garten }
+    /// Arbeiten in archivierten Beeten und Gärten erscheinen nicht und erinnern nicht.
+    var ruht: Bool { (pflanze?.beet ?? beet)?.ruht == true || imGarten?.archiviert == true }
     /// Neueste zuerst.
     var verlauf: [Erledigung] { (erledigungen ?? []).sorted { $0.erledigtAm > $1.erledigtAm } }
 }

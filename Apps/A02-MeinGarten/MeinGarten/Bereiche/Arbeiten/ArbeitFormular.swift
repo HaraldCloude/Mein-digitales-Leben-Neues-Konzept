@@ -8,7 +8,9 @@ import SwiftUI
 struct ArbeitFormular: View {
     let arbeit: Gartenarbeit?
     @Environment(\.modelContext) private var kontext
-    @Query(sort: \Beet.name) private var beete: [Beet]
+    @Query private var alleGaerten: [Garten]
+    @Query(sort: \Gartenbereich.name) private var alleBereiche: [Gartenbereich]
+    @Query(sort: \Beet.name) private var alleBeete: [Beet]
     @Query(sort: \Pflanze.name) private var pflanzen: [Pflanze]
     @State private var entwurf: ArbeitEntwurf
 
@@ -31,9 +33,15 @@ struct ArbeitFormular: View {
                              hinweis: entwurf.art == .sonstiges ? "z. B. Zaun streichen" : entwurf.art.bezeichnung)
                     .accessibilityIdentifier("feld-titel")
                 Picker("Für", selection: $entwurf.zuordnung) {
-                    Text("Ganzer Garten").tag(Zuordnung.garten)
+                    Text("Alle Gärten").tag(Zuordnung.ueberall)
+                    if !gaerten.isEmpty {
+                        Section("Gärten") { ForEach(gaerten) { Text($0.name).tag(Zuordnung.garten($0.kennung)) } }
+                    }
+                    if !bereiche.isEmpty {
+                        Section("Bereiche") { ForEach(bereiche) { Text(name($0.name, $0.garten)).tag(Zuordnung.bereich($0.kennung)) } }
+                    }
                     if !beete.isEmpty {
-                        Section("Beete") { ForEach(beete) { Text($0.name).tag(Zuordnung.beet($0.kennung)) } }
+                        Section("Beete") { ForEach(beete) { Text(name($0.name, $0.garten)).tag(Zuordnung.beet($0.kennung)) } }
                     }
                     if !waehlbarePflanzen.isEmpty {
                         Section("Pflanzen") {
@@ -76,8 +84,21 @@ struct ArbeitFormular: View {
         }
     }
 
+    // Was im Archiv liegt, ist nur noch wählbar, wenn die Arbeit schon dafür gilt.
+    private var gaerten: [Garten] {
+        alleGaerten.filter { !$0.archiviert || entwurf.zuordnung == .garten($0.kennung) }.nachFavorit()
+    }
+    private var bereiche: [Gartenbereich] {
+        alleBereiche.filter { $0.garten?.archiviert != true || entwurf.zuordnung == .bereich($0.kennung) }
+    }
+    private var beete: [Beet] { alleBeete.filter { !$0.ruht || entwurf.zuordnung == .beet($0.kennung) } }
+
+    private func name(_ name: String, _ garten: Garten?) -> String {
+        gaerten.count > 1 ? garten.map { "\(name) (\($0.name))" } ?? name : name
+    }
+
     private var waehlbarePflanzen: [Pflanze] {
-        pflanzen.filter { $0.pflanzenStatus == .aktiv || entwurf.zuordnung == .pflanze($0.kennung) }
+        pflanzen.filter { ($0.pflanzenStatus == .aktiv && $0.beet?.ruht != true) || entwurf.zuordnung == .pflanze($0.kennung) }
     }
 
     private func pflanzenName(_ pflanze: Pflanze) -> String {

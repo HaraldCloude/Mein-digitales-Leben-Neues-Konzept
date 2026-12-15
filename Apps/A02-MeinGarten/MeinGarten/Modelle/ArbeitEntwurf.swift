@@ -5,7 +5,10 @@ import LifeTime
 
 /// Wofür eine Arbeit gilt.
 enum Zuordnung: Hashable {
-    case garten
+    /// Keine Zuordnung, gilt für alle Gärten.
+    case ueberall
+    case garten(UUID)
+    case bereich(UUID)
     case beet(UUID)
     case pflanze(UUID)
 }
@@ -29,20 +32,22 @@ struct ArbeitEntwurf: Equatable {
 
     var titel = ""
     var art = ArbeitsArt.giessen
-    var zuordnung = Zuordnung.garten
+    var zuordnung = Zuordnung.ueberall
     var faelligAm = Date()
     var rhythmus = Rhythmus.einmalig
     var abstand = 3
     var wochentage: Set<Int> = []
     var erinnern = true
 
-    init(zuordnung: Zuordnung = .garten) { self.zuordnung = zuordnung }
+    init(zuordnung: Zuordnung = .ueberall) { self.zuordnung = zuordnung }
 
     init(_ arbeit: Gartenarbeit) {
         titel = arbeit.titel
         art = arbeit.arbeitsArt
         if let pflanze = arbeit.pflanze { zuordnung = .pflanze(pflanze.kennung) }
         else if let beet = arbeit.beet { zuordnung = .beet(beet.kennung) }
+        else if let bereich = arbeit.bereich { zuordnung = .bereich(bereich.kennung) }
+        else if let garten = arbeit.garten { zuordnung = .garten(garten.kennung) }
         faelligAm = arbeit.faelligAm
         erinnern = arbeit.erinnern
         switch arbeit.rhythmus {
@@ -72,16 +77,19 @@ struct ArbeitEntwurf: Equatable {
 
     var gueltig: Bool { !endgueltigerTitel.isEmpty && (rhythmus != .wochentage || !wochentage.isEmpty) }
 
-    func uebertragen(auf arbeit: Gartenarbeit, beete: [Beet], pflanzen: [Pflanze], zeit: Zeitangaben) {
+    @MainActor func uebertragen(auf arbeit: Gartenarbeit, dienst: GartenDienst) throws {
         arbeit.titel = endgueltigerTitel
         arbeit.art = art.rawValue
-        arbeit.faelligAm = zeit.ersterTermin(wiederholung, ab: faelligAm)
+        arbeit.faelligAm = dienst.zeit.ersterTermin(wiederholung, ab: faelligAm)
         arbeit.wiederholung = wiederholung.rawValue
         arbeit.erinnern = erinnern
+        (arbeit.garten, arbeit.bereich, arbeit.beet, arbeit.pflanze) = (nil, nil, nil, nil)
         switch zuordnung {
-        case .garten: (arbeit.beet, arbeit.pflanze) = (nil, nil)
-        case .beet(let k): (arbeit.beet, arbeit.pflanze) = (beete.first { $0.kennung == k }, nil)
-        case .pflanze(let k): (arbeit.beet, arbeit.pflanze) = (nil, pflanzen.first { $0.kennung == k })
+        case .ueberall: break
+        case .garten(let k): arbeit.garten = try dienst.gaerten().first { $0.kennung == k }
+        case .bereich(let k): arbeit.bereich = try dienst.bereiche().first { $0.kennung == k }
+        case .beet(let k): arbeit.beet = try dienst.beete().first { $0.kennung == k }
+        case .pflanze(let k): arbeit.pflanze = try dienst.pflanzen().first { $0.kennung == k }
         }
     }
 }

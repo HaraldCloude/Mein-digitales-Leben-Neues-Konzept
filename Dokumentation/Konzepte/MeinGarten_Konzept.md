@@ -1,6 +1,6 @@
 # Konzept „Mein Garten“ (A02)
 
-- Stand: 15.12.2026, **abgenommen** mit den Antworten 1a, 2a, 3a, 4a, 5a (D101). Etappen MG1 bis MG3 sind gebaut. Ab MG4 gilt `MeinGarten_Umsetzungsplan.md` (D107); bei Abweichungen geht er vor.
+- Stand: 15.12.2026, **abgenommen** mit den Antworten 1a, 2a, 3a, 4a, 5a (D101). Etappen MG1 bis MG4 sind gebaut. Ab MG4 gilt `MeinGarten_Umsetzungsplan.md` (D107); bei Abweichungen geht er vor.
 - Auftrag: „Weiter mit MeinGarten“ (15.12.2026), Beginn der Phase P15.
 
 Markierungen: **[festgelegt]** steht schon in den abgenommenen Dokumenten · **[Vorschlag]** von Claude, gilt erst mit deiner Abnahme · **[Frage]** braucht deine Entscheidung (Abschnitt 8).

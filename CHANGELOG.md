@@ -2,6 +2,13 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Garten, Etappe MG4)
+- Mehrere Gärten mit Arten, Standort, Wetterort, Favorit, Duplizieren und Archiv; der Bereich „Beete“ heißt jetzt „Garten“
+- Bereiche im Garten (24 Arten), auch ineinander, mit Flächenübersicht und Hinweis, wenn die Teile größer sind als das Ganze
+- Beete mit 24 kombinierbaren Typen, Nutzung, Höhe und Zugang, 23 mitgelieferten und eigenen Vorlagen, Favorit und Archiv
+- Arbeiten auch für einen Garten oder Bereich; Frostwarnung nach dem Wetterort des Gartens
+- Vorhandene Beete und alte Sicherungen werden übernommen
+
 ### Hinzugefügt (15.12.2026, Mein Garten, Etappe MG3)
 - Mein Garten zeigt das Gartenwetter aus Mein Wetter: heute gießen oder nicht, Begründung, Frost und Stand
 - Frostempfindliche Pflanzen werden bei Frost hervorgehoben

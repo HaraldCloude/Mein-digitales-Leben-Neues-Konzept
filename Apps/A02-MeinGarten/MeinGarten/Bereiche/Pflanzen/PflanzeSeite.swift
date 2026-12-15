@@ -34,6 +34,7 @@ private struct PflanzeInhalt: View {
                 if !pflanze.sorte.isEmpty { LabeledContent("Sorte", value: pflanze.sorte) }
                 LabeledContent("Anzahl", value: String(pflanze.anzahl))
                 LabeledContent("Beet", value: pflanze.beet?.name ?? "ohne Beet")
+                if let garten = pflanze.beet?.garten { LabeledContent("Garten", value: garten.name) }
                 if let datum = pflanze.gepflanztAm {
                     LabeledContent("Gepflanzt am", value: datum.formatted(date: .long, time: .omitted))
                 }

@@ -1,4 +1,4 @@
-// Mein Garten – Beet (eigene Daten, Konzept Abschnitt 3), Etappe MG1.
+// Mein Garten – Beet (eigene Daten, Konzept Abschnitt 3), Etappen MG1 und MG4.
 // Jedes Feld hat einen Standardwert und nichts ist „unique“: So lässt sich der iCloud-Abgleich
 // später ohne Umbau einschalten (DATA_MODEL.md G8).
 
@@ -9,14 +9,28 @@ import SwiftData
 final class Beet {
     var kennung: UUID = UUID()
     var name: String = ""
-    /// BeetArt als Text.
-    var art: String = BeetArt.beet.rawValue
+    /// Nur aus MG1 bis MG3; seit MG4 gelten die Typen.
+    var art: String = "beet"
+    /// BeetTyp, mehrere möglich.
+    var typen: String = ""
     /// Größe in m².
     var groesse: Double?
     /// BeetLage als Text; `nil` = keine Angabe.
     var lage: String?
+    /// Höhe in cm, vor allem für Hochbeete.
+    var hoehe: Double?
+    /// Wofür das Beet gedacht ist.
+    var ziel: String = ""
+    var zugang: String = ""
     var notiz: String = ""
+    var favorit: Bool = false
+    /// Gesetzt, solange das Beet im Archiv liegt.
+    var archiviertAm: Date?
     var angelegtAm: Date = Date.now
+    /// Jedes Beet gehört zu einem Garten; `nil` nur, bis Daten aus MG1 bis MG3 übernommen sind.
+    var garten: Garten?
+    /// Freiwillig; liegt immer im selben Garten.
+    var bereich: Gartenbereich?
     /// Wird das Beet gelöscht, bleiben die Pflanzen ohne Beet erhalten.
     @Relationship(deleteRule: .nullify, inverse: \Pflanze.beet) var pflanzen: [Pflanze]?
     /// Auch die Arbeiten bleiben dann ohne Beet erhalten.
@@ -27,31 +41,19 @@ final class Beet {
         self.angelegtAm = angelegtAm
     }
 
-    var beetArt: BeetArt { BeetArt(rawValue: art) ?? .sonstiges }
+    var beetTypen: [BeetTyp] { BeetTyp.aus(typen) }
+    /// Auch ein Beet in einem archivierten Garten ruht.
+    var ruht: Bool { archiviertAm != nil || garten?.archiviert == true }
     var beetLage: BeetLage? { lage.flatMap(BeetLage.init(rawValue:)) }
     var aktivePflanzen: [Pflanze] { (pflanzen ?? []).filter { $0.pflanzenStatus == .aktiv } }
 
+    /// „Hochbeet Süd (Hausgarten)“, wenn es mehrere Gärten gibt.
+    func nameMitGarten(_ mehrere: Bool) -> String { mehrere ? garten.map { "\(name) (\($0.name))" } ?? name : name }
+
     /// z. B. „Hochbeet · 2,5 m² · Sonne“
     var beschreibung: String {
-        [beetArt.bezeichnung, groesse.map { "\(Zahleneingabe.text($0)) m²" }, beetLage?.bezeichnung]
+        [beetTypen.isEmpty ? "Beet" : beetTypen.map(\.bezeichnung).joined(separator: ", "), groesse.map { "\(Zahleneingabe.text($0)) m²" }, beetLage?.bezeichnung]
             .compactMap(\.self).joined(separator: " · ")
-    }
-}
-
-enum BeetArt: String, CaseIterable, Identifiable, Codable, Sendable {
-    case beet, hochbeet, gewaechshaus, topf, rasen, sonstiges
-
-    var id: String { rawValue }
-
-    var bezeichnung: String {
-        switch self {
-        case .beet: "Beet"
-        case .hochbeet: "Hochbeet"
-        case .gewaechshaus: "Gewächshaus"
-        case .topf: "Topf oder Kübel"
-        case .rasen: "Rasen"
-        case .sonstiges: "Sonstiges"
-        }
     }
 }
 

@@ -26,11 +26,16 @@ final class Pflanze {
 
     var pflanzenStatus: PflanzenStatus { PflanzenStatus(rawValue: status) ?? .aktiv }
 
+    /// Frost am Wetterort des Gartens, in dem die Pflanze steht.
+    func frostGefahr(_ wetter: GartenWetter) -> Bool {
+        frostempfindlich && pflanzenStatus == .aktiv && beet?.ruht != true && wetter.frost(fuer: beet?.garten)
+    }
+
     /// Suche in Name, Sorte, Beet und Notiz; Groß-/Kleinschreibung und Akzente egal.
     func passt(zu suchtext: String) -> Bool {
         let suche = suchtext.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !suche.isEmpty else { return true }
-        return [name, sorte, beet?.name ?? "", notiz].contains { $0.localizedStandardContains(suche) }
+        return [name, sorte, beet?.name ?? "", beet?.garten?.name ?? "", notiz].contains { $0.localizedStandardContains(suche) }
     }
 }
 

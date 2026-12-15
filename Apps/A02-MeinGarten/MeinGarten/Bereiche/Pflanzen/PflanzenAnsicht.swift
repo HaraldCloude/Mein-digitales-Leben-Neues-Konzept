@@ -22,7 +22,8 @@ struct PflanzenAnsicht: View {
                     }
                 } else {
                     List {
-                        abschnitt("Aktiv", treffer.filter { $0.pflanzenStatus == .aktiv })
+                        abschnitt("Aktiv", treffer.filter { $0.pflanzenStatus == .aktiv && $0.beet?.ruht != true })
+                        abschnitt("Im Archiv", treffer.filter { $0.pflanzenStatus == .aktiv && $0.beet?.ruht == true })
                         abschnitt("Früher", treffer.filter { $0.pflanzenStatus != .aktiv })
                     }
                     .overlay { if treffer.isEmpty { ContentUnavailableView.search(text: suchtext) } }
@@ -59,7 +60,7 @@ struct PflanzenZeile: View {
     var mitBeet = true
     @Environment(\.gartenWetter) private var wetter
 
-    private var frostGefahr: Bool { wetter.frost && pflanze.frostempfindlich && pflanze.pflanzenStatus == .aktiv }
+    private var frostGefahr: Bool { pflanze.frostGefahr(wetter) }
 
     private var untertitel: String {
         var teile: [String] = []

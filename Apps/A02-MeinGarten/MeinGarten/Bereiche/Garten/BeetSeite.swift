@@ -26,6 +26,7 @@ private struct BeetInhalt: View {
     @Environment(\.dismiss) private var schliessen
     @State private var bearbeitet = false
     @State private var neuePflanze = false
+    @State private var vorlageGesichert = false
     @State private var fragtLoeschen = false
     @State private var fehler = false
 
@@ -35,9 +36,20 @@ private struct BeetInhalt: View {
 
     var body: some View {
         List {
+            if beet.ruht {
+                Section { LifeNotice(.info, "Dieses Beet liegt im Archiv. Seine Arbeiten ruhen.") }
+            }
             Section("Angaben") {
-                LabeledContent("Art", value: beet.beetArt.bezeichnung)
+                if !beet.beetTypen.isEmpty {
+                    LabeledContent("Typen", value: beet.beetTypen.map(\.bezeichnung).joined(separator: ", "))
+                }
+                if let garten = beet.garten {
+                    LabeledContent("Garten", value: [garten.name, beet.bereich?.name].compactMap(\.self).joined(separator: ", "))
+                }
+                if !beet.ziel.isEmpty { LabeledContent("Nutzung", value: beet.ziel) }
                 if let groesse = beet.groesse { LabeledContent("Größe", value: "\(Zahleneingabe.text(groesse)) m²") }
+                if let hoehe = beet.hoehe { LabeledContent("Höhe", value: "\(Zahleneingabe.text(hoehe)) cm") }
+                if !beet.zugang.isEmpty { LabeledContent("Zugang", value: beet.zugang) }
                 if let lage = beet.beetLage { LabeledContent("Lage", value: lage.bezeichnung) }
                 if !beet.notiz.isEmpty { Text(beet.notiz) }
             }
@@ -51,6 +63,15 @@ private struct BeetInhalt: View {
             }
             ArbeitenAbschnitt(arbeiten: beet.arbeiten ?? [], zuordnung: .beet(beet.kennung))
             Section {
+                Button(vorlageGesichert ? "Als Vorlage gesichert" : "Als Vorlage sichern") {
+                    versuche { try $0.alsVorlage(beet); vorlageGesichert = true }
+                }
+                .disabled(vorlageGesichert)
+                .accessibilityIdentifier("beet-als-vorlage")
+                Button(beet.archiviertAm == nil ? "Archivieren" : "Aus dem Archiv holen") {
+                    versuche { try $0.archivieren(beet, beet.archiviertAm == nil) }
+                }
+                .accessibilityIdentifier("beet-archivieren")
                 Button("Beet löschen", role: .destructive) { fragtLoeschen = true }
                     .accessibilityIdentifier("beet-loeschen")
             }
@@ -65,15 +86,16 @@ private struct BeetInhalt: View {
         .sheet(isPresented: $neuePflanze) { PflanzeFormular(pflanze: nil, beet: beet.kennung) }
         .confirmationDialog("„\(beet.name)“ löschen?", isPresented: $fragtLoeschen, titleVisibility: .visible) {
             Button("Löschen", role: .destructive) {
-                do {
-                    try GartenDienst(kontext: kontext).loeschen(beet)
-                    schliessen()
-                } catch { fehler = true }
+                versuche { try $0.loeschen(beet); schliessen() }
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
             Text("Pflanzen und Arbeiten bleiben ohne Beet erhalten. Das Löschen lässt sich nicht rückgängig machen.")
         }
         .fehlerHinweis($fehler)
+    }
+
+    private func versuche(_ arbeit: (GartenDienst) throws -> Void) {
+        do { try arbeit(GartenDienst(kontext: kontext)) } catch { fehler = true }
     }
 }

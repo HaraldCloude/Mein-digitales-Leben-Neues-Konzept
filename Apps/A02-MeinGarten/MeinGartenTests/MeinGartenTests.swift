@@ -12,7 +12,7 @@ import Testing
 
 private func beetEntwurf(_ name: String) -> BeetEntwurf {
     var e = BeetEntwurf()
-    (e.name, e.art, e.groesse, e.lage, e.notiz) = (name, .hochbeet, "2,5", .sonne, "Neue Erde im Frühjahr")
+    (e.name, e.typen, e.groesse, e.lage, e.notiz) = (name, [.hochbeet], "2,5", .sonne, "Neue Erde im Frühjahr")
     return e
 }
 
@@ -150,6 +150,7 @@ func ungueltigeZahlen(text: String) { #expect(Zahleneingabe.lesen(text) == nil) 
     try dienst.allesLoeschen()
     #expect(try dienst.arbeiten().isEmpty)
     #expect(try dienst.erledigungen().isEmpty)
+    #expect(try dienst.gaerten().isEmpty && dienst.bereiche().isEmpty)
     #expect(try dienst.beete().isEmpty)
     #expect(try dienst.pflanzen().isEmpty)
 }

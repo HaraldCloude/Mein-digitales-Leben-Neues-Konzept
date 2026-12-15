@@ -2,7 +2,7 @@
 
 ## Offen
 - [x] Mein Leben: Datum und Uhr auf „Heute“ abgenommen (D103, 15.12.2026)
-- [ ] P15 Mein Garten, Etappe MG4 (mehrere Gärten, Beete erweitert) bauen
+- [ ] P15 Mein Garten, Etappe MG4 (mehrere Gärten, Beete erweitert) abnehmen
 - [x] P15 Mein Garten, Etappe MG3 abgenommen (15.12.2026)
 - [ ] Pull Request `feature/mein-garten-mg2` → `main` übernehmen (Auftraggeber)
 - [x] P15 Mein Garten, Etappe MG2 abgenommen (15.12.2026)

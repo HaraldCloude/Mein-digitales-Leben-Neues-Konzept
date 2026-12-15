@@ -157,6 +157,7 @@ private func plan(_ arbeiten: [(String, Date)], jetzt: Date, minuten: Int = 480)
     let alt = #"{"beete":[{"kennung":"7E0E7B3C-0D5B-4E0B-9E43-0A6C7D3F1A11","name":"Beet","art":"beet","notiz":"","angelegtAm":"2026-12-15T10:00:00Z"}],"pflanzen":[]}"#
     try GartenSicherung.wiederherstellen(Data(alt.utf8), datenVersion: 1, in: dienst.kontext)
     #expect(try dienst.beete().count == 1)
+    #expect(try dienst.beete().first?.garten?.name == "Mein Garten")      // seit MG4 gehört jedes Beet zu einem Garten
     #expect(try dienst.arbeiten().isEmpty)
 }
 

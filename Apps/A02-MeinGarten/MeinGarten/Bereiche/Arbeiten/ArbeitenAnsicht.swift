@@ -10,7 +10,9 @@ struct ArbeitenAnsicht: View {
     @Environment(\.modelContext) private var kontext
     @Query(filter: #Predicate<Gartenarbeit> { !$0.abgeschlossen },
            sort: [SortDescriptor(\Gartenarbeit.faelligAm), SortDescriptor(\Gartenarbeit.titel)])
-    private var arbeiten: [Gartenarbeit]
+    private var offene: [Gartenarbeit]
+    /// Ohne Arbeiten aus dem Archiv.
+    private var arbeiten: [Gartenarbeit] { offene.filter { !$0.ruht } }
     @Query(sort: \Erledigung.erledigtAm, order: .reverse) private var verlauf: [Erledigung]
     @Environment(\.gartenWetter) private var wetter
     @State private var neu = false
@@ -57,7 +59,7 @@ struct ArbeitenAnsicht: View {
                         .accessibilityIdentifier("arbeit-anlegen")
                 }
             }
-            .sheet(isPresented: $neu) { ArbeitFormular(arbeit: nil, zuordnung: .garten) }
+            .sheet(isPresented: $neu) { ArbeitFormular(arbeit: nil, zuordnung: .ueberall) }
             .fehlerHinweis($fehler)
         }
     }
@@ -143,7 +145,7 @@ func faelligText(_ datum: Date, jetzt: Date, zeit: Zeitangaben = Zeitangaben()) 
     return zeit.faelligkeit(datum, jetzt: jetzt) == .ueberfaellig ? "seit \(tag)" : tag
 }
 
-/// Arbeiten eines Beetes oder einer Pflanze auf deren Seite.
+/// Arbeiten eines Gartens, Bereichs, Beetes oder einer Pflanze auf deren Seite.
 struct ArbeitenAbschnitt: View {
     let arbeiten: [Gartenarbeit]
     let zuordnung: Zuordnung

@@ -1,4 +1,5 @@
 // Mein Garten – Beete, Pflanzen und Arbeiten anlegen, ändern, abhaken und löschen, Etappen MG1 und MG2.
+// Gärten, Bereiche, Vorlagen und Archiv: GartenDienst+Gaerten.swift.
 
 import Foundation
 import LifeTime
@@ -19,13 +20,17 @@ struct GartenDienst {
         try kontext.fetch(FetchDescriptor<Erledigung>(sortBy: [SortDescriptor(\.erledigtAm, order: .reverse)]))
     }
 
-    /// Legt ein Beet an oder ändert ein vorhandenes.
+    /// Legt ein Beet an oder ändert ein vorhandenes. Ohne Angabe kommt es in den ersten Garten; gibt es keinen,
+    /// entsteht „Mein Garten“.
     @discardableResult
     func sichern(_ entwurf: BeetEntwurf, in vorhanden: Beet? = nil) throws -> Beet {
         try speichernd {
             let beet = vorhanden ?? Beet()
             if vorhanden == nil { kontext.insert(beet) }
             entwurf.uebertragen(auf: beet)
+            let gewaehlt = try entwurf.garten.flatMap { k in try gaerten().first { $0.kennung == k } }
+            beet.garten = try gewaehlt ?? beet.garten ?? standardGarten()
+            beet.bereich = try bereiche().first { $0.kennung == entwurf.bereich && $0.garten == beet.garten }
             return beet
         }
     }
@@ -47,7 +52,7 @@ struct GartenDienst {
         try speichernd {
             let arbeit = vorhanden ?? Gartenarbeit()
             if vorhanden == nil { kontext.insert(arbeit) }
-            entwurf.uebertragen(auf: arbeit, beete: try beete(), pflanzen: try pflanzen(), zeit: zeit)
+            try entwurf.uebertragen(auf: arbeit, dienst: self)
             return arbeit
         }
     }
@@ -92,11 +97,7 @@ struct GartenDienst {
 
     /// Die Pflanzen und Arbeiten des Beetes bleiben ohne Beet erhalten.
     func loeschen(_ beet: Beet) throws {
-        try speichernd {
-            for pflanze in beet.pflanzen ?? [] { pflanze.beet = nil }
-            for arbeit in beet.arbeiten ?? [] { arbeit.beet = nil }
-            kontext.delete(beet)
-        }
+        try speichernd { entfernen(beet) }
     }
 
     func loeschen(_ pflanze: Pflanze) throws {
@@ -116,6 +117,9 @@ struct GartenDienst {
         for arbeit in try arbeiten() { kontext.delete(arbeit) }
         for pflanze in try pflanzen() { kontext.delete(pflanze) }
         for beet in try beete() { kontext.delete(beet) }
+        for bereich in try bereiche() { kontext.delete(bereich) }
+        for garten in try gaerten() { kontext.delete(garten) }
+        for vorlage in try vorlagen() { kontext.delete(vorlage) }
     }
 
     /// Speichert am Ende; schlägt etwas fehl, bleibt der vorherige Stand.

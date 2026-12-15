@@ -14,19 +14,27 @@ extension EnvironmentValues {
 struct WetterHinweis: View {
     /// Bei einer einzelnen Gießarbeit zählt nur die Empfehlung.
     var mitFrost = true
+    /// Nur der Wetterort dieses Gartens; `nil` = alle.
+    var garten: Garten?
     @Environment(\.gartenWetter) private var wetter
     @Environment(\.openURL) private var oeffnen
     @Query(filter: #Predicate<Pflanze> { $0.frostempfindlich && $0.status == "aktiv" }, sort: \Pflanze.name)
     private var empfindliche: [Pflanze]
+    @Query private var gaerten: [Garten]
     @State private var nichtInstalliert = false
 
     var body: some View {
         Section("Gartenwetter") {
             switch wetter {
-            case .aktuell(let infos):
+            case .aktuell:
+                let infos = wetter.infos(fuer: garten)
+                let gefaehrdet = empfindliche.filter { $0.frostGefahr(wetter) }
+                if infos.isEmpty, let ort = garten?.wetterort {
+                    Text("Für \(ort) gibt es heute noch kein Gartenwetter.").font(.callout).foregroundStyle(.secondary)
+                }
                 ForEach(infos, id: \.ort) { angabe($0) }
-                if mitFrost, wetter.frost, !empfindliche.isEmpty {
-                    LifeNotice(.warnung, "Frostempfindlich: " + Erinnerungsplan.text(empfindliche.map(\.name)))
+                if mitFrost, !gefaehrdet.isEmpty {
+                    LifeNotice(.warnung, "Frostempfindlich: " + Erinnerungsplan.text(gefaehrdet.map(\.name)))
                         .accessibilityIdentifier("frost-pflanzen")
                 }
             case .nichtAktuell:
@@ -50,6 +58,12 @@ struct WetterHinweis: View {
         }
     }
 
+    /// „Musterstadt (Hausgarten)“, wenn der Ort einem Garten zugeordnet ist.
+    private func ortMitGarten(_ ort: String) -> String {
+        let namen = gaerten.filter { $0.wetterort == ort && !$0.archiviert }.nachFavorit().map(\.name)
+        return namen.isEmpty ? ort : "\(ort) (\(namen.joined(separator: ", ")))"
+    }
+
     private func angabe(_ info: GartenKurzinfo) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             if mitFrost, let frost = info.frost {
@@ -59,7 +73,7 @@ struct WetterHinweis: View {
                   systemImage: info.giessenLiter > 0 ? "drop.fill" : "drop")
                 .font(.headline)
             Text(info.begruendung).font(.subheadline).foregroundStyle(.secondary)
-            LifeStaleLabel("\(info.ort), aus Mein Wetter. \(Zeitangaben().stand(info.stand))")
+            LifeStaleLabel("\(ortMitGarten(info.ort)), aus Mein Wetter. \(Zeitangaben().stand(info.stand))")
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("gartenwetter")

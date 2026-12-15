@@ -29,7 +29,7 @@ final class MeinGartenUITests: XCTestCase {
     /// Wechselt den Bereich: iPhone über die Tab-Leiste, iPad und Mac über das Tastenkürzel (⌘1–⌘4).
     @MainActor
     private func bereich(_ name: String, in app: XCUIApplication) {
-        let reihenfolge = ["Arbeiten", "Beete", "Pflanzen", "Einstellungen"]
+        let reihenfolge = ["Arbeiten", "Garten", "Pflanzen", "Einstellungen"]
         #if os(iOS)
         if UIDevice.current.userInterfaceIdiom == .phone {
             let knopf = app.tabBars.buttons[name].firstMatch
@@ -47,6 +47,12 @@ final class MeinGartenUITests: XCTestCase {
         let knopf = app.buttons[kennung].firstMatch
         XCTAssertTrue(knopf.waitForExistence(timeout: 10), "\(kennung) fehlt")
         knopf.tap()
+    }
+
+    /// Listen laden Zeilen erst beim Rollen.
+    @MainActor
+    private func rolle(zu kennung: String, in app: XCUIApplication) {
+        for _ in 0..<6 where !app.buttons[kennung].firstMatch.exists || !app.buttons[kennung].firstMatch.isHittable { app.swipeUp() }
     }
 
     @MainActor
@@ -75,8 +81,12 @@ final class MeinGartenUITests: XCTestCase {
     @MainActor
     func testBeetUndPflanzeAnlegenDannBeetLoeschen() throws {
         let app = starteApp()
-        bereich("Beete", in: app)
-        tippe("beet-anlegen-leer", in: app)
+        bereich("Garten", in: app)
+        tippe("garten-anlegen-leer", in: app)
+        schreibe("Testgarten", in: "feld-name", app: app)
+        tippe("sichern", in: app)
+        tippe("garten-Testgarten", in: app)
+        tippe("beet-anlegen", in: app)
         XCTAssertTrue(app.buttons["sichern"].firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["sichern"].firstMatch.isEnabled)      // ohne Namen kein Sichern
         schreibe("Testbeet", in: "feld-name", app: app)
@@ -90,9 +100,11 @@ final class MeinGartenUITests: XCTestCase {
         tippe("sichern", in: app)
         XCTAssertTrue(app.buttons["pflanze-Gurke"].firstMatch.waitForExistence(timeout: 5))
 
+        rolle(zu: "beet-loeschen", in: app)
         tippe("beet-loeschen", in: app)
         tippe("Löschen", in: app)
-        XCTAssertTrue(app.staticTexts["Noch kein Beet"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["beet-anlegen"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["beet-Testbeet"].firstMatch.exists)
 
         bereich("Pflanzen", in: app)                                     // die Pflanze bleibt
         tippe("pflanze-Gurke", in: app)
@@ -101,11 +113,44 @@ final class MeinGartenUITests: XCTestCase {
     }
 
     @MainActor
+    func testGartenMitBereichenUndArchiv() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Garten", in: app)
+        XCTAssertTrue(app.buttons["garten-Balkon"].firstMatch.waitForExistence(timeout: 10))
+        bildschirmfoto("Gaerten", von: app)
+        tippe("garten-Hausgarten", in: app)
+        XCTAssertTrue(app.buttons["bereich-Kompost"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Garten", von: app)
+        tippe("bereich-Nutzgarten", in: app)
+        tippe("beet-Hochbeet Süd", in: app)
+        zeigt("Hochbeet, Gemüsebeet", in: app)
+        bildschirmfoto("Beet", von: app)
+        rolle(zu: "beet-archivieren", in: app)
+        tippe("beet-archivieren", in: app)
+        bereich("Arbeiten", in: app)                                     // die Arbeit des Beetes ruht
+        XCTAssertTrue(app.buttons["arbeit-Jäten"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["arbeit-Hochbeet gießen"].firstMatch.exists)
+    }
+
+    @MainActor
+    func testBeetAusVorlage() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Garten", in: app)
+        tippe("garten-Balkon", in: app)
+        tippe("beet-anlegen", in: app)
+        tippe("wahl-vorlage", in: app)
+        tippe("Gemüse-Reihenbeet", in: app)
+        bildschirmfoto("NeuesBeet", von: app)
+        tippe("wahl-typen", in: app)
+        bildschirmfoto("Typen", von: app)
+        app.navigationBars.buttons.firstMatch.tap()
+        tippe("sichern", in: app)
+        XCTAssertTrue(app.buttons["beet-Gemüse-Reihenbeet"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
     func testPflanzeSuchenUndBearbeiten() throws {
         let app = starteApp(beispiel: true)
-        bereich("Beete", in: app)
-        XCTAssertTrue(app.buttons["beet-Hochbeet Süd"].firstMatch.waitForExistence(timeout: 10))
-        bildschirmfoto("Beete", von: app)
         bereich("Pflanzen", in: app)
         XCTAssertTrue(app.buttons["pflanze-Tomate"].firstMatch.waitForExistence(timeout: 5))
         bildschirmfoto("Pflanzen", von: app)
@@ -179,8 +224,8 @@ final class MeinGartenUITests: XCTestCase {
         let bestaetigen = app.buttons.matching(NSPredicate(format: "label == 'Alle Daten löschen' AND identifier != 'alle-daten-loeschen'")).firstMatch
         XCTAssertTrue(bestaetigen.waitForExistence(timeout: 5))
         bestaetigen.tap()
-        bereich("Beete", in: app)
-        XCTAssertTrue(app.staticTexts["Noch kein Beet"].waitForExistence(timeout: 5))
+        bereich("Garten", in: app)
+        XCTAssertTrue(app.staticTexts["Noch kein Garten"].waitForExistence(timeout: 5))
     }
 
     /// Apples automatische Prüfung; Kontrast, abgeschnittener Text und Dynamic Type sind nur Hinweise (D083).
@@ -189,7 +234,7 @@ final class MeinGartenUITests: XCTestCase {
         continueAfterFailure = true
         let app = starteApp(beispiel: true)
         XCTAssertTrue(app.buttons["arbeit-Hochbeet gießen"].firstMatch.waitForExistence(timeout: 10))
-        for name in ["Arbeiten", "Beete", "Pflanzen", "Einstellungen"] {
+        for name in ["Arbeiten", "Garten", "Pflanzen", "Einstellungen"] {
             bereich(name, in: app)
             sleep(1)
             try app.performAccessibilityAudit { fund in

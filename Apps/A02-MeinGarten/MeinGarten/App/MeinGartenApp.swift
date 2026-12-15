@@ -9,6 +9,8 @@ import SwiftUI
 struct MeinGartenApp: App {
     private static let argumente = ProcessInfo.processInfo.arguments
     private static let istOberflaechenTest = argumente.contains("-Oberflaechentest")
+    /// Auch als Träger der Logik-Tests öffnet die App keine echten Daten.
+    private static let istTest = istOberflaechenTest || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
 
     private let speicher: ModelContainer
     private let dienste: AppDienste
@@ -16,11 +18,11 @@ struct MeinGartenApp: App {
     @State private var navigation: Navigation
 
     init() {
-        let (speicher, dauerhaft) = Speicher.erstellen(nurImArbeitsspeicher: Self.istOberflaechenTest)
+        let (speicher, dauerhaft) = Speicher.erstellen(nurImArbeitsspeicher: Self.istTest)
         self.speicher = speicher
         let navigation = Navigation()
         _navigation = State(initialValue: navigation)
-        dienste = Self.istOberflaechenTest ? .test(beispiel: Self.argumente.contains("-Beispielgarten")) : .echt { navigation.oeffne($0) }
+        dienste = Self.istTest ? .test(beispiel: Self.argumente.contains("-Beispielgarten")) : .echt { navigation.oeffne($0) }
         _speicherFehlt = State(initialValue: !dauerhaft)
         if Self.istOberflaechenTest && Self.argumente.contains("-Beispielgarten") {
             Beispielgarten.anlegen(in: speicher.mainContext)

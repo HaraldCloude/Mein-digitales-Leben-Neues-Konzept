@@ -10,6 +10,10 @@ struct PflanzeFormular: View {
     @Query(sort: \Beet.name) private var beete: [Beet]
     @State private var entwurf: PflanzeEntwurf
 
+    /// Beete im Archiv sind nur noch wählbar, wenn die Pflanze schon dort steht.
+    private var waehlbar: [Beet] { beete.filter { !$0.ruht || $0.kennung == entwurf.beet } }
+    private var mehrereGaerten: Bool { Set(waehlbar.map { $0.garten?.kennung }).count > 1 }
+
     /// - Parameter beet: Vorauswahl für eine neue Pflanze.
     init(pflanze: Pflanze?, beet: UUID?) {
         self.pflanze = pflanze
@@ -35,7 +39,7 @@ struct PflanzeFormular: View {
             Section {
                 Picker("Beet", selection: $entwurf.beet) {
                     Text("Ohne Beet").tag(UUID?.none)
-                    ForEach(beete) { Text($0.name).tag(Optional($0.kennung)) }
+                    ForEach(waehlbar) { Text($0.nameMitGarten(mehrereGaerten)).tag(Optional($0.kennung)) }
                 }
                 Picker("Status", selection: $entwurf.status) {
                     ForEach(PflanzenStatus.allCases) { Text($0.bezeichnung).tag($0) }

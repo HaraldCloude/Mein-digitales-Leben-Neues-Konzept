@@ -31,7 +31,7 @@ struct HauptAnsicht: View {
 
     private var planung: Planung {
         Planung(plan: mitteilungenAn ? Erinnerungsplan.berechnen(
-            arbeiten.filter(\.erinnern).map { .init(titel: $0.titel, faelligAm: $0.faelligAm) },
+            arbeiten.filter { $0.erinnern && !$0.ruht }.map { .init(titel: $0.titel, faelligAm: $0.faelligAm) },
             uhrzeitMinuten: erinnerungsZeit, jetzt: navigation.jetzt) : [], jetzt: navigation.jetzt)
     }
 
@@ -56,7 +56,7 @@ struct HauptAnsicht: View {
                 Tab(bereich.titel, systemImage: bereich.symbol, value: bereich) {
                     switch bereich {
                     case .arbeiten: ArbeitenAnsicht(jetzt: navigation.jetzt)
-                    case .beete: BeeteAnsicht()
+                    case .garten: GaertenAnsicht()
                     case .pflanzen: PflanzenAnsicht()
                     case .einstellungen: EinstellungenAnsicht(dienste: dienste)
                     }
