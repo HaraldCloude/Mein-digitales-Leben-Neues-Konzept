@@ -20,8 +20,8 @@
 - [x] Etappe ML1 abgenommen (Dashboard in Mein Leben), 15.12.2026
 - [x] Etappe ML2 abgenommen (eigene Aufgaben in Mein Leben), 15.12.2026
 - [x] Quelle für Schulferien freigegeben (OpenHolidays API), Feiertage berechnet das Gerät, 15.12.2026
-- [ ] Etappe ML3: Kalender, zur Abnahme vorgelegt
-- [ ] Mein Wetter: Polarlicht-Vorhersage für Orte nördlich des 60. Breitengrads (Wunsch des Auftraggebers, 15.12.2026). Vorschlag: NOAA Space Weather Prediction Center als Quelle, Dunkelheit und Bewölkung mit einrechnen. Quelle und Reihenfolge noch nicht freigegeben
+- [x] Etappe ML3 abgenommen (Kalender in Mein Leben), 15.12.2026
+- [ ] Mein Wetter: Polarlicht-Vorhersage für Orte nördlich des 60. Breitengrads (Wunsch des Auftraggebers, 15.12.2026). Quelle NOAA Space Weather Prediction Center freigegeben, Bau direkt nach ML3 (D115)
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)
 - [x] Reihenfolge von A11–A16 festgelegt: A12, A11, A13, A16, A15, A14 (15.12.2026)

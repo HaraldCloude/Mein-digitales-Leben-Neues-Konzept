@@ -219,10 +219,10 @@ Arbeitszweig: `feature/mein-leben-ml2` (aus `feature/mein-leben-ml1`, auf GitHub
 - LifeTime `naechsterKalendertermin(_:anker:faellig:erledigt:)`: fester Takt ab dem Serienbeginn. Mein Garten nutzt weiter `naechsterTermin` (ab dem Abhaken).
 - `FormularRahmen`, `EingabeZeile` und `fehlerHinweis` sind von Mein Garten nach LifeDesign umgezogen.
 
-## ML3 Kalender in Mein Leben (zur Abnahme vorgelegt am 15.12.2026)
+## ML3 Kalender in Mein Leben (abgenommen am 15.12.2026)
 Arbeitszweig: `feature/mein-leben-ml3` (aus `feature/mein-leben-ml2`).
 - `Dienste/Kalenderdaten.swift` führt alle Quellen zusammen, die Ansichten liegen in `Bereiche/Planen/Kalender/`. `Dienste/TerminDienst.swift` ist der einzige Weg zum Ändern eigener Termine, `LebenSicherung.swift` (Datenversion 2) muss jedes neue Feld kennen.
 - `Modelle/KalenderEinstellungen.swift` lädt Schulferien nur für gewählte Länder. Oberflächen-Tests nutzen `BeispielFerien` und gehen nicht ins Internet.
 - Der Speicher wurde nur ergänzt; ein Test öffnet einen Speicher aus ML2.
 - Bildschirmfotos vom iPad im Querformat sind aus den Tests heraus beschnitten; vollständig gelingen sie mit `xcrun simctl io … screenshot`.
-- Danach laut Plan: MG5, erst nach Abnahme. Vorher die Quellen für Pflanzendaten zeigen.
+- Danach: Polarlicht-Vorhersage in Mein Wetter (D115), dann MG5. Vor MG5 die Quellen für Pflanzendaten zeigen.

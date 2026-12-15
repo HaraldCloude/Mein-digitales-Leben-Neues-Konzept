@@ -2,7 +2,7 @@
 
 - Datum: 15.12.2026
 - Grundlage: Gesamtplan (D109, D110), Modulkonzept M01.04, Festlegungen D114
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen am 15.12.2026**
 
 ## Umfang
 - „Planen“ lässt sich auf den Kalender umschalten: Monat (Start), Woche, Tag und Liste, mit Kalenderwochen
@@ -26,4 +26,4 @@
 - Noch nicht enthalten: Erinnerungen (ML5), Jahresansicht, Wegezeiten, Import und Export, Terminvorschläge.
 
 ## Entscheidung
-Offen.
+**A, abgenommen** durch den Auftraggeber am 15.12.2026.
