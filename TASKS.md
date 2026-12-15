@@ -37,7 +37,7 @@
 - [x] Apple Karten für das Routenwetter freigegeben, 14.12.2026
 - [x] Etappe W6 abgenommen (Reise- und Routenwetter, Orte weltweit), 15.12.2026
 - [x] Etappe W7 abgenommen (Kurzbefehle, Austausch, Widget), 15.12.2026
-- [ ] Etappe W8: KI-Wetterassistent (umgesetzt, wartet auf Abnahme)
+- [x] Etappe W8 abgenommen (KI-Wetterassistent, gemeinsamer Verbrauch), 15.12.2026
 - [ ] Wetter-Assistent mit echtem Zugangsschlüssel ausprobieren (Harald; je Dienst eine Frage)
 - [ ] Team in Xcode setzen, damit App-Gruppe, Widget und der gemeinsame KI-Verbrauch (iCloud) auf echten Geräten laufen (Harald)
 - [ ] Danach: iCloud-Berechtigung auch für die Mac-Version eintragen und Abgleich auf zwei Geräten prüfen

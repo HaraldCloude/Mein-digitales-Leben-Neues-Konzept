@@ -3,7 +3,7 @@
 - Datum: 15.12.2026
 - Grundlage: Konzept Mein Wetter 2.0 (D089), Bereich 10; Antworten K1 (online) und K2; Entscheidungen D028, D097
 - Quellen: Anthropic (Claude) und OpenAI (ChatGPT), vorgegeben von Harald am 15.12.2026
-- Status: **wartet auf Abnahme** (Änderung nach Haralds Rückmeldung vom 15.12.2026 eingearbeitet, D098)
+- Status: **abgenommen** (Entscheidung A von Harald, 15.12.2026; Änderung nach Haralds Rückmeldung vom 15.12.2026 eingearbeitet, D098)
 
 ## Umfang
 - Wetter-Assistent im Bereich „Wetter“ (Funkeln-Symbol): Ort und Dienst wählen, Frage stellen, Vorschau mit allem, was gesendet wird, erst nach „Senden“ geht es hinaus.
