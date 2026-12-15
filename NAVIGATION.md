@@ -34,7 +34,9 @@ Weitere Regeln für alle Apps:
 
 ### 2.2 Bereich „Heute“ (Startbildschirm)
 
-Vier Kacheln untereinander, in dieser Reihenfolge [bestätigt]:
+Ganz oben: Wochentag, Datum, Kalenderwoche und Uhrzeit, digital oder analog (Wahl in den Einstellungen). [bestätigt, 15.12.2026, D103]
+
+Darunter vier Kacheln untereinander, in dieser Reihenfolge [bestätigt]:
 
 | Kachel | Inhalt | Tippen öffnet |
 |---|---|---|

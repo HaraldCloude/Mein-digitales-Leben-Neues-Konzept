@@ -1,4 +1,5 @@
 // Mein Leben – Bereich „Heute“ (NAVIGATION.md 2.2).
+// Ganz oben Wochentag, Datum, Kalenderwoche und Uhrzeit (DatumUndUhr.swift).
 // Vier Kacheln (Wetter, Termine, Tägliche Aufgaben, Nachrichten), darunter die App-Symbole.
 //
 // Wetter: kommt über die Austauschablage (LifeConnect) von Mein Wetter, seit D100 über die App-Gruppe.
@@ -22,6 +23,7 @@ struct HeuteAnsicht: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: LifeMass.kartenAbstand) {
+                    DatumUndUhr()
                     LazyVGrid(columns: kachelSpalten, spacing: LifeMass.kartenAbstand) {
                         WetterKachel(ablage: ablage)
                         TermineKachel(kalender: kalender)
@@ -47,6 +49,9 @@ struct HeuteAnsicht: View {
                 .frame(maxWidth: .infinity)
             }
             .navigationTitle("Heute")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)              // damit Datum und Uhr ganz oben stehen
+            #endif
         }
     }
 }
