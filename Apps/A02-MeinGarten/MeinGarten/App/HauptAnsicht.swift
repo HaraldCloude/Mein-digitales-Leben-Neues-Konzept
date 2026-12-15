@@ -14,6 +14,7 @@ struct HauptAnsicht: View {
     @Query(filter: #Predicate<Gartenarbeit> { !$0.abgeschlossen }) private var arbeiten: [Gartenarbeit]
     @AppStorage private var mitteilungenAn: Bool
     @AppStorage private var erinnerungsZeit: Int
+    @AppStorage private var zustellung: Data?
 
     init(navigation: Navigation, dienste: AppDienste) {
         self.navigation = navigation
@@ -21,18 +22,21 @@ struct HauptAnsicht: View {
         _mitteilungenAn = AppStorage(wrappedValue: true, Einstellung.mitteilungen, store: dienste.speicher)
         _erinnerungsZeit = AppStorage(wrappedValue: Einstellung.erinnerungsZeitAnfangs, Einstellung.erinnerungsZeit,
                                       store: dienste.speicher)
+        _zustellung = AppStorage(Einstellung.zustellung, store: dienste.speicher)
     }
 
     /// Ändert sich eine Arbeit oder eine Einstellung oder kommt die App nach vorn, wird neu geplant.
     private struct Planung: Equatable {
         var plan: [GeplanteMitteilung]
+        /// Ruhezeit und Verbergen stecken in den geplanten Mitteilungen und brauchen deshalb einen neuen Plan.
+        var zustellung: Data?
         var jetzt: Date
     }
 
     private var planung: Planung {
         Planung(plan: mitteilungenAn ? Erinnerungsplan.berechnen(
             arbeiten.filter { $0.erinnern && !$0.ruht }.map { .init(titel: $0.titel, faelligAm: $0.faelligAm) },
-            uhrzeitMinuten: erinnerungsZeit, jetzt: navigation.jetzt) : [], jetzt: navigation.jetzt)
+            uhrzeitMinuten: erinnerungsZeit, jetzt: navigation.jetzt) : [], zustellung: zustellung, jetzt: navigation.jetzt)
     }
 
     private struct Meldung: Equatable {

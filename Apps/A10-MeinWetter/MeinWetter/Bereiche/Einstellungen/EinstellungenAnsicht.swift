@@ -66,6 +66,8 @@ struct EinstellungenAnsicht: View {
                                       anfragen: { await standort.freigabeAnfragen() })],
             freigabenHinweis: "Der Standort wird nur während der Nutzung abgefragt, auf etwa 1 km gerundet und nicht gespeichert.",
             mitteilungen: (dienste.mitteilungen, dienste.einstellungen),
+            wichtigesInRuhezeit: "Unwetterwarnungen trotzdem mit Ton",
+            sperre: dienste.sperre,
             sicherung: SicherungsAnbindung(
                 datenVersion: OrteSicherung.datenVersion,
                 exportieren: { try OrteSicherung.exportieren(kontext, dienste: dienste) },

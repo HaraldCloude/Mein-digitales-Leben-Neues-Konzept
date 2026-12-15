@@ -13,13 +13,18 @@ public struct LokaleMitteilung: Sendable, Equatable {
     public var text: String
     /// App-Adresse, die beim Antippen geöffnet wird, z. B. `meinwetter://warnungen`.
     public var sprungziel: URL?
+    /// Darf auf Wunsch auch in der Ruhezeit mit Ton kommen, z. B. eine amtliche Unwetterwarnung.
+    public var wichtig: Bool
+    /// Ohne Ton und ohne Aufleuchten; setzt die Ruhezeit (siehe `Zustellung`).
+    public var leise = false
 
-    public init(kennung: String, appName: String, titel: String, text: String, sprungziel: URL? = nil) {
+    public init(kennung: String, appName: String, titel: String, text: String, sprungziel: URL? = nil, wichtig: Bool = false) {
         self.kennung = kennung
         self.appName = appName
         self.titel = titel
         self.text = text
         self.sprungziel = sprungziel
+        self.wichtig = wichtig
     }
 }
 
@@ -62,10 +67,15 @@ public protocol Mitteilungsdienst: Sendable {
 /// Mitteilungen über Apples Mitteilungszentrale.
 public final class AppleMitteilungen: NSObject, Mitteilungsdienst, UNUserNotificationCenterDelegate, @unchecked Sendable {
     private let zentrale = UNUserNotificationCenter.current()
+    private let einstellungen: MitteilungsEinstellungen
     private let beimAntippen: @MainActor @Sendable (URL) -> Void
 
-    /// - Parameter beimAntippen: öffnet das Sprungziel in der App.
-    public init(beimAntippen: @escaping @MainActor @Sendable (URL) -> Void) {
+    /// - Parameters:
+    ///   - einstellungen: Ruhezeit und Verbergen des Inhalts.
+    ///   - beimAntippen: öffnet das Sprungziel in der App.
+    public init(einstellungen: MitteilungsEinstellungen = MitteilungsEinstellungen(),
+                beimAntippen: @escaping @MainActor @Sendable (URL) -> Void) {
+        self.einstellungen = einstellungen
         self.beimAntippen = beimAntippen
         super.init()
         zentrale.delegate = self
@@ -87,7 +97,9 @@ public final class AppleMitteilungen: NSObject, Mitteilungsdienst, UNUserNotific
 
     public func senden(_ mitteilung: LokaleMitteilung) async {
         guard await erlaubnis() == .erteilt else { return }
-        try? await zentrale.add(UNNotificationRequest(identifier: mitteilung.kennung, content: inhalt(mitteilung), trigger: nil))
+        let fertig = einstellungen.zustellung.anwenden(
+            auf: mitteilung, zeit: Calendar.current.dateComponents([.hour, .minute], from: Date()))
+        try? await zentrale.add(UNNotificationRequest(identifier: mitteilung.kennung, content: inhalt(fertig), trigger: nil))
     }
 
     public func planen(_ geplant: [GeplanteMitteilung], gruppe: String) async {
@@ -97,9 +109,11 @@ public final class AppleMitteilungen: NSObject, Mitteilungsdienst, UNUserNotific
         guard !Task.isCancelled else { return }
         zentrale.removePendingNotificationRequests(withIdentifiers: alte)
         guard erlaubt else { return }
+        let zustellung = einstellungen.zustellung
         for eintrag in geplant {
+            let fertig = zustellung.anwenden(auf: eintrag.mitteilung, zeit: eintrag.zeitpunkt)
             zentrale.add(UNNotificationRequest(
-                identifier: "\(gruppe)/\(eintrag.mitteilung.kennung)", content: inhalt(eintrag.mitteilung),
+                identifier: "\(gruppe)/\(eintrag.mitteilung.kennung)", content: inhalt(fertig),
                 trigger: UNCalendarNotificationTrigger(dateMatching: eintrag.zeitpunkt, repeats: false)), withCompletionHandler: nil)
         }
     }
@@ -109,7 +123,11 @@ public final class AppleMitteilungen: NSObject, Mitteilungsdienst, UNUserNotific
         inhalt.title = mitteilung.titel
         inhalt.subtitle = mitteilung.appName
         inhalt.body = mitteilung.text
-        inhalt.sound = .default
+        if mitteilung.leise {
+            inhalt.interruptionLevel = .passive
+        } else {
+            inhalt.sound = .default
+        }
         if let ziel = mitteilung.sprungziel { inhalt.userInfo = ["sprungziel": ziel.absoluteString] }
         return inhalt
     }
@@ -117,7 +135,7 @@ public final class AppleMitteilungen: NSObject, Mitteilungsdienst, UNUserNotific
     // Auch zeigen, wenn die App gerade offen ist.
     public func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification)
         async -> UNNotificationPresentationOptions {
-        [.banner, .list, .sound]
+        notification.request.content.interruptionLevel == .passive ? [.list] : [.banner, .list, .sound]
     }
 
     public func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {

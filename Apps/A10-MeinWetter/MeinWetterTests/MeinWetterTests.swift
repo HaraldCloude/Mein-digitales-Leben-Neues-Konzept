@@ -410,6 +410,15 @@ private func melderAufbau(_ warnungen: TestWarnungen, mitteilungen: TestMitteilu
     #expect(gesendet.first?.appName == "Mein Wetter")
 }
 
+@MainActor @Test func nurUnwetterGeltenAlsWichtig() {
+    // Nur diese dürfen auf Wunsch die Ruhezeit durchbrechen (GD1).
+    func wichtig(_ stufe: Warnstufe) -> Bool {
+        WarnungsMelder.mitteilung(warnung("sturm", stufe, bis: nil), ort: "Musterstadt", jetzt: tagesbeginn).wichtig
+    }
+    #expect(!wichtig(.gering) && !wichtig(.maessig))
+    #expect(wichtig(.schwer) && wichtig(.extrem))
+}
+
 @MainActor @Test func ausgeschalteteMitteilungenMeldenNichts() async {
     let lage = Warnlage(warngebiet: 1, warnungen: [warnung("sturm", .schwer, bis: nil)])
     let mitteilungen = TestMitteilungen()

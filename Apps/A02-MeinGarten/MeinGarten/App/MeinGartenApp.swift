@@ -2,6 +2,7 @@
 // Empfängt Sprungziele (meingarten://…). Bei Oberflächen-Tests nur Arbeitsspeicher und erfundene Daten.
 
 import LifeDesign
+import LifeSettings
 import SwiftData
 import SwiftUI
 
@@ -22,7 +23,8 @@ struct MeinGartenApp: App {
         self.speicher = speicher
         let navigation = Navigation()
         _navigation = State(initialValue: navigation)
-        dienste = Self.istTest ? .test(beispiel: Self.argumente.contains("-Beispielgarten")) : .echt { navigation.oeffne($0) }
+        dienste = Self.istTest ? .test(beispiel: Self.argumente.contains("-Beispielgarten"),
+                                        gesperrt: Self.argumente.contains("-Gesperrt")) : .echt { navigation.oeffne($0) }
         _speicherFehlt = State(initialValue: !dauerhaft)
         if Self.istOberflaechenTest && Self.argumente.contains("-Beispielgarten") {
             Beispielgarten.anlegen(in: speicher.mainContext)
@@ -32,6 +34,7 @@ struct MeinGartenApp: App {
     var body: some Scene {
         WindowGroup {
             HauptAnsicht(navigation: navigation, dienste: dienste)
+                .lifeSperre(dienste.sperre, app: .meinGarten)
                 .lifeTestfenster(Self.istOberflaechenTest)
                 .onOpenURL { navigation.oeffne($0) }
                 .alert("Deine Daten lassen sich gerade nicht öffnen", isPresented: $speicherFehlt) {

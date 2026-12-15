@@ -95,6 +95,7 @@
         "INFOPLIST_FILE": "MeinGarten-Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Mein Garten",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
+        "INFOPLIST_KEY_NSFaceIDUsageDescription": "Mein Garten entsperrst du mit Face ID, wenn du die Sperre in den Einstellungen eingeschaltet hast.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",

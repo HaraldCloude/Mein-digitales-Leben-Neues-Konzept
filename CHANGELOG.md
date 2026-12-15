@@ -2,6 +2,14 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, gemeinsame Etappe GD1)
+- Ruhezeit für Mitteilungen, anfangs 22 bis 7 Uhr: ohne Ton und ohne Aufleuchten; Unwetterwarnungen auf Wunsch trotzdem mit Ton
+- „Inhalt verbergen“: In der Mitteilung steht nur der Name der App
+- Mein Leben, Mein Wetter und Mein Garten lassen sich mit Face ID, Touch ID oder Gerätecode sperren
+- Erinnerung an die Sicherung wahlweise nach 7 oder 30 Tagen
+- Eigene Farben und Symbole für die Apps 11 bis 16
+- Geändert: Schrift in Erkennungsfarbe wird feiner abgestuft angepasst, Mindestkontrast bleibt
+
 ### Geplant (15.12.2026, Modulkonzepte)
 - Konzepte aller 16 Apps und der 20 gemeinsamen Dienste in die Planung übernommen: Vergleich mit den fertigen Apps, Gesamtplan mit Etappen, App-Katalog mit den Aufgaben von A11 bis A16. Kein Programmcode geändert
 

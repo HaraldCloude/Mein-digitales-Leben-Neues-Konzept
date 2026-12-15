@@ -1,6 +1,6 @@
 # Gesamtplan nach den Modulkonzepten
 
-- Stand: 15.12.2026, **zur Abnahme**
+- Stand: 15.12.2026, **abgenommen am 15.12.2026**
 - Grundlage: `Fachmodule_Vergleich.md` und die Modulkonzepte M01 bis M16, Dienste D01 bis D20
 - Dieser Plan ist keine Programmierfreigabe. Jede Etappe endet wie bisher mit Prüfung, Bildern und Abnahme (A bis E).
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | GD1 | Ruhezeit 22 bis 7 Uhr (Ausnahmen nur nach Freigabe), verdeckte Vorschau bei Mitteilungen, App auf Wunsch mit Face ID sperren, Sicherungs-Erinnerung nach 7 oder 30 Tagen, Farben und Symbole für A11 bis A16 | LifeNotify, LifeSettings, LifeDesign; Mein Leben, Mein Wetter, Mein Garten |
 
-### Mein Leben 2.0 (braucht die Entscheidung zur Rolle von Mein Leben)
+### Mein Leben 2.0 (eigene Einträge freigegeben, D110)
 
 | Etappe | Inhalt | Teile |
 |---|---|---|

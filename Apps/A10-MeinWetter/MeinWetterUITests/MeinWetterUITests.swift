@@ -98,6 +98,10 @@ final class MeinWetterUITests: XCTestCase {
         let schalter = app.switches["mitteilungen-schalter"]
         for _ in 0..<8 where !schalter.exists { app.swipeUp() }   // seit W3/W4 stehen weitere Abschnitte davor
         XCTAssertTrue(schalter.exists)
+        let wichtiges = app.switches["ruhezeit-wichtiges"]       // GD1
+        for _ in 0..<4 where !wichtiges.exists { app.swipeUp() }
+        XCTAssertTrue(wichtiges.exists)
+        bildschirmfoto("Ruhezeit", von: app)
         let loeschen = app.buttons["alle-daten-loeschen"]
         for _ in 0..<6 where !loeschen.isHittable { app.swipeUp() }
         loeschen.tap()

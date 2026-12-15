@@ -15,9 +15,9 @@ final class MeinGartenUITests: XCTestCase {
     }
 
     @MainActor
-    private func starteApp(beispiel: Bool = false) -> XCUIApplication {
+    private func starteApp(beispiel: Bool = false, gesperrt: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-Oberflaechentest"] + (beispiel ? ["-Beispielgarten"] : [])
+        app.launchArguments = ["-Oberflaechentest"] + (beispiel ? ["-Beispielgarten"] : []) + (gesperrt ? ["-Gesperrt"] : [])
         #if os(macOS)
         app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
         #endif
@@ -219,13 +219,61 @@ final class MeinGartenUITests: XCTestCase {
         bereich("Einstellungen", in: app)
         XCTAssertTrue(app.buttons["sicherung-erstellen"].firstMatch.waitForExistence(timeout: 5))
         let loeschen = app.buttons["alle-daten-loeschen"].firstMatch
-        if !loeschen.exists || !loeschen.isHittable { app.swipeUp() }
+        rolle(zu: "alle-daten-loeschen", in: app)
         loeschen.tap()
         let bestaetigen = app.buttons.matching(NSPredicate(format: "label == 'Alle Daten löschen' AND identifier != 'alle-daten-loeschen'")).firstMatch
         XCTAssertTrue(bestaetigen.waitForExistence(timeout: 5))
         bestaetigen.tap()
         bereich("Garten", in: app)
         XCTAssertTrue(app.staticTexts["Noch kein Garten"].waitForExistence(timeout: 5))
+    }
+
+    /// GD1: gesperrt starten, entsperren, App verlassen, mit offenem Eingabefenster zurückkommen.
+    @MainActor
+    func testSperreVerdecktAuchOffeneEingaben() throws {
+        let app = starteApp(beispiel: true, gesperrt: true)
+        let entsperren = app.buttons["entsperren"].firstMatch
+        XCTAssertTrue(entsperren.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["gesperrt"].exists)
+        XCTAssertFalse(app.buttons["arbeit-Hochbeet gießen"].firstMatch.isHittable)
+        bildschirmfoto("Gesperrt", von: app)
+        entsperren.tap()
+        XCTAssertTrue(entsperren.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["arbeit-Hochbeet gießen"].firstMatch.isHittable)
+        #if os(iOS)
+        tippe("arbeit-anlegen", in: app)
+        schreibe("Hecke", in: "feld-titel", app: app)
+        XCUIDevice.shared.press(.home)
+        sleep(1)
+        app.activate()          // der zweite Versuch gelingt im Test von selbst
+        let feld = app.textFields["feld-titel"].firstMatch
+        XCTAssertTrue(feld.waitForExistence(timeout: 10))
+        XCTAssertEqual(feld.value as? String, "Hecke")      // Eingabe ist noch da
+        XCTAssertTrue(feld.isHittable)
+        #endif
+    }
+
+    /// GD1: Ruhezeit, Verbergen, Abstand der Sicherungs-Erinnerung und Schalter der Sperre.
+    @MainActor
+    func testRuhezeitUndSperreEinstellen() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Einstellungen", in: app)
+        XCTAssertTrue(app.buttons["sicherung-erstellen"].firstMatch.waitForExistence(timeout: 5))
+        func schalter(_ kennung: String) -> XCUIElement {
+            let element = app.switches[kennung].firstMatch
+            for _ in 0..<6 where !element.exists || !element.isHittable { app.swipeUp() }
+            XCTAssertTrue(element.exists, "\(kennung) fehlt")
+            return element
+        }
+        XCTAssertEqual(schalter("inhalt-verbergen").value as? String, "0")
+        XCTAssertEqual(schalter("ruhezeit-schalter").value as? String, "1")
+        bildschirmfoto("Ruhezeit", von: app)
+        let sperre = schalter("sperre-schalter")
+        XCTAssertEqual(sperre.value as? String, "0")
+        sperre.switches.firstMatch.exists ? sperre.switches.firstMatch.tap() : sperre.tap()
+        let an = expectation(for: NSPredicate(format: "value == '1'"), evaluatedWith: sperre)
+        wait(for: [an], timeout: 5)
+        bildschirmfoto("Sperre", von: app)
     }
 
     /// Apples automatische Prüfung; Kontrast, abgeschnittener Text und Dynamic Type sind nur Hinweise (D083).

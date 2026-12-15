@@ -33,10 +33,10 @@ public enum LifeKontrast {
         let grund = kartenflaeche(schema)
         let ziel: Float = schema == .dark ? 1 : 0          // aufhellen bzw. abdunkeln
         var f = farbe
-        for _ in 0..<20 where verhaeltnis(f, grund) < mindestens {
-            f = Color.Resolved(colorSpace: .sRGBLinear, red: f.linearRed + (ziel - f.linearRed) * 0.12,
-                               green: f.linearGreen + (ziel - f.linearGreen) * 0.12,
-                               blue: f.linearBlue + (ziel - f.linearBlue) * 0.12)
+        for _ in 0..<80 where verhaeltnis(f, grund) < mindestens {
+            f = Color.Resolved(colorSpace: .sRGBLinear, red: f.linearRed + (ziel - f.linearRed) * 0.03,
+                               green: f.linearGreen + (ziel - f.linearGreen) * 0.03,
+                               blue: f.linearBlue + (ziel - f.linearBlue) * 0.03)
         }
         return f
     }

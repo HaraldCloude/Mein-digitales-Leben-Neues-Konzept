@@ -7,6 +7,7 @@ import LifeAI
 import LifeBackup
 import LifeConnect
 import LifeNotify
+import LifeSettings
 
 @MainActor
 final class AppDienste {
@@ -35,6 +36,8 @@ final class AppDienste {
     let route: RoutenDienst
     /// KI-Wetterassistent (Etappe W8): sendet nur nach Vorschau und Bestätigung.
     let ki: KIAssistent
+    /// App mit Face ID oder Gerätecode sperren (Etappe GD1).
+    let sperre: AppSperre
 
     init(wetter: any Wetteranbieter, warnungen: any Warnungsanbieter,
          ortssuche: any Ortssuche, standort: any Standortanbieter, ablage: any Austauschablage,
@@ -47,8 +50,9 @@ final class AppDienste {
          archiv: (any Archivanbieter)? = nil,
          reise: ReiseEinstellungen = ReiseEinstellungen(speicher: .standard),
          routen: (any Routenanbieter)? = nil,
-         ki: KIAssistent? = nil) {
+         ki: KIAssistent? = nil, sperre: AppSperre = AppSperre()) {
         self.wetter = wetter
+        self.sperre = sperre
         self.warnungen = warnungen
         self.ortssuche = ortssuche
         self.standort = standort
@@ -105,7 +109,8 @@ final class AppDienste {
                    sport: SportEinstellungen(speicher: testSpeicher),
                    schwellen: SchwellenEinstellungen(speicher: testSpeicher),
                    reise: ReiseEinstellungen(speicher: testSpeicher),
-                   ki: BeispielKI.assistent(speicher: testSpeicher))
+                   ki: BeispielKI.assistent(speicher: testSpeicher),
+                   sperre: .test(speicher: testSpeicher, gesperrt: ProcessInfo.processInfo.arguments.contains("-Gesperrt")))
     }
 
     /// Leerer Einstellungsspeicher nur für diesen Lauf.

@@ -15,10 +15,11 @@
 - [x] P15 Mein Garten: Konzept abgenommen (15.12.2026, D101)
 - [x] Swift- und Git-Version auf dem MacBook geprüft: Swift 6.4.2, Git 2.54.0 (P8, 13.12.2026)
 - [x] Phase P2 abgenommen (13.12.2026)
-- [ ] Gesamtplan nach den Modulkonzepten abnehmen (D109, `Gesamtplan_Module.md`)
-- [ ] Entscheiden: Mein Leben mit eigenen Aufgaben, Terminen, Zielen und Tagebuch? (O24)
+- [x] Gesamtplan nach den Modulkonzepten abgenommen (D109, D110), 15.12.2026
+- [ ] Etappe GD1 abnehmen (Ruhezeit, Inhalt verbergen, Sperre, Farben)
+- [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)
-- [ ] Reihenfolge von A11–A16 bestätigen (Vorschlag: A12, A11, A13, A16, A15, A14)
+- [x] Reihenfolge von A11–A16 festgelegt: A12, A11, A13, A16, A15, A14 (15.12.2026)
 - [x] Phase P3 App-Struktur und Navigation abgenommen (13.12.2026)
 - [x] Phase P4 Designsystem abgenommen (13.12.2026)
 - [x] Phase P5 Datenmodell und Datenschutz abgenommen (13.12.2026)
@@ -69,7 +70,7 @@
 - [ ] Oberflächen-Tests auf dem Mac einmal mit Erlaubnis am Mac ausführen (`./Scripts/pruefen.sh --mac-oberflaeche`)
 - [ ] GitHub-Prüfung einschalten (nach Absprache, D049)
 - [x] Offener Punkt O9 gelöst: alle verfügbaren Apps auf „Heute“ (13.12.2026)
-- [ ] Erkennungsfarben und Symbole für A11–A16 festlegen (O13, später)
+- [ ] Erkennungsfarben und Symbole für A11–A16 abnehmen (O13, mit GD1)
 - [ ] Home-Bildschirm-Symbole gestalten (O14, P8/P9)
 
 ## Erledigt

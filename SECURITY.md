@@ -38,3 +38,11 @@ Kennzeichnung wie in DATA_MODEL.md: **[bestätigt]** = vom Auftraggeber entschie
 
 ### Voraussetzung
 - iCloud-Abgleich und Austauschablage (App Groups) brauchen ein kostenpflichtiges Apple-Entwicklerkonto (O16, DATA_MODEL.md).
+
+## Sperre der Apps (Etappe GD1)
+
+- Jede App lässt sich in ihren Einstellungen sperren, anfangs aus. Die Prüfung macht allein das Gerät (Face ID, Touch ID, ersatzweise Gerätecode, am Mac auch das Anmeldepasswort). Die App erfährt nur das Ergebnis und speichert nur, ob die Sperre an ist.
+- iPhone und iPad: Die App sperrt beim Verlassen und verdeckt ihren Inhalt in der App-Übersicht, auch offene Eingabefenster.
+- Mac: Die App sperrt beim Start und wenn sie in den Hintergrund geht. Der Inhalt wird ersetzt; offene Eingabefenster schließen dabei.
+- Nicht gesperrt: Mitteilungen, Widgets, Kurzbefehle und die Austauschablage, aus der Mein Leben liest.
+- Die Sperre schützt die Ansicht, sie verschlüsselt die Daten nicht zusätzlich. Ohne Gerätecode gibt es keine Sperre.

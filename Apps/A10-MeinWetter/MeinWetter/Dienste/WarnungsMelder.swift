@@ -66,7 +66,7 @@ enum WarnungsMelder {
             sprungziel: Sprungziel(app: .meinWetter, bereich: Bereich.warnungen.rawValue).adresse)
     }
 
-    /// Erinnert an eine Sicherung, wenn die letzte älter als 30 Tage ist (D027).
+    /// Erinnert an eine Sicherung, wenn die letzte länger her ist als eingestellt (D027, GD1).
     static func sicherungPruefen(dienste: AppDienste, jetzt: Date = Date()) async {
         guard dienste.einstellungen.eingeschaltet,
               let erinnerung = dienste.einstellungen.sicherungsErinnerung(
@@ -83,6 +83,7 @@ enum WarnungsMelder {
             appName: AppKennung.meinWetter.name,
             titel: "\(warnung.art) – \(ort)",
             text: [warnung.ueberschrift, zeitraum].compactMap { $0 }.joined(separator: "\n"),
-            sprungziel: Sprungziel(app: .meinWetter, bereich: Bereich.warnungen.rawValue).adresse)
+            sprungziel: Sprungziel(app: .meinWetter, bereich: Bereich.warnungen.rawValue).adresse,
+            wichtig: warnung.stufe >= .schwer)      // Unwetter und extremes Unwetter
     }
 }

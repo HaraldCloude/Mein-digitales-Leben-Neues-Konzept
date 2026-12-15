@@ -1,6 +1,6 @@
 # App-Katalog – Phase P2
 
-Stand: 15.12.2026 · Status: abgenommen am 13.12.2026; Erweiterung nach den Modulkonzepten (Abschnitt 7, A11 bis A16) zur Abnahme
+Stand: 15.12.2026 · Status: abgenommen am 13.12.2026; Erweiterung nach den Modulkonzepten (Abschnitt 7, A11 bis A16) abgenommen am 15.12.2026
 
 Grundlage sind REQUIREMENTS.md (P1), die LifeConnect-Vorgabe (`Dokumentation/Konzepte/LifeConnect-Vorgabe.md`) und das P2-Interview mit dem Auftraggeber am 13.12.2026. Es steht nur, was der Auftraggeber gesagt oder ausdrücklich bestätigt hat. Die Aufgaben wurden als Vorschlag vorgelegt und vom Auftraggeber bestätigt oder ergänzt.
 
@@ -8,8 +8,8 @@ Grundlage sind REQUIREMENTS.md (P1), die LifeConnect-Vorgabe (`Dokumentation/Kon
 
 | Nr. | App | Kurzbeschreibung | Reihenfolge | Entwicklungsstand |
 |---|---|---|---|---|
-| A01 | Mein Leben | Zentrale App: Tagesüberblick, öffnet alle anderen Apps | 1 | Version 1.0 abgenommen, Ausbau vorgeschlagen |
-| A10 | Mein Wetter | Wetter, Vorhersage, DWD-Warnungen | 2 | Version 2.0 (W1–W8) abgenommen, Ausbau vorgeschlagen |
+| A01 | Mein Leben | Zentrale App: Tagesüberblick, öffnet alle anderen Apps | 1 | Version 1.0 abgenommen, Ausbau geplant |
+| A10 | Mein Wetter | Wetter, Vorhersage, DWD-Warnungen | 2 | Version 2.0 (W1–W8) abgenommen, Ausbau geplant |
 | A02 | Mein Garten | Pflanzen, Beete, Gartenarbeiten, Ernte | 3 | Im Bau (MG4 von MG14) |
 | A05 | Meine Küche | Rezepte, Vorrat, Essensplan | 4 | Geplant, Aufgaben festgelegt |
 | A06 | Mein Einkauf | Einkaufslisten | 5 | Geplant, Aufgaben festgelegt |
@@ -18,12 +18,12 @@ Grundlage sind REQUIREMENTS.md (P1), die LifeConnect-Vorgabe (`Dokumentation/Kon
 | A03 | Meine Gesundheit | Health-Werte, Medikamente, Termine | 8 | Geplant, Aufgaben festgelegt |
 | A08 | Meine Reisen | Reiseplanung mit Packliste | 9 | Geplant, Aufgaben festgelegt |
 | A09 | Meine Freizeit | Veranstaltungen, Ausflüge, Komoot-Touren | 10 | Geplant, Aufgaben festgelegt |
-| A11 | Mein Wissen | Wiki, Dokumente, Bücher, Lernen, Sprachen, Obsidian | 12 (Vorschlag) | Aufgaben nach Modulkonzept, zur Abnahme |
-| A12 | Meine Nachrichten | Nachrichten nach Themen und Region, Morgenbriefing, Leseliste | 11 (Vorschlag) | Aufgaben nach Modulkonzept, zur Abnahme |
-| A13 | Mein Zuhause | Räume, Inventar, Geräte, Hausarbeit, Wartung, Energie | 13 (Vorschlag) | Aufgaben nach Modulkonzept, zur Abnahme |
-| A14 | Meine Fotos | Archive, Importe, Auswahl, Schlagwörter, Bearbeitungsablauf | 16 (Vorschlag) | Aufgaben nach Modulkonzept, zur Abnahme |
-| A15 | Meine Technik | Geräte, Software, Abos, Datenträger, Sicherungen, Updates | 15 (Vorschlag) | Aufgaben nach Modulkonzept, zur Abnahme |
-| A16 | Meine Projekte | Ideen, Ziele, Phasen, Aufgaben, Roadmaps, Entscheidungen | 14 (Vorschlag) | Aufgaben nach Modulkonzept, zur Abnahme |
+| A11 | Mein Wissen | Wiki, Dokumente, Bücher, Lernen, Sprachen, Obsidian | 12 | Aufgaben nach Modulkonzept festgelegt |
+| A12 | Meine Nachrichten | Nachrichten nach Themen und Region, Morgenbriefing, Leseliste | 11 | Aufgaben nach Modulkonzept festgelegt |
+| A13 | Mein Zuhause | Räume, Inventar, Geräte, Hausarbeit, Wartung, Energie | 13 | Aufgaben nach Modulkonzept festgelegt |
+| A14 | Meine Fotos | Archive, Importe, Auswahl, Schlagwörter, Bearbeitungsablauf | 16 | Aufgaben nach Modulkonzept festgelegt |
+| A15 | Meine Technik | Geräte, Software, Abos, Datenträger, Sicherungen, Updates | 15 | Aufgaben nach Modulkonzept festgelegt |
+| A16 | Meine Projekte | Ideen, Ziele, Phasen, Aufgaben, Roadmaps, Entscheidungen | 14 | Aufgaben nach Modulkonzept festgelegt |
 
 „Entwicklungsstand“: Stand 15.12.2026, Einzelheiten in ROADMAP.md. Jede neue Etappe beginnt erst nach Abnahme.
 
@@ -75,7 +75,7 @@ Grundlage sind REQUIREMENTS.md (P1), die LifeConnect-Vorgabe (`Dokumentation/Kon
 - Veranstaltungen und Ausflüge.
 - Komoot-Touren.
 
-### A11 bis A16 (nach den Modulkonzepten, zur Abnahme)
+### A11 bis A16 (nach den Modulkonzepten)
 - **A11 Mein Wissen:** Wiki, Wissensdatenbank, Dokumente, Bücher, Recherche, Wissensgraph, Lernkurse, Sprachen, Englisch, Lernkarten, Obsidian, Lernplanung.
 - **A12 Meine Nachrichten:** Übersicht, Morgenbriefing, lokale Nachrichten, Deutschland, Europa und Welt, Technik, KI, Sport, Kultur, Quellen, Leseliste, Archiv. Die Quellen werden vor dem Bau gezeigt.
 - **A13 Mein Zuhause:** Wohnbereiche, Inventar, Geräte, Hausarbeit, Reinigung, Wartung, Reparaturen, Energie, Haushaltsbestand, Dienstleister, Smart Home (nur lesen), Wohnprojekte.
@@ -130,16 +130,16 @@ Die Reihenfolge ab Platz 4 folgt den Datenflüssen und wurde vom Auftraggeber be
 | Nr. | Punkt | Phase |
 |---|---|---|
 | O2 | Welche Daten aus Obsidian übernommen werden. Weg nach M11: von Hand, Markdown, bei Konflikt bleibt die vorhandene Fassung | mit A11 |
-| O6 | Aufgaben von A11 bis A16 – nach den Modulkonzepten festgelegt, Reihenfolge vorgeschlagen (D109) | zur Abnahme |
+| O6 | **Gelöst (D109):** Aufgaben und Reihenfolge von A11 bis A16 | – |
 | O23 | Meine Finanzen: Kontoauszüge als Datei einlesen (M07) oder weiter nur selbst eintragen | vor A07 |
-| O24 | Mein Leben: eigene Aufgaben, Termine, Ziele und Tagebuch (M01) oder weiter nur anzeigen (D009) | vor ML2 |
+| O24 | **Gelöst (D110):** Mein Leben verwaltet auch eigene Aufgaben, Termine, Ziele und ein Tagebuch | – |
 | O7 | Datenquelle für die Wettervorhersage (DWD ist für Warnungen genannt) – **gelöst in P6: Bright Sky (DWD-Daten), D030** | P6 |
 | O8 | Standortfreigabe für Mein Wetter (Datenschutz) – **gelöst in P5 (D025)** | P5 |
 
 Erledigt aus P1: **O4** – Termine kommen vorerst aus dem Apple Kalender, tägliche Aufgaben melden die Apps selbst.
 
-## 7. Erweiterung nach den Modulkonzepten (15.12.2026, zur Abnahme)
+## 7. Erweiterung nach den Modulkonzepten (abgenommen am 15.12.2026)
 
 Seit dem 15.12.2026 gibt es für jede App ein Modulkonzept mit zwölf Teilen. Es erweitert die Aufgaben aus Abschnitt 2; was dort steht, bleibt enthalten. Umfang, Etappen und offene Fragen je App stehen in `Dokumentation/Konzepte/Gesamtplan_Module.md`, der Vergleich mit den fertigen Apps in `Dokumentation/Konzepte/Fachmodule_Vergleich.md`.
 
-Abschnitt 4 gilt, bis O23 und O24 entschieden sind: Mein Leben legt keine Einträge an, Meine Finanzen liest keine Bankdaten ein.
+Mein Leben darf seit D110 eigene Einträge anlegen (ab ML2), abweichend von Abschnitt 4. Einträge anderer Apps ändert es weiterhin nicht. Meine Finanzen liest keine Bankdaten ein, bis O23 entschieden ist.

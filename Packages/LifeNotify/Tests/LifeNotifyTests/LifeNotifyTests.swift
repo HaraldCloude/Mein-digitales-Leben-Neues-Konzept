@@ -67,3 +67,75 @@ private let tag: TimeInterval = 86_400
     #expect(await dienst.geplant["arbeiten"] == [eintrag("c")])
     #expect(await dienst.geplant["anderes"]?.count == 1)
 }
+
+// MARK: - Ruhezeit, verdeckter Inhalt, Abstand der Sicherung (Etappe GD1)
+
+private func uhr(_ stunde: Int, _ minute: Int = 0) -> DateComponents { DateComponents(hour: stunde, minute: minute) }
+private let warnung = LokaleMitteilung(kennung: "w", appName: "Mein Wetter", titel: "Sturm – Musterstadt", text: "Orkanböen",
+                                       sprungziel: URL(string: "meinwetter://warnungen"), wichtig: true)
+private let hinweis = LokaleMitteilung(kennung: "h", appName: "Mein Garten", titel: "Gießen", text: "Hochbeet")
+
+@Test func ruhezeitUeberMitternacht() {
+    let z = Zustellung()
+    #expect(!z.istRuhe(minuten: 21 * 60 + 59))
+    #expect(z.istRuhe(minuten: 22 * 60))
+    #expect(z.istRuhe(minuten: 0))
+    #expect(z.istRuhe(minuten: 6 * 60 + 59))
+    #expect(!z.istRuhe(minuten: 7 * 60))
+}
+
+@Test func ruhezeitAmTagAusUndGleicheZeiten() {
+    var z = Zustellung()
+    (z.ruheVon, z.ruheBis) = (13 * 60, 15 * 60)
+    #expect(z.istRuhe(minuten: 14 * 60))
+    #expect(!z.istRuhe(minuten: 23 * 60))
+    z.ruheBis = z.ruheVon
+    #expect(!z.istRuhe(minuten: 13 * 60))
+    z = Zustellung()
+    z.ruhezeitAn = false
+    #expect(!z.istRuhe(minuten: 0))
+}
+
+@Test func inDerRuhezeitLeiseAberNichtsGehtVerloren() {
+    let z = Zustellung()
+    let nachts = z.anwenden(auf: hinweis, zeit: uhr(23))
+    #expect(nachts.leise)
+    #expect(nachts.titel == hinweis.titel && nachts.text == hinweis.text)
+    #expect(!z.anwenden(auf: hinweis, zeit: uhr(8)).leise)
+}
+
+@Test func wichtigesNurNachFreigabeMitTon() {
+    var z = Zustellung()
+    #expect(z.anwenden(auf: warnung, zeit: uhr(2)).leise)
+    z.wichtigesImmer = true
+    #expect(!z.anwenden(auf: warnung, zeit: uhr(2)).leise)
+    #expect(z.anwenden(auf: hinweis, zeit: uhr(2)).leise)
+}
+
+@Test func verborgenerInhaltVerraetNichts() {
+    var z = Zustellung()
+    z.inhaltVerbergen = true
+    let neu = z.anwenden(auf: warnung, zeit: uhr(12))
+    #expect(neu.titel == "Neue Mitteilung")
+    #expect(!neu.text.contains("Orkan"))
+    #expect(neu.sprungziel == warnung.sprungziel && neu.kennung == warnung.kennung)
+}
+
+@Test func zustellungWirdGespeichert() {
+    let e = neueEinstellungen()
+    #expect(e.zustellung == Zustellung())
+    var z = e.zustellung
+    z.ruheVon = 20 * 60
+    z.inhaltVerbergen = true
+    e.zustellung = z
+    #expect(e.zustellung == z)
+}
+
+@Test func sicherungsErinnerungNachSiebenTagen() {
+    let e = neueEinstellungen()
+    #expect(e.sicherungsTage == 30)
+    e.sicherungsTage = 7
+    #expect(e.sicherungsErinnerung(appName: "Mein Garten", letzteSicherung: jetzt - 6 * tag, sprungziel: nil, jetzt: jetzt) == nil)
+    #expect(e.sicherungsErinnerung(appName: "Mein Garten", letzteSicherung: jetzt - 8 * tag, sprungziel: nil, jetzt: jetzt)?.text
+            == "Deine letzte Sicherung ist älter als 7 Tage.")
+}

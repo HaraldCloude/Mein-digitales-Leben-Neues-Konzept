@@ -75,10 +75,29 @@ final class MeinLebenUITests: XCTestCase {
         let app = starteApp()
         bereich("Einstellungen", in: app)
         XCTAssertTrue(app.staticTexts["Freigaben"].waitForExistence(timeout: 5) || app.staticTexts["FREIGABEN"].exists)
-        XCTAssertTrue(app.buttons["alle-daten-loeschen"].exists)
+        let loeschen = app.buttons["alle-daten-loeschen"]
+        for _ in 0..<3 where !loeschen.exists { app.swipeUp() }
+        XCTAssertTrue(app.switches["sperre-schalter"].exists)
+        XCTAssertTrue(loeschen.exists)
         let ueber = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Über die App'")).firstMatch
         for _ in 0..<3 where !ueber.waitForExistence(timeout: 2) { app.swipeUp() }   // auf kleinen Geräten weiter unten
         XCTAssertTrue(ueber.exists)
+    }
+
+    /// GD1: Ist die Sperre an, zeigt die App beim Start nur die Sperransicht.
+    @MainActor
+    func testStartetGesperrt() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-Oberflaechentest", "-Gesperrt"]
+        app.launch()
+        let entsperren = app.buttons["entsperren"].firstMatch
+        XCTAssertTrue(entsperren.waitForExistence(timeout: 10))
+        bildschirmfoto("Gesperrt", von: app)
+        entsperren.tap()
+        XCTAssertTrue(app.staticTexts["Zahnarzt"].waitForExistence(timeout: 10))
+        XCTAssertTrue(entsperren.waitForNonExistence(timeout: 5))
+        bereich("Apps", in: app)
+        bildschirmfoto("AppsFarben", von: app)
     }
 
     /// Ganz oben stehen Wochentag, Datum, Kalenderwoche und Uhrzeit; digital oder analog wählt man in den Einstellungen.

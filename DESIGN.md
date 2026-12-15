@@ -38,7 +38,12 @@ Alle Farben sind Apple-Systemfarben. Sie passen sich Hell- und Dunkelmodus und d
 | A08 Meine Reisen | Cyan | `Color.cyan` |
 | A09 Meine Freizeit | Lila | `Color.purple` |
 | A10 Mein Wetter | Blau | `Color.blue` |
-| A11–A16 | offen, werden mit den Aufgaben dieser Apps festgelegt (O13) | – |
+| A11 Mein Wissen | Graulila | `#8075A3` (aus dem Modulkonzept) |
+| A12 Meine Nachrichten | Rosa | `Color.pink` |
+| A13 Mein Zuhause | Braun | `Color.brown` |
+| A14 Meine Fotos | Oliv | `#7A7A2E` |
+| A15 Meine Technik | Grau | `Color.gray` |
+| A16 Meine Projekte | Dunkelblau | `#3F5F8F` |
 
 Wofür die Erkennungsfarbe benutzt wird [Vorschlag]: ausgewählter Bereich in Tab-Leiste und Seitenleiste, Überschriften der Karten, Schaltflächen und Links, Fläche des App-Symbols.
 
@@ -109,7 +114,12 @@ Es werden die Standardabstände von SwiftUI benutzt. Feste Werte nur dort, wo da
 | A08 Meine Reisen | Flugzeug | `airplane` |
 | A09 Meine Freizeit | Eintrittskarte | `ticket.fill` |
 | A10 Mein Wetter | Wolke mit Sonne | `cloud.sun.fill` |
-| A11–A16 | offen (O13) | – |
+| A11 Mein Wissen | Buch | `book.fill` |
+| A12 Meine Nachrichten | Zeitung | `newspaper.fill` |
+| A13 Mein Zuhause | Sofa | `sofa.fill` |
+| A14 Meine Fotos | Kamera | `camera.fill` |
+| A15 Meine Technik | Bildschirm | `desktopcomputer` |
+| A16 Meine Projekte | Klemmbrett | `list.clipboard.fill` |
 
 Die App-Symbole erscheinen auf „Heute“, im Bereich „Apps“ und als Symbol der App auf dem Home-Bildschirm (dort im selben Stil, siehe O14). [Vorschlag für Home-Bildschirm]
 
@@ -156,6 +166,6 @@ Alle Geräte nutzen dieselben Farben, Schriften, Symbole und Bausteine. Untersch
 
 | Nr. | Punkt | Phase |
 |---|---|---|
-| O13 | Erkennungsfarben und Symbole für A11–A16 (Farben werden knapp: Apple hat 13 Systemfarben) | mit den Aufgaben von A11–A16 |
+| O13 | **Vorschlag mit GD1 (D111), zur Abnahme:** Erkennungsfarben und Symbole für A11–A16 (Farben werden knapp: Apple hat 13 Systemfarben) | mit den Aufgaben von A11–A16 |
 | O14 | **Gelöst in P12 für Mein Leben und Mein Wetter (D081);** weitere Apps mit ihrem Bau | P12 |
 | O15 | **Gelöst in P13 (D084):** gemessen, Schrift in Erkennungsfarbe automatisch lesbar; „Erhöhter Kontrast“ am Gerät noch ansehen | P13 |

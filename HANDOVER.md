@@ -195,9 +195,16 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Die App-Kennung von Mein Garten braucht bei der Anmeldung jetzt auch die App-Gruppe.
 - Xcode immer über `MeinDigitalesLeben.xcworkspace` öffnen. Sind zwei App-Projekte einzeln offen, meldet Xcode „Missing package product“.
 
-## Modulkonzepte (15.12.2026, Plan zur Abnahme)
+## Modulkonzepte (15.12.2026, Plan abgenommen)
 Arbeitszweig: `feature/planung-module` (abgezweigt von `feature/mein-garten-mg4`, nur Dokumente, nicht auf GitHub).
 - Quelle: `/Volumes/SSD Eins Brain/Developer/Planung` (`02_Fachmodule`, `03_Gemeinsame_Dienste`), nur lesen. Nicht ins Repository kopieren, es ist öffentlich sichtbar.
 - Ergebnis: `Fachmodule_Vergleich.md`, `Gesamtplan_Module.md`, APP_KATALOG.md Abschnitt 7, D109.
 - Vor jeder Etappe die passenden Teilkonzepte lesen, dort stehen die Einzelheiten (Funktionen, Auswahl des Auftraggebers, Prüfkriterien).
-- Offen: Abnahme des Plans, O24 (Rolle von Mein Leben), O23 (Kontoauszüge). MG4 ist ebenfalls noch nicht abgenommen.
+- Offen: O23 (Kontoauszüge), Abnahme von MG4.
+
+## GD1 gemeinsame Grundlagen (15.12.2026, zur Abnahme)
+Arbeitszweig: `feature/gd1-grundlagen` (aus `feature/planung-module`, darin auch MG4; nicht auf GitHub).
+- LifeNotify `Zustellung`: Ruhezeit und Verbergen; `AppleMitteilungen` wendet sie beim Senden und Planen an. Geplante Mitteilungen müssen nach einer Änderung neu geplant werden (Mein Garten beobachtet dafür `zustellungSchluessel`).
+- LifeSettings `Sperre.swift`: `AppSperre`, `.lifeSperre(_:app:)` in der App-Datei, Schalter im Grundblock. Neue Apps: beides einsetzen und `INFOPLIST_KEY_NSFaceIDUsageDescription` eintragen.
+- Oberflächen-Tests: „-Gesperrt“ startet gesperrt, der erste Versuch schlägt fehl, der zweite gelingt.
+- Danach: ML1 (Dashboard), erst nach Abnahme von GD1.

@@ -1,7 +1,7 @@
 // LifeSettings – gemeinsamer Grundblock der Einstellungen (PACKAGES.md 7.1, D034), Phase P11.
 // Jede App setzt ihre eigenen Punkte darüber (Parameter `eigenes`).
 //
-// Abschnitte: iCloud-Abgleich (ohne bezahltes Konto nur Hinweis), Sicherung, Mitteilungen, Freigaben,
+// Abschnitte: iCloud-Abgleich (nur Hinweis), Sicherung, Mitteilungen mit Ruhezeit, Sperre, Freigaben,
 // Daten löschen, Über die App.
 
 import LifeBackup
@@ -57,6 +57,10 @@ public struct GrundblockKonfiguration {
     public let mitteilungen: (dienst: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen)?
     /// Satz unter dem Schalter: wann die App sich meldet.
     public let mitteilungsHinweis: String
+    /// Beschriftung des Schalters für wichtige Mitteilungen in der Ruhezeit; `nil`: Die App hat keine wichtigen.
+    public let wichtigesInRuhezeit: String?
+    /// `nil`: Die App lässt sich nicht sperren.
+    public let sperre: AppSperre?
     /// `nil`: Die App hat keine eigenen Daten zum Sichern.
     public let sicherung: SicherungsAnbindung?
     public let sicherungsStand: SicherungsStand
@@ -68,7 +72,8 @@ public struct GrundblockKonfiguration {
                 datenHinweis: String = "Deine Daten bleiben auf diesem Gerät. Es gibt kein Konto, keine Werbung und keine Auswertung.",
                 freigaben: [FreigabeZeile], freigabenHinweis: String? = nil,
                 mitteilungen: (dienst: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen)?,
-                mitteilungsHinweis: String = "Zum Beispiel bei neuen Warnungen oder wenn die letzte Sicherung älter als 30 Tage ist.",
+                mitteilungsHinweis: String = "Zum Beispiel bei neuen Warnungen oder wenn eine Sicherung fällig ist.",
+                wichtigesInRuhezeit: String? = nil, sperre: AppSperre? = nil,
                 sicherung: SicherungsAnbindung?, sicherungsStand: SicherungsStand = SicherungsStand(),
                 loeschenText: String, loeschen: @escaping @MainActor () -> Void) {
         self.app = app
@@ -78,6 +83,8 @@ public struct GrundblockKonfiguration {
         self.freigabenHinweis = freigabenHinweis
         self.mitteilungen = mitteilungen
         self.mitteilungsHinweis = mitteilungsHinweis
+        self.wichtigesInRuhezeit = wichtigesInRuhezeit
+        self.sperre = sperre
         self.sicherung = sicherung
         self.sicherungsStand = sicherungsStand
         self.loeschenText = loeschenText
@@ -103,8 +110,9 @@ public struct LifeEinstellungen<Eigenes: View>: View {
                 SicherungsAbschnitt(konfiguration: konfiguration)
                 if let mitteilungen = konfiguration.mitteilungen {
                     MitteilungsAbschnitt(dienst: mitteilungen.dienst, einstellungen: mitteilungen.einstellungen,
-                                         hinweis: konfiguration.mitteilungsHinweis)
+                                         hinweis: konfiguration.mitteilungsHinweis, wichtiges: konfiguration.wichtigesInRuhezeit)
                 }
+                if let sperre = konfiguration.sperre { SperrAbschnitt(sperre: sperre, appName: konfiguration.app.name) }
                 FreigabenAbschnitt(freigaben: konfiguration.freigaben, hinweis: konfiguration.freigabenHinweis)
                 LoeschenAbschnitt(text: konfiguration.loeschenText, loeschen: konfiguration.loeschen)
                 UeberAbschnitt(konfiguration: konfiguration)
@@ -137,10 +145,30 @@ struct MitteilungsAbschnitt: View {
     let dienst: any Mitteilungsdienst
     let einstellungen: MitteilungsEinstellungen
     let hinweis: String
+    let wichtiges: String?
     @State private var eingeschaltet = true
+    @State private var zustellung: Zustellung
     @State private var erlaubnis: MitteilungsErlaubnis = .nichtGefragt
 
+    init(dienst: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen, hinweis: String, wichtiges: String?) {
+        self.dienst = dienst
+        self.einstellungen = einstellungen
+        self.hinweis = hinweis
+        self.wichtiges = wichtiges
+        _zustellung = State(initialValue: einstellungen.zustellung)
+    }
+
     var body: some View {
+        allgemein
+            .onChange(of: zustellung) { einstellungen.zustellung = zustellung }
+            .task {
+                eingeschaltet = einstellungen.eingeschaltet
+                erlaubnis = await dienst.erlaubnis()
+            }
+        if eingeschaltet { ruhezeit }
+    }
+
+    private var allgemein: some View {
         Section {
             Toggle("Mitteilungen", isOn: $eingeschaltet)
                 .onChange(of: eingeschaltet) {
@@ -153,15 +181,57 @@ struct MitteilungsAbschnitt: View {
                            nebentext: "Erlaube Mitteilungen in den Systemeinstellungen, sonst kommen keine an.")
                 SystemEinstellungenKnopf(art: nil)
             }
+            if eingeschaltet {
+                Toggle("Inhalt verbergen", isOn: $zustellung.inhaltVerbergen)
+                    .accessibilityIdentifier("inhalt-verbergen")
+            }
         } header: {
             Text("Mitteilungen")
         } footer: {
-            Text(hinweis)
+            Text(hinweis + (eingeschaltet ? " Ist „Inhalt verbergen“ an, steht in der Mitteilung nur der Name der App." : ""))
         }
-        .task {
-            eingeschaltet = einstellungen.eingeschaltet
-            erlaubnis = await dienst.erlaubnis()
+    }
+
+    private var ruhezeit: some View {
+        Section {
+            Toggle("Ruhezeit", isOn: $zustellung.ruhezeitAn)
+                .accessibilityIdentifier("ruhezeit-schalter")
+            if zustellung.ruhezeitAn {
+                UhrzeitWahl("Von", minuten: $zustellung.ruheVon)
+                    .accessibilityIdentifier("ruhezeit-von")
+                UhrzeitWahl("Bis", minuten: $zustellung.ruheBis)
+                    .accessibilityIdentifier("ruhezeit-bis")
+                if let wichtiges {
+                    Toggle(wichtiges, isOn: $zustellung.wichtigesImmer)
+                        .accessibilityIdentifier("ruhezeit-wichtiges")
+                }
+            }
+        } header: {
+            Text("Ruhezeit")
+        } footer: {
+            Text("In der Ruhezeit kommen Mitteilungen ohne Ton und ohne Aufleuchten. Du findest sie danach in der Mitteilungszentrale.")
         }
+    }
+}
+
+/// Uhrzeit, gespeichert als Minuten seit Mitternacht.
+public struct UhrzeitWahl: View {
+    let titel: String
+    @Binding var minuten: Int
+
+    public init(_ titel: String, minuten: Binding<Int>) {
+        self.titel = titel
+        _minuten = minuten
+    }
+
+    public var body: some View {
+        let kalender = Calendar.current
+        DatePicker(titel, selection: Binding {
+            kalender.date(bySettingHour: minuten / 60, minute: minuten % 60, second: 0, of: Date()) ?? Date()
+        } set: {
+            let teile = kalender.dateComponents([.hour, .minute], from: $0)
+            minuten = (teile.hour ?? 0) * 60 + (teile.minute ?? 0)
+        }, displayedComponents: .hourAndMinute)
     }
 }
 

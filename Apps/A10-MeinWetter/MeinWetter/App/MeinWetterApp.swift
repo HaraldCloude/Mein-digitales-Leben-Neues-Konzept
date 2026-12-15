@@ -4,6 +4,7 @@
 
 import SwiftData
 import LifeDesign
+import LifeSettings
 import SwiftUI
 #if os(iOS)
 import BackgroundTasks
@@ -36,6 +37,7 @@ struct MeinWetterApp: App {
     var body: some Scene {
         WindowGroup {
             HauptAnsicht(navigation: navigation, dienste: dienste)
+                .lifeSperre(dienste.sperre, app: .meinWetter)
                 .lifeTestfenster(Self.istOberflaechenTest)
                 .onOpenURL { navigation.oeffne($0) }
         }

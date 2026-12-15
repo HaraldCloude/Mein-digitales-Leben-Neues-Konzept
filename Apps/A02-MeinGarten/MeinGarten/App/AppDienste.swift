@@ -4,23 +4,27 @@ import Foundation
 import LifeBackup
 import LifeConnect
 import LifeNotify
+import LifeSettings
 
 @MainActor
 struct AppDienste {
     let mitteilungen: any Mitteilungsdienst
     let speicher: UserDefaults
     let ablage: any Austauschablage
+    let sperre: AppSperre
 
     var einstellungen: MitteilungsEinstellungen { MitteilungsEinstellungen(speicher: speicher) }
     var sicherungsStand: SicherungsStand { SicherungsStand(speicher: speicher) }
 
     static func echt(beimAntippen: @escaping @MainActor @Sendable (URL) -> Void) -> AppDienste {
         AppDienste(mitteilungen: AppleMitteilungen(beimAntippen: beimAntippen), speicher: .standard,
-                   ablage: OrdnerAblage.appGruppe())
+                   ablage: OrdnerAblage.appGruppe(), sperre: AppSperre())
     }
 
-    /// - Parameter beispiel: Legt erfundenes Gartenwetter in die Ablage.
-    static func test(beispiel: Bool = false) -> AppDienste {
+    /// - Parameters:
+    ///   - beispiel: Legt erfundenes Gartenwetter in die Ablage.
+    ///   - gesperrt: Die App startet gesperrt.
+    static func test(beispiel: Bool = false, gesperrt: Bool = false) -> AppDienste {
         let ablage = OrdnerAblage(ordner: FileManager.default.temporaryDirectory
             .appending(path: "Austausch-\(UUID().uuidString)", directoryHint: .isDirectory))
         if beispiel {
@@ -29,8 +33,9 @@ struct AppDienste {
                                             frost: "Frost bis −2°", stand: Date())]
             try? ablage.schreiben(wetter)
         }
-        return AppDienste(mitteilungen: TestMitteilungen(),
-                   speicher: UserDefaults(suiteName: "Oberflaechentest-\(ProcessInfo.processInfo.processIdentifier)")!, ablage: ablage)
+        let speicher = UserDefaults(suiteName: "Oberflaechentest-\(ProcessInfo.processInfo.processIdentifier)")!
+        return AppDienste(mitteilungen: TestMitteilungen(), speicher: speicher, ablage: ablage,
+                          sperre: .test(speicher: speicher, gesperrt: gesperrt))
     }
 
     /// Plant die Erinnerungen neu. Beim ersten Mal fragt das System nach der Erlaubnis.
@@ -39,7 +44,7 @@ struct AppDienste {
         await mitteilungen.planen(plan, gruppe: Erinnerungsplan.gruppe)
     }
 
-    /// Erinnert an eine Sicherung, wenn die letzte älter als 30 Tage ist (D027).
+    /// Erinnert an eine Sicherung, wenn die letzte länger her ist als eingestellt (D027, GD1).
     func sicherungPruefen() async {
         guard einstellungen.eingeschaltet, await mitteilungen.erlaubnis() == .erteilt,
               let erinnerung = einstellungen.sicherungsErinnerung(
@@ -54,6 +59,8 @@ struct AppDienste {
 enum Einstellung {
     /// Derselbe Schlüssel wie in LifeNotify (MitteilungsEinstellungen).
     static let mitteilungen = "LifeNotify.eingeschaltet"
+    /// Ruhezeit und Verbergen des Inhalts.
+    static let zustellung = MitteilungsEinstellungen.zustellungSchluessel
     /// Minuten seit Mitternacht; anfangs 8 Uhr.
     static let erinnerungsZeit = "MeinGarten.erinnerungsZeit"
     static let erinnerungsZeitAnfangs = 8 * 60

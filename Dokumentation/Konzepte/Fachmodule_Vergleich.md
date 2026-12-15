@@ -1,6 +1,6 @@
 # Vergleich: Modulkonzepte und fertige Apps
 
-- Stand: 15.12.2026, **zur Abnahme**
+- Stand: 15.12.2026, **abgenommen am 15.12.2026**
 - Auftrag: Konzepte aller 16 Fachmodule und der gemeinsamen Dienste ansehen, in die Planung übernehmen, mit den fertigen Apps vergleichen und anpassen (15.12.2026)
 - Grundlage: `Developer/Planung/02_Fachmodule` (16 Module mit je 12 Teilen) und `Developer/Planung/03_Gemeinsame_Dienste` (D01 bis D20), Stand 11. und 12.12.2026. Alle Konzepte nennen sich selbst Entwurf.
 - Die Konzepte bleiben außerhalb des Repositorys. Sie enthalten persönliche Vorgaben, und das Repository ist zurzeit öffentlich sichtbar (siehe Abschnitt 6).
@@ -12,7 +12,7 @@ Die Konzepte sind älter als die meisten Entscheidungen in DECISIONS.md. Deshalb
 
 1. Die Modulkonzepte bestimmen Inhalt und Umfang der Apps.
 2. Was der Auftraggeber seit dem 13.12.2026 selbst entschieden hat, bleibt gültig, auch wenn ein Konzept etwas anderes sagt (Abschnitt 5).
-3. Ausnahme zur Entscheidung: die Rolle von Mein Leben (Abschnitt 2).
+3. Ausnahme: Mein Leben darf nach M01 eigene Einträge verwalten (Abschnitt 2, D110).
 
 ## 2. Mein Leben (A01) und M01
 

@@ -7,6 +7,7 @@ import SwiftUI
 
 struct EinstellungenAnsicht: View {
     let kalender: any Kalenderleser
+    let sperre: AppSperre
     @AppStorage(Uhrart.schluessel, store: Uhrart.speicher) private var uhr = Uhrart.digital
 
     var body: some View {
@@ -17,8 +18,9 @@ struct EinstellungenAnsicht: View {
                                       anfragen: { await kalender.freigabeAnfragen() })],
             freigabenHinweis: "Mein Leben liest nur die heutigen Termine, um sie anzuzeigen. Nichts wird kopiert, verändert oder gespeichert.",
             mitteilungen: nil,
+            sperre: sperre,
             sicherung: nil,
-            loeschenText: "Setzt die Wahl der Uhr zurück. Mehr speichert Mein Leben nicht. Deine Termine im Apple Kalender bleiben immer unberührt.",
+            loeschenText: "Setzt die Wahl der Uhr zurück. Die Sperre bleibt, wie sie ist. Deine Termine im Apple Kalender bleiben immer unberührt.",
             loeschen: { uhr = .digital })) {
                 Section("Uhr auf „Heute“") {
                     Picker("Uhr", selection: $uhr) {
@@ -32,5 +34,5 @@ struct EinstellungenAnsicht: View {
 }
 
 #Preview {
-    EinstellungenAnsicht(kalender: BeispielKalender())
+    EinstellungenAnsicht(kalender: BeispielKalender(), sperre: AppSperre())
 }

@@ -5,6 +5,7 @@
 
 import LifeBackup
 import LifeDesign
+import LifeNotify
 import LifeTime
 import SwiftUI
 import UniformTypeIdentifiers
@@ -29,6 +30,7 @@ struct SicherungsAbschnitt: View {
     @State private var bereit: GeleseneSicherung?
     @State private var meldung: LifeNotice?
     @State private var letzte: Date?
+    @State private var abstand = 30
 
     var body: some View {
         Section {
@@ -76,6 +78,13 @@ struct SicherungsAbschnitt: View {
                     .accessibilityIdentifier("sicherung-erstellen")
                 Button("Sicherung wiederherstellen") { waehltDatei = true }
                     .accessibilityIdentifier("sicherung-wiederherstellen")
+                if let mitteilungen = konfiguration.mitteilungen {
+                    Picker("Erinnern nach", selection: $abstand) {
+                        ForEach(MitteilungsEinstellungen.sicherungsAbstaende, id: \.self) { Text("\($0) Tagen").tag($0) }
+                    }
+                    .onChange(of: abstand) { mitteilungen.einstellungen.sicherungsTage = abstand }
+                    .accessibilityIdentifier("sicherung-abstand")
+                }
                 if let meldung { meldung }
             } else {
                 LifeNotice(.info, "Keine eigenen Daten zum Sichern",
@@ -88,7 +97,10 @@ struct SicherungsAbschnitt: View {
                 Text("Die Sicherung wird mit deinem Passwort verschlüsselt. Das Passwort wird nicht gespeichert: Ohne Passwort lässt sich die Sicherung nicht wiederherstellen.")
             }
         }
-        .onAppear { letzte = konfiguration.sicherungsStand.letzteSicherung }
+        .onAppear {
+            letzte = konfiguration.sicherungsStand.letzteSicherung
+            abstand = konfiguration.mitteilungen?.einstellungen.sicherungsTage ?? 30
+        }
     }
 
     /// Liefert eine Fehlermeldung oder `nil` bei Erfolg.

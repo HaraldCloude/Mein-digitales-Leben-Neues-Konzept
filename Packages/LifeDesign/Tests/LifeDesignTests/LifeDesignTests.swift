@@ -12,11 +12,16 @@ import Testing
     #expect(LifeTheme.fuer("A02").farbe == .green)
 }
 
-@Test func offeneAppsGrauMitPlatzhalter() {
-    for nummer in ["A11", "A16", "X99"] {
-        #expect(LifeTheme.fuer(nummer).farbe == .gray)
-        #expect(LifeTheme.fuer(nummer).symbol == "square.dashed")
-    }
+@Test func unbekannteAppGrauMitPlatzhalter() {
+    #expect(LifeTheme.fuer("X99").farbe == .gray)
+    #expect(LifeTheme.fuer("X99").symbol == "square.dashed")
+}
+
+@Test func alleAppsHabenEigeneFarbeUndEigenesSymbol() {
+    let themen = (1...16).map { LifeTheme.fuer(String(format: "A%02d", $0)) }
+    #expect(Set(themen.map(\.farbe)).count == 16)
+    #expect(Set(themen.map(\.symbol)).count == 16)
+    #expect(!themen.contains { $0.symbol == "square.dashed" })
 }
 
 @Test func hinweiseHabenImmerEinSymbol() {

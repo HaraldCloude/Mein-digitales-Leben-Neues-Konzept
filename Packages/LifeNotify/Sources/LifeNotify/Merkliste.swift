@@ -6,7 +6,7 @@ import LifeTime
 
 /// Mitteilungs-Einstellungen einer App.
 public struct MitteilungsEinstellungen: @unchecked Sendable {
-    private let speicher: UserDefaults
+    let speicher: UserDefaults
 
     public init(speicher: UserDefaults = .standard) { self.speicher = speicher }
 
@@ -37,13 +37,26 @@ public struct MitteilungsEinstellungen: @unchecked Sendable {
         return jetzt
     }
 
-    /// Erinnerung, wenn die letzte Sicherung (oder ohne Sicherung der erste Start) mehr als 30 Tage her ist (D027).
-    /// Danach frühestens wieder nach 30 Tagen.
+    /// Wählbare Abstände der Sicherungs-Erinnerung in Tagen (Etappe GD1).
+    public static let sicherungsAbstaende = [7, 30]
+
+    /// Nach so vielen Tagen erinnert die App an eine Sicherung. Standard: 30 (D027).
+    public var sicherungsTage: Int {
+        get {
+            let wert = speicher.integer(forKey: "LifeNotify.sicherungsTage")
+            return Self.sicherungsAbstaende.contains(wert) ? wert : 30
+        }
+        nonmutating set { speicher.set(newValue, forKey: "LifeNotify.sicherungsTage") }
+    }
+
+    /// Erinnerung, wenn die letzte Sicherung (oder ohne Sicherung der erste Start) länger her ist als eingestellt (D027).
+    /// Danach frühestens wieder nach derselben Zeit.
     public func sicherungsErinnerung(appName: String, letzteSicherung: Date?, sprungziel: URL?,
                                      jetzt: Date = Date(), zeit: Zeitangaben = Zeitangaben()) -> LokaleMitteilung? {
+        let tage = sicherungsTage
         let seit = letzteSicherung ?? ersterStart(jetzt: jetzt)
-        guard zeit.aelterAls(tagen: 30, seit, jetzt: jetzt) else { return nil }
-        if let zuletzt = speicher.object(forKey: "LifeNotify.erinnert") as? Date, !zeit.aelterAls(tagen: 30, zuletzt, jetzt: jetzt) {
+        guard zeit.aelterAls(tagen: tage, seit, jetzt: jetzt) else { return nil }
+        if let zuletzt = speicher.object(forKey: "LifeNotify.erinnert") as? Date, !zeit.aelterAls(tagen: tage, zuletzt, jetzt: jetzt) {
             return nil
         }
         speicher.set(jetzt, forKey: "LifeNotify.erinnert")
@@ -51,7 +64,7 @@ public struct MitteilungsEinstellungen: @unchecked Sendable {
             kennung: "sicherung-\(appName)", appName: appName, titel: "Zeit für eine Sicherung",
             text: letzteSicherung == nil
                 ? "Du hast \(appName) noch nie gesichert."
-                : "Deine letzte Sicherung ist älter als 30 Tage.",
+                : "Deine letzte Sicherung ist älter als \(tage) Tage.",
             sprungziel: sprungziel)
     }
 }

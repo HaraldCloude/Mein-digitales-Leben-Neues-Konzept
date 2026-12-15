@@ -3,12 +3,14 @@
 
 import LifeConnect
 import LifeDesign
+import LifeSettings
 import SwiftUI
 
 struct HauptAnsicht: View {
     @Bindable var navigation: Navigation
     let kalender: any Kalenderleser
     let ablage: any Austauschablage
+    let sperre: AppSperre
 
     var body: some View {
         TabView(selection: $navigation.bereich) {
@@ -17,7 +19,7 @@ struct HauptAnsicht: View {
                     switch bereich {
                     case .heute: HeuteAnsicht(kalender: kalender, ablage: ablage)
                     case .apps: AppsAnsicht()
-                    case .einstellungen: EinstellungenAnsicht(kalender: kalender)
+                    case .einstellungen: EinstellungenAnsicht(kalender: kalender, sperre: sperre)
                     }
                 }
             }

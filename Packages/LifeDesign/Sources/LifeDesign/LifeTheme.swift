@@ -16,7 +16,7 @@ public struct LifeTheme: Sendable, Hashable {
         self.symbol = symbol
     }
 
-    /// Farbe und Symbol einer App. Unbekannte Nummern und A11–A16 (noch offen, O13): grau, gestricheltes Quadrat.
+    /// Farbe und Symbol einer App. Unbekannte Nummern: grau, gestricheltes Quadrat.
     public static func fuer(_ nummer: String) -> LifeTheme {
         alle[nummer] ?? LifeTheme(nummer: nummer, farbe: .gray, symbol: "square.dashed")
     }
@@ -36,6 +36,12 @@ public struct LifeTheme: Sendable, Hashable {
         LifeTheme(nummer: "A08", farbe: .cyan, symbol: "airplane"),
         LifeTheme(nummer: "A09", farbe: .purple, symbol: "ticket.fill"),
         LifeTheme(nummer: "A10", farbe: .blue, symbol: "cloud.sun.fill"),
+        LifeTheme(nummer: "A11", farbe: Color(red: 0.502, green: 0.459, blue: 0.639), symbol: "book.fill"),       // #8075A3, Graulila
+        LifeTheme(nummer: "A12", farbe: .pink, symbol: "newspaper.fill"),
+        LifeTheme(nummer: "A13", farbe: .brown, symbol: "sofa.fill"),
+        LifeTheme(nummer: "A14", farbe: Color(red: 0.478, green: 0.478, blue: 0.180), symbol: "camera.fill"),     // #7A7A2E, Oliv
+        LifeTheme(nummer: "A15", farbe: .gray, symbol: "desktopcomputer"),
+        LifeTheme(nummer: "A16", farbe: Color(red: 0.247, green: 0.373, blue: 0.561), symbol: "list.clipboard.fill"), // #3F5F8F, Dunkelblau
     ].map { ($0.nummer, $0) })
 }
 

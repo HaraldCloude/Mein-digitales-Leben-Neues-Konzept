@@ -130,7 +130,7 @@ In DATA_MODEL.md Abschnitt 7 und SECURITY.md festgelegt. Schnittstelle:
 | Mitteilung | App | Auslöser | Status |
 |---|---|---|---|
 | Neue DWD-Warnung | Mein Wetter | Sobald die App eine neue Warnung findet: beim Öffnen oder bei Apples Hintergrundaktualisierung. Kann sich verspäten, keine Garantie. Je Warnung nur eine Mitteilung. | [bestätigt 4a; „nur einmal“ Vorschlag] |
-| Sicherung älter als 30 Tage | jede App | Prüfung beim Öffnen der App | [bestätigt D027; Zeitpunkt Vorschlag] |
+| Sicherung älter als 7 oder 30 Tage (wählbar seit GD1) | jede App | Prüfung beim Öffnen der App | [bestätigt D027; Zeitpunkt Vorschlag] |
 
 - Später: Erinnerungen der anderen Apps, z. B. „Gießen“ (S3). [bestätigt S3]
 - In den Einstellungen jeder App lassen sich die Mitteilungen dieser App ein- und ausschalten (siehe 7). [Vorschlag]
@@ -219,6 +219,6 @@ In P11 („Gemeinsame Pakete umsetzen“) wird genau dieser Umfang gebaut. Alles
 | LifeSettings | Gemeinsamer Grundblock (D075) | iCloud-Abgleich (nur Hinweis, O16) |
 | LifeAI | – | Erst mit der ersten KI-Funktion (D028) |
 
-## Gemeinsame Dienste D01 bis D20 (15.12.2026, zur Abnahme)
+## Gemeinsame Dienste D01 bis D20 (abgenommen am 15.12.2026)
 
-Welcher Dienst aus den Modulkonzepten in welches Paket gehört und wann er gebaut wird, steht in `Dokumentation/Konzepte/Gesamtplan_Module.md`, Abschnitt 5. Es entsteht kein neues Paket ohne Freigabe (R7). Zuerst kommen Ruhezeit und verdeckte Vorschau (LifeNotify) sowie Sperre der App und wählbare Sicherungs-Erinnerung (LifeSettings) mit der Etappe GD1.
+Welcher Dienst aus den Modulkonzepten in welches Paket gehört und wann er gebaut wird, steht in `Dokumentation/Konzepte/Gesamtplan_Module.md`, Abschnitt 5. Es entsteht kein neues Paket ohne Freigabe (R7). Umgesetzt mit GD1 (zur Abnahme): Ruhezeit und verdeckte Vorschau (LifeNotify) sowie Sperre der App und wählbare Sicherungs-Erinnerung (LifeSettings).
