@@ -1,6 +1,7 @@
 # Aufgaben
 
 ## Offen
+- [ ] P15 Mein Garten: Konzept abnehmen und Fragen 1–5 beantworten (`Dokumentation/Konzepte/MeinGarten_Konzept.md`)
 - [x] Swift- und Git-Version auf dem MacBook geprüft: Swift 6.4.2, Git 2.54.0 (P8, 13.12.2026)
 - [x] Phase P2 abgenommen (13.12.2026)
 - [ ] Aufgaben und Reihenfolge von A11–A16 festlegen (später)
@@ -68,4 +69,3 @@
 - [x] Branch `develop` angelegt (13.12.2026)
 - [x] Xcode-Version erfasst: 27.2 (13.12.2026)
 - [x] Projektphasen P1 bis P16 benannt (13.12.2026)
-- [ ] P15 Mein Garten: Konzept abnehmen und Fragen 1–5 beantworten (`Dokumentation/Konzepte/MeinGarten_Konzept.md`)
