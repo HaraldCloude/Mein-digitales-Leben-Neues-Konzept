@@ -25,6 +25,7 @@ Ergänzt in Phase P5 (13.12.2026, abgenommen am 13.12.2026). Kennzeichnung wie i
 | DWD-Kartendienst (maps.dwd.de), Warnkarte (D094) | Nur der sichtbare Kartenausschnitt (Kachelgrenzen), keine Lage des Ortes | Beim Öffnen der Karte mit eingeschalteten Warngebieten; abschaltbar | [bestätigt, 14.12.2026] |
 | Apple Karten, Grundkarte (D094) | Der sichtbare Kartenausschnitt | Beim Öffnen der Karte | [bestätigt, 14.12.2026] |
 | Open-Meteo, Luftqualität und UV (D091) | Auf etwa 1 km gerundete Lage des angezeigten Ortes | Beim Anzeigen der Kachel „Luftqualität und UV“, höchstens stündlich je Ort; abschaltbar. Kostenfrei nur für nicht-kommerzielle Nutzung | [bestätigt, 14.12.2026] |
+| OpenHolidays API, Schulferien in Mein Leben (D114) | Gewähltes Bundesland und Zeitraum | Nur wenn Schulferien eingeschaltet sind (anfangs aus), höchstens alle 30 Tage oder im neuen Jahr; abschaltbar | [bestätigt, 15.12.2026] |
 | Apple-Ortssuche (D031) | Der eingegebene Ortsname | Beim Hinzufügen eines Ortes | [Vorschlag] |
 | DWD-Warnungen über Bright Sky (D030) | Gespeicherte Orte: nur die Nummer des Warngebiets (einmal beim Anlegen des Ortes dessen Koordinaten); aktueller Standort: auf etwa 1 km gerundeter Ort | Beim Laden der Warnungen | [bestätigt P7, 5a, D042] |
 | Private iCloud der Person: KI-Verbrauch in Mein Wetter (D098) | Nur Beträge, Anzahl der Fragen und eine zufällige Gerätekennung | Immer, sobald der Wetter-Assistent benutzt wird, damit alle Geräte dieselbe Summe zeigen | [bestätigt, 15.12.2026] |
