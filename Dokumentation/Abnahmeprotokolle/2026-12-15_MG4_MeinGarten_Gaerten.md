@@ -2,7 +2,7 @@
 
 - Datum: 15.12.2026
 - Grundlage: Umsetzungsplan (D107), Modulkonzept M02.01 und M02.03, Festlegungen D108
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen am 15.12.2026**
 
 ## Umfang
 - Mehrere Gärten mit Arten, Größe, Standort, Wetterort, Favorit, Duplizieren und Archiv
@@ -23,4 +23,4 @@
 - Frühere Logik-Tests auf dem Mac legten Dateien im Benutzerordner unter `Library/Application Support` an (`EigeneDaten.store`, `Archiv.store`, `Zwischenspeicher.store`). Mein Garten tut das nicht mehr. Die Dateien wurden nicht gelöscht.
 
 ## Entscheidung
-A abnehmen · B ändern · C mehr Infos · D unterbrechen · E zurück zum letzten freigegebenen Stand
+**A, abgenommen** durch den Auftraggeber am 15.12.2026.

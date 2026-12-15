@@ -2,7 +2,7 @@
 
 ## Offen
 - [x] Mein Leben: Datum und Uhr auf „Heute“ abgenommen (D103, 15.12.2026)
-- [ ] P15 Mein Garten, Etappe MG4 (mehrere Gärten, Beete erweitert) abnehmen
+- [x] P15 Mein Garten, Etappe MG4 (mehrere Gärten, Beete erweitert) abgenommen, 15.12.2026
 - [x] P15 Mein Garten, Etappe MG3 abgenommen (15.12.2026)
 - [ ] Pull Request `feature/mein-garten-mg2` → `main` übernehmen (Auftraggeber)
 - [x] P15 Mein Garten, Etappe MG2 abgenommen (15.12.2026)
@@ -16,7 +16,8 @@
 - [x] Swift- und Git-Version auf dem MacBook geprüft: Swift 6.4.2, Git 2.54.0 (P8, 13.12.2026)
 - [x] Phase P2 abgenommen (13.12.2026)
 - [x] Gesamtplan nach den Modulkonzepten abgenommen (D109, D110), 15.12.2026
-- [ ] Etappe GD1 abnehmen (Ruhezeit, Inhalt verbergen, Sperre, Farben)
+- [x] Etappe GD1 abgenommen (Ruhezeit, Inhalt verbergen, Sperre, Farben), 15.12.2026
+- [ ] Etappe ML1: Dashboard in Mein Leben
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)
 - [x] Reihenfolge von A11–A16 festgelegt: A12, A11, A13, A16, A15, A14 (15.12.2026)
@@ -70,7 +71,7 @@
 - [ ] Oberflächen-Tests auf dem Mac einmal mit Erlaubnis am Mac ausführen (`./Scripts/pruefen.sh --mac-oberflaeche`)
 - [ ] GitHub-Prüfung einschalten (nach Absprache, D049)
 - [x] Offener Punkt O9 gelöst: alle verfügbaren Apps auf „Heute“ (13.12.2026)
-- [ ] Erkennungsfarben und Symbole für A11–A16 abnehmen (O13, mit GD1)
+- [x] Erkennungsfarben und Symbole für A11–A16 abgenommen (O13, mit GD1), 15.12.2026
 - [ ] Home-Bildschirm-Symbole gestalten (O14, P8/P9)
 
 ## Erledigt

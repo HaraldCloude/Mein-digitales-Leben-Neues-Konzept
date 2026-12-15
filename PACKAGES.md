@@ -221,4 +221,4 @@ In P11 („Gemeinsame Pakete umsetzen“) wird genau dieser Umfang gebaut. Alles
 
 ## Gemeinsame Dienste D01 bis D20 (abgenommen am 15.12.2026)
 
-Welcher Dienst aus den Modulkonzepten in welches Paket gehört und wann er gebaut wird, steht in `Dokumentation/Konzepte/Gesamtplan_Module.md`, Abschnitt 5. Es entsteht kein neues Paket ohne Freigabe (R7). Umgesetzt mit GD1 (zur Abnahme): Ruhezeit und verdeckte Vorschau (LifeNotify) sowie Sperre der App und wählbare Sicherungs-Erinnerung (LifeSettings).
+Welcher Dienst aus den Modulkonzepten in welches Paket gehört und wann er gebaut wird, steht in `Dokumentation/Konzepte/Gesamtplan_Module.md`, Abschnitt 5. Es entsteht kein neues Paket ohne Freigabe (R7). Umgesetzt mit GD1: Ruhezeit und verdeckte Vorschau (LifeNotify) sowie Sperre der App und wählbare Sicherungs-Erinnerung (LifeSettings).

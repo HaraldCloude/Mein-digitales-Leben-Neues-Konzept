@@ -166,6 +166,6 @@ Alle Geräte nutzen dieselben Farben, Schriften, Symbole und Bausteine. Untersch
 
 | Nr. | Punkt | Phase |
 |---|---|---|
-| O13 | **Vorschlag mit GD1 (D111), zur Abnahme:** Erkennungsfarben und Symbole für A11–A16 (Farben werden knapp: Apple hat 13 Systemfarben) | mit den Aufgaben von A11–A16 |
+| O13 | **Gelöst mit GD1 (D111):** Erkennungsfarben und Symbole für A11–A16 (Farben werden knapp: Apple hat 13 Systemfarben) | mit den Aufgaben von A11–A16 |
 | O14 | **Gelöst in P12 für Mein Leben und Mein Wetter (D081);** weitere Apps mit ihrem Bau | P12 |
 | O15 | **Gelöst in P13 (D084):** gemessen, Schrift in Erkennungsfarbe automatisch lesbar; „Erhöhter Kontrast“ am Gerät noch ansehen | P13 |

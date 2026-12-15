@@ -184,7 +184,7 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - `Erinnerungsplan` berechnet die Mitteilungen (D104), `HauptAnsicht` plant sie bei jeder Änderung und beim Öffnen neu. Wird die App länger als 30 Tage nicht geöffnet, kommen nur noch Mitteilungen an neuen Fälligkeitstagen.
   - Neue Modelle ohne Umstellungsplan ergänzt; ein Test öffnet einen MG1-Speicher.
   - Testargumente: `-Oberflaechentest`, `-Beispielgarten`.
-- Mein Garten, Etappe MG4 (zur Abnahme, 15.12.2026): Zweig `feature/mein-garten-mg4`.
+- Mein Garten, Etappe MG4 (abgenommen am 15.12.2026): Zweig `feature/mein-garten-mg4`.
   - Modelle `Garten`, `Gartenbereich`, `Beetvorlage`; `GartenDienst+Gaerten.swift` mit Übernahme alter Beete (`ergaenzen`), Archiv, Duplizieren; Flächen in `Flaechen.swift`; Oberfläche in `Bereiche/Garten`.
   - Noch offen aus M02.01 und M02.03: Saison, Pflegeziele und Profile (MG9), Fotos (MG5), Beetformen und Pflanzplan (MG10), Mischkultur und Fruchtfolge (MG8), Historie (MG12), Statistik und Export (MG14).
 - Mein Garten, Etappe MG3 (abgenommen am 15.12.2026): Zweig `feature/mein-garten-mg3`.
@@ -200,10 +200,10 @@ Arbeitszweig: `feature/planung-module` (abgezweigt von `feature/mein-garten-mg4`
 - Quelle: `/Volumes/SSD Eins Brain/Developer/Planung` (`02_Fachmodule`, `03_Gemeinsame_Dienste`), nur lesen. Nicht ins Repository kopieren, es ist öffentlich sichtbar.
 - Ergebnis: `Fachmodule_Vergleich.md`, `Gesamtplan_Module.md`, APP_KATALOG.md Abschnitt 7, D109.
 - Vor jeder Etappe die passenden Teilkonzepte lesen, dort stehen die Einzelheiten (Funktionen, Auswahl des Auftraggebers, Prüfkriterien).
-- Offen: O23 (Kontoauszüge), Abnahme von MG4.
+- Offen: O23 (Kontoauszüge).
 
-## GD1 gemeinsame Grundlagen (15.12.2026, zur Abnahme)
-Arbeitszweig: `feature/gd1-grundlagen` (aus `feature/planung-module`, darin auch MG4; nicht auf GitHub).
+## GD1 gemeinsame Grundlagen (abgenommen am 15.12.2026)
+Arbeitszweig: `feature/gd1-grundlagen` (aus `feature/planung-module`, darin auch MG4; auf GitHub).
 - LifeNotify `Zustellung`: Ruhezeit und Verbergen; `AppleMitteilungen` wendet sie beim Senden und Planen an. Geplante Mitteilungen müssen nach einer Änderung neu geplant werden (Mein Garten beobachtet dafür `zustellungSchluessel`).
 - LifeSettings `Sperre.swift`: `AppSperre`, `.lifeSperre(_:app:)` in der App-Datei, Schalter im Grundblock. Neue Apps: beides einsetzen und `INFOPLIST_KEY_NSFaceIDUsageDescription` eintragen.
 - Oberflächen-Tests: „-Gesperrt“ startet gesperrt, der erste Versuch schlägt fehl, der zweite gelingt.

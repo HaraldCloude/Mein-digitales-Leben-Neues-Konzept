@@ -19,7 +19,7 @@ Das Projekt wird in den Projektphasen P1 bis P16 entwickelt. Die Phasen wurden a
 | P13 | Qualitätssicherung | Tests, Datenschutz, Barrierefreiheit, Performance | Abgenommen (14.12.2026) |
 | P14 | Veröffentlichung Mein Leben und Mein Wetter | Version 1.0, GitHub Release, TestFlight | Abgenommen (14.12.2026; TestFlight später, D088) |
 | W1–W8 | Mein Wetter 2.0 (vor P15, D089) | Konzept `Dokumentation/Konzepte/MeinWetter-2.0_Konzept.md`; acht Etappen mit eigener Abnahme | W1 abgenommen (14.12.2026), W2 abgenommen (14.12.2026), W3 abgenommen (14.12.2026), W4 abgenommen (14.12.2026), W5 abgenommen (14.12.2026), W6 abgenommen (15.12.2026), W7 abgenommen (15.12.2026), W8 abgenommen (15.12.2026) |
-| GD1, ML1–ML9, W9–W12 | Anpassung der fertigen Apps an die Modulkonzepte (D109) | Plan `Dokumentation/Konzepte/Gesamtplan_Module.md`: gemeinsame Grundlagen, Mein Leben 2.0, Ausbau Mein Wetter | Plan abgenommen (15.12.2026); GD1 zur Abnahme |
+| GD1, ML1–ML9, W9–W12 | Anpassung der fertigen Apps an die Modulkonzepte (D109) | Plan `Dokumentation/Konzepte/Gesamtplan_Module.md`: gemeinsame Grundlagen, Mein Leben 2.0, Ausbau Mein Wetter | Plan abgenommen (15.12.2026); GD1 abgenommen, ML1 in Arbeit |
 | P15 | Weitere Apps | Die übrigen 14 Apps nacheinander nach diesem Muster, Reihenfolge laut APP_KATALOG.md (zuerst Mein Garten) | Begonnen (Mein Garten, MG4 von MG14) |
 | P16 | Pflege und Weiterentwicklung | Updates, neue Apps, Fehlerbehebung | Offen |
 

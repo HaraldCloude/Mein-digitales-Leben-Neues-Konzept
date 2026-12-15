@@ -2,7 +2,7 @@
 
 - Datum: 15.12.2026
 - Grundlage: Gesamtplan (D109, D110), Festlegungen D111
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen am 15.12.2026**
 
 ## Umfang
 - Ruhezeit (anfangs 22 bis 7 Uhr) und „Inhalt verbergen“ für Mein Wetter und Mein Garten; Mein Leben hat keine Mitteilungen
@@ -21,4 +21,4 @@
 - Mac: Geht die App gesperrt in den Hintergrund, schließen offene Eingabefenster; nicht Gesichertes geht dabei verloren.
 
 ## Entscheidung
-A abnehmen · B ändern · C mehr Infos · D unterbrechen · E zurück zum letzten freigegebenen Stand
+**A, abgenommen** durch den Auftraggeber am 15.12.2026.
