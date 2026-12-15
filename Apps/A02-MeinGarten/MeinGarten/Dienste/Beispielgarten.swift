@@ -19,6 +19,15 @@ enum Beispielgarten {
         }
         let hochbeet = beet("Hochbeet Süd", .hochbeet, "2,5", .sonne)
         let kraeuter = beet("Kräuterbeet", .beet, "4", .halbschatten)
+        func arbeit(_ art: ArbeitsArt, _ titel: String, _ ziel: UUID?, inTagen tage: Int, _ rhythmus: ArbeitEntwurf.Rhythmus) {
+            var e = ArbeitEntwurf(zuordnung: ziel.map(Zuordnung.beet) ?? .garten)
+            (e.art, e.titel, e.rhythmus) = (art, titel, rhythmus)
+            e.faelligAm = Date().addingTimeInterval(Double(tage) * 86_400)
+            _ = try? dienst.sichern(e)
+        }
+        arbeit(.jaeten, "", kraeuter, inTagen: -2, .wochen)
+        arbeit(.giessen, "Hochbeet gießen", hochbeet, inTagen: 0, .tage)
+        arbeit(.schneiden, "Hecke schneiden", nil, inTagen: 5, .jaehrlich)
         pflanze("Tomate", "Roma", 3, hochbeet, frost: true)
         pflanze("Salat", "", 6, hochbeet, status: .abgeerntet)
         pflanze("Schnittlauch", "", 1, kraeuter)

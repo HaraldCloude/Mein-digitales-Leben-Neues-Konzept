@@ -11,12 +11,16 @@ struct MeinGartenApp: App {
     private static let istOberflaechenTest = argumente.contains("-Oberflaechentest")
 
     private let speicher: ModelContainer
+    private let dienste: AppDienste
     @State private var speicherFehlt: Bool
-    @State private var navigation = Navigation()
+    @State private var navigation: Navigation
 
     init() {
         let (speicher, dauerhaft) = Speicher.erstellen(nurImArbeitsspeicher: Self.istOberflaechenTest)
         self.speicher = speicher
+        let navigation = Navigation()
+        _navigation = State(initialValue: navigation)
+        dienste = Self.istOberflaechenTest ? .test() : .echt { navigation.oeffne($0) }
         _speicherFehlt = State(initialValue: !dauerhaft)
         if Self.istOberflaechenTest && Self.argumente.contains("-Beispielgarten") {
             Beispielgarten.anlegen(in: speicher.mainContext)
@@ -25,7 +29,7 @@ struct MeinGartenApp: App {
 
     var body: some Scene {
         WindowGroup {
-            HauptAnsicht(navigation: navigation)
+            HauptAnsicht(navigation: navigation, dienste: dienste)
                 .lifeTestfenster(Self.istOberflaechenTest)
                 .onOpenURL { navigation.oeffne($0) }
                 .alert("Deine Daten lassen sich gerade nicht öffnen", isPresented: $speicherFehlt) {

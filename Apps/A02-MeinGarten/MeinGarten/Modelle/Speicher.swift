@@ -4,9 +4,10 @@ import Foundation
 import SwiftData
 
 enum Speicher {
+    /// MG2 hat Gartenarbeit und Erledigung nur ergänzt; das übernimmt SwiftData ohne Umstellungsplan.
     enum EigeneDatenV1: VersionedSchema {
         static let versionIdentifier = Schema.Version(1, 0, 0)
-        static var models: [any PersistentModel.Type] { [Beet.self, Pflanze.self] }
+        static var models: [any PersistentModel.Type] { [Beet.self, Pflanze.self, Gartenarbeit.self, Erledigung.self] }
     }
 
     /// - Returns: `dauerhaft` ist `false`, wenn sich der Speicher nicht öffnen ließ. Dann läuft die App mit

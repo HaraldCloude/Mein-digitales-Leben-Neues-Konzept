@@ -16,6 +16,8 @@ final class Pflanze {
     var notiz: String = ""
     var angelegtAm: Date = Date.now
     var beet: Beet?
+    /// Wird die Pflanze gelöscht, bleiben ihre Arbeiten erhalten.
+    @Relationship(deleteRule: .nullify, inverse: \Gartenarbeit.pflanze) var arbeiten: [Gartenarbeit]?
 
     init(kennung: UUID = UUID(), angelegtAm: Date = .now) {
         self.kennung = kennung

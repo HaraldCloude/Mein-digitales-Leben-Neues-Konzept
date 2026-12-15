@@ -54,3 +54,16 @@ private let tag: TimeInterval = 86_400
     await an.senden(LokaleMitteilung(kennung: "a", appName: "Mein Wetter", titel: "Frost", text: ""))
     #expect(await an.gesendet.count == 1)
 }
+
+@Test func planenErsetztDieGruppe() async {
+    let dienst = TestMitteilungen()
+    func eintrag(_ kennung: String) -> GeplanteMitteilung {
+        GeplanteMitteilung(mitteilung: LokaleMitteilung(kennung: kennung, appName: "Mein Garten", titel: "Gießen", text: ""),
+                           zeitpunkt: DateComponents(year: 2027, month: 1, day: 1, hour: 8, minute: 0))
+    }
+    await dienst.planen([eintrag("a"), eintrag("b")], gruppe: "arbeiten")
+    await dienst.planen([eintrag("c")], gruppe: "arbeiten")
+    await dienst.planen([eintrag("x")], gruppe: "anderes")
+    #expect(await dienst.geplant["arbeiten"] == [eintrag("c")])
+    #expect(await dienst.geplant["anderes"]?.count == 1)
+}

@@ -23,6 +23,18 @@ public struct LokaleMitteilung: Sendable, Equatable {
     }
 }
 
+/// Eine Mitteilung, die das Gerät zu einem späteren Zeitpunkt zeigt, auch wenn die App geschlossen ist.
+public struct GeplanteMitteilung: Sendable, Equatable {
+    public var mitteilung: LokaleMitteilung
+    /// Jahr, Monat, Tag, Stunde und Minute in der Zeitzone des Geräts.
+    public var zeitpunkt: DateComponents
+
+    public init(mitteilung: LokaleMitteilung, zeitpunkt: DateComponents) {
+        self.mitteilung = mitteilung
+        self.zeitpunkt = zeitpunkt
+    }
+}
+
 /// Erlaubnis des Systems für Mitteilungen.
 public enum MitteilungsErlaubnis: Sendable, Equatable {
     case nichtGefragt, erteilt, abgelehnt
@@ -42,6 +54,9 @@ public protocol Mitteilungsdienst: Sendable {
     func erlaubnisAnfragen() async -> MitteilungsErlaubnis
     /// Zeigt die Mitteilung sofort.
     func senden(_ mitteilung: LokaleMitteilung) async
+    /// Ersetzt alle bisher geplanten Mitteilungen der Gruppe; eine leere Liste löscht sie.
+    /// Apple behält je App höchstens 64 geplante Mitteilungen.
+    func planen(_ geplant: [GeplanteMitteilung], gruppe: String) async
 }
 
 /// Mitteilungen über Apples Mitteilungszentrale.
@@ -72,13 +87,31 @@ public final class AppleMitteilungen: NSObject, Mitteilungsdienst, UNUserNotific
 
     public func senden(_ mitteilung: LokaleMitteilung) async {
         guard await erlaubnis() == .erteilt else { return }
+        try? await zentrale.add(UNNotificationRequest(identifier: mitteilung.kennung, content: inhalt(mitteilung), trigger: nil))
+    }
+
+    public func planen(_ geplant: [GeplanteMitteilung], gruppe: String) async {
+        let erlaubt = await erlaubnis() == .erteilt
+        let alte = await zentrale.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("\(gruppe)/") }
+        // Ab hier ohne Unterbrechung, damit sich zwei Planungen nicht mischen.
+        guard !Task.isCancelled else { return }
+        zentrale.removePendingNotificationRequests(withIdentifiers: alte)
+        guard erlaubt else { return }
+        for eintrag in geplant {
+            zentrale.add(UNNotificationRequest(
+                identifier: "\(gruppe)/\(eintrag.mitteilung.kennung)", content: inhalt(eintrag.mitteilung),
+                trigger: UNCalendarNotificationTrigger(dateMatching: eintrag.zeitpunkt, repeats: false)), withCompletionHandler: nil)
+        }
+    }
+
+    private func inhalt(_ mitteilung: LokaleMitteilung) -> UNNotificationContent {
         let inhalt = UNMutableNotificationContent()
         inhalt.title = mitteilung.titel
         inhalt.subtitle = mitteilung.appName
         inhalt.body = mitteilung.text
         inhalt.sound = .default
         if let ziel = mitteilung.sprungziel { inhalt.userInfo = ["sprungziel": ziel.absoluteString] }
-        try? await zentrale.add(UNNotificationRequest(identifier: mitteilung.kennung, content: inhalt, trigger: nil))
+        return inhalt
     }
 
     // Auch zeigen, wenn die App gerade offen ist.
@@ -97,6 +130,7 @@ public final class AppleMitteilungen: NSObject, Mitteilungsdienst, UNUserNotific
 /// Für Vorschauen und Tests: merkt sich, was gesendet wurde.
 public actor TestMitteilungen: Mitteilungsdienst {
     public private(set) var gesendet: [LokaleMitteilung] = []
+    public private(set) var geplant: [String: [GeplanteMitteilung]] = [:]
     private var stand: MitteilungsErlaubnis
 
     public init(erlaubnis: MitteilungsErlaubnis = .erteilt) { stand = erlaubnis }
@@ -105,5 +139,8 @@ public actor TestMitteilungen: Mitteilungsdienst {
     public func erlaubnisAnfragen() async -> MitteilungsErlaubnis { stand }
     public func senden(_ mitteilung: LokaleMitteilung) async {
         if stand == .erteilt { gesendet.append(mitteilung) }
+    }
+    public func planen(_ geplant: [GeplanteMitteilung], gruppe: String) async {
+        self.geplant[gruppe] = stand == .erteilt ? geplant : []
     }
 }
