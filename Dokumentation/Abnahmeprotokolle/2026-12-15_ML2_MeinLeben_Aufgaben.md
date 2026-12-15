@@ -2,7 +2,7 @@
 
 - Datum: 15.12.2026
 - Grundlage: Gesamtplan (D109, D110), Modulkonzept M01.03, Festlegungen D113
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen am 15.12.2026**
 
 ## Umfang
 - Neuer Bereich „Planen“: Aufgaben schnell eintragen, bearbeiten, abhaken, zurücknehmen, auf morgen verschieben, suchen, löschen
@@ -25,4 +25,4 @@
 - Noch nicht enthalten (M01.03): Teilaufgaben und Abhängigkeiten, Archiv und Papierkorb, automatische Vorschläge, Zeiterfassung, Auswertungen.
 
 ## Entscheidung
-Offen.
+**A, abgenommen** durch den Auftraggeber am 15.12.2026.
