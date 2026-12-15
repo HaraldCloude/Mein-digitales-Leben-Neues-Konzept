@@ -208,7 +208,7 @@ Arbeitszweig: `feature/gd1-grundlagen` (aus `feature/planung-module`, darin auch
 - LifeSettings `Sperre.swift`: `AppSperre`, `.lifeSperre(_:app:)` in der App-Datei, Schalter im Grundblock. Neue Apps: beides einsetzen und `INFOPLIST_KEY_NSFaceIDUsageDescription` eintragen.
 - Oberflächen-Tests: „-Gesperrt“ startet gesperrt, der erste Versuch schlägt fehl, der zweite gelingt.
 
-## ML1 Dashboard in Mein Leben (15.12.2026, zur Abnahme)
+## ML1 Dashboard in Mein Leben (abgenommen am 15.12.2026)
 Arbeitszweig: `feature/mein-leben-ml1` (aus `feature/gd1-grundlagen`).
 - `Modelle/HeuteKarten.swift`: Karten, Profile, Speicherform. Neue Karte: Fall in `HeuteKarte` ergänzen und in `HeuteAnsicht.kachel(_:)` zuordnen.
 - `Bereiche/Heute/MeldungsKacheln.swift`: Karten aus der Austauschablage. Beim Lesen wird `aufgeraeumt` angewendet, weil die meldende App ihre Datei nur beim Öffnen erneuert.

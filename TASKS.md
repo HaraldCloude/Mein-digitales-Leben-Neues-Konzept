@@ -17,7 +17,8 @@
 - [x] Phase P2 abgenommen (13.12.2026)
 - [x] Gesamtplan nach den Modulkonzepten abgenommen (D109, D110), 15.12.2026
 - [x] Etappe GD1 abgenommen (Ruhezeit, Inhalt verbergen, Sperre, Farben), 15.12.2026
-- [ ] Etappe ML1 abnehmen (Dashboard in Mein Leben)
+- [x] Etappe ML1 abgenommen (Dashboard in Mein Leben), 15.12.2026
+- [ ] Etappe ML2: Eigene Aufgaben in Mein Leben
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)
 - [x] Reihenfolge von A11–A16 festgelegt: A12, A11, A13, A16, A15, A14 (15.12.2026)

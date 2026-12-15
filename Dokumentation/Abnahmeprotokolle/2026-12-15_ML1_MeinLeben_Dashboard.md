@@ -2,7 +2,7 @@
 
 - Datum: 15.12.2026
 - Grundlage: Gesamtplan (D109, D110), Modulkonzept M01.01, Festlegungen D112
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen am 15.12.2026**
 
 ## Umfang
 - Karten auf „Heute“ ein- und ausblenden, ordnen und zurücksetzen
@@ -22,4 +22,4 @@
 - Noch nicht enthalten (M01.01): Kartengröße, eigene Profile, automatischer Profilwechsel, Ansichten Woche, Fokus, Module und Rückblick.
 
 ## Entscheidung
-A abnehmen · B ändern · C mehr Infos · D unterbrechen · E zurück zum letzten freigegebenen Stand
+**A, abgenommen** durch den Auftraggeber am 15.12.2026.
