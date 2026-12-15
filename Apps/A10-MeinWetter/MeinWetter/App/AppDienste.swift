@@ -88,7 +88,7 @@ final class AppDienste {
                           einstellungen: MitteilungsEinstellungen(),
                           umwelt: UmweltDienst(pollen: DWDPollenAnbieter(), luft: OpenMeteoLuftAnbieter(), modelle: OpenMeteoModellAnbieter(),
                                                radar: BrightSkyRadarAnbieter(), warnkachel: { DWDWarnkarte.kachel(x: $0, y: $1, z: $2) },
-                                               reise: OpenMeteoReiseAnbieter(), quellen: quellen),
+                                               reise: OpenMeteoReiseAnbieter(), polarlicht: NOAAPolarlichtAnbieter(), quellen: quellen),
                           archiv: brightSky, routen: AppleRoutenanbieter(),
                           ki: KIAssistent(anbieter: OnlineKI(),
                                           schluessel: AppleSchluesselbund(app: "io.github.haraldcloude.meinwetter"),

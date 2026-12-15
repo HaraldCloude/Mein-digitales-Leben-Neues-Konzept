@@ -397,6 +397,7 @@ final class MeinWetterUITests: XCTestCase {
         bild("W2-Pollen", in: app)
         XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-luftqualitaet"].firstMatch, in: app), "Luftqualität fehlt")
         bild("W2-Luftqualitaet", in: app)
+        XCTAssertFalse(app.descendants(matching: .any)["kachel-polarlicht"].firstMatch.exists, "Polarlicht nur im Norden")
         // Modellvergleich (Etappe W5).
         XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-modelle"].firstMatch, in: app), "Modellvergleich fehlt")
         XCTAssertTrue(app.descendants(matching: .any)["modelle-diagramm"].firstMatch.exists)
@@ -431,6 +432,28 @@ final class MeinWetterUITests: XCTestCase {
     // MARK: KI-Assistent (Etappe W8)
 
     /// Schlüssel eingeben → Frage → Vorschau → Senden → Antwort und Warnung bei 50 %. Kein Internet, erfundene Antwort.
+    /// Polarlicht (Etappe W13): nur bei Orten nördlich des 60. Breitengrads.
+    @MainActor
+    func testPolarlichtNurImNorden() throws {
+        let app = starteApp()
+        bereich("Orte", in: app)
+        app.buttons["ort-hinzufuegen-leer"].tap()
+        fuegeOrtHinzu("Musternord", in: app)
+        XCTAssertTrue(app.staticTexts["Musternord"].waitForExistence(timeout: 5))
+        bereich("Wetter", in: app)
+        XCTAssertTrue(app.staticTexts["ort-name"].waitForExistence(timeout: 10))
+        // In Schritten, weil die Kachel weit unten steht.
+        for davor in ["kachel-wind", "kachel-himmel"] { _ = scrolleBis(app.descendants(matching: .any)[davor].firstMatch, in: app) }
+        let kachel = app.descendants(matching: .any)["kachel-polarlicht"].firstMatch
+        XCTAssertTrue(scrolleBis(kachel, in: app), "Polarlicht fehlt")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Heute Nacht'")).firstMatch.exists)
+        // Die ganze Kachel ins Bild holen.
+        let mitte = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+        mitte.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+        bild("W13-Polarlicht", in: app)
+        try pruefeBarrierefreiheit("Polarlicht", in: app)
+    }
+
     @MainActor
     func testAssistentMitVorschauUndWarnung() throws {
         let app = XCUIApplication()

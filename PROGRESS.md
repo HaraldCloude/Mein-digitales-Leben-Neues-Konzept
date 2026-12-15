@@ -15,6 +15,7 @@ Stand: 14.12.2026
 - P1 Anforderungsanalyse abgenommen (13.12.2026), siehe REQUIREMENTS.md.
 
 ## In Arbeit
+- 15.12.2026 (Mein Wetter, W13 Polarlicht), `./Scripts/pruefen.sh`: 23 von 23 Schritten grün. Zur Abnahme vorgelegt. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.
 - 15.12.2026 (Mein Leben, ML3), `./Scripts/pruefen.sh` mit Xcode 27.3: 23 von 23 Schritten grün. Abgenommen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac, echter Apple Kalender.
 - 15.12.2026 (Mein Leben, ML2), `./Scripts/pruefen.sh`: 22 von 23 Schritten grün; ein iPad-Test angepasst, danach alle Tests von Mein Leben auf iPad und iPhone grün. Abgenommen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.
 - 15.12.2026 (Mein Leben, ML1), `./Scripts/pruefen.sh`: 23 von 23 Schritten grün. Abgenommen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.

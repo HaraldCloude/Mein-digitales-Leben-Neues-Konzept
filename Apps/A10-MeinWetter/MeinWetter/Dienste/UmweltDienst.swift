@@ -16,6 +16,7 @@ final class QuellenEinstellungen {
     static let warnkarteSchluessel = "quelleWarnkarteAn"
     static let weltweitSchluessel = "quelleWeltweitAn"
     static let routeSchluessel = "quelleRouteAn"
+    static let polarlichtSchluessel = "quellePolarlichtAn"
     @ObservationIgnored private let speicher: UserDefaults
 
     var pollenAn: Bool { didSet { speicher.set(pollenAn, forKey: Self.pollenSchluessel) } }
@@ -30,6 +31,9 @@ final class QuellenEinstellungen {
     /// Routenberechnung über Apple Karten (Etappe W6).
     var routeAn: Bool { didSet { speicher.set(routeAn, forKey: Self.routeSchluessel) } }
 
+    /// Polarlicht-Vorhersage von NOAA (Etappe W13).
+    var polarlichtAn: Bool { didSet { speicher.set(polarlichtAn, forKey: Self.polarlichtSchluessel) } }
+
     init(speicher: UserDefaults) {
         self.speicher = speicher
         pollenAn = speicher.object(forKey: Self.pollenSchluessel) as? Bool ?? true
@@ -39,6 +43,7 @@ final class QuellenEinstellungen {
         warnkarteAn = speicher.object(forKey: Self.warnkarteSchluessel) as? Bool ?? true
         weltweitAn = speicher.object(forKey: Self.weltweitSchluessel) as? Bool ?? true
         routeAn = speicher.object(forKey: Self.routeSchluessel) as? Bool ?? true
+        polarlichtAn = speicher.object(forKey: Self.polarlichtSchluessel) as? Bool ?? true
     }
 }
 
@@ -53,6 +58,9 @@ final class UmweltDienst {
     /// Das Radar kommt alle 5 Minuten neu.
     static let radarHoechstalter: TimeInterval = 5 * 60
     static let radarUmkreis = 40_000
+    /// Kp gilt je drei Stunden; die Karte für die nächste Stunde ist fast 1 MB groß, deshalb höchstens alle 15 Minuten.
+    static let kpHoechstalter: TimeInterval = 3600
+    static let polarlichtkarteHoechstalter: TimeInterval = 15 * 60
 
     let quellen: QuellenEinstellungen
     private let pollenAnbieter: any Pollenanbieter
@@ -64,15 +72,19 @@ final class UmweltDienst {
     /// Adresse einer Kachel der Warnkarte (x, y, Zoom); fehlt bei Beispieldaten, dann keine Warnkarte.
     let warnkachel: (@Sendable (Int, Int, Int) -> URL)?
     private let reiseAnbieter: any Reiseanbieter
+    private let polarlichtAnbieter: any Polarlichtanbieter
+    private var kp: (werte: [KpWert], geladen: Date)?
+    private var polarlichtkarte: (karte: Polarlichtkarte, geladen: Date)?
     private let jetzt: () -> Date
     private var pollen: (Pollenflug, Date)?
     private var luft: [Koordinate: Luftqualitaet] = [:]
 
     init(pollen: any Pollenanbieter, luft: any Luftanbieter, modelle: any Modellanbieter = BeispielModelle(),
          radar: any Radaranbieter = BeispielRadar(), warnkachel: (@Sendable (Int, Int, Int) -> URL)? = nil,
-         reise: any Reiseanbieter = BeispielReise(),
+         reise: any Reiseanbieter = BeispielReise(), polarlicht: any Polarlichtanbieter = BeispielPolarlicht(),
          quellen: QuellenEinstellungen, jetzt: @escaping () -> Date = { Date() }) {
         self.reiseAnbieter = reise
+        self.polarlichtAnbieter = polarlicht
         self.radarAnbieter = radar
         self.warnkachel = warnkachel
         self.pollenAnbieter = pollen
@@ -156,6 +168,29 @@ final class UmweltDienst {
         } catch {
             throw .laden(error)
         }
+    }
+
+    func kpVorhersage() async throws(Fehler) -> [KpWert] {
+        guard quellen.polarlichtAn else { throw .abgeschaltet }
+        if let kp, jetzt().timeIntervalSince(kp.geladen) < Self.kpHoechstalter { return kp.werte }
+        do {
+            let neu = try await polarlichtAnbieter.kpVorhersage()
+            kp = (neu, jetzt())
+            return neu
+        } catch {
+            if let kp { return kp.werte }
+            throw .laden(error)
+        }
+    }
+
+    /// Karte für etwa die nächste Stunde; `nil`, wenn sie veraltet ist.
+    func polarlichtkarte() async throws(Fehler) -> Polarlichtkarte? {
+        guard quellen.polarlichtAn else { throw .abgeschaltet }
+        if polarlichtkarte.map({ jetzt().timeIntervalSince($0.geladen) >= Self.polarlichtkarteHoechstalter }) ?? true {
+            do { polarlichtkarte = (try await polarlichtAnbieter.kurzfrist(), jetzt()) }
+            catch { if polarlichtkarte == nil { throw .laden(error) } }
+        }
+        return polarlichtkarte.flatMap { $0.karte.gueltigUm > jetzt().addingTimeInterval(-1800) ? $0.karte : nil }
     }
 
     /// Wie einig sich die Modelle sind, nach mittlerer Spannweite der Temperatur.
@@ -276,6 +311,19 @@ struct BeispielReise: Reiseanbieter {
             tag = kalender.date(byAdding: .day, value: 1, to: tag)!
         }
         return tage
+    }
+}
+
+/// Erfundenes Polarlicht: in der zweiten Nacht lebhafter.
+struct BeispielPolarlicht: Polarlichtanbieter {
+    func kpVorhersage() async throws(WetterFehler) -> [KpWert] {
+        let beginn = Date(timeIntervalSince1970: (Date().timeIntervalSince1970 / 10_800).rounded(.down) * 10_800)
+        return (0..<24).map { KpWert(beginn: beginn.addingTimeInterval(Double($0) * KpWert.dauer), kp: (8..<16).contains($0) ? 5 : 2) }
+    }
+
+    func kurzfrist() async throws(WetterFehler) -> Polarlichtkarte {
+        Polarlichtkarte(gueltigUm: Date().addingTimeInterval(3600),
+                        punkte: (0..<360).flatMap { laenge in (62...75).map { (laenge, $0, 25) } })
     }
 }
 

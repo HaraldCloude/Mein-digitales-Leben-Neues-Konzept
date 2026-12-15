@@ -2,6 +2,11 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Wetter, Etappe W13)
+- Neue Kachel „Polarlicht“ für Orte nördlich des 60. Breitengrads: Aussicht gering, mittel oder gut für drei Nächte, beste Zeit, Bewölkung
+- Bei Dunkelheit zusätzlich die Stärke für etwa die nächste Stunde
+- Quelle NOAA, abschaltbar; der Ort wird nicht gesendet
+
 ### Hinzugefügt (15.12.2026, Mein Leben, Etappe ML3)
 - „Planen“: Kalender mit Monat, Woche, Tag und Liste, mit Kalenderwochen
 - Eigene Termine, auch ganztägig, mehrtägig und wiederkehrend; bei Serien einzelne, folgende oder alle ändern und löschen

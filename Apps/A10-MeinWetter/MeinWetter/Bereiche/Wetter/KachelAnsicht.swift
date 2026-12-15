@@ -24,6 +24,7 @@ struct KachelAnsicht: View {
             case .luft: LuftKachel(viewModel: viewModel)
             case .sonne: SonneKachel(viewModel: viewModel)
             case .himmel: HimmelKachel(koordinate: viewModel.abfrage.koordinate)
+            case .polarlicht: PolarlichtKachel(viewModel: viewModel, umwelt: dienste.umwelt)
             case .pollen: PollenKachel(abfrage: viewModel.abfrage, umwelt: dienste.umwelt)
             case .luftqualitaet: LuftqualitaetKachel(koordinate: viewModel.abfrage.koordinate, umwelt: dienste.umwelt)
             case .garten: GartenKachel(viewModel: viewModel, garten: dienste.garten, ablage: dienste.ablage)

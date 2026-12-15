@@ -289,6 +289,7 @@ private final class ZaehlenderPollen: Pollenanbieter, @unchecked Sendable {
     let quellen = QuellenEinstellungen(speicher: UserDefaults(suiteName: "Q-\(UUID())")!)
     quellen.pollenAn = false
     quellen.luftAn = false
+    quellen.polarlichtAn = false
     quellen.modelleAn = false
     quellen.radarAn = false
     quellen.weltweitAn = false
@@ -306,6 +307,8 @@ private final class ZaehlenderPollen: Pollenanbieter, @unchecked Sendable {
     await #expect(throws: UmweltDienst.Fehler.abgeschaltet) {
         try await dienst.reisewetter(fuer: Koordinate(breitengrad: 41, laengengrad: 2), von: beginn, bis: beginn, kalender: kalender)
     }
+    await #expect(throws: UmweltDienst.Fehler.abgeschaltet) { try await dienst.kpVorhersage() }
+    await #expect(throws: UmweltDienst.Fehler.abgeschaltet) { try await dienst.polarlichtkarte() }
     #expect(anbieter.abrufe == 0)
 }
 

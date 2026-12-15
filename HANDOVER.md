@@ -226,3 +226,9 @@ Arbeitszweig: `feature/mein-leben-ml3` (aus `feature/mein-leben-ml2`).
 - Der Speicher wurde nur ergänzt; ein Test öffnet einen Speicher aus ML2.
 - Bildschirmfotos vom iPad im Querformat sind aus den Tests heraus beschnitten; vollständig gelingen sie mit `xcrun simctl io … screenshot`.
 - Danach: Polarlicht-Vorhersage in Mein Wetter (D115), dann MG5. Vor MG5 die Quellen für Pflanzendaten zeigen.
+
+## W13 Polarlicht in Mein Wetter (zur Abnahme vorgelegt am 15.12.2026)
+Arbeitszweig: `feature/wetter-polarlicht` (aus `feature/mein-leben-ml3`).
+- LifeConnect `Umwelt/Polarlicht.swift` lädt und liest, `Dienste/Polarlichtrechnung.swift` rechnet (Aktivität, Dunkelheit, Wolken, beste Zeit), `Bereiche/Wetter/PolarlichtKachel.swift` zeigt an.
+- Eine Nacht reicht von Mittag bis Mittag nach mittlerer Ortszeit, damit auch Orte in anderen Zeitzonen stimmen. Angezeigt wird die Zeit des Geräts.
+- Test-Ort „Musternord“ (69,6° N) in `BeispielOrtssuche`.

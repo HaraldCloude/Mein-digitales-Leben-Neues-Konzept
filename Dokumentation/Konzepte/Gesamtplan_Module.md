@@ -50,6 +50,7 @@ Feste Regel: Jeder Eintrag hat genau einen Platz. Persönliche Aufgaben gehören
 | W10 | Weitere Karten (Satellit, Temperatur, Wind), Ensemble | ja, vorher zeigen |
 | W11 | Küste und See, Vergleich mit 1991 bis 2020, Güte der Vorhersage | ja, vorher zeigen |
 | W12 | Eigene Wetterstation aus Datei, Profile, restliche Werte | keine |
+| W13 | Polarlicht für Orte nördlich des 60. Breitengrads (D115), vorgezogen nach ML3 | NOAA, freigegeben am 15.12.2026 |
 
 ### Mein Garten
 

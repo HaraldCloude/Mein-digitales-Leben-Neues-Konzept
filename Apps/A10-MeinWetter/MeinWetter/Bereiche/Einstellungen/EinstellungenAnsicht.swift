@@ -60,6 +60,7 @@ struct EinstellungenAnsicht: View {
             datenquellen: [("Wetterdaten", "Deutscher Wetterdienst (DWD)"), ("Abruf über", "Bright Sky (brightsky.dev)"),
                            ("Pollenflug", "Deutscher Wetterdienst (DWD)"),
                            ("Luftqualität und UV", "Open-Meteo.com, Daten CAMS/Copernicus"),
+                           ("Polarlicht", "NOAA Space Weather Prediction Center"),
                            ("Ortssuche", "Apple Karten")],
             datenHinweis: "Deine Orte und Einstellungen bleiben auf diesem Gerät. Über deine private iCloud werden nur Beträge und Anzahl der KI-Fragen abgeglichen. Es gibt kein Konto, keine Werbung und keine Auswertung.",
             freigaben: [FreigabeZeile(art: .standort, stand: { standort.freigabe },
@@ -135,10 +136,12 @@ private struct QuellenAbschnitt: View {
                 .accessibilityIdentifier("quelle-weltweit")
             Toggle("Routenwetter (Apple Karten)", isOn: $quellen.routeAn)
                 .accessibilityIdentifier("quelle-route")
+            Toggle("Polarlicht (NOAA)", isOn: $quellen.polarlichtAn)
+                .accessibilityIdentifier("quelle-polarlicht")
         } header: {
             Text("Zusätzliche Datenquellen")
         } footer: {
-            Text("Pollenflug: Die App lädt eine Datei für ganz Deutschland, ohne deinen Ort zu senden. Luftqualität und Modellvergleich: Die auf etwa 1 km gerundete Lage des Ortes geht an Open-Meteo. Regenradar: Die gerundete Lage geht an Bright Sky. Warnkarte: Nur der sichtbare Kartenausschnitt geht an den DWD; die Grundkarte kommt von Apple Karten. Reisewetter und Orte ohne nahe DWD-Station: Die gerundete Lage und der Reisezeitraum gehen an Open-Meteo. Routenwetter: Start, Ziel und Verkehrsmittel gehen an Apple Karten. Ausgeschaltete Quellen werden nicht abgefragt.")
+            Text("Pollenflug: Die App lädt eine Datei für ganz Deutschland, ohne deinen Ort zu senden. Luftqualität und Modellvergleich: Die auf etwa 1 km gerundete Lage des Ortes geht an Open-Meteo. Regenradar: Die gerundete Lage geht an Bright Sky. Warnkarte: Nur der sichtbare Kartenausschnitt geht an den DWD; die Grundkarte kommt von Apple Karten. Reisewetter und Orte ohne nahe DWD-Station: Die gerundete Lage und der Reisezeitraum gehen an Open-Meteo. Routenwetter: Start, Ziel und Verkehrsmittel gehen an Apple Karten. Polarlicht: Für Orte nördlich des 60. Breitengrads lädt die App Dateien für die ganze Erde beim US-Wetterdienst NOAA, ohne deinen Ort zu senden. Ausgeschaltete Quellen werden nicht abgefragt.")
         }
     }
 }

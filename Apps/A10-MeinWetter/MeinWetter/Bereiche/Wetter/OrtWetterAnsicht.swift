@@ -61,8 +61,16 @@ private struct WetterListe: View {
     let auswahl: KachelAuswahl
     let dienste: AppDienste
 
-    /// „Garten heute“ nur bei Orten mit der Rolle Garten (Etappe W3).
-    private var kacheln: [WetterKachel] { auswahl.sichtbar.filter { $0 != .garten || rolle == .garten } }
+    /// „Garten heute“ nur bei Orten mit der Rolle Garten (Etappe W3), Polarlicht nur im Norden (Etappe W13).
+    private var kacheln: [WetterKachel] {
+        auswahl.sichtbar.filter {
+            switch $0 {
+            case .garten: rolle == .garten
+            case .polarlicht: Polarlichtrechnung.istVerfuegbar(viewModel.abfrage.koordinate)
+            default: true
+            }
+        }
+    }
     @State private var istBreit = false
 
     var body: some View {

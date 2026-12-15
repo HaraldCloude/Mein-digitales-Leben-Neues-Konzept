@@ -17,6 +17,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
     case luft
     case sonne
     case himmel
+    case polarlicht
     case pollen
     case luftqualitaet
     case archiv
@@ -36,6 +37,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .luft: "Luft"
         case .sonne: "Sonnenschein"
         case .himmel: "Sonne und Mond"
+        case .polarlicht: "Polarlicht"
         case .pollen: "Pollenflug"
         case .luftqualitaet: "Luftqualität und UV"
         case .archiv: "Archiv und Statistik"
@@ -56,6 +58,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .luft: "Feuchte, Taupunkt, Luftdruck, Sicht, Wolken"
         case .sonne: "Sonnenstunden heute und morgen"
         case .himmel: "Auf- und Untergang, Dämmerung, Mondphase"
+        case .polarlicht: "Aussicht für drei Nächte, nur bei Orten nördlich des 60. Breitengrads (NOAA)"
         case .pollen: "Pollenbelastung heute bis übermorgen (DWD)"
         case .luftqualitaet: "Feinstaub, Ozon, Stickstoffdioxid, UV-Index (Open-Meteo)"
         case .archiv: "Gemessene Werte, Monat und Jahr, Vergleich mit dem Vorjahr"
@@ -76,6 +79,7 @@ enum WetterKachel: String, CaseIterable, Identifiable, Sendable {
         case .luft: "humidity"
         case .sonne: "sun.max"
         case .himmel: "sunrise"
+        case .polarlicht: "moon.stars"
         case .pollen: "allergens"
         case .luftqualitaet: "aqi.medium"
         case .archiv: "archivebox"

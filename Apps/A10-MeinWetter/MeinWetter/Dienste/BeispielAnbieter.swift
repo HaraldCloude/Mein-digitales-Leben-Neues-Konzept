@@ -78,6 +78,7 @@ struct BeispielOrtssuche: Ortssuche {
         let orte = [
             Ortstreffer(name: "Musterstadt", zusatz: "Beispielland", koordinate: Koordinate(breitengrad: 50.1, laengengrad: 8.7)),
             Ortstreffer(name: "Musterdorf", zusatz: "Beispielland", koordinate: Koordinate(breitengrad: 51.2, laengengrad: 9.3)),
+            Ortstreffer(name: "Musternord", zusatz: "Beispielland", koordinate: Koordinate(breitengrad: 69.6, laengengrad: 19)),
         ]
         return orte.filter { $0.name.localizedCaseInsensitiveContains(text) }
     }

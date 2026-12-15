@@ -162,6 +162,16 @@ Regeln:
 | Genauigkeit | Thüringen 2026/27 und 2027/28 stimmt mit der amtlichen Übersicht der Kultusministerkonferenz überein; keine Gewähr des Anbieters |
 | Ausfall | Die App zeigt den letzten Stand mit Datum und einen Hinweis |
 
+### 5.5 Polarlicht: NOAA Space Weather Prediction Center (Mein Wetter, W13, D115)
+
+| Punkt | Ergebnis (geprüft am 15.12.2026) |
+|---|---|
+| Dateien | `noaa-planetary-k-index-forecast.json` (Kp in Schritten von 3 Stunden, etwa 3 Tage voraus, 7 KB) und `ovation_aurora_latest.json` (Karte je Grad für etwa 30 bis 90 Minuten, 920 KB) von `services.swpc.noaa.gov`, ohne Schlüssel |
+| Nutzung | Inhalte des US-Wetterdienstes sind laut dessen Hinweisen gemeinfrei, wenn nicht anders angegeben. Die Seiten des SWPC verweisen darauf, nennen selbst aber keine eigene Lizenz. Quelle nennen, kein Logo, keine Nähe zu NOAA andeuten |
+| Aussicht je Nacht | Südrand des Polarlichts nach der Faustregel von NOAA: 66° magnetische Breite bei Kp 0, je Kp-Stufe 2° weiter südlich. Magnetische Breite als Dipol-Näherung, örtlich einige Grad ungenau (z. B. Island) |
+| Dunkelheit, Wolken | Sonne mindestens 8° unter dem Horizont (eigene Festlegung); ab 60 % Wolken eine Stufe schlechter, ab 85 % „gering“ (eigene Festlegung) |
+| Ausfall | Letzter Stand der Sitzung, sonst ein Hinweis in der Kachel; eine veraltete Karte wird nicht gezeigt |
+
 ## 6. Plattformen
 
 | Thema | iPhone | iPad | Mac |
