@@ -131,3 +131,35 @@ extension Zeitangaben {
         kalender.date(byAdding: .day, value: tage, to: datum) ?? datum
     }
 }
+
+// MARK: - Serien im Kalender (Mein Leben, Etappe ML3)
+
+extension Zeitangaben {
+    /// Alle Anfänge einer Serie mit `von` <= Anfang < `bis`. Die Uhrzeit von `beginn` bleibt, auch über die Zeitumstellung.
+    /// Monate und Jahre zählen ab `beginn`, damit der 31. nach einem kurzen Monat wieder der 31. ist.
+    /// - Parameter letzterTag: Tag, an dem die Serie noch stattfinden darf; `nil` = ohne Ende.
+    public func vorkommen(_ wiederholung: Wiederholung, beginn: Date, letzterTag: Date? = nil, von: Date, bis: Date) -> [Date] {
+        var grenze = bis
+        if let letzterTag, let danach = kalender.date(byAdding: .day, value: 1, to: kalender.startOfDay(for: letzterTag)) {
+            grenze = min(grenze, danach)
+        }
+        let einheit: Calendar.Component, schritt: Int
+        var wochentage: Set<Int>?
+        switch wiederholung {
+        case .einmalig: return beginn >= von && beginn < grenze ? [beginn] : []
+        case .wochentage(let tage): (einheit, schritt, wochentage) = (.day, 1, tage)
+        case .tage(let n): (einheit, schritt) = (.day, n)
+        case .wochen(let n): (einheit, schritt) = (.day, 7 * n)
+        case .monate(let n): (einheit, schritt) = (.month, n)
+        case .jaehrlich: (einheit, schritt) = (.year, 1)
+        }
+        // Einen Schritt vor dem Fenster anfangen; was davor liegt, fällt unten heraus.
+        let vergangen = kalender.dateComponents([einheit], from: beginn, to: max(beginn, von)).value(for: einheit) ?? 0
+        var nummer = max(0, vergangen / schritt - 1), liste: [Date] = []
+        while let termin = kalender.date(byAdding: einheit, value: nummer * schritt, to: beginn), termin < grenze {
+            if termin >= von, wochentage?.contains(kalender.component(.weekday, from: termin)) ?? true { liste.append(termin) }
+            nummer += 1
+        }
+        return liste
+    }
+}

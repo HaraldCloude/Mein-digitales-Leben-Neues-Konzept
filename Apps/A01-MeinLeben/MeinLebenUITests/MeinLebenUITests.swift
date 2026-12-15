@@ -76,7 +76,10 @@ final class MeinLebenUITests: XCTestCase {
     func testEinstellungenZeigenFreigabeUndVersion() throws {
         let app = starteApp()
         bereich("Einstellungen", in: app)
-        XCTAssertTrue(app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5))       // seit ML2
+        XCTAssertTrue(app.switches["zeige-feiertage"].firstMatch.waitForExistence(timeout: 5))   // seit ML3
+        let sicherung = app.buttons["sicherung-erstellen"]                                   // seit ML2
+        for _ in 0..<3 where !sicherung.waitForExistence(timeout: 2) { app.swipeUp() }       // steht unter dem Kalender
+        XCTAssertTrue(sicherung.exists)
         let freigaben = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Freigaben'")).firstMatch
         for _ in 0..<3 where !freigaben.waitForExistence(timeout: 2) { app.swipeUp() }       // steht unter der Sicherung
         XCTAssertTrue(freigaben.exists)
@@ -251,6 +254,99 @@ final class MeinLebenUITests: XCTestCase {
         bildschirmfoto("ML2-Kachel", von: app)
         haken.tap()
         XCTAssertTrue(haken.waitForNonExistence(timeout: 5))
+    }
+
+    /// ML3: Monat, Woche, Tag und Liste; Termin eintragen; einen Termin einer Serie löschen; Schulferien wählen.
+    @MainActor
+    func testKalender() throws {
+        let app = starteApp()
+        func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+        func ansicht(_ name: String) {
+            element("kalender-ansicht").tap()
+            let knopf = app.buttons[name].firstMatch
+            XCTAssertTrue(knopf.waitForExistence(timeout: 5))
+            knopf.tap()
+        }
+        func suche(_ id: String) {
+            for _ in 0..<5 where !element(id).waitForExistence(timeout: 1) || !element(id).isHittable { app.swipeUp() }
+            XCTAssertTrue(element(id).exists, "\(id) fehlt")
+        }
+        XCTAssertTrue(app.staticTexts["Englischkurs"].waitForExistence(timeout: 10))     // eigener Termin auf „Heute“
+        bereich("Planen", in: app)
+        let kalender = app.segmentedControls.buttons["Kalender"].firstMatch
+        XCTAssertTrue(kalender.waitForExistence(timeout: 10))
+        kalender.tap()
+        XCTAssertTrue(element("kalender-titel").waitForExistence(timeout: 5))
+        bildschirmfoto("ML3-Monat", von: app)
+        suche("eintrag-Zahnarzt")
+        suche("eintrag-Englischkurs")
+        bildschirmfoto("ML3-Monat-Tag", von: app)
+
+        // Neuer Termin
+        element("termin-anlegen").tap()
+        let titel = app.textFields["feld-termintitel"].firstMatch
+        XCTAssertTrue(titel.waitForExistence(timeout: 5))
+        titel.tap()
+        titel.typeText("Mustertermin")
+        bildschirmfoto("ML3-Formular", von: app)
+        element("sichern").tap()
+        XCTAssertTrue(titel.waitForNonExistence(timeout: 5))
+
+        for name in ["Woche", "Tag", "Liste"] {
+            ansicht(name)
+            sleep(1)
+            bildschirmfoto("ML3-\(name)", von: app)
+            try pruefeBarrierefreiheit("Kalender \(name)", in: app)
+        }
+        suche("eintrag-Mustertermin")
+
+        // Serie: nur diesen Termin löschen. Der nächste in einer Woche bleibt.
+        ansicht("Tag")
+        XCTAssertTrue(element("eintrag-Englischkurs").waitForExistence(timeout: 5))
+        for _ in 0..<5 where !element("eintrag-Englischkurs").isHittable { app.swipeUp() }
+        element("eintrag-Englischkurs").tap()
+        XCTAssertTrue(element("termin-loeschen").waitForExistence(timeout: 5))
+        bildschirmfoto("ML3-Termin", von: app)
+        element("termin-bearbeiten").tap()
+        XCTAssertTrue(app.buttons["Diesen und alle folgenden"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["Die ganze Serie"].firstMatch.tap()
+        XCTAssertTrue(element("sichern").waitForExistence(timeout: 5))
+        app.buttons["Abbrechen"].firstMatch.tap()
+        XCTAssertTrue(element("sichern").waitForNonExistence(timeout: 5))
+        element("termin-loeschen").tap()
+        let nurDieser = app.buttons["Nur diesen Termin"].firstMatch
+        XCTAssertTrue(nurDieser.waitForExistence(timeout: 5))
+        bildschirmfoto("ML3-Serie-Loeschen", von: app)
+        nurDieser.tap()
+        XCTAssertTrue(element("kalender-titel").waitForExistence(timeout: 5))
+        XCTAssertTrue(element("eintrag-Englischkurs").waitForNonExistence(timeout: 5))
+        for _ in 0..<7 { element("kalender-weiter").tap() }
+        XCTAssertTrue(element("eintrag-Englischkurs").waitForExistence(timeout: 5))
+        element("kalender-heute").tap()
+
+        // Schulferien: höchstens drei Länder
+        ansicht("Monat")
+        element("kalender-ansicht").tap()
+        app.buttons["Kalender anpassen"].firstMatch.tap()
+        XCTAssertTrue(element("schulferien").waitForExistence(timeout: 5))
+        bildschirmfoto("ML3-Anpassen", von: app)
+        element("schulferien").tap()
+        for land in ["BW", "BY", "BE"] {
+            let schalter = app.switches["land-\(land)"].firstMatch
+            XCTAssertTrue(schalter.waitForExistence(timeout: 5))
+            let knopf = schalter.switches.firstMatch
+            (knopf.exists ? knopf : schalter).tap()
+            XCTAssertEqual(schalter.value as? String, "1")
+        }
+        XCTAssertFalse(app.switches["land-BB"].firstMatch.isEnabled)
+        bildschirmfoto("ML3-Ferienwahl", von: app)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(element("kalender-fertig").waitForExistence(timeout: 5))
+        element("kalender-fertig").tap()
+        XCTAssertTrue(element("kalender-titel").waitForExistence(timeout: 5))
+        sleep(1)
+        bildschirmfoto("ML3-Monat-Ferien", von: app)
+        try pruefeBarrierefreiheit("Kalender Monat", in: app)
     }
 
     /// iPad mit Tastatur und Mac: Tastenkürzel (Phase P12). Auf dem iPhone übersprungen.

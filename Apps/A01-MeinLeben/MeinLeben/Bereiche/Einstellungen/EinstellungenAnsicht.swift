@@ -1,5 +1,5 @@
 // Mein Leben – Bereich „Einstellungen“ (D034).
-// Wahl der Uhr, darunter der gemeinsame Grundblock aus LifeSettings. Dazu die Sicherung der eigenen Aufgaben (Etappe ML2).
+// Wahl der Uhr und des Kalenderinhalts, darunter der gemeinsame Grundblock aus LifeSettings. Dazu die Sicherung der eigenen Aufgaben und Termine.
 
 import LifeBackup
 import LifeConnect
@@ -12,6 +12,7 @@ struct EinstellungenAnsicht: View {
     let kalender: any Kalenderleser
     let sperre: AppSperre
     let heute: HeuteEinstellungen
+    let kalenderwahl: KalenderEinstellungen
     @Environment(\.modelContext) private var kontext
     @State private var fehler = false
     @AppStorage(Uhrart.schluessel, store: Uhrart.speicher) private var uhr = Uhrart.digital
@@ -20,10 +21,11 @@ struct EinstellungenAnsicht: View {
         let kontext = kontext
         LifeEinstellungen(GrundblockKonfiguration(
             app: .meinLeben,
-            datenquellen: [("Termine", "Apple Kalender"), ("Aufgaben", "deine Eingaben und deine Apps")],
+            datenquellen: [("Termine", "deine Eingaben und Apple Kalender"), ("Aufgaben", "deine Eingaben und deine Apps"),
+                           ("Feiertage", "auf dem Gerät berechnet"), ("Schulferien", "OpenHolidays API (ODbL), nur wenn gewählt")],
             freigaben: [FreigabeZeile(art: .kalender, stand: { kalender.freigabe },
                                       anfragen: { await kalender.freigabeAnfragen() })],
-            freigabenHinweis: "Mein Leben liest nur die Termine von heute und morgen, um sie anzuzeigen. Nichts wird kopiert, verändert oder gespeichert.",
+            freigabenHinweis: "Mein Leben liest deine Termine im Apple Kalender nur, um sie auf „Heute“ und im Kalender anzuzeigen. Nichts wird kopiert, verändert oder gespeichert.",
             mitteilungen: nil,
             sperre: sperre,
             sicherung: SicherungsAnbindung(
@@ -31,14 +33,15 @@ struct EinstellungenAnsicht: View {
                 exportieren: { try LebenSicherung.exportieren(kontext) },
                 wiederherstellen: { try LebenSicherung.wiederherstellen($0, datenVersion: $1, in: kontext) }),
             sicherungsStand: SicherungsStand(speicher: Uhrart.speicher),
-            loeschenText: "Löscht alle eigenen Aufgaben, ihren Verlauf und deine Vorlagen auf diesem Gerät. Setzt die Wahl der Uhr, das Profil und deine Karten auf „Heute“ zurück. Die Sperre bleibt, wie sie ist. Deine Termine im Apple Kalender bleiben immer unberührt.",
+            loeschenText: "Löscht alle eigenen Aufgaben, ihren Verlauf, deine Vorlagen und deine eigenen Termine auf diesem Gerät. Setzt die Wahl der Uhr, das Profil, deine Karten auf „Heute“ und die Einstellungen des Kalenders zurück. Die Sperre bleibt, wie sie ist. Deine Termine im Apple Kalender bleiben immer unberührt.",
             loeschen: {
-                do { try AufgabenDienst(kontext: kontext).allesLoeschen() } catch {
+                do { try Speicher.leeren(kontext) } catch {
                     fehler = true
                     return
                 }
                 uhr = .digital
                 heute.allesZuruecksetzen()
+                kalenderwahl.allesZuruecksetzen()
             })) {
                 Section("Uhr auf „Heute“") {
                     Picker("Uhr", selection: $uhr) {
@@ -47,11 +50,13 @@ struct EinstellungenAnsicht: View {
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("wahl-uhr")
                 }
+                KalenderEinstellungenFelder(kalender: kalender, einstellungen: kalenderwahl)
             }
             .fehlerHinweis($fehler)
     }
 }
 
 #Preview {
-    EinstellungenAnsicht(kalender: BeispielKalender(), sperre: AppSperre(), heute: HeuteEinstellungen(speicher: .standard))
+    EinstellungenAnsicht(kalender: BeispielKalender(), sperre: AppSperre(), heute: HeuteEinstellungen(speicher: .standard),
+                         kalenderwahl: KalenderEinstellungen(speicher: .standard, anbieter: BeispielFerien()))
 }

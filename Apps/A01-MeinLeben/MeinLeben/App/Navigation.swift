@@ -43,6 +43,8 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
 @Observable
 final class Navigation {
     var bereich: Bereich = .heute
+    /// Aufgaben oder Kalender im Bereich „Planen“.
+    var planteil = Planteil.aufgaben
     /// Wird beim Öffnen der App und um Mitternacht erneuert, damit „Heute“ stimmt.
     var jetzt = Date()
     /// Wird bei „Aktualisieren“ (⌘R) hochgezählt; Ansichten laden dann neu.

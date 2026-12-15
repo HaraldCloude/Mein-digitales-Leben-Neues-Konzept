@@ -1,5 +1,5 @@
-// Mein Leben – Bereich „Planen“: eigene Aufgaben, daneben die Aufgaben der anderen Apps (Etappe ML2).
-// Kalender, Erinnerungen und Countdowns kommen mit ML3 und ML5 dazu.
+// Mein Leben – Bereich „Planen“: eigene Aufgaben, daneben die Aufgaben der anderen Apps (Etappe ML2), und der Kalender (ML3).
+// Erinnerungen und Countdowns kommen mit ML5 dazu.
 
 import LifeConnect
 import LifeDesign
@@ -10,9 +10,56 @@ import SwiftUI
 /// Eine Seite im Bereich „Planen“. Gemerkt wird nur die Kennung, nie der Eintrag selbst.
 enum Planziel: Hashable {
     case aufgabe(UUID)
+    /// Eigener Termin; bei Serien mit dem Anfang des angetippten Termins.
+    case termin(UUID, vorkommen: Date)
+}
+
+enum Planteil: String, CaseIterable, Identifiable {
+    case aufgaben, kalender
+
+    var id: String { rawValue }
+    var titel: String { self == .aufgaben ? "Aufgaben" : "Kalender" }
 }
 
 struct PlanenAnsicht: View {
+    @Bindable var navigation: Navigation
+    let ablage: any Austauschablage
+    let kalender: any Kalenderleser
+    let einstellungen: KalenderEinstellungen
+
+    var body: some View {
+        let jetzt = navigation.jetzt
+        NavigationStack {
+            VStack(spacing: 0) {
+                Picker("Bereich", selection: $navigation.planteil) {
+                    ForEach(Planteil.allCases) { Text($0.titel).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(maxWidth: 420)
+                .padding(.horizontal)
+                .padding(.vertical, 6)
+                .accessibilityIdentifier("planteil")
+                switch navigation.planteil {
+                case .aufgaben: AufgabenAnsicht(jetzt: jetzt, ablage: ablage)
+                case .kalender: KalenderAnsicht(jetzt: jetzt, ablage: ablage, kalender: kalender, einstellungen: einstellungen)
+                }
+            }
+            .navigationTitle("Planen")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .navigationDestination(for: Planziel.self) { ziel in
+                switch ziel {
+                case .aufgabe(let kennung): AufgabeSeite(kennung: kennung, jetzt: jetzt)
+                case .termin(let kennung, let vorkommen): TerminSeite(kennung: kennung, vorkommen: vorkommen)
+                }
+            }
+        }
+    }
+}
+
+private struct AufgabenAnsicht: View {
     let jetzt: Date
     let ablage: any Austauschablage
     @Environment(\.modelContext) private var kontext
@@ -29,54 +76,43 @@ struct PlanenAnsicht: View {
     @State private var fehler = false
 
     var body: some View {
-        NavigationStack {
-            List {
-                if sicht == .erledigt {
-                    VerlaufAbschnitte(verlauf: verlauf.filter { passt($0.titel) })
-                } else {
+        List {
+            if sicht == .erledigt {
+                VerlaufAbschnitte(verlauf: verlauf.filter { passt($0.titel) })
+            } else {
+                Section {
+                    TextField(sicht == .heute ? "Neue Aufgabe für heute" : "Neue Aufgabe ohne Termin", text: $schnell)
+                        .onSubmit(schnellEintragen)
+                        .submitLabel(.done)
+                        .accessibilityIdentifier("schnelleingabe")
+                }
+                if let kategorie {
                     Section {
-                        TextField(sicht == .heute ? "Neue Aufgabe für heute" : "Neue Aufgabe ohne Termin", text: $schnell)
-                            .onSubmit(schnellEintragen)
-                            .submitLabel(.done)
-                            .accessibilityIdentifier("schnelleingabe")
-                    }
-                    if let kategorie {
-                        Section {
-                            HStack {
-                                Text("Nur „\(kategorie.bezeichnung)“")
-                                Spacer()
-                                Button("Alle zeigen") { self.kategorie = nil }.accessibilityIdentifier("filter-aus")
-                            }
+                        HStack {
+                            Text("Nur „\(kategorie.bezeichnung)“")
+                            Spacer()
+                            Button("Alle zeigen") { self.kategorie = nil }.accessibilityIdentifier("filter-aus")
                         }
                     }
-                    offeneAbschnitte
-                    appAbschnitt
                 }
+                offeneAbschnitte
+                appAbschnitt
             }
-            .searchable(text: $suche, prompt: "Aufgaben suchen")
-            .safeAreaInset(edge: .bottom) { rueckgaengigLeiste }
-            .navigationTitle("Aufgaben")
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-            #endif
-            .navigationDestination(for: Planziel.self) { ziel in
-                switch ziel {
-                case .aufgabe(let kennung): AufgabeSeite(kennung: kennung, jetzt: jetzt)
-                }
-            }
-            .toolbar {
-                ToolbarItem { ansichtMenue }
-                ToolbarItem(placement: .primaryAction) {
-                    Button { neu = true } label: { Label("Aufgabe eintragen", systemImage: "plus") }
-                        .accessibilityIdentifier("aufgabe-anlegen")
-                }
-            }
-            .sheet(isPresented: $neu) { AufgabeFormular(aufgabe: nil, faelligAm: sicht == .heute ? jetzt : nil) }
-            .fehlerHinweis($fehler)
-            .ladenBeimOeffnen(appAufgabenLesen)
-            .onChange(of: jetzt) { appAufgabenLesen() }
-            .onChange(of: sicht) { appAufgabenLesen() }
         }
+        .searchable(text: $suche, prompt: "Aufgaben suchen")
+        .safeAreaInset(edge: .bottom) { rueckgaengigLeiste }
+        .toolbar {
+            ToolbarItem { ansichtMenue }
+            ToolbarItem(placement: .primaryAction) {
+                Button { neu = true } label: { Label("Aufgabe eintragen", systemImage: "plus") }
+                    .accessibilityIdentifier("aufgabe-anlegen")
+            }
+        }
+        .sheet(isPresented: $neu) { AufgabeFormular(aufgabe: nil, faelligAm: sicht == .heute ? jetzt : nil) }
+        .fehlerHinweis($fehler)
+        .ladenBeimOeffnen(appAufgabenLesen)
+        .onChange(of: jetzt) { appAufgabenLesen() }
+        .onChange(of: sicht) { appAufgabenLesen() }
     }
 
     private var ansichtMenue: some View {

@@ -218,4 +218,11 @@ Arbeitszweig: `feature/mein-leben-ml2` (aus `feature/mein-leben-ml1`, auf GitHub
 - `Modelle/Aufgabe.swift` und `Speicher.swift` (SwiftData, erste Fassung `EigeneDatenV1`): Nach der Auslieferung neue Felder nur über eine neue Fassung oder mit Vorgabewert. `Dienste/AufgabenDienst.swift` ist der einzige Weg zum Ändern, `LebenSicherung.swift` muss jedes neue Feld kennen.
 - LifeTime `naechsterKalendertermin(_:anker:faellig:erledigt:)`: fester Takt ab dem Serienbeginn. Mein Garten nutzt weiter `naechsterTermin` (ab dem Abhaken).
 - `FormularRahmen`, `EingabeZeile` und `fehlerHinweis` sind von Mein Garten nach LifeDesign umgezogen.
-- Danach: ML3, erst nach Abnahme von ML2. Vor ML3 die Quelle für Feiertage und Schulferien freigeben lassen.
+
+## ML3 Kalender in Mein Leben (zur Abnahme vorgelegt am 15.12.2026)
+Arbeitszweig: `feature/mein-leben-ml3` (aus `feature/mein-leben-ml2`).
+- `Dienste/Kalenderdaten.swift` führt alle Quellen zusammen, die Ansichten liegen in `Bereiche/Planen/Kalender/`. `Dienste/TerminDienst.swift` ist der einzige Weg zum Ändern eigener Termine, `LebenSicherung.swift` (Datenversion 2) muss jedes neue Feld kennen.
+- `Modelle/KalenderEinstellungen.swift` lädt Schulferien nur für gewählte Länder. Oberflächen-Tests nutzen `BeispielFerien` und gehen nicht ins Internet.
+- Der Speicher wurde nur ergänzt; ein Test öffnet einen Speicher aus ML2.
+- Bildschirmfotos vom iPad im Querformat sind aus den Tests heraus beschnitten; vollständig gelingen sie mit `xcrun simctl io … screenshot`.
+- Danach laut Plan: MG5, erst nach Abnahme. Vorher die Quellen für Pflanzendaten zeigen.

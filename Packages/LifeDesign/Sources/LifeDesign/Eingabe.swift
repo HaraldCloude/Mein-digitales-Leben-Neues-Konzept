@@ -7,6 +7,7 @@ public struct EingabeZeile: View {
     let titel: String
     @Binding var text: String
     let hinweis: String
+    @FocusState private var aktiv: Bool
 
     public init(_ titel: String, text: Binding<String>, hinweis: String = "") {
         self.titel = titel
@@ -19,7 +20,11 @@ public struct EingabeZeile: View {
             TextField(titel, text: $text, prompt: Text(hinweis))
                 .labelsHidden()
                 .multilineTextAlignment(.trailing)
+                .focused($aktiv)
         }
+        // Auch ein Tipp auf die Beschriftung öffnet die Eingabe; bei großer Schrift steht sie über dem Feld.
+        .contentShape(.rect)
+        .onTapGesture { aktiv = true }
     }
 }
 

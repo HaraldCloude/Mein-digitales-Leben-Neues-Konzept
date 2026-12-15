@@ -23,7 +23,7 @@ Wichtigster Unterschied: Nach D009, D012, D017 und D018 zeigt Mein Leben nur an 
 | M01.01 Dashboard | Vier feste Kacheln, zwei Spalten ab 700 Punkten, Datum und Uhr | Karten auswählen und ordnen, Profile, weitere Karten. Die Kachel „Nachrichten“ zeigt nur einen festen Hinweis, obwohl Mein Wetter seine Warnungen schon übergibt |
 | M01.02 Mein Tag | – | Zeitstrahl, Zeitblöcke, Routinen, 60 Minuten Reserve, Rückblick |
 | M01.03 Aufgaben | Fällige Gartenarbeiten als Anzeige | Eigene Aufgaben, Serien, Vorlagen (gebaut mit ML2) |
-| M01.04 Kalender | Heutige Termine aus dem Apple Kalender | Tag, Woche, Monat, Jahr, Agenda, eigene Termine, Feiertage, Schulferien (höchstens 3 Länder) |
+| M01.04 Kalender | Heutige Termine aus dem Apple Kalender | Tag, Woche, Monat, Jahr, Agenda, eigene Termine, Feiertage, Schulferien (höchstens 3 Länder). Gebaut mit ML3, ohne Jahresansicht, Wegezeiten, Import und Export |
 | M01.05 Zeit | Uhr digital oder analog, Kalenderwoche | Timer, Stoppuhr, Pomodoro, Weltzeit, Tisch- und Nachtuhr, Wecker, Zeiterfassung |
 | M01.06 Gewohnheiten | – | alles |
 | M01.07 Ziele | – | alles |

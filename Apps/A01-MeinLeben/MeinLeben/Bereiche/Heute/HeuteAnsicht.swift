@@ -9,10 +9,12 @@
 import LifeConnect
 import LifeDesign
 import LifeTime
+import SwiftData
 import SwiftUI
 
 struct HeuteAnsicht: View {
     let kalender: any Kalenderleser
+    let kalenderwahl: KalenderEinstellungen
     let ablage: any Austauschablage
     @Bindable var einstellungen: HeuteEinstellungen
     @Environment(Navigation.self) private var navigation
@@ -78,8 +80,8 @@ struct HeuteAnsicht: View {
     private func kachel(_ karte: HeuteKarte) -> some View {
         switch karte {
         case .wetter: WetterKachel(ablage: ablage)
-        case .termine: TermineKachel(kalender: kalender)
-        case .termineMorgen: TermineKachel(kalender: kalender, morgen: true)
+        case .termine: TermineKachel(kalender: kalender, wahl: kalenderwahl, jetzt: navigation.jetzt)
+        case .termineMorgen: TermineKachel(kalender: kalender, wahl: kalenderwahl, jetzt: navigation.jetzt, morgen: true)
         case .aufgaben: AufgabenKachel(ablage: ablage, jetzt: navigation.jetzt)
         case .nachrichten: NachrichtenKachel(ablage: ablage)
         case .garten: GartenKachel(ablage: ablage)
@@ -169,76 +171,81 @@ private struct WetterKurzAnsicht: View {
     }
 }
 
-/// Termine-Kachel: heutige oder morgige Termine aus dem Apple Kalender, nur Anzeige (D012).
+/// Termine-Kachel: eigene Termine (Etappe ML3), Feiertage und die Termine aus dem Apple Kalender, diese nur zur Anzeige (D012).
 private struct TermineKachel: View {
     let kalender: any Kalenderleser
+    let wahl: KalenderEinstellungen
+    let jetzt: Date
     var morgen = false
-    @Environment(\.calendar) private var kalenderSystem
-    @Environment(\.scenePhase) private var phase
+    @Environment(Navigation.self) private var navigation
+    @Query private var eigene: [Kalendertermin]
     @State private var freigabe: Freigabe = .nichtGefragt
-    @State private var termine: [Termin] = []
+    @State private var apple: [Termin] = []
+    private let zeit = Zeitangaben()
+
+    private var tag: Date {
+        let heute = zeit.kalender.startOfDay(for: jetzt)
+        return morgen ? zeit.kalender.date(byAdding: .day, value: 1, to: heute) ?? heute : heute
+    }
 
     var body: some View {
+        let eintraege = Kalenderdaten(eigene: eigene, apple: apple, feiertage: wahl.werte.feiertage, zeit: zeit).jeTag([tag])[tag] ?? []
         LifeCard((morgen ? HeuteKarte.termineMorgen : .termine).titel, symbol: "calendar", farbe: LifeTheme.meinLeben.farbe) {
-            switch freigabe {
-            case .nichtGefragt:
-                KachelHinweis("Mein Leben kann deine Termine von heute und morgen aus dem Apple Kalender zeigen. Sie werden nur angezeigt, nicht kopiert.")
+            if !eintraege.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(eintraege.prefix(6)) { eintrag in
+                        HStack(alignment: .firstTextBaseline, spacing: 12) {
+                            Text(eintrag.art == .feiertag ? "Feiertag" : eintrag.ganztaegig || eintrag.beginn < tag ? eintrag.zeitText(am: tag, zeit: zeit) : zeit.uhrzeit(eintrag.beginn))
+                                .font(.callout.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                                .frame(minWidth: 70, alignment: .leading)
+                            Text(eintrag.titel)
+                                .font(.callout)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                    if eintraege.count > 6 {
+                        Text("und \(eintraege.count - 6) weitere").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            } else if freigabe == .erteilt || !wahl.werte.apple {
+                KachelHinweis(morgen ? "Morgen keine Termine." : "Heute keine Termine.")
+            }
+            if wahl.werte.apple, freigabe == .nichtGefragt {
+                KachelHinweis("Mein Leben kann auch deine Termine aus dem Apple Kalender zeigen. Sie werden nur angezeigt, nicht kopiert.")
                 Button("Kalender freigeben") {
                     Task {
-                        freigabe = await kalender.freigabeAnfragen()
+                        _ = await kalender.freigabeAnfragen()
                         laden()
                     }
                 }
                 .buttonStyle(.bordered)
-            case .abgelehnt:
-                KachelHinweis("Kein Zugriff auf den Kalender. Du kannst ihn in den Einstellungen freigeben.")
-            case .erteilt:
-                if termine.isEmpty {
-                    KachelHinweis(morgen ? "Morgen keine Termine." : "Heute keine Termine.")
-                } else {
-                    VStack(alignment: .leading, spacing: 8) {
-                        ForEach(termine.prefix(6)) { TerminZeile(termin: $0) }
-                        if termine.count > 6 {
-                            Text("und \(termine.count - 6) weitere").font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                }
-                Button("Kalender öffnen") { KalenderApp.oeffnen() }
-                    .buttonStyle(.bordered)
+            } else if wahl.werte.apple, freigabe == .abgelehnt {
+                KachelHinweis("Kein Zugriff auf den Apple Kalender. Du kannst ihn in den Einstellungen freigeben.")
             }
+            Button("Kalender öffnen") {
+                navigation.planteil = .kalender
+                navigation.bereich = .planen
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("kalender-oeffnen")
         }
-        .onAppear(perform: laden)
-        .onChange(of: phase) { if phase == .active { laden() } }
+        .ladenBeimOeffnen(laden)
+        .onChange(of: jetzt) { laden() }
     }
 
     private func laden() {
         freigabe = kalender.freigabe
-        let tag = kalenderSystem.date(byAdding: .day, value: morgen ? 1 : 0, to: Date()) ?? Date()
-        termine = kalender.termine(am: tag, kalender: kalenderSystem)
-    }
-}
-
-private struct TerminZeile: View {
-    let termin: Termin
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(termin.ganztaegig ? "ganztägig" : Zeitangaben().uhrzeit(termin.beginn))
-                .font(.callout.monospacedDigit())
-                .foregroundStyle(.secondary)
-                .frame(minWidth: 70, alignment: .leading)
-            Text(termin.titel)
-                .font(.callout)
-        }
-        .accessibilityElement(children: .combine)
+        apple = wahl.werte.apple ? kalender.termine(am: tag, kalender: zeit.kalender).filter { !wahl.werte.ausgeblendet.contains($0.kalender) } : []
     }
 }
 
 /// Öffnet die Kalender-App von Apple.
 enum KalenderApp {
-    @MainActor static func oeffnen() {
+    /// - Parameter datum: Tag, an dem sich der Kalender öffnen soll (nur iPhone und iPad).
+    @MainActor static func oeffnen(am datum: Date) {
         #if os(iOS)
-        if let url = URL(string: "calshow://") { UIApplication.shared.open(url) }
+        if let url = URL(string: "calshow:\(Int(datum.timeIntervalSinceReferenceDate))") { UIApplication.shared.open(url) }
         #elseif os(macOS)
         if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.iCal") {
             NSWorkspace.shared.openApplication(at: url, configuration: .init())
@@ -248,7 +255,7 @@ enum KalenderApp {
 }
 
 #Preview {
-    HeuteAnsicht(kalender: BeispielKalender(), ablage: OrdnerAblage(ordner: nil),
+    HeuteAnsicht(kalender: BeispielKalender(), kalenderwahl: KalenderEinstellungen(speicher: .standard, anbieter: BeispielFerien()), ablage: OrdnerAblage(ordner: nil),
                  einstellungen: HeuteEinstellungen(speicher: .standard))
         .environment(Navigation())
         .modelContainer(Speicher.erstellen(nurImArbeitsspeicher: true).speicher)

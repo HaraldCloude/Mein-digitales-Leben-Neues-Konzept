@@ -101,7 +101,7 @@ private func entwurf(_ titel: String, am datum: Date? = nil, _ wiederholung: Wie
     try dienst.abhaken(aufgabe, jetzt: tag(28, 2))
     #expect(aufgabe.faelligAm == tag(31, 3))                                // nicht der 28. März
     e = AufgabeEntwurf(aufgabe)
-    (e.rhythmus, e.mitTermin) = (.einmalig, false)
+    (e.wiederholung, e.mitTermin) = (.einmalig, false)
     try dienst.sichern(e, in: aufgabe)
     #expect(aufgabe.faelligAm == nil)
     #expect(aufgabe.rhythmus == .einmalig)
@@ -157,7 +157,7 @@ private func entwurf(_ titel: String, am datum: Date? = nil, _ wiederholung: Wie
     try dienst.loeschen(aufgabe)
     #expect(try dienst.aufgaben().isEmpty)
     #expect(try dienst.abschluesse().map(\.titel) == ["Müll"])
-    try dienst.allesLoeschen()
+    try Speicher.leeren(dienst.kontext)
     #expect(try dienst.abschluesse().isEmpty)
 }
 

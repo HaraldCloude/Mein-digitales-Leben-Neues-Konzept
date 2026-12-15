@@ -35,30 +35,16 @@ struct AufgabeFormular: View {
                 if entwurf.mitTermin || entwurf.brauchtTermin {
                     DatePicker(entwurf.brauchtTermin ? "Nächstes Mal am" : "Fällig am", selection: $entwurf.faelligAm, displayedComponents: .date)
                 }
-                Picker("Wiederholung", selection: $entwurf.rhythmus) {
-                    ForEach(AufgabeEntwurf.Rhythmus.allCases) { Text($0.bezeichnung).tag($0) }
-                }
-                .accessibilityIdentifier("wahl-wiederholung")
-                if let hoechstens = entwurf.rhythmus.hoechsterAbstand {
-                    Stepper(value: $entwurf.abstand, in: 1...hoechstens) {
-                        LabeledContent("Abstand", value: entwurf.wiederholung.text)
-                    }
-                    .accessibilityIdentifier("abstand")
+                RhythmusFelder(takt: $entwurf.takt, bezugstag: entwurf.faelligAm)
+                if entwurf.takt.rhythmus.hoechsterAbstand != nil {
                     Picker("Zählt ab", selection: $entwurf.abErledigung) {
                         Text("festem Termin").tag(false)
                         Text("dem Abhaken").tag(true)
                     }
                     .accessibilityIdentifier("wahl-grundlage")
                 }
-                if entwurf.rhythmus == .wochentage { wochentage }
             } footer: {
                 Text(erklaerung)
-            }
-            .onChange(of: entwurf.rhythmus) {
-                if let hoechstens = entwurf.rhythmus.hoechsterAbstand { entwurf.abstand = min(entwurf.abstand, hoechstens) }
-                if entwurf.rhythmus == .wochentage, entwurf.wochentage.isEmpty {
-                    entwurf.wochentage = [Calendar.current.component(.weekday, from: entwurf.faelligAm)]
-                }
             }
             Section {
                 Picker("Priorität", selection: $entwurf.prioritaet) {
@@ -95,22 +81,13 @@ struct AufgabeFormular: View {
     }
 
     private var erklaerung: String {
-        switch entwurf.rhythmus {
+        switch entwurf.takt.rhythmus {
         case .einmalig: entwurf.mitTermin ? "" : "Aufgaben ohne Termin findest du in der Ansicht „Ohne Termin“."
         case .tage, .wochen, .monate: entwurf.abErledigung ? "Der nächste Termin zählt ab dem Tag, an dem du abhakst."
             : "Der Takt bleibt fest, auch wenn du früher oder später abhakst."
-        case .wochentage: entwurf.wochentage.isEmpty ? "Bitte wähle mindestens einen Wochentag."
+        case .wochentage: entwurf.takt.wochentage.isEmpty ? "Bitte wähle mindestens einen Wochentag."
             : "Die Wochentage bleiben fest, auch wenn du früher oder später abhakst."
         case .jaehrlich: "Das Datum bleibt fest, auch wenn du früher oder später abhakst."
-        }
-    }
-
-    private var wochentage: some View {
-        ForEach(Wiederholung.wochenfolge, id: \.self) { tag in
-            Toggle(["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"][tag - 1],
-                   isOn: Binding { entwurf.wochentage.contains(tag) } set: {
-                       if $0 { entwurf.wochentage.insert(tag) } else { entwurf.wochentage.remove(tag) }
-                   })
         }
     }
 }

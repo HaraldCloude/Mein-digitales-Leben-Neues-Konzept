@@ -120,8 +120,6 @@ struct AufgabenDienst {
 
     func loeschen(_ vorlage: Aufgabenvorlage) throws { try speichernd { kontext.delete(vorlage) } }
 
-    func allesLoeschen() throws { try speichernd { try leeren() } }
-
     /// Löscht ohne zu speichern, damit das Wiederherstellen einer Sicherung ganz oder gar nicht passiert.
     func leeren() throws {
         for eintrag in try abschluesse() { kontext.delete(eintrag) }
@@ -129,14 +127,18 @@ struct AufgabenDienst {
         for vorlage in try vorlagen() { kontext.delete(vorlage) }
     }
 
+    func speichernd<T>(_ arbeit: () throws -> T) throws -> T { try kontext.speichernd(arbeit) }
+}
+
+extension ModelContext {
     /// Speichert am Ende; schlägt etwas fehl, bleibt der vorherige Stand.
     func speichernd<T>(_ arbeit: () throws -> T) throws -> T {
         do {
             let ergebnis = try arbeit()
-            try kontext.save()
+            try save()
             return ergebnis
         } catch {
-            kontext.rollback()
+            rollback()
             throw error
         }
     }

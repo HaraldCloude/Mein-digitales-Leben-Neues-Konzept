@@ -152,6 +152,16 @@ Regeln:
 - Mac: aktualisiert, solange die App geöffnet ist.
 - Nie mehr als ein Abruf gleichzeitig je Ort.
 
+### 5.4 Schulferien: OpenHolidays API (Mein Leben, ML3, D114)
+
+| Punkt | Ergebnis (geprüft am 15.12.2026) |
+|---|---|
+| Adresse | `https://openholidaysapi.org/SchoolHolidays`, ohne Schlüssel und Konto, höchstens drei Jahre je Abruf |
+| Gesendet wird | Bundesland und Zeitraum; der Anbieter sieht wie bei jedem Abruf die IP-Adresse |
+| Lizenz der Daten | ODbL: Quelle und Link zur Lizenz stehen in der App |
+| Genauigkeit | Thüringen 2026/27 und 2027/28 stimmt mit der amtlichen Übersicht der Kultusministerkonferenz überein; keine Gewähr des Anbieters |
+| Ausfall | Die App zeigt den letzten Stand mit Datum und einen Hinweis |
+
 ## 6. Plattformen
 
 | Thema | iPhone | iPad | Mac |

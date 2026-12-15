@@ -1,12 +1,12 @@
-// Mein Leben – Sicherung der eigenen Einträge (DATA_MODEL.md 7), seit Etappe ML2: Aufgaben, Verlauf, Vorlagen.
+// Mein Leben – Sicherung der eigenen Einträge (DATA_MODEL.md 7), seit Etappe ML2: Aufgaben, Verlauf, Vorlagen; seit ML3 eigene Termine.
 // Verschlüsselung, Passwort und Datei übernimmt LifeBackup. Neue Felder späterer Versionen müssen optional sein.
 
 import Foundation
 import SwiftData
 
 enum LebenSicherung {
-    /// 1 = ML2.
-    static let datenVersion = 1
+    /// 1 = ML2, 2 = ML3 (Termine).
+    static let datenVersion = 2
 
     struct GesicherteAufgabe: Codable, Equatable {
         var kennung: UUID
@@ -49,10 +49,27 @@ enum LebenSicherung {
         var angelegtAm: Date
     }
 
+    struct GesicherterTermin: Codable, Equatable {
+        var kennung: UUID
+        var titel: String
+        var ort: String
+        var notiz: String
+        var kategorie: String
+        var ganztaegig: Bool
+        var beginn: Date
+        var ende: Date
+        var wiederholung: String
+        var serienende: Date?
+        var ausnahmen: [Date]
+        var angelegtAm: Date
+    }
+
     struct Inhalt: Codable, Equatable {
         var aufgaben: [GesicherteAufgabe]
         var abschluesse: [GesicherterAbschluss]
         var vorlagen: [GesicherteVorlage]
+        /// Fehlen in Sicherungen der Version 1.
+        var termine: [GesicherterTermin]?
     }
 
     @MainActor static func exportieren(_ kontext: ModelContext) throws -> Data {
@@ -79,6 +96,11 @@ enum LebenSicherung {
                 GesicherteVorlage(kennung: $0.kennung, titel: $0.titel, notiz: $0.notiz, kategorie: $0.kategorie,
                                   prioritaet: $0.prioritaet, dauer: $0.dauer, wiederholung: $0.wiederholung,
                                   abErledigung: $0.abErledigung, schritte: $0.schritte, angelegtAm: $0.angelegtAm)
+            },
+            termine: try TerminDienst(kontext: kontext).termine().map {
+                GesicherterTermin(kennung: $0.kennung, titel: $0.titel, ort: $0.ort, notiz: $0.notiz, kategorie: $0.kategorie,
+                                  ganztaegig: $0.ganztaegig, beginn: $0.beginn, ende: $0.ende, wiederholung: $0.wiederholung,
+                                  serienende: $0.serienende, ausnahmen: $0.ausnahmen, angelegtAm: $0.angelegtAm)
             })
     }
 
@@ -90,6 +112,7 @@ enum LebenSicherung {
         let dienst = AufgabenDienst(kontext: kontext)
         try dienst.speichernd {
             try dienst.leeren()
+            try TerminDienst(kontext: kontext).leeren()
             var aufgaben: [UUID: Aufgabe] = [:]
             for g in inhalt.aufgaben {
                 let aufgabe = Aufgabe(kennung: g.kennung, angelegtAm: g.angelegtAm)
@@ -130,6 +153,20 @@ enum LebenSicherung {
                 vorlage.wiederholung = g.wiederholung
                 vorlage.abErledigung = g.abErledigung
                 vorlage.schritte = g.schritte
+            }
+            for g in inhalt.termine ?? [] {
+                let termin = Kalendertermin(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(termin)
+                termin.titel = g.titel
+                termin.ort = g.ort
+                termin.notiz = g.notiz
+                termin.kategorie = g.kategorie
+                termin.ganztaegig = g.ganztaegig
+                termin.beginn = g.beginn
+                termin.ende = g.ende
+                termin.wiederholung = g.wiederholung
+                termin.serienende = g.serienende
+                termin.ausnahmen = g.ausnahmen
             }
         }
     }

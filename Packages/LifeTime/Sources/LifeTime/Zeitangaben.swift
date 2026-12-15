@@ -106,6 +106,9 @@ public struct Zeitangaben: Sendable {
     /// „15. Dezember 2026“
     public func datumLang(_ datum: Date) -> String { datum.formatted(stil.day().month(.wide).year()) }
 
+    /// „Dezember 2026“
+    public func monatUndJahr(_ datum: Date) -> String { datum.formatted(stil.month(.wide).year()) }
+
     /// „12.12.“
     public func datumKurz(_ datum: Date) -> String {
         datum.formatted(stil.day(.twoDigits).month(.twoDigits))

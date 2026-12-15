@@ -29,7 +29,7 @@ Weitere Regeln für alle Apps:
 | Bereich | Inhalt |
 |---|---|
 | **Heute** | Tagesüberblick (Startbildschirm) |
-| **Planen** | Eigene Aufgaben, daneben die Aufgaben der Apps [ML2, D113]; später Kalender, Erinnerungen, Countdowns |
+| **Planen** | Eigene Aufgaben, daneben die Aufgaben der Apps [ML2, D113]; oben umschaltbar auf den Kalender mit Monat, Woche, Tag und Liste [ML3, D114]; später Erinnerungen, Countdowns |
 | **Apps** | Alle Apps zum Öffnen |
 | **Einstellungen** | Einstellungen von Mein Leben (Inhalt in P6) |
 
@@ -44,7 +44,7 @@ Das Profil „Alltag“ zeigt anfangs diese Karten [bestätigt]:
 | Kachel | Inhalt | Tippen öffnet |
 |---|---|---|
 | **Wetter** | Ort, Temperatur, Wettersymbol, Höchst- und Tiefstwert, eine aktive DWD-Warnung falls vorhanden [bestätigt] | Mein Wetter [bestätigt] |
-| **Termine** | Die heutigen Termine aus dem Apple Kalender, nur Anzeige (D012) | Apple Kalender [Vorschlag, da die Termine von dort kommen] |
+| **Termine** | Heutige eigene Termine, Feiertage und die Termine aus dem Apple Kalender, diese nur zur Anzeige (D012, D114) | „Kalender öffnen“: Planen, Kalender (seit ML3). Dort öffnet ein Apple-Termin den Apple Kalender |
 | **Tägliche Aufgaben** | Seit ML2 zuerst die eigenen Aufgaben mit Haken. Darunter Aufgaben, die die Apps melden, mit Name der App (z. B. „Gießen – Mein Garten“) | Die App, die die Aufgabe gemeldet hat. Abgehakt wird dort, nicht in Mein Leben [bestätigt]. Gebaut mit Mein Garten MG3: heute Fälliges und Überfälliges, höchstens 6 Zeilen |
 | **Nachrichten** | Mitteilungen der eigenen Apps und Medien-Nachrichten (D013) | Mitteilung: die meldende App [Vorschlag]. Medien-Nachricht: offen, hängt an Meine Nachrichten (A12, verschoben) |
 

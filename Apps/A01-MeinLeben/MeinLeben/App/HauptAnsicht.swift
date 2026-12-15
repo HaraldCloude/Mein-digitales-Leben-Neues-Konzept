@@ -12,6 +12,7 @@ struct HauptAnsicht: View {
     let ablage: any Austauschablage
     let sperre: AppSperre
     let heute: HeuteEinstellungen
+    let kalenderwahl: KalenderEinstellungen
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
@@ -19,10 +20,10 @@ struct HauptAnsicht: View {
             ForEach(Bereich.allCases) { bereich in
                 Tab(bereich.titel, systemImage: bereich.symbol, value: bereich) {
                     switch bereich {
-                    case .heute: HeuteAnsicht(kalender: kalender, ablage: ablage, einstellungen: heute)
-                    case .planen: PlanenAnsicht(jetzt: navigation.jetzt, ablage: ablage)
+                    case .heute: HeuteAnsicht(kalender: kalender, kalenderwahl: kalenderwahl, ablage: ablage, einstellungen: heute)
+                    case .planen: PlanenAnsicht(navigation: navigation, ablage: ablage, kalender: kalender, einstellungen: kalenderwahl)
                     case .apps: AppsAnsicht()
-                    case .einstellungen: EinstellungenAnsicht(kalender: kalender, sperre: sperre, heute: heute)
+                    case .einstellungen: EinstellungenAnsicht(kalender: kalender, sperre: sperre, heute: heute, kalenderwahl: kalenderwahl)
                     }
                 }
             }

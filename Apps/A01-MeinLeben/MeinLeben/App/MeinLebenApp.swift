@@ -18,6 +18,7 @@ struct MeinLebenApp: App {
     @State private var speicherFehlt: Bool
     @State private var navigation = Navigation()
     @State private var heute = HeuteEinstellungen(speicher: Uhrart.speicher)
+    @State private var kalenderwahl = KalenderEinstellungen(speicher: Uhrart.speicher, anbieter: istOberflaechenTest ? BeispielFerien() : OpenHolidaysAnbieter())
     private let kalender: any Kalenderleser = istOberflaechenTest ? BeispielKalender() : AppleKalender()
     private let sperre: AppSperre = istOberflaechenTest
         ? .test(speicher: UserDefaults(suiteName: "Sperrtest-\(ProcessInfo.processInfo.processIdentifier)")!,
@@ -59,7 +60,7 @@ struct MeinLebenApp: App {
 
     var body: some Scene {
         WindowGroup {
-            HauptAnsicht(navigation: navigation, kalender: kalender, ablage: ablage, sperre: sperre, heute: heute)
+            HauptAnsicht(navigation: navigation, kalender: kalender, ablage: ablage, sperre: sperre, heute: heute, kalenderwahl: kalenderwahl)
                 .lifeSperre(sperre, app: .meinLeben)
                 .lifeTestfenster(Self.istOberflaechenTest)
                 .onOpenURL { navigation.oeffne($0) }

@@ -2,6 +2,15 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Leben, Etappe ML3)
+- „Planen“: Kalender mit Monat, Woche, Tag und Liste, mit Kalenderwochen
+- Eigene Termine, auch ganztägig, mehrtägig und wiederkehrend; bei Serien einzelne, folgende oder alle ändern und löschen
+- Termine aus dem Apple Kalender (nur gelesen, einzelne Kalender ausblendbar), fällige Aufgaben und Feiertage in Deutschland und Thüringen
+- Schulferien für bis zu drei Bundesländer, auf Wunsch, von der OpenHolidays API
+- „Termine“ auf „Heute“ zeigt auch eigene Termine und Feiertage
+- Sicherung und „Alle Daten löschen“ umfassen die eigenen Termine
+- Geändert (auch Mein Garten): In Eingabe-Fenstern öffnet auch ein Tipp auf die Beschriftung das Feld
+
 ### Hinzugefügt (15.12.2026, Mein Leben, Etappe ML2)
 - Neuer Bereich „Planen“ mit eigenen Aufgaben: schnell eintragen, bearbeiten, abhaken, zurücknehmen, auf morgen verschieben, suchen
 - Priorität, Kategorie, Status, geschätzte Dauer, Schritte und Notiz

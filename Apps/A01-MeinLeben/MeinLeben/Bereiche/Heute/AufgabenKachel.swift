@@ -66,7 +66,10 @@ struct AufgabenKachel: View {
                 let uebrig = max(0, eigene.count - platz) + max(0, ausApps.count - appPlatz)
                 if uebrig > 0 { Text("und \(uebrig) weitere").font(.caption).foregroundStyle(.secondary) }
             }
-            Button("Alle Aufgaben") { navigation.bereich = .planen }
+            Button("Alle Aufgaben") {
+                navigation.planteil = .aufgaben
+                navigation.bereich = .planen
+            }
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("alle-aufgaben")
         }

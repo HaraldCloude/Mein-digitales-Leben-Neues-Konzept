@@ -112,7 +112,7 @@ Gefüllt rückwirkend bis zum 1. Januar des Vorjahres aus den Messwerten der DWD
 
 ## 4. Mein Leben (A01)
 
-Mein Leben zeigt an, öffnet und verwaltet seit ML2 eigene Aufgaben (D110, D113). Einträge anderer Apps werden nie kopiert.
+Mein Leben zeigt an, öffnet und verwaltet seit ML2 eigene Aufgaben (D110, D113) und seit ML3 eigene Termine (D114). Einträge anderer Apps werden nie kopiert.
 
 ### 4.1 Eigene Daten
 
@@ -121,7 +121,9 @@ Seit ML2 (D113), nur auf diesem Gerät, im eigenen Ordner der App (D106):
 - **Aufgabe:** Kennung, Titel, Notiz, Kategorie, Priorität (1 bis 5), Status, geschätzte Dauer, fällig am (Tag, gespeichert als 12 Uhr; freiwillig), Wiederholung (Text, z. B. `monate:1`), zählt ab dem Abhaken, Serienbeginn, Schritte, angelegt am, erledigt am. Pflicht ist nur der Titel.
 - **Abschluss (Verlauf):** Kennung, Titel als Kopie, erledigt am, übersprungen, Stand vor dem Abhaken (für „Rückgängig“), Aufgabe (freiwillig). Bleibt, wenn die Aufgabe gelöscht wird.
 - **Aufgabenvorlage:** eigene Vorlage mit den Angaben einer Aufgabe, ohne Termin. Die 48 mitgelieferten stehen im Programm.
-- Die Sicherung enthält alles (Datenversion 1).
+- **Kalendertermin** (seit ML3, D114): Kennung, Titel, Ort, Notiz, Kategorie, ganztägig, Beginn, Ende (ganztägig: Tage, gespeichert als 12 Uhr), Wiederholung (Text), letzter Tag der Serie (freiwillig), Ausnahmen (Tage ohne Termin), angelegt am. Pflicht ist nur der Titel. Eine Serie ist ein Eintrag; die einzelnen Termine werden beim Anzeigen berechnet. „Nur diesen“ ändern legt eine Ausnahme und einen eigenen Termin an, „ab hier“ beendet die Serie und beginnt eine neue.
+- Die Sicherung enthält alles (Datenversion 2; Version 1 aus ML2 bleibt lesbar).
+- Als Einstellung, nicht in der Sicherung: was der Kalender zeigt, gewählte Bundesländer und die zuletzt geladenen Schulferien mit Stand.
 
 Weitere:
 
@@ -131,7 +133,7 @@ Weitere:
 
 ### 4.2 Termine (Apple Kalender, nur lesen)
 
-- Die Termine von heute und (seit ML1) morgen werden bei jedem Öffnen direkt aus dem Apple Kalender gelesen und **nicht gespeichert**. [Vorschlag, G6]
+- Die Termine des gezeigten Zeitraums (auf „Heute“: heute und morgen, seit ML3 auch im Kalender) werden bei jedem Öffnen direkt aus dem Apple Kalender gelesen und **nicht gespeichert**. [Vorschlag, G6]
 - Der Apple Kalender liegt ohnehin auf dem Gerät, die Kachel funktioniert also auch ohne Internet.
 - Dafür fragt das Gerät einmal nach der Freigabe „Kalender: Vollzugriff“. Apple bietet zum Lesen keine schwächere Stufe an. [Vorschlag]
 

@@ -4,9 +4,10 @@ import Foundation
 import SwiftData
 
 enum Speicher {
+    /// ML3 (Termine) hat nur ergänzt; das übernimmt SwiftData ohne Umstellungsplan.
     enum EigeneDatenV1: VersionedSchema {
         static let versionIdentifier = Schema.Version(1, 0, 0)
-        static var models: [any PersistentModel.Type] { [Aufgabe.self, Abschluss.self, Aufgabenvorlage.self] }
+        static var models: [any PersistentModel.Type] { [Aufgabe.self, Abschluss.self, Aufgabenvorlage.self, Kalendertermin.self] }
     }
 
     /// `groupContainer: .none`: sonst landet die Datei im gemeinsamen Ordner der App-Gruppe und die Apps
@@ -14,6 +15,14 @@ enum Speicher {
     static func konfiguration(fluechtig: Bool) -> ModelConfiguration {
         ModelConfiguration("EigeneDaten", schema: Schema(versionedSchema: EigeneDatenV1.self), isStoredInMemoryOnly: fluechtig,
                            groupContainer: .none, cloudKitDatabase: .none)
+    }
+
+    /// Löscht alle eigenen Daten; schlägt es fehl, bleibt alles, wie es war.
+    @MainActor static func leeren(_ kontext: ModelContext) throws {
+        try kontext.speichernd {
+            try AufgabenDienst(kontext: kontext).leeren()
+            try TerminDienst(kontext: kontext).leeren()
+        }
     }
 
     /// - Returns: `dauerhaft` ist `false`, wenn sich der Speicher nicht öffnen ließ. Dann läuft die App mit
