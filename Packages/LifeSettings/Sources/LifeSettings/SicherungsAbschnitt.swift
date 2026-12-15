@@ -79,7 +79,7 @@ struct SicherungsAbschnitt: View {
                 if let meldung { meldung }
             } else {
                 LifeNotice(.info, "Keine eigenen Daten zum Sichern",
-                           nebentext: "„Alle Apps sichern“ braucht das bezahlte Apple-Entwicklerkonto. Bis dahin sichert jede App sich selbst.")
+                           nebentext: "„Alle Apps sichern“ ist noch nicht eingebaut. Bis dahin sichert jede App sich selbst.")
             }
         } header: {
             Text("Sicherung")

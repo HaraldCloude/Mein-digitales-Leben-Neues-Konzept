@@ -9,10 +9,12 @@ public enum LifeKontrast {
     /// Mindestkontrast für Text (WCAG 2.2, Stufe AA).
     public static let mindestens: Double = 4.5
 
+    // Alle Werte hier sind linear; ohne „colorSpace: .sRGBLinear“ würde SwiftUI sie als sRGB lesen und viel zu dunkel machen.
+
     /// Kartenfläche („secondarySystemBackground“) in Hell und Dunkel.
     static func kartenflaeche(_ schema: ColorScheme) -> Color.Resolved {
-        schema == .dark ? Color.Resolved(red: 0.0123, green: 0.0123, blue: 0.0140)      // #1C1C1E
-                        : Color.Resolved(red: 0.8879, green: 0.8879, blue: 0.9301)      // #F2F2F7
+        schema == .dark ? Color.Resolved(colorSpace: .sRGBLinear, red: 0.0123, green: 0.0123, blue: 0.0140)      // #1C1C1E
+                        : Color.Resolved(colorSpace: .sRGBLinear, red: 0.8879, green: 0.8879, blue: 0.9301)      // #F2F2F7
     }
 
     /// Relative Leuchtdichte nach WCAG (Color.Resolved ist bereits linear).
@@ -32,7 +34,7 @@ public enum LifeKontrast {
         let ziel: Float = schema == .dark ? 1 : 0          // aufhellen bzw. abdunkeln
         var f = farbe
         for _ in 0..<20 where verhaeltnis(f, grund) < mindestens {
-            f = Color.Resolved(red: f.linearRed + (ziel - f.linearRed) * 0.12,
+            f = Color.Resolved(colorSpace: .sRGBLinear, red: f.linearRed + (ziel - f.linearRed) * 0.12,
                                green: f.linearGreen + (ziel - f.linearGreen) * 0.12,
                                blue: f.linearBlue + (ziel - f.linearBlue) * 0.12)
         }
@@ -51,7 +53,21 @@ struct LesbareFarbe: ViewModifier {
     }
 }
 
+/// Farbe für Knöpfe und Auswahl: Erkennungsfarbe, aber als Schrift gut lesbar.
+struct LesbarerAkzent: ViewModifier {
+    let farbe: Color
+    @Environment(\.self) private var umgebung
+    @Environment(\.colorScheme) private var schema
+
+    func body(content: Content) -> some View {
+        content.tint(Color(LifeKontrast.textfarbe(farbe.resolve(in: umgebung), schema: schema)))
+    }
+}
+
 extension View {
+    /// Akzentfarbe der App für Knöpfe und Auswahl mit mindestens 4,5 : 1 Kontrast (z. B. Grün in Mein Garten).
+    public func lifeAkzent(_ farbe: Color) -> some View { modifier(LesbarerAkzent(farbe: farbe)) }
+
     /// Schrift in der Erkennungsfarbe mit mindestens 4,5 : 1 Kontrast zur Kartenfläche.
     public func lifeLesbar(_ farbe: Color) -> some View { modifier(LesbareFarbe(farbe: farbe)) }
 }

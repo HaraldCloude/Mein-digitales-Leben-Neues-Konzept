@@ -5,6 +5,9 @@
       location = "group:Apps/A01-MeinLeben/MeinLeben.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:Apps/A02-MeinGarten/MeinGarten.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:Apps/A10-MeinWetter/MeinWetter.xcodeproj">
    </FileRef>
    <FileRef

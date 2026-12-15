@@ -7,7 +7,7 @@ import Testing
 @Test func sechzehnAppsZweiGebaut() {
     #expect(AppKennung.alle.count == 16)
     #expect(AppKennung.alle.map(\.nummer) == (1...16).map { String(format: "A%02d", $0) })
-    #expect(AppKennung.alle.filter(\.istGebaut).map(\.name) == ["Mein Leben", "Mein Wetter"])
+    #expect(AppKennung.alle.filter(\.istGebaut).map(\.name) == ["Mein Leben", "Mein Garten", "Mein Wetter"])
     #expect(AppKennung.meinWetter.adresse == URL(string: "meinwetter://wetter"))
 }
 
@@ -17,7 +17,7 @@ import Testing
     let gelesen = Sprungziel.aus(try #require(ziel.adresse), fuer: .meinWetter)
     #expect(gelesen == ziel)
     #expect(Sprungziel.aus(try #require(URL(string: "meinleben://heute")), fuer: .meinWetter) == nil)
-    #expect(Sprungziel(app: AppKennung.mitNummer("A02")!, bereich: "x").adresse == nil)   // nicht gebaut
+    #expect(Sprungziel(app: AppKennung.mitNummer("A03")!, bereich: "x").adresse == nil)   // nicht gebaut
 }
 
 private func neuerOrdner() -> URL {

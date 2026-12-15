@@ -1,0 +1,40 @@
+// Mein Garten – Start der App (P15, Etappe MG1).
+// Empfängt Sprungziele (meingarten://…). Bei Oberflächen-Tests nur Arbeitsspeicher und erfundene Daten.
+
+import LifeDesign
+import SwiftData
+import SwiftUI
+
+@main
+struct MeinGartenApp: App {
+    private static let argumente = ProcessInfo.processInfo.arguments
+    private static let istOberflaechenTest = argumente.contains("-Oberflaechentest")
+
+    private let speicher: ModelContainer
+    @State private var speicherFehlt: Bool
+    @State private var navigation = Navigation()
+
+    init() {
+        let (speicher, dauerhaft) = Speicher.erstellen(nurImArbeitsspeicher: Self.istOberflaechenTest)
+        self.speicher = speicher
+        _speicherFehlt = State(initialValue: !dauerhaft)
+        if Self.istOberflaechenTest && Self.argumente.contains("-Beispielgarten") {
+            Beispielgarten.anlegen(in: speicher.mainContext)
+        }
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            HauptAnsicht(navigation: navigation)
+                .lifeTestfenster(Self.istOberflaechenTest)
+                .onOpenURL { navigation.oeffne($0) }
+                .alert("Deine Daten lassen sich gerade nicht öffnen", isPresented: $speicherFehlt) {
+                    Button("OK", role: .cancel) {}
+                } message: {
+                    Text("Bitte gib jetzt nichts Neues ein, es würde nicht gespeichert. Beende die App und öffne sie erneut. Deine bisherigen Daten werden nicht verändert.")
+                }
+        }
+        .modelContainer(speicher)
+        .commands { Befehle(navigation: navigation) }
+    }
+}

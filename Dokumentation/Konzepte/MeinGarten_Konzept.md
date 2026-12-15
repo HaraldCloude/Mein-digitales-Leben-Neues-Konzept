@@ -1,6 +1,6 @@
 # Konzept „Mein Garten“ (A02)
 
-- Stand: 15.12.2026, Entwurf zur Abnahme. Noch kein Programmcode.
+- Stand: 15.12.2026, **abgenommen** mit den Antworten 1a, 2a, 3a, 4a, 5a (D101). Etappe MG1 ist gebaut.
 - Auftrag: „Weiter mit MeinGarten“ (15.12.2026), Beginn der Phase P15.
 
 Markierungen: **[festgelegt]** steht schon in den abgenommenen Dokumenten · **[Vorschlag]** von Claude, gilt erst mit deiner Abnahme · **[Frage]** braucht deine Entscheidung (Abschnitt 8).

@@ -5,7 +5,7 @@
 // - Nur Apple-Bordmittel (Core Graphics), keine Bilddateien von außen, keine SF Symbols
 //   (Apples Lizenz erlaubt SF Symbols nicht in App-Symbolen).
 // - Quadratisch und randlos: iOS, iPadOS und macOS 26 runden die Ecken selbst ab.
-// - Farben wie die Erkennungsfarbe der App (DESIGN.md 2): Mein Leben Indigo, Mein Wetter Blau.
+// - Farben wie die Erkennungsfarbe der App (DESIGN.md 2): Mein Leben Indigo, Mein Garten Grün, Mein Wetter Blau.
 // - Überschreibt nur die Ordner `<App>/Assets.xcassets/AppIcon.appiconset`.
 
 import AppKit
@@ -99,6 +99,35 @@ let meinLeben = zeichne { k in
     k.fillPath()
 }
 
+/// Mein Garten: Keimling mit zwei Blättern auf Erde, auf Grün.
+let meinGarten = zeichne { k in
+    verlauf(k, oben: 0x5FD068, unten: 0x1B8A3A)
+    let hell = farbe(0xFFFFFF)
+    // Erdhügel
+    k.saveGState()
+    k.clip(to: CGRect(x: 0, y: 0, width: kante, height: 780))
+    k.setFillColor(farbe(0x6B4A2B))
+    k.addEllipse(in: CGRect(x: 232, y: 670, width: 560, height: 220))
+    k.fillPath()
+    k.restoreGState()
+    // Stängel
+    k.setStrokeColor(hell)
+    k.setLineWidth(40)
+    k.setLineCap(.round)
+    k.move(to: CGPoint(x: 512, y: 680))
+    k.addQuadCurve(to: CGPoint(x: 512, y: 440), control: CGPoint(x: 496, y: 560))
+    k.strokePath()
+    // Zwei Blätter
+    k.setFillColor(hell)
+    k.move(to: CGPoint(x: 512, y: 470))
+    k.addQuadCurve(to: CGPoint(x: 240, y: 270), control: CGPoint(x: 270, y: 480))
+    k.addQuadCurve(to: CGPoint(x: 512, y: 470), control: CGPoint(x: 500, y: 250))
+    k.move(to: CGPoint(x: 512, y: 440))
+    k.addQuadCurve(to: CGPoint(x: 800, y: 200), control: CGPoint(x: 780, y: 440))
+    k.addQuadCurve(to: CGPoint(x: 512, y: 440), control: CGPoint(x: 520, y: 190))
+    k.fillPath()
+}
+
 // MARK: - Speichern als Asset-Katalog
 
 let groessenMac: [(punkte: Int, faktor: Int)] = [(16, 1), (16, 2), (32, 1), (32, 2), (128, 1), (128, 2), (256, 1), (256, 2),
@@ -140,12 +169,19 @@ func speichere(_ bild: CGImage, app: String) throws {
 }
 
 extension String {
-    var ordner: String { self == "MeinLeben" ? "A01-MeinLeben" : "A10-MeinWetter" }
+    var ordner: String {
+        switch self {
+        case "MeinLeben": "A01-MeinLeben"
+        case "MeinGarten": "A02-MeinGarten"
+        default: "A10-MeinWetter"
+        }
+    }
     var name: String { self }
 }
 
 do {
     try speichere(meinLeben, app: "MeinLeben")
+    try speichere(meinGarten, app: "MeinGarten")
     try speichere(meinWetter, app: "MeinWetter")
 } catch {
     print("Fehler: \(error)")

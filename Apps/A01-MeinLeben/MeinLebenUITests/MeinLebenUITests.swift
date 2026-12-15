@@ -52,7 +52,7 @@ final class MeinLebenUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Nachrichten"].exists)
         app.swipeUp()
         XCTAssertTrue(app.buttons["app-A10"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["app-A02"].exists)   // nicht gebaute Apps nicht auf „Heute“
+        XCTAssertFalse(app.buttons["app-A03"].exists)   // nicht gebaute Apps nicht auf „Heute“
     }
 
     @MainActor
@@ -61,7 +61,8 @@ final class MeinLebenUITests: XCTestCase {
         bereich("Apps", in: app)
         XCTAssertTrue(app.buttons["app-A01"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["app-A10"].isEnabled)
-        XCTAssertFalse(app.buttons["app-A02"].isEnabled)
+        XCTAssertTrue(app.buttons["app-A02"].isEnabled)
+        XCTAssertFalse(app.buttons["app-A03"].isEnabled)
         app.swipeUp()
         XCTAssertTrue(app.buttons["app-A16"].waitForExistence(timeout: 5))
     }

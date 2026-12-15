@@ -10,12 +10,12 @@ import Testing
     #expect(Set(AppKatalog.alle.map(\.name)).count == 16)
 }
 
-@Test func gebautSindMeinLebenUndMeinWetter() {
-    #expect(AppKatalog.alle.filter(\.istGebaut).map(\.nummer) == ["A01", "A10"])
+@Test func gebautSindMeinLebenMeinGartenUndMeinWetter() {
+    #expect(AppKatalog.alle.filter(\.istGebaut).map(\.nummer) == ["A01", "A02", "A10"])
 }
 
 @Test func heuteZeigtNurAndereVerfuegbareApps() {
-    #expect(AppKatalog.verfuegbareFuerHeute.map(\.name) == ["Mein Wetter"])
+    #expect(AppKatalog.verfuegbareFuerHeute.map(\.name) == ["Mein Garten", "Mein Wetter"])
 }
 
 @Test func adresseVonMeinWetter() throws {

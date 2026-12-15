@@ -1,7 +1,11 @@
 # Aufgaben
 
 ## Offen
-- [ ] P15 Mein Garten: Konzept abnehmen und Fragen 1–5 beantworten (`Dokumentation/Konzepte/MeinGarten_Konzept.md`)
+- [ ] P15 Mein Garten, Etappe MG1 (App, Beete, Pflanzen, Sicherung) abnehmen
+- [ ] P15 Mein Garten, vor MG4: Quelle der Aussaat- und Erntemonate zeigen und freigeben lassen
+- [ ] P15 Mein Garten: App-Kennung bei Apple anmelden (vorher fragen), danach auf dem iPhone installierbar
+- [ ] Mein Wetter und Mein Leben auf dem iPhone 13 Pro Max installieren (Auftraggeber, über `MeinDigitalesLeben.xcworkspace`)
+- [x] P15 Mein Garten: Konzept abgenommen (15.12.2026, D101)
 - [x] Swift- und Git-Version auf dem MacBook geprüft: Swift 6.4.2, Git 2.54.0 (P8, 13.12.2026)
 - [x] Phase P2 abgenommen (13.12.2026)
 - [ ] Aufgaben und Reihenfolge von A11–A16 festlegen (später)
