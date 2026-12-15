@@ -53,7 +53,7 @@ final class MeinLebenUITests: XCTestCase {
         XCTAssertFalse(app.buttons["aufgabe-Hecke schneiden"].firstMatch.exists)     // erst in 5 Tagen fällig
         XCTAssertTrue(app.staticTexts["Nachrichten"].exists)
         bildschirmfoto("Aufgaben", von: app)
-        app.swipeUp()
+        for _ in 0..<3 where !app.buttons["app-A10"].exists { app.swipeUp() }
         XCTAssertTrue(app.buttons["app-A10"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["app-A03"].exists)   // nicht gebaute Apps nicht auf „Heute“
     }
@@ -119,6 +119,58 @@ final class MeinLebenUITests: XCTestCase {
         bereich("Heute", in: app)
         XCTAssertTrue(kopf("analog").waitForExistence(timeout: 5))
         bildschirmfoto("Analog", von: app)
+    }
+
+    /// ML1: Profil wechseln, Karten aus- und einblenden, Nachrichten der Apps, Warnung bleibt sichtbar.
+    @MainActor
+    func testProfileUndKartenAnpassen() throws {
+        let app = starteApp()
+        func kachel(_ name: String) -> XCUIElement { app.otherElements["kachel-\(name)"].firstMatch }
+        func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+        let menue = element("profil-menue")
+        XCTAssertTrue(menue.waitForExistence(timeout: 10))
+        XCTAssertFalse(kachel("Gießen und Frost").exists)
+        bildschirmfoto("ML1-Alltag", von: app)
+
+        menue.tap()
+        let garten = app.buttons["Garten"].firstMatch
+        XCTAssertTrue(garten.waitForExistence(timeout: 5))
+        bildschirmfoto("ML1-Menue", von: app)
+        garten.tap()
+        XCTAssertTrue(kachel("Gießen und Frost").waitForExistence(timeout: 5))
+        XCTAssertFalse(kachel("Termine").exists)
+        bildschirmfoto("ML1-Garten", von: app)
+        let nachricht = app.buttons["nachricht-Sturmböen – Musterstadt"].firstMatch
+        for _ in 0..<3 where !nachricht.exists { app.swipeUp() }
+        XCTAssertTrue(nachricht.exists)
+        XCTAssertFalse(app.buttons["nachricht-Frost – Musterstadt"].firstMatch.exists)   // abgelaufen
+        bildschirmfoto("ML1-Nachrichten", von: app)
+
+        // Wetter und Nachrichten ausblenden: Die Warnung steht dann oben.
+        menue.tap()
+        let anpassen = app.buttons["Karten anpassen"].firstMatch
+        XCTAssertTrue(anpassen.waitForExistence(timeout: 5))
+        anpassen.tap()
+        for id in ["karte-wetter", "karte-nachrichten"] {
+            let schalter = app.switches[id].firstMatch
+            XCTAssertTrue(schalter.waitForExistence(timeout: 5))
+            let knopf = schalter.switches.firstMatch
+            (knopf.exists ? knopf : schalter).tap()
+            XCTAssertEqual(schalter.value as? String, "0")
+        }
+        bildschirmfoto("ML1-Anpassen", von: app)
+        // „Tägliche Aufgaben“ am Griff über „Gießen und Frost“ ziehen.
+        let aufgaben = app.switches["karte-aufgaben"].firstMatch, giessen = app.switches["karte-garten"].firstMatch
+        XCTAssertLessThan(giessen.frame.minY, aufgaben.frame.minY)
+        let griff = app.cells.containing(.switch, identifier: "karte-aufgaben").firstMatch
+            .coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
+        griff.press(forDuration: 0.6, thenDragTo: griff.withOffset(CGVector(dx: 0, dy: -110)))
+        XCTAssertLessThan(aufgaben.frame.minY, giessen.frame.minY)
+        element("karten-fertig").tap()
+        XCTAssertTrue(nachricht.waitForNonExistence(timeout: 5))
+        for _ in 0..<3 { app.swipeDown() }
+        XCTAssertTrue(app.buttons["warnung-Sturmböen – Musterstadt"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("ML1-Warnung", von: app)
     }
 
     /// iPad mit Tastatur und Mac: Tastenkürzel (Phase P12). Auf dem iPhone übersprungen.

@@ -2,6 +2,14 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Leben, Etappe ML1)
+- „Heute“: Karten ein- und ausblenden und ordnen
+- Vier Profile mit eigenen Karten: Alltag, Morgen, Abend, Garten
+- „Nachrichten“ zeigt die gültigen Meldungen der Apps, zurzeit die Warnungen aus Mein Wetter
+- Neue Karten: Termine morgen, Gießen und Frost, Draußen trainieren
+- Unwetterwarnungen bleiben sichtbar, auch wenn Wetter und Nachrichten ausgeblendet sind
+- Geändert: Die App-Symbole auf „Heute“ stehen jetzt in einer eigenen Karte
+
 ### Hinzugefügt (15.12.2026, gemeinsame Etappe GD1)
 - Ruhezeit für Mitteilungen, anfangs 22 bis 7 Uhr: ohne Ton und ohne Aufleuchten; Unwetterwarnungen auf Wunsch trotzdem mit Ton
 - „Inhalt verbergen“: In der Mitteilung steht nur der Name der App

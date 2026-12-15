@@ -207,4 +207,9 @@ Arbeitszweig: `feature/gd1-grundlagen` (aus `feature/planung-module`, darin auch
 - LifeNotify `Zustellung`: Ruhezeit und Verbergen; `AppleMitteilungen` wendet sie beim Senden und Planen an. Geplante Mitteilungen müssen nach einer Änderung neu geplant werden (Mein Garten beobachtet dafür `zustellungSchluessel`).
 - LifeSettings `Sperre.swift`: `AppSperre`, `.lifeSperre(_:app:)` in der App-Datei, Schalter im Grundblock. Neue Apps: beides einsetzen und `INFOPLIST_KEY_NSFaceIDUsageDescription` eintragen.
 - Oberflächen-Tests: „-Gesperrt“ startet gesperrt, der erste Versuch schlägt fehl, der zweite gelingt.
-- Danach: ML1 (Dashboard), erst nach Abnahme von GD1.
+
+## ML1 Dashboard in Mein Leben (15.12.2026, zur Abnahme)
+Arbeitszweig: `feature/mein-leben-ml1` (aus `feature/gd1-grundlagen`).
+- `Modelle/HeuteKarten.swift`: Karten, Profile, Speicherform. Neue Karte: Fall in `HeuteKarte` ergänzen und in `HeuteAnsicht.kachel(_:)` zuordnen.
+- `Bereiche/Heute/MeldungsKacheln.swift`: Karten aus der Austauschablage. Beim Lesen wird `aufgeraeumt` angewendet, weil die meldende App ihre Datei nur beim Öffnen erneuert.
+- Danach: ML2, erst nach Abnahme von ML1. Vor ML3 die Quelle für Feiertage und Schulferien freigeben lassen.

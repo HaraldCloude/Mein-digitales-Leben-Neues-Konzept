@@ -11,6 +11,7 @@ struct MeinLebenApp: App {
     private static let istOberflaechenTest = ProcessInfo.processInfo.arguments.contains("-Oberflaechentest")
 
     @State private var navigation = Navigation()
+    @State private var heute = HeuteEinstellungen(speicher: Uhrart.speicher)
     private let kalender: any Kalenderleser = istOberflaechenTest ? BeispielKalender() : AppleKalender()
     private let sperre: AppSperre = istOberflaechenTest
         ? .test(speicher: UserDefaults(suiteName: "Sperrtest-\(ProcessInfo.processInfo.processIdentifier)")!,
@@ -18,7 +19,7 @@ struct MeinLebenApp: App {
         : AppSperre()
     private let ablage: any Austauschablage = istOberflaechenTest ? beispielAblage() : OrdnerAblage.appGruppe()
 
-    /// Erfundene Aufgaben für Oberflächen-Tests; mit „-OhneAustausch“ ohne Zugang zur App-Gruppe.
+    /// Erfundene Aufgaben und Meldungen für Oberflächen-Tests; mit „-OhneAustausch“ ohne Zugang zur App-Gruppe.
     private static func beispielAblage() -> OrdnerAblage {
         guard !ProcessInfo.processInfo.arguments.contains("-OhneAustausch") else { return OrdnerAblage(ordner: nil) }
         let ablage = OrdnerAblage(ordner: FileManager.default.temporaryDirectory
@@ -29,12 +30,23 @@ struct MeinLebenApp: App {
             Tagesaufgabe(id: "2", titel: "Hochbeet gießen", faelligAm: Date(), sprungziel: ziel),
             Tagesaufgabe(id: "3", titel: "Hecke schneiden", faelligAm: Date().addingTimeInterval(5 * 86_400), sprungziel: ziel),
         ]))
+        let jetzt = Date()
+        var wetter = Meldungen(app: .meinWetter, geschriebenAm: jetzt, mitteilungen: [
+            Mitteilung(id: "w1", titel: "Sturmböen – Musterstadt", text: "Amtliche Warnung vor Sturmböen", erstelltAm: jetzt,
+                       gueltigBis: jetzt.addingTimeInterval(6 * 3600), sprungziel: Sprungziel(app: .meinWetter, bereich: "warnungen")),
+            Mitteilung(id: "w2", titel: "Frost – Musterstadt", text: "Schon vorbei", erstelltAm: jetzt.addingTimeInterval(-86_400),
+                       gueltigBis: jetzt.addingTimeInterval(-3600)),
+        ])
+        wetter.garten = [GartenKurzinfo(ort: "Mustergarten", giessenLiter: 8, begruendung: "Seit drei Tagen kaum Regen.", frost: nil, stand: jetzt)]
+        wetter.trainingsfenster = [Trainingsfenster(sportart: "Radfahren", ort: "Musterstadt", beginn: jetzt.addingTimeInterval(3600),
+                                                    ende: jetzt.addingTimeInterval(3 * 3600))]
+        try? ablage.schreiben(wetter)
         return ablage
     }
 
     var body: some Scene {
         WindowGroup {
-            HauptAnsicht(navigation: navigation, kalender: kalender, ablage: ablage, sperre: sperre)
+            HauptAnsicht(navigation: navigation, kalender: kalender, ablage: ablage, sperre: sperre, heute: heute)
                 .lifeSperre(sperre, app: .meinLeben)
                 .lifeTestfenster(Self.istOberflaechenTest)
                 .onOpenURL { navigation.oeffne($0) }

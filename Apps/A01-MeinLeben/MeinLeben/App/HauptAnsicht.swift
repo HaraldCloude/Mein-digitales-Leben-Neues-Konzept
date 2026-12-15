@@ -11,15 +11,16 @@ struct HauptAnsicht: View {
     let kalender: any Kalenderleser
     let ablage: any Austauschablage
     let sperre: AppSperre
+    let heute: HeuteEinstellungen
 
     var body: some View {
         TabView(selection: $navigation.bereich) {
             ForEach(Bereich.allCases) { bereich in
                 Tab(bereich.titel, systemImage: bereich.symbol, value: bereich) {
                     switch bereich {
-                    case .heute: HeuteAnsicht(kalender: kalender, ablage: ablage)
+                    case .heute: HeuteAnsicht(kalender: kalender, ablage: ablage, einstellungen: heute)
                     case .apps: AppsAnsicht()
-                    case .einstellungen: EinstellungenAnsicht(kalender: kalender, sperre: sperre)
+                    case .einstellungen: EinstellungenAnsicht(kalender: kalender, sperre: sperre, heute: heute)
                     }
                 }
             }

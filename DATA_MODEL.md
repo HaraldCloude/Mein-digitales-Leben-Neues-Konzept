@@ -122,7 +122,7 @@ Mein Leben zeigt an und öffnet, legt aber keine Einträge an (D009). Es hat des
 
 ### 4.2 Termine (Apple Kalender, nur lesen)
 
-- Die heutigen Termine werden bei jedem Öffnen direkt aus dem Apple Kalender gelesen und **nicht gespeichert**. [Vorschlag, G6]
+- Die Termine von heute und (seit ML1) morgen werden bei jedem Öffnen direkt aus dem Apple Kalender gelesen und **nicht gespeichert**. [Vorschlag, G6]
 - Der Apple Kalender liegt ohnehin auf dem Gerät, die Kachel funktioniert also auch ohne Internet.
 - Dafür fragt das Gerät einmal nach der Freigabe „Kalender: Vollzugriff“. Apple bietet zum Lesen keine schwächere Stufe an. [Vorschlag]
 

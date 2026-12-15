@@ -36,7 +36,9 @@ Weitere Regeln für alle Apps:
 
 Ganz oben: Wochentag, Datum, Kalenderwoche und Uhrzeit, digital oder analog (Wahl in den Einstellungen). [bestätigt, 15.12.2026, D103]
 
-Darunter vier Kacheln untereinander, in dieser Reihenfolge [bestätigt]:
+Darunter die Karten des gewählten Profils (Alltag, Morgen, Abend, Garten). Oben rechts wechselt man das Profil und öffnet „Karten anpassen“: ein- und ausblenden, Reihenfolge ändern, zurücksetzen. Jedes Profil merkt sich seine Karten. [ML1, D112]
+
+Das Profil „Alltag“ zeigt anfangs diese Karten [bestätigt]:
 
 | Kachel | Inhalt | Tippen öffnet |
 |---|---|---|
@@ -45,7 +47,9 @@ Darunter vier Kacheln untereinander, in dieser Reihenfolge [bestätigt]:
 | **Tägliche Aufgaben** | Aufgaben, die die Apps melden, mit Name der App (z. B. „Gießen – Mein Garten“) | Die App, die die Aufgabe gemeldet hat. Abgehakt wird dort, nicht in Mein Leben [bestätigt]. Gebaut mit Mein Garten MG3: heute Fälliges und Überfälliges, höchstens 6 Zeilen |
 | **Nachrichten** | Mitteilungen der eigenen Apps und Medien-Nachrichten (D013) | Mitteilung: die meldende App [Vorschlag]. Medien-Nachricht: offen, hängt an Meine Nachrichten (A12, verschoben) |
 
-Unter den Kacheln: **App-Symbole** zum direkten Öffnen [bestätigt]. Dort stehen alle verfügbaren Apps (O9, entschieden in P4, siehe DESIGN.md).
+Weitere Karten seit ML1: **Termine morgen** (Apple Kalender), **Gießen und Frost** und **Draußen trainieren** (beide aus Mein Wetter). Zeigt ein Profil weder Wetter noch Nachrichten, stehen gültige Unwetterwarnungen oben.
+
+Als letzte Karte: **App-Symbole** zum direkten Öffnen [bestätigt]. Dort stehen alle verfügbaren Apps (O9, entschieden in P4, siehe DESIGN.md).
 
 Solange eine App noch nicht gebaut ist, liefert sie keine Aufgaben oder Mitteilungen. In der ersten Version kommen Daten also nur von Mein Wetter und dem Apple Kalender. [folgt aus der Reihenfolge D014]
 

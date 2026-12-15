@@ -15,7 +15,9 @@ Stand: 14.12.2026
 - P1 Anforderungsanalyse abgenommen (13.12.2026), siehe REQUIREMENTS.md.
 
 ## In Arbeit
-- 15.12.2026 (GD1, gemeinsame Grundlagen), `./Scripts/pruefen.sh`: 23 von 23 Schritten grün. Zur Abnahme. Echtes Face ID und Zustellung in der Nacht nicht geprüft.
+- 15.12.2026 (Mein Leben, ML1), `./Scripts/pruefen.sh`: 23 von 23 Schritten grün. Zur Abnahme. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.
+
+- 15.12.2026 (GD1, gemeinsame Grundlagen), `./Scripts/pruefen.sh`: 23 von 23 Schritten grün. Abgenommen. Echtes Face ID und Zustellung in der Nacht nicht geprüft.
 
 - 15.12.2026: Modulkonzepte aller 16 Apps und 20 Dienste in die Planung übernommen und mit den fertigen Apps verglichen (D109), abgenommen. Nur Dokumente geändert, kein Build und kein Test ausgeführt.
 

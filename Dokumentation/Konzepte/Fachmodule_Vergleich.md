@@ -81,5 +81,5 @@ M02 ist seit D107 Grundlage des Plans MG4 bis MG14, `MeinGarten_Umsetzungsplan.m
 ## 6. Nebenbefunde
 
 - **Repository öffentlich:** GitHub meldet das Repository am 15.12.2026 ohne Anmeldung als „public“. SECURITY.md und CLAUDE.md gehen von „privat“ aus. Umstellen kann es nur der Auftraggeber.
-- **Kachel „Nachrichten“:** Mein Leben liest die Mitteilungen der Apps noch nicht (D013). Behoben wird das in ML1.
+- **Kachel „Nachrichten“:** Mein Leben las die Mitteilungen der Apps nicht (D013). Behoben mit ML1.
 - **Konzepte prüfen sich selbst:** Für M01 sind 32 offene Befunde dokumentiert, z. B. wem Routinen und Rückblicke gehören. Sie werden in der jeweiligen Etappe geklärt.
