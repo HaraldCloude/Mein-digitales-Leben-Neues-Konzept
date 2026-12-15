@@ -2,6 +2,10 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Datenaustausch)
+- Mein Leben zeigt auf „Heute“ das Wetter aus Mein Wetter (App-Gruppe auf iPhone, iPad und Mac)
+- Widget und Austausch von Mein Wetter auch in der Mac-Version berechtigt
+
 ### Hinzugefügt (15.12.2026, Mein Wetter 2.0, Etappe W8)
 - Wetter-Assistent (Funkeln-Symbol im Bereich „Wetter“): Fragen in normaler Sprache zu einem gespeicherten Ort, Vorschau mit allem, was gesendet wird, Antwort mit Kosten
 - Wahl zwischen Claude und ChatGPT, Zugangsschlüssel im Schlüsselbund des Geräts

@@ -1,8 +1,8 @@
 // Mein Leben – Bereich „Heute“ (NAVIGATION.md 2.2).
 // Vier Kacheln (Wetter, Termine, Tägliche Aufgaben, Nachrichten), darunter die App-Symbole.
 //
-// Wetter: kommt über die Austauschablage (LifeConnect) von Mein Wetter. Ohne bezahltes
-// Apple-Entwicklerkonto gibt es die Ablage nicht (O16); dann zeigt die Kachel einen Hinweis (D032).
+// Wetter: kommt über die Austauschablage (LifeConnect) von Mein Wetter, seit D100 über die App-Gruppe.
+// Ohne Zugang zur App-Gruppe zeigt die Kachel einen Hinweis (D032).
 // Aufgaben und Nachrichten: Es gibt noch keine App, die etwas meldet (D014).
 
 import LifeConnect
@@ -79,7 +79,7 @@ private struct WetterKachel: View {
             } else if ablage.istVerfuegbar {
                 KachelHinweis("Noch kein Wetter. Öffne Mein Wetter einmal und lege deinen Wohnort fest.")
             } else {
-                KachelHinweis("Das Wetter erscheint hier, sobald die Apps Daten austauschen können. Dafür ist das Apple-Entwicklerkonto nötig.")
+                KachelHinweis("Das Wetter ist hier gerade nicht verfügbar, weil diese Version der App keinen Zugang zum Datenaustausch hat.")
             }
             Button("Mein Wetter öffnen") {
                 guard let adresse = AppKennung.meinWetter.adresse else { return }

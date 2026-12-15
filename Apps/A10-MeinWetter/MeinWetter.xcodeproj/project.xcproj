@@ -102,8 +102,7 @@
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
-        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": "MeinWetter.entitlements",
-        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": "MeinWetter-Mac.entitlements",
+        "CODE_SIGN_ENTITLEMENTS": "MeinWetter.entitlements",
         "CODE_SIGN_IDENTITY[sdk=macosx*]": "Apple Development",
         "DEVELOPMENT_TEAM": "7CP23T6B9N",
         "ENABLE_APP_SANDBOX": "YES",
@@ -189,7 +188,7 @@
       ],
       "build-settings": {
         "APPLICATION_EXTENSION_API_ONLY": "YES",
-        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": "MeinWetterWidget.entitlements",
+        "CODE_SIGN_ENTITLEMENTS": "MeinWetterWidget.entitlements",
         "CODE_SIGN_IDENTITY[sdk=macosx*]": "Apple Development",
         "DEVELOPMENT_TEAM": "7CP23T6B9N",
         "ENABLE_APP_SANDBOX": "YES",

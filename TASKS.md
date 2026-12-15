@@ -41,7 +41,7 @@
 - [ ] Wetter-Assistent mit echtem Zugangsschlüssel ausprobieren (Harald; je Dienst eine Frage)
 - [x] Team in Xcode gesetzt, App-Gruppe und iCloud bei Apple angemeldet, Mac-Version eingerichtet (D099), 15.12.2026
 - [ ] Mein Wetter auf zwei echten Geräten starten und den gemeinsamen KI-Verbrauch vergleichen (Harald)
-- [ ] Mein Leben in die App-Gruppe aufnehmen, damit es die Austauschablage liest
+- [x] Mein Leben in die App-Gruppe aufgenommen, liest das Wetter aus der Austauschablage (D100), 15.12.2026
 - [x] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) geklärt, 15.12.2026
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
