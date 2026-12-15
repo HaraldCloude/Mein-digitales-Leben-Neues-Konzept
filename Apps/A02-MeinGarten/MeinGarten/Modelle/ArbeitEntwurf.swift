@@ -56,6 +56,7 @@ struct ArbeitEntwurf: Equatable {
         case .wochen(let n): (rhythmus, abstand) = (.wochen, n)
         case .wochentage(let tage): (rhythmus, wochentage) = (.wochentage, tage)
         case .jaehrlich: rhythmus = .jaehrlich
+        case .monate: rhythmus = .einmalig          // bietet Mein Garten nicht an
         }
     }
 

@@ -1,28 +1,42 @@
 // Mein Leben – Bereich „Einstellungen“ (D034).
-// Wahl der Uhr, darunter der gemeinsame Grundblock aus LifeSettings. Mein Leben speichert nur die Wahl der Uhr, das Profil und die Karten.
+// Wahl der Uhr, darunter der gemeinsame Grundblock aus LifeSettings. Dazu die Sicherung der eigenen Aufgaben (Etappe ML2).
 
+import LifeBackup
 import LifeConnect
+import LifeDesign
 import LifeSettings
+import SwiftData
 import SwiftUI
 
 struct EinstellungenAnsicht: View {
     let kalender: any Kalenderleser
     let sperre: AppSperre
     let heute: HeuteEinstellungen
+    @Environment(\.modelContext) private var kontext
+    @State private var fehler = false
     @AppStorage(Uhrart.schluessel, store: Uhrart.speicher) private var uhr = Uhrart.digital
 
     var body: some View {
+        let kontext = kontext
         LifeEinstellungen(GrundblockKonfiguration(
             app: .meinLeben,
-            datenquellen: [("Termine", "Apple Kalender")],
+            datenquellen: [("Termine", "Apple Kalender"), ("Aufgaben", "deine Eingaben und deine Apps")],
             freigaben: [FreigabeZeile(art: .kalender, stand: { kalender.freigabe },
                                       anfragen: { await kalender.freigabeAnfragen() })],
             freigabenHinweis: "Mein Leben liest nur die Termine von heute und morgen, um sie anzuzeigen. Nichts wird kopiert, verändert oder gespeichert.",
             mitteilungen: nil,
             sperre: sperre,
-            sicherung: nil,
-            loeschenText: "Setzt die Wahl der Uhr, das Profil und deine Karten auf „Heute“ zurück. Die Sperre bleibt, wie sie ist. Deine Termine im Apple Kalender bleiben immer unberührt.",
+            sicherung: SicherungsAnbindung(
+                datenVersion: LebenSicherung.datenVersion,
+                exportieren: { try LebenSicherung.exportieren(kontext) },
+                wiederherstellen: { try LebenSicherung.wiederherstellen($0, datenVersion: $1, in: kontext) }),
+            sicherungsStand: SicherungsStand(speicher: Uhrart.speicher),
+            loeschenText: "Löscht alle eigenen Aufgaben, ihren Verlauf und deine Vorlagen auf diesem Gerät. Setzt die Wahl der Uhr, das Profil und deine Karten auf „Heute“ zurück. Die Sperre bleibt, wie sie ist. Deine Termine im Apple Kalender bleiben immer unberührt.",
             loeschen: {
+                do { try AufgabenDienst(kontext: kontext).allesLoeschen() } catch {
+                    fehler = true
+                    return
+                }
                 uhr = .digital
                 heute.allesZuruecksetzen()
             })) {
@@ -34,6 +48,7 @@ struct EinstellungenAnsicht: View {
                     .accessibilityIdentifier("wahl-uhr")
                 }
             }
+            .fehlerHinweis($fehler)
     }
 }
 

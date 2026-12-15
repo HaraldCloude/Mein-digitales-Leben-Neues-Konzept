@@ -7,13 +7,14 @@ import SwiftUI
 
 /// Die Bereiche von Mein Leben, in der Reihenfolge der Tab-Leiste.
 enum Bereich: String, CaseIterable, Identifiable, Sendable {
-    case heute, apps, einstellungen
+    case heute, planen, apps, einstellungen
 
     var id: String { rawValue }
 
     var titel: String {
         switch self {
         case .heute: "Heute"
+        case .planen: "Planen"
         case .apps: "Apps"
         case .einstellungen: "Einstellungen"
         }
@@ -25,6 +26,7 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
     var symbol: String {
         switch self {
         case .heute: "sun.horizon.fill"
+        case .planen: "checklist"
         case .apps: "square.grid.2x2"
         case .einstellungen: "gear"
         }
@@ -41,6 +43,8 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
 @Observable
 final class Navigation {
     var bereich: Bereich = .heute
+    /// Wird beim Öffnen der App und um Mitternacht erneuert, damit „Heute“ stimmt.
+    var jetzt = Date()
     /// Wird bei „Aktualisieren“ (⌘R) hochgezählt; Ansichten laden dann neu.
     var aktualisierung = 0
 

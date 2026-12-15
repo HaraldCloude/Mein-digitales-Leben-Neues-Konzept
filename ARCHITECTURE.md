@@ -115,7 +115,7 @@ Regeln:
 
 | App | Adresse | Bereiche |
 |---|---|---|
-| Mein Leben | `meinleben://` | `heute`, `apps`, `einstellungen` |
+| Mein Leben | `meinleben://` | `heute`, `planen`, `apps`, `einstellungen` |
 | Mein Wetter | `meinwetter://` | `wetter`, `orte`, `warnungen`, `einstellungen` |
 | weitere Apps | `meingarten://` usw. | werden mit der App festgelegt |
 

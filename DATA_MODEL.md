@@ -112,9 +112,18 @@ Gefüllt rückwirkend bis zum 1. Januar des Vorjahres aus den Messwerten der DWD
 
 ## 4. Mein Leben (A01)
 
-Mein Leben zeigt an und öffnet, legt aber keine Einträge an (D009). Es hat deshalb kaum eigene Daten.
+Mein Leben zeigt an, öffnet und verwaltet seit ML2 eigene Aufgaben (D110, D113). Einträge anderer Apps werden nie kopiert.
 
 ### 4.1 Eigene Daten
+
+Seit ML2 (D113), nur auf diesem Gerät, im eigenen Ordner der App (D106):
+
+- **Aufgabe:** Kennung, Titel, Notiz, Kategorie, Priorität (1 bis 5), Status, geschätzte Dauer, fällig am (Tag, gespeichert als 12 Uhr; freiwillig), Wiederholung (Text, z. B. `monate:1`), zählt ab dem Abhaken, Serienbeginn, Schritte, angelegt am, erledigt am. Pflicht ist nur der Titel.
+- **Abschluss (Verlauf):** Kennung, Titel als Kopie, erledigt am, übersprungen, Stand vor dem Abhaken (für „Rückgängig“), Aufgabe (freiwillig). Bleibt, wenn die Aufgabe gelöscht wird.
+- **Aufgabenvorlage:** eigene Vorlage mit den Angaben einer Aufgabe, ohne Termin. Die 48 mitgelieferten stehen im Programm.
+- Die Sicherung enthält alles (Datenversion 1).
+
+Weitere:
 
 - Schalter „iCloud-Abgleich“ (anfangs aus). [bestätigt, 2a]
 - Datum der letzten Gesamtsicherung „Alle Apps sichern“. [bestätigt, 6a]

@@ -4,12 +4,18 @@
 import LifeConnect
 import LifeDesign
 import LifeSettings
+import SwiftData
 import SwiftUI
 
 @main
 struct MeinLebenApp: App {
     private static let istOberflaechenTest = ProcessInfo.processInfo.arguments.contains("-Oberflaechentest")
 
+    /// Auch als Träger der Logik-Tests öffnet die App keine echten Daten.
+    private static let istTest = istOberflaechenTest || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+
+    private let speicher: ModelContainer
+    @State private var speicherFehlt: Bool
     @State private var navigation = Navigation()
     @State private var heute = HeuteEinstellungen(speicher: Uhrart.speicher)
     private let kalender: any Kalenderleser = istOberflaechenTest ? BeispielKalender() : AppleKalender()
@@ -44,13 +50,26 @@ struct MeinLebenApp: App {
         return ablage
     }
 
+    init() {
+        let (speicher, dauerhaft) = Speicher.erstellen(nurImArbeitsspeicher: Self.istTest)
+        self.speicher = speicher
+        _speicherFehlt = State(initialValue: !dauerhaft)
+        if Self.istOberflaechenTest { Beispielaufgaben.anlegen(in: speicher.mainContext) }
+    }
+
     var body: some Scene {
         WindowGroup {
             HauptAnsicht(navigation: navigation, kalender: kalender, ablage: ablage, sperre: sperre, heute: heute)
                 .lifeSperre(sperre, app: .meinLeben)
                 .lifeTestfenster(Self.istOberflaechenTest)
                 .onOpenURL { navigation.oeffne($0) }
+                .alert("Deine Daten lassen sich gerade nicht öffnen", isPresented: $speicherFehlt) {
+                    Button("OK", role: .cancel) {}
+                } message: {
+                    Text("Bitte gib jetzt nichts Neues ein, es würde nicht gespeichert. Beende die App und öffne sie erneut. Deine bisherigen Daten werden nicht verändert.")
+                }
         }
+        .modelContainer(speicher)
         .commands { Befehle(navigation: navigation) }
     }
 }

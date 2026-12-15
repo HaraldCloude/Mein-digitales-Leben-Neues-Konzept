@@ -212,4 +212,10 @@ Arbeitszweig: `feature/gd1-grundlagen` (aus `feature/planung-module`, darin auch
 Arbeitszweig: `feature/mein-leben-ml1` (aus `feature/gd1-grundlagen`).
 - `Modelle/HeuteKarten.swift`: Karten, Profile, Speicherform. Neue Karte: Fall in `HeuteKarte` ergänzen und in `HeuteAnsicht.kachel(_:)` zuordnen.
 - `Bereiche/Heute/MeldungsKacheln.swift`: Karten aus der Austauschablage. Beim Lesen wird `aufgeraeumt` angewendet, weil die meldende App ihre Datei nur beim Öffnen erneuert.
-- Danach: ML2, erst nach Abnahme von ML1. Vor ML3 die Quelle für Feiertage und Schulferien freigeben lassen.
+
+## ML2 Eigene Aufgaben in Mein Leben (zur Abnahme)
+Arbeitszweig: `feature/mein-leben-ml2` (aus `feature/mein-leben-ml1`), noch nicht auf GitHub.
+- `Modelle/Aufgabe.swift` und `Speicher.swift` (SwiftData, erste Fassung `EigeneDatenV1`): Nach der Auslieferung neue Felder nur über eine neue Fassung oder mit Vorgabewert. `Dienste/AufgabenDienst.swift` ist der einzige Weg zum Ändern, `LebenSicherung.swift` muss jedes neue Feld kennen.
+- LifeTime `naechsterKalendertermin(_:anker:faellig:erledigt:)`: fester Takt ab dem Serienbeginn. Mein Garten nutzt weiter `naechsterTermin` (ab dem Abhaken).
+- `FormularRahmen`, `EingabeZeile` und `fehlerHinweis` sind von Mein Garten nach LifeDesign umgezogen.
+- Danach: ML3, erst nach Abnahme von ML2. Vor ML3 die Quelle für Feiertage und Schulferien freigeben lassen.

@@ -18,7 +18,8 @@
 - [x] Gesamtplan nach den Modulkonzepten abgenommen (D109, D110), 15.12.2026
 - [x] Etappe GD1 abgenommen (Ruhezeit, Inhalt verbergen, Sperre, Farben), 15.12.2026
 - [x] Etappe ML1 abgenommen (Dashboard in Mein Leben), 15.12.2026
-- [ ] Etappe ML2: Eigene Aufgaben in Mein Leben
+- [ ] Etappe ML2: Eigene Aufgaben in Mein Leben (gebaut, zur Abnahme)
+- [ ] Etappe ML3: Kalender (vorher Quelle für Feiertage und Schulferien zeigen)
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)
 - [x] Reihenfolge von A11–A16 festgelegt: A12, A11, A13, A16, A15, A14 (15.12.2026)

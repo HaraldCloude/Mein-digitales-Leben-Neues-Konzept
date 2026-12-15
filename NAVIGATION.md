@@ -29,6 +29,7 @@ Weitere Regeln für alle Apps:
 | Bereich | Inhalt |
 |---|---|
 | **Heute** | Tagesüberblick (Startbildschirm) |
+| **Planen** | Eigene Aufgaben, daneben die Aufgaben der Apps [ML2, D113]; später Kalender, Erinnerungen, Countdowns |
 | **Apps** | Alle Apps zum Öffnen |
 | **Einstellungen** | Einstellungen von Mein Leben (Inhalt in P6) |
 
@@ -44,7 +45,7 @@ Das Profil „Alltag“ zeigt anfangs diese Karten [bestätigt]:
 |---|---|---|
 | **Wetter** | Ort, Temperatur, Wettersymbol, Höchst- und Tiefstwert, eine aktive DWD-Warnung falls vorhanden [bestätigt] | Mein Wetter [bestätigt] |
 | **Termine** | Die heutigen Termine aus dem Apple Kalender, nur Anzeige (D012) | Apple Kalender [Vorschlag, da die Termine von dort kommen] |
-| **Tägliche Aufgaben** | Aufgaben, die die Apps melden, mit Name der App (z. B. „Gießen – Mein Garten“) | Die App, die die Aufgabe gemeldet hat. Abgehakt wird dort, nicht in Mein Leben [bestätigt]. Gebaut mit Mein Garten MG3: heute Fälliges und Überfälliges, höchstens 6 Zeilen |
+| **Tägliche Aufgaben** | Seit ML2 zuerst die eigenen Aufgaben mit Haken. Darunter Aufgaben, die die Apps melden, mit Name der App (z. B. „Gießen – Mein Garten“) | Die App, die die Aufgabe gemeldet hat. Abgehakt wird dort, nicht in Mein Leben [bestätigt]. Gebaut mit Mein Garten MG3: heute Fälliges und Überfälliges, höchstens 6 Zeilen |
 | **Nachrichten** | Mitteilungen der eigenen Apps und Medien-Nachrichten (D013) | Mitteilung: die meldende App [Vorschlag]. Medien-Nachricht: offen, hängt an Meine Nachrichten (A12, verschoben) |
 
 Weitere Karten seit ML1: **Termine morgen** (Apple Kalender), **Gießen und Frost** und **Draußen trainieren** (beide aus Mein Wetter). Zeigt ein Profil weder Wetter noch Nachrichten, stehen gültige Unwetterwarnungen oben.
@@ -101,8 +102,9 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 | App | Bildschirm | iPhone | iPad und Mac |
 |---|---|---|---|
 | Mein Leben | Heute | Bereich 1 der Leiste | Seitenleiste, Kacheln in zwei Spalten |
-| Mein Leben | Apps | Bereich 2 | Seitenleiste, größeres Raster |
-| Mein Leben | Einstellungen | Bereich 3 | Seitenleiste |
+| Mein Leben | Planen | Bereich 2 | Seitenleiste |
+| Mein Leben | Apps | Bereich 3 | Seitenleiste, größeres Raster |
+| Mein Leben | Einstellungen | Bereich 4 | Seitenleiste |
 | Mein Wetter | Wetter (je Ort) | Bereich 1, Orte per Wischen | Seitenleiste, Vorhersage neben dem aktuellen Wetter |
 | Mein Wetter | Orte, Ort hinzufügen | Bereich 2 | Seitenleiste |
 | Mein Wetter | Warnungen, Warnung im Detail | Bereich 3 | Seitenleiste, Liste links, Text rechts |

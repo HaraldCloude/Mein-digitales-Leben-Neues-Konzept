@@ -211,8 +211,8 @@ In P11 („Gemeinsame Pakete umsetzen“) wird genau dieser Umfang gebaut. Alles
 
 | Paket | Gebaut in P11 | Noch nicht | 
 |---|---|---|
-| LifeDesign | Farben/Symbole je App, LifeCard, LifeAppIcon, LifeRow, LifeNotice, LifeStaleLabel, LifeEmptyState | Home-Bildschirm-Symbole (O14) |
-| LifeTime | Zeitangaben (Stand, Tag, Zeitraum, Fälligkeit, „älter als X Tage“) | Wiederholungen (z. B. „alle 3 Tage gießen“) – seit Mein Garten MG2 vorhanden |
+| LifeDesign | Farben/Symbole je App, LifeCard, LifeAppIcon, LifeRow, LifeNotice, LifeStaleLabel, LifeEmptyState; seit ML2 Eingabe-Fenster (`FormularRahmen`, `EingabeZeile`) | Home-Bildschirm-Symbole (O14) |
+| LifeTime | Zeitangaben (Stand, Tag, Zeitraum, Fälligkeit, „älter als X Tage“) | Wiederholungen (z. B. „alle 3 Tage gießen“) – seit Mein Garten MG2 vorhanden; Monate und fester Takt seit ML2 |
 | LifeConnect | Kern: App-Kennung, Sprungziele, Austauschablage mit Formaten und Aufräumen; Anbindungen aus P9/P10 | Austauschablage auf echten Geräten: braucht die App-Gruppe und damit das bezahlte Konto (O16) |
 | LifeNotify | Erlaubnis beim ersten Gebrauch, sofortige lokale Mitteilung, „nur einmal“, Ein/Aus, Sicherungs-Erinnerung, Antippen → Sprungziel | Geplante Mitteilungen zu einer Uhrzeit – seit Mein Garten MG2 vorhanden (`planen`) |
 | LifeBackup | Verschlüsselte Sicherungsdatei je App (D073), Sichern unter/Öffnen, Datum der letzten Sicherung | „Alle Apps sichern“ (Sammeldatei) – braucht die Austauschablage (D074) |

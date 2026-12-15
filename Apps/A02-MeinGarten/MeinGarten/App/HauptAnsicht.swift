@@ -83,14 +83,3 @@ struct HauptAnsicht: View {
         }
     }
 }
-
-extension View {
-    /// Zeigt, wenn Speichern oder Löschen nicht geklappt hat.
-    func fehlerHinweis(_ fehler: Binding<Bool>) -> some View {
-        alert("Das hat nicht geklappt", isPresented: fehler) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text("Die Änderung wurde nicht gespeichert. Bitte versuche es noch einmal.")
-        }
-    }
-}

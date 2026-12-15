@@ -12,6 +12,7 @@ struct HauptAnsicht: View {
     let ablage: any Austauschablage
     let sperre: AppSperre
     let heute: HeuteEinstellungen
+    @Environment(\.scenePhase) private var phase
 
     var body: some View {
         TabView(selection: $navigation.bereich) {
@@ -19,6 +20,7 @@ struct HauptAnsicht: View {
                 Tab(bereich.titel, systemImage: bereich.symbol, value: bereich) {
                     switch bereich {
                     case .heute: HeuteAnsicht(kalender: kalender, ablage: ablage, einstellungen: heute)
+                    case .planen: PlanenAnsicht(jetzt: navigation.jetzt, ablage: ablage)
                     case .apps: AppsAnsicht()
                     case .einstellungen: EinstellungenAnsicht(kalender: kalender, sperre: sperre, heute: heute)
                     }
@@ -30,5 +32,9 @@ struct HauptAnsicht: View {
         .lifeSeitenleiste()
         .tint(.indigo)
         .environment(navigation)
+        .onChange(of: phase, initial: true) { if phase == .active { navigation.jetzt = Date() } }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+            navigation.jetzt = Date()
+        }
     }
 }

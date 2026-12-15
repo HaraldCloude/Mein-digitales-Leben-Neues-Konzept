@@ -26,6 +26,7 @@ import Testing
 
 @Test func sprungziele() throws {
     #expect(Bereich.aus(try #require(URL(string: "meinleben://apps"))) == .apps)
+    #expect(Bereich.aus(try #require(URL(string: "meinleben://planen"))) == .planen)
     #expect(Bereich.aus(try #require(URL(string: "meinleben://Einstellungen"))) == .einstellungen)
     #expect(Bereich.aus(try #require(URL(string: "meinleben://irgendwas"))) == .heute)
     #expect(Bereich.aus(try #require(URL(string: "meinwetter://apps"))) == .heute)

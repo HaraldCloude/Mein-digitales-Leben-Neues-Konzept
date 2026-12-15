@@ -2,6 +2,16 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Leben, Etappe ML2)
+- Neuer Bereich „Planen“ mit eigenen Aufgaben: schnell eintragen, bearbeiten, abhaken, zurücknehmen, auf morgen verschieben, suchen
+- Priorität, Kategorie, Status, geschätzte Dauer, Schritte und Notiz
+- Wiederholungen nach Tagen, Wochen, Wochentagen, Monaten und Jahren, im festen Takt oder ab dem Abhaken
+- 48 mitgelieferte Vorlagen und eigene Vorlagen
+- Ansichten: Heute, Nächste 7 Tage, Alle offenen, Ohne Termin, Wartend, Erledigt
+- Aufgaben der Apps stehen daneben; abgehakt wird weiter in der App
+- „Tägliche Aufgaben“ auf „Heute“ zeigt auch die eigenen Aufgaben, mit Haken
+- Verschlüsselte Sicherung der eigenen Aufgaben; „Alle Daten löschen“ löscht sie mit
+
 ### Hinzugefügt (15.12.2026, Mein Leben, Etappe ML1)
 - „Heute“: Karten ein- und ausblenden und ordnen
 - Vier Profile mit eigenen Karten: Alltag, Morgen, Abend, Garten

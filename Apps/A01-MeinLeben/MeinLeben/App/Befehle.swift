@@ -1,5 +1,5 @@
 // Mein Leben – Menüleiste und Tastenkürzel (NAVIGATION.md 1, Phase P12).
-// Mac: Menü „Darstellung“ mit den Bereichen (⌘1–⌘3) und „Aktualisieren“ (⌘R), ⌘, öffnet die Einstellungen.
+// Mac: Menü „Darstellung“ mit den Bereichen (⌘1–⌘4) und „Aktualisieren“ (⌘R), ⌘, öffnet die Einstellungen.
 // Gilt auch auf dem iPad mit Tastatur (Liste der Kürzel bei gedrückter ⌘-Taste).
 
 import SwiftUI

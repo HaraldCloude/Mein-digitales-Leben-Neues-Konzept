@@ -2,6 +2,7 @@
 // Darüber die Uhrzeit der täglichen Erinnerung (Etappe MG2).
 
 import LifeConnect
+import LifeDesign
 import LifeNotify
 import LifeSettings
 import SwiftData

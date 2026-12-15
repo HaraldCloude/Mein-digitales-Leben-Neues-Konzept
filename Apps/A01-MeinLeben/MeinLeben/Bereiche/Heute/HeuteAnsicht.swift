@@ -4,7 +4,7 @@
 //
 // Wetter: kommt über die Austauschablage (LifeConnect) von Mein Wetter, seit D100 über die App-Gruppe.
 // Ohne Zugang zur App-Gruppe zeigt die Kachel einen Hinweis (D032).
-// Aufgaben: meldet Mein Garten (AufgabenKachel.swift). Weitere Meldungen: MeldungsKacheln.swift.
+// Aufgaben: eigene und die von Mein Garten (AufgabenKachel.swift). Weitere Meldungen: MeldungsKacheln.swift.
 
 import LifeConnect
 import LifeDesign
@@ -80,7 +80,7 @@ struct HeuteAnsicht: View {
         case .wetter: WetterKachel(ablage: ablage)
         case .termine: TermineKachel(kalender: kalender)
         case .termineMorgen: TermineKachel(kalender: kalender, morgen: true)
-        case .aufgaben: AufgabenKachel(ablage: ablage)
+        case .aufgaben: AufgabenKachel(ablage: ablage, jetzt: navigation.jetzt)
         case .nachrichten: NachrichtenKachel(ablage: ablage)
         case .garten: GartenKachel(ablage: ablage)
         case .training: TrainingKachel(ablage: ablage)
@@ -251,4 +251,5 @@ enum KalenderApp {
     HeuteAnsicht(kalender: BeispielKalender(), ablage: OrdnerAblage(ordner: nil),
                  einstellungen: HeuteEinstellungen(speicher: .standard))
         .environment(Navigation())
+        .modelContainer(Speicher.erstellen(nurImArbeitsspeicher: true).speicher)
 }

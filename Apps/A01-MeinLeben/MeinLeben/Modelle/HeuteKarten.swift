@@ -29,7 +29,7 @@ enum HeuteKarte: String, CaseIterable, Identifiable, Sendable {
         case .wetter: "Temperatur und Warnung am Wohnort, aus Mein Wetter"
         case .termine: "Heutige Termine aus dem Apple Kalender"
         case .termineMorgen: "Termine des nächsten Tages aus dem Apple Kalender"
-        case .aufgaben: "Was heute fällig oder überfällig ist, aus Mein Garten"
+        case .aufgaben: "Was heute fällig oder überfällig ist: deine Aufgaben und die aus Mein Garten"
         case .nachrichten: "Meldungen deiner Apps, zurzeit die Warnungen aus Mein Wetter"
         case .garten: "Gießempfehlung und Frost für deine Garten-Orte, aus Mein Wetter"
         case .training: "Gute Zeiten für Sport im Freien, aus Mein Wetter"

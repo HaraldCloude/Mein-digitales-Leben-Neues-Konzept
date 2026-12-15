@@ -28,7 +28,7 @@ struct AppNachricht: Identifiable, Equatable {
 }
 
 /// Öffnet eine App an einer Stelle; ist sie nicht installiert, erscheint ein Hinweis.
-private struct AppSprung<Inhalt: View>: View {
+struct AppSprung<Inhalt: View>: View {
     let app: AppKennung
     var ziel: Sprungziel?
     @ViewBuilder let inhalt: Inhalt

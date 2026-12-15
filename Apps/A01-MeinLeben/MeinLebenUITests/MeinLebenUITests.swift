@@ -25,10 +25,10 @@ final class MeinLebenUITests: XCTestCase {
         return app
     }
 
-    /// Wechselt den Bereich: iPhone über die Tab-Leiste, iPad und Mac über das Tastenkürzel (⌘1–⌘3).
+    /// Wechselt den Bereich: iPhone über die Tab-Leiste, iPad und Mac über das Tastenkürzel (⌘1–⌘4).
     @MainActor
     private func bereich(_ name: String, in app: XCUIApplication) {
-        let reihenfolge = ["Heute", "Apps", "Einstellungen"]
+        let reihenfolge = ["Heute", "Planen", "Apps", "Einstellungen"]
         #if os(iOS)
         if UIDevice.current.userInterfaceIdiom == .phone {
             let knopf = app.buttons[name].firstMatch
@@ -51,6 +51,8 @@ final class MeinLebenUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Tägliche Aufgaben"].exists)
         XCTAssertTrue(app.buttons["aufgabe-Hochbeet gießen"].firstMatch.exists)      // gemeldet von Mein Garten
         XCTAssertFalse(app.buttons["aufgabe-Hecke schneiden"].firstMatch.exists)     // erst in 5 Tagen fällig
+        XCTAssertTrue(app.buttons["abhaken-Belege sortieren"].firstMatch.exists)     // eigene Aufgabe
+        XCTAssertFalse(app.buttons["abhaken-Hochbeet gießen"].firstMatch.exists)     // abhaken nur in Mein Garten
         XCTAssertTrue(app.staticTexts["Nachrichten"].exists)
         bildschirmfoto("Aufgaben", von: app)
         for _ in 0..<3 where !app.buttons["app-A10"].exists { app.swipeUp() }
@@ -74,7 +76,10 @@ final class MeinLebenUITests: XCTestCase {
     func testEinstellungenZeigenFreigabeUndVersion() throws {
         let app = starteApp()
         bereich("Einstellungen", in: app)
-        XCTAssertTrue(app.staticTexts["Freigaben"].waitForExistence(timeout: 5) || app.staticTexts["FREIGABEN"].exists)
+        XCTAssertTrue(app.buttons["sicherung-erstellen"].waitForExistence(timeout: 5))       // seit ML2
+        let freigaben = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Freigaben'")).firstMatch
+        for _ in 0..<3 where !freigaben.waitForExistence(timeout: 2) { app.swipeUp() }       // steht unter der Sicherung
+        XCTAssertTrue(freigaben.exists)
         let loeschen = app.buttons["alle-daten-loeschen"]
         for _ in 0..<3 where !loeschen.exists { app.swipeUp() }
         XCTAssertTrue(app.switches["sperre-schalter"].exists)
@@ -173,6 +178,81 @@ final class MeinLebenUITests: XCTestCase {
         bildschirmfoto("ML1-Warnung", von: app)
     }
 
+    /// ML2: Aufgabe schnell eintragen, abhaken, zurücknehmen, aus einer Vorlage anlegen, Ansicht wechseln, löschen.
+    @MainActor
+    func testEigeneAufgaben() throws {
+        let app = starteApp()
+        func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
+        bereich("Planen", in: app)
+        XCTAssertTrue(element("eigene-Belege sortieren").waitForExistence(timeout: 10))
+        XCTAssertTrue(element("aufgabe-Hochbeet gießen").exists)                       // aus Mein Garten, ohne Haken
+        XCTAssertFalse(element("eigene-Fotoalbum anlegen").exists)                     // ohne Termin
+        bildschirmfoto("ML2-Heute", von: app)
+
+        let eingabe = element("schnelleingabe")
+        eingabe.tap()
+        eingabe.typeText("Oma anrufen\n")
+        XCTAssertTrue(element("eigene-Oma anrufen").waitForExistence(timeout: 5))
+        element("abhaken-Oma anrufen").tap()
+        XCTAssertTrue(element("gerade-erledigt").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("eigene-Oma anrufen").exists)
+        bildschirmfoto("ML2-Erledigt", von: app)
+        element("rueckgaengig").tap()
+        XCTAssertTrue(element("eigene-Oma anrufen").waitForExistence(timeout: 5))
+
+        // Neue Aufgabe aus Vorlage
+        element("aufgabe-anlegen").tap()
+        XCTAssertTrue(element("aus-vorlage").waitForExistence(timeout: 5))
+        element("aus-vorlage").tap()
+        XCTAssertTrue(element("vorlage-Tagesplanung durchführen").waitForExistence(timeout: 5))
+        bildschirmfoto("ML2-Vorlagen", von: app)
+        element("vorlage-Tagesplanung durchführen").tap()
+        XCTAssertTrue(element("aus-vorlage").waitForExistence(timeout: 5))
+        element("wahl-wiederholung").tap()
+        let monate = app.buttons["Alle … Monate"].firstMatch
+        XCTAssertTrue(monate.waitForExistence(timeout: 5))
+        monate.tap()
+        XCTAssertTrue(element("abstand").waitForExistence(timeout: 5))
+        bildschirmfoto("ML2-Formular", von: app)
+        element("sichern").tap()
+        XCTAssertTrue(element("eigene-Tagesplanung durchführen").waitForExistence(timeout: 5))
+
+        // Einzelne Aufgabe: Schritt abhaken, als Vorlage sichern, löschen
+        element("eigene-Belege sortieren").tap()
+        let schritt = element("schritt-Spenden")
+        XCTAssertTrue(schritt.waitForExistence(timeout: 5))
+        schritt.tap()
+        XCTAssertEqual(schritt.value as? String, "erledigt")
+        bildschirmfoto("ML2-Aufgabe", von: app)
+        for _ in 0..<3 where !element("aufgabe-loeschen").isHittable { app.swipeUp() }
+        element("aufgabe-loeschen").tap()
+        let loeschen = app.buttons["Löschen"].firstMatch
+        XCTAssertTrue(loeschen.waitForExistence(timeout: 5))
+        loeschen.tap()
+        XCTAssertTrue(element("ansicht-menue").waitForExistence(timeout: 5))
+        XCTAssertFalse(element("eigene-Belege sortieren").exists)
+
+        // Ansicht „Alle offenen“
+        element("ansicht-menue").tap()
+        let alle = app.buttons["Alle offenen"].firstMatch
+        XCTAssertTrue(alle.waitForExistence(timeout: 5))
+        bildschirmfoto("ML2-Ansichten", von: app)
+        alle.tap()
+        XCTAssertTrue(element("eigene-Termin in der Werkstatt").waitForExistence(timeout: 5))
+        for _ in 0..<3 where !element("aufgabe-Hecke schneiden").exists { app.swipeUp() }
+        XCTAssertTrue(element("aufgabe-Hecke schneiden").exists)
+        bildschirmfoto("ML2-Alle", von: app)
+
+        // Abhaken auf „Heute“
+        bereich("Heute", in: app)
+        let haken = element("abhaken-Müll rausbringen")
+        XCTAssertTrue(haken.waitForExistence(timeout: 5))
+        for _ in 0..<3 where !haken.isHittable { app.swipeUp() }
+        bildschirmfoto("ML2-Kachel", von: app)
+        haken.tap()
+        XCTAssertTrue(haken.waitForNonExistence(timeout: 5))
+    }
+
     /// iPad mit Tastatur und Mac: Tastenkürzel (Phase P12). Auf dem iPhone übersprungen.
     @MainActor
     private func tastaturVorhanden() throws {
@@ -201,7 +281,7 @@ final class MeinLebenUITests: XCTestCase {
         XCTAssertLessThan(wetter.frame.maxX, termine.frame.minX)
         bildschirmfoto("Heute", von: app)
 
-        app.typeKey("2", modifierFlags: .command)                     // Apps
+        app.typeKey("3", modifierFlags: .command)                     // Apps
         XCTAssertTrue(app.buttons["app-A16"].waitForExistence(timeout: 5))
         bildschirmfoto("Apps", von: app)
 
@@ -248,7 +328,7 @@ final class MeinLebenUITests: XCTestCase {
         let app = starteApp()
         XCTAssertTrue(app.otherElements["kachel-Wetter"].firstMatch.waitForExistence(timeout: 10))
         try pruefeBarrierefreiheit("Heute", in: app)
-        for name in ["Apps", "Einstellungen"] {
+        for name in ["Planen", "Apps", "Einstellungen"] {
             bereich(name, in: app)
             sleep(1)
             try pruefeBarrierefreiheit(name, in: app)
