@@ -16,7 +16,7 @@ Dieses Dokument enthält keinen Programmcode. „Schnittstelle“ heißt hier: *
 |---|---|---|
 | **LifeDesign** | Gemeinsames Erscheinungsbild | Ja, vollständig (DESIGN.md) |
 | **LifeConnect** | Schnittstellen und Datenaustausch | Ja: Austauschablage, Apple Kalender (lesen), Wetterdienst, Ortssuche, Sprungziele, Verbindungsstatus |
-| **LifeAI** | Zugriff auf KI von Anthropic und OpenAI | Nein, nur beschrieben [bestätigt, 7a] |
+| **LifeAI** | Zugriff auf KI von Anthropic und OpenAI | Nein, nur beschrieben [bestätigt, 7a]; gebaut mit Mein Wetter 2.0, W8 (D097) |
 | **LifeBackup** | Datensicherung und Wiederherstellung | Ja |
 | **LifeNotify** | Benachrichtigungen | Ja: Warnungs-Mitteilung, Sicherungs-Erinnerung |
 | **LifeSettings** | Einstellungen | Ja: gemeinsamer Grundblock |
@@ -169,7 +169,8 @@ In der ersten Version gibt es **keine KI-Funktion**. Das Paket wird hier beschri
 - **Bietet an (später):** Anfrage an den gewählten Anbieter senden und Antwort zurückgeben; vorher **Anzeige des genauen Inhalts und Bestätigung im Einzelfall**, nie automatisch. [bestätigt D028]
 - **Zugangsschlüssel:** in den Einstellungen der App eingeben, im Apple-Schlüsselbund nur auf diesem Gerät gespeichert, nie in Sicherungen, Protokollen oder auf GitHub. [bestätigt D028; Vorschlag aus P5]
 - **Ohne Schlüssel oder Internet:** Die KI-Funktion ist ausgegraut mit Hinweis; die App funktioniert sonst normal (R3). [Vorschlag]
-- **Offen (O20):** Welche KI-Funktionen es gibt und in welchen Apps; ob ein Schlüssel für alle Apps gemeinsam gelten soll (braucht dann ebenfalls das Entwicklerkonto). [Vorschlag]
+- **Umgesetzt (15.12.2026, D097):** `KIDienst` (Claude, ChatGPT mit Modell und Preisen), `OnlineKI` (Abruf), `AppleSchluesselbund`, `KIVerbrauch` (Monatslimit, Warnstufen, Sperre über alle Geräte), `ICloudAbgleich` (D098), `KIAssistent` (Zusammenspiel). Schlüssel vorerst je App getrennt.
+- **Offen (O20):** Welche weiteren KI-Funktionen es gibt und in welchen Apps; ob ein Schlüssel für alle Apps gemeinsam gelten soll (braucht dann ebenfalls das Entwicklerkonto). [Vorschlag]
 
 ## 9. LifeTime – Zeitverwaltung und Timer
 

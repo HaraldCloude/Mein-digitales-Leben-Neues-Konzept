@@ -25,4 +25,7 @@
    <FileRef
       location = "group:Packages/LifeSettings">
    </FileRef>
+   <FileRef
+      location = "group:Packages/LifeAI">
+   </FileRef>
 </Workspace>

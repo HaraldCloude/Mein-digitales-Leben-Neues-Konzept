@@ -48,6 +48,8 @@ public struct GrundblockKonfiguration {
     public let app: AppKennung
     /// z. B. [("Wetterdaten", "Deutscher Wetterdienst (DWD)")]
     public let datenquellen: [(String, String)]
+    /// Satz unter „Über die App“ zum Verbleib der Daten.
+    public let datenHinweis: String
     public let freigaben: [FreigabeZeile]
     /// Satz unter den Freigaben, z. B. wofür die App sie braucht.
     public let freigabenHinweis: String?
@@ -60,12 +62,15 @@ public struct GrundblockKonfiguration {
     public let loeschenText: String
     public let loeschen: @MainActor () -> Void
 
-    public init(app: AppKennung, datenquellen: [(String, String)], freigaben: [FreigabeZeile], freigabenHinweis: String? = nil,
+    public init(app: AppKennung, datenquellen: [(String, String)],
+                datenHinweis: String = "Deine Daten bleiben auf diesem Gerät. Es gibt kein Konto, keine Werbung und keine Auswertung.",
+                freigaben: [FreigabeZeile], freigabenHinweis: String? = nil,
                 mitteilungen: (dienst: any Mitteilungsdienst, einstellungen: MitteilungsEinstellungen)?,
                 sicherung: SicherungsAnbindung?, sicherungsStand: SicherungsStand = SicherungsStand(),
                 loeschenText: String, loeschen: @escaping @MainActor () -> Void) {
         self.app = app
         self.datenquellen = datenquellen
+        self.datenHinweis = datenHinweis
         self.freigaben = freigaben
         self.freigabenHinweis = freigabenHinweis
         self.mitteilungen = mitteilungen
@@ -239,7 +244,7 @@ struct UeberAbschnitt: View {
             LabeledContent("App", value: konfiguration.app.name)
             LabeledContent("Version", value: Self.version)
             ForEach(konfiguration.datenquellen, id: \.0) { LabeledContent($0.0, value: $0.1) }
-            Text("Deine Daten bleiben auf diesem Gerät. Es gibt kein Konto, keine Werbung und keine Auswertung.")
+            Text(konfiguration.datenHinweis)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

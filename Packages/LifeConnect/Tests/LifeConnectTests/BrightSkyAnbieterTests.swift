@@ -108,7 +108,7 @@ private func anbieterMitBeispieldaten() throws -> BrightSkyAnbieter {
     #expect(Wettersymbol.allCases.allSatisfy { !$0.bezeichnung.isEmpty })
 }
 
-private actor Gesendet {
+actor Gesendet {
     var urls: [URL] = []
     func merke(_ url: URL) { urls.append(url) }
 }
@@ -167,4 +167,83 @@ private actor Gesendet {
         Termin(kennung: "3", titel: "Feiertag", beginn: t0, ende: t0 + 86400, ganztaegig: true),
     ])
     #expect(sortiert.map(\.titel) == ["Feiertag", "Früh", "Spät"])
+}
+
+// MARK: - Weitere Werte (Mein Wetter 2.0, Etappe W1)
+
+@Test func liestWeitereWerteDerStundeUndDerMessung() async throws {
+    let anbieter = try anbieterMitBeispieldaten()
+    let beginn = try #require(ISO8601DateFormatter().date(from: "2026-12-12T23:00:00Z"))
+    let vorhersage = try await anbieter.vorhersage(fuer: berlin, ab: beginn, tage: 7)
+
+    let stunde = try #require(vorhersage.stunden.first?.details)
+    #expect(stunde.niederschlag == 0.0)
+    #expect(stunde.windgeschwindigkeit == 9.0)
+    #expect(stunde.windrichtung == 260)
+    #expect(stunde.boeen == 13.7)
+    #expect(stunde.luftfeuchte == 89)
+    #expect(stunde.taupunkt == -2.6)
+    #expect(stunde.luftdruck == 1015.6)
+    #expect(stunde.sicht == 47310)
+    #expect(stunde.bewoelkung == 100)
+    #expect(stunde.sonnenschein == 0)
+    #expect(stunde.einstrahlung == 0)
+
+    // Messung: Werte der letzten 10 bzw. 60 Minuten.
+    let jetzt = try #require(vorhersage.aktuell.details)
+    #expect(jetzt.windgeschwindigkeit == 11.9)
+    #expect(jetzt.windrichtung == 70)
+    #expect(jetzt.boeen == 14.8)
+    #expect(jetzt.niederschlag == 0.0)
+    #expect(jetzt.luftfeuchte == 99)
+    #expect(jetzt.luftdruck == 1005.9)
+    #expect(jetzt.sonnenschein == 0)
+    #expect(jetzt.einstrahlung == 0)
+}
+
+@Test func zwischenspeicherAusVersion1BleibtLesbar() throws {
+    // So sah eine gespeicherte Vorhersage in Version 1.0 aus: ohne „details“.
+    let alt = """
+    {"abgerufenAm":0,"quelle":"Q","aktuell":{"zeit":0,"temperatur":4,"symbol":"cloudy"},
+     "stunden":[{"zeit":0,"temperatur":4,"symbol":"rain","regenwahrscheinlichkeit":70}]}
+    """
+    let vorhersage = try JSONDecoder().decode(Wettervorhersage.self, from: Data(alt.utf8))
+    #expect(vorhersage.stunden.first?.details == nil)
+    #expect(vorhersage.aktuell.details == nil)
+    #expect(vorhersage.stunden.first?.symbol == .regen)
+}
+
+@Test func fehlendeWeitereWerteSindNil() async throws {
+    let knapp = Data("""
+    {"weather":[{"timestamp":"2026-12-13T00:00:00+01:00","temperature":1.0,"icon":"cloudy","wind_speed":null}]}
+    """.utf8)
+    let aktuell = Data("""
+    {"weather":{"timestamp":"2026-12-13T00:00:00+01:00","temperature":1.0,"icon":"cloudy"}}
+    """.utf8)
+    let anbieter = BrightSkyAnbieter(abruf: { anfrage in
+        antwort(anfrage.url!.path().hasSuffix("current_weather") ? aktuell : knapp, fuer: anfrage)
+    })
+    let beginn = try #require(ISO8601DateFormatter().date(from: "2026-12-12T23:00:00Z"))
+    let vorhersage = try await anbieter.vorhersage(fuer: berlin, ab: beginn, tage: 1)
+    #expect(vorhersage.stunden.first?.details == Wetterdetails())
+}
+
+// MARK: - Messwerte für das Archiv (Mein Wetter 2.0, W4)
+
+@Test func messwerteNurWeatherUndNurDerZeitraum() async throws {
+    let stunden = try beispiel("brightsky-weather")
+    let gesendet = Gesendet()
+    let anbieter = BrightSkyAnbieter(abruf: { anfrage in
+        await gesendet.merke(anfrage.url!)
+        return antwort(stunden, fuer: anfrage)
+    }, jetzt: { festeZeit })
+    let von = try #require(ISO8601DateFormatter().date(from: "2026-12-13T23:00:00Z"))
+    let bis = von.addingTimeInterval(24 * 3600)
+    let werte = try await anbieter.messwerte(fuer: berlin, von: von, bis: bis)
+    #expect(werte.count == 24)
+    #expect(werte.first?.zeit == von)
+    #expect(werte.allSatisfy { $0.zeit >= von && $0.zeit < bis })
+    let urls = await gesendet.urls
+    #expect(urls.count == 1)                                  // kein Abruf des aktuellen Wetters
+    #expect(urls.first?.path().hasSuffix("/weather") == true)
 }

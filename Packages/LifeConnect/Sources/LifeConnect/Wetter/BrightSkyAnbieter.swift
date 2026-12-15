@@ -8,7 +8,7 @@ import Foundation
 public typealias Datenabruf = @Sendable (URLRequest) async throws -> (Data, URLResponse)
 
 /// Wetteranbieter für Bright Sky.
-public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
+public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter, Archivanbieter {
     /// Quellenangabe laut DWD-Nutzungsbedingungen (PACKAGES.md 4.2).
     public static let quelle = "Daten: Deutscher Wetterdienst, über Bright Sky"
 
@@ -26,6 +26,23 @@ public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
         self.jetzt = jetzt
     }
 
+    /// Messwerte der DWD-Stationen für vergangene Tage: nur `/weather`, ohne aktuelles Wetter.
+    public func messwerte(fuer koordinate: Koordinate, von: Date, bis: Date) async throws(WetterFehler) -> [Wetterstunde] {
+        let antwort: StundenAntwort = try await lade(
+            "weather",
+            koordinate: koordinate,
+            weitere: [
+                URLQueryItem(name: "date", value: Self.zeitangabe(von)),
+                URLQueryItem(name: "last_date", value: Self.zeitangabe(bis)),
+            ]
+        )
+        return antwort.weather
+            .filter { $0.timestamp >= von && $0.timestamp < bis }
+            .map { Wetterstunde(zeit: $0.timestamp, temperatur: $0.temperature, symbol: $0.icon,
+                                regenwahrscheinlichkeit: $0.precipitation_probability, details: $0.details) }
+            .sorted { $0.zeit < $1.zeit }
+    }
+
     public func vorhersage(fuer koordinate: Koordinate, ab: Date, tage: Int) async throws(WetterFehler) -> Wettervorhersage {
         let ende = ab.addingTimeInterval(TimeInterval(max(tage, 1)) * 24 * 60 * 60)
 
@@ -41,13 +58,14 @@ public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
 
         let stunden = stundenAntwort.weather
             .map { Wetterstunde(zeit: $0.timestamp, temperatur: $0.temperature, symbol: $0.icon,
-                                regenwahrscheinlichkeit: $0.precipitation_probability) }
+                                regenwahrscheinlichkeit: $0.precipitation_probability, details: $0.details) }
             .filter { $0.zeit < ende }
             .sorted { $0.zeit < $1.zeit }
         let aktuell = AktuellesWetter(
             zeit: aktuellAntwort.weather.timestamp,
             temperatur: aktuellAntwort.weather.temperature,
-            symbol: aktuellAntwort.weather.icon
+            symbol: aktuellAntwort.weather.icon,
+            details: aktuellAntwort.weather.details
         )
         return Wettervorhersage(abgerufenAm: jetzt(), aktuell: aktuell, stunden: stunden, quelle: Self.quelle)
     }
@@ -162,14 +180,19 @@ public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
         let weather: Eintrag
     }
 
+    /// Ein Eintrag aus `/weather` (Stundenwerte) oder `/current_weather` (Messung, Felder mit `_10`/`_60`).
     private struct Eintrag: Decodable {
         let timestamp: Date
         let temperature: Double?
         let icon: Wettersymbol
         let precipitation_probability: Int?
+        let details: Wetterdetails
 
         enum CodingKeys: String, CodingKey {
             case timestamp, temperature, icon, precipitation_probability
+            case precipitation, precipitation_60, wind_speed, wind_speed_10, wind_direction, wind_direction_10
+            case wind_gust_speed, wind_gust_speed_10, relative_humidity, dew_point, pressure_msl
+            case visibility, cloud_cover, sunshine, sunshine_60, solar, solar_60
         }
 
         init(from decoder: Decoder) throws {
@@ -178,6 +201,25 @@ public struct BrightSkyAnbieter: Wetteranbieter, Warnungsanbieter {
             temperature = try c.decodeIfPresent(Double.self, forKey: .temperature)
             icon = (try? c.decode(Wettersymbol.self, forKey: .icon)) ?? .unbekannt
             precipitation_probability = try c.decodeIfPresent(Int.self, forKey: .precipitation_probability)
+
+            // Freiwillige Werte: ein fehlender oder unlesbarer Wert macht nicht die ganze Antwort unbrauchbar.
+            func zahl(_ schluessel: CodingKeys...) -> Double? {
+                for s in schluessel { if let wert = try? c.decodeIfPresent(Double.self, forKey: s) { return wert } }
+                return nil
+            }
+            details = Wetterdetails(
+                niederschlag: zahl(.precipitation, .precipitation_60),
+                windgeschwindigkeit: zahl(.wind_speed, .wind_speed_10),
+                windrichtung: zahl(.wind_direction, .wind_direction_10).map { Int($0.rounded()) },
+                boeen: zahl(.wind_gust_speed, .wind_gust_speed_10),
+                luftfeuchte: zahl(.relative_humidity).map { Int($0.rounded()) },
+                taupunkt: zahl(.dew_point),
+                luftdruck: zahl(.pressure_msl),
+                sicht: zahl(.visibility).map { Int($0.rounded()) },
+                bewoelkung: zahl(.cloud_cover).map { Int($0.rounded()) },
+                sonnenschein: zahl(.sunshine, .sunshine_60),
+                einstrahlung: zahl(.solar, .solar_60)
+            )
         }
     }
 

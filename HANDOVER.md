@@ -126,11 +126,52 @@ Arbeitszweig: `feature/p13-qualitaet` aus `main` (D086: `develop` ruht, Pull Req
 Offen nach P13:
 - P13 abgenommen (Abnahmeprotokoll). Nächster Schritt: P14 Veröffentlichung, erst nach ausdrücklicher Freigabe.
 
-## P14 Veröffentlichung (zur Abnahme, 14.12.2026)
+## P14 Veröffentlichung (abgenommen am 14.12.2026)
 Arbeitszweig: `feature/p14-version-1-0`. Entscheidung „1a, 2a, 3a“ (D088): kein bezahltes Konto, kein TestFlight, App Store offen.
 - Version 1.0 (1) in beiden Projekten (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`).
 - Versionshinweise und Anleitung: `Dokumentation/Veroeffentlichung/`.
 - GitHub Release „v1.0“ legt der Auftraggeber auf GitHub an (Tag auf `main` nach Übernahme).
 
 Offen nach P14:
-- Abnahme P14. Danach P15 (weitere Apps, zuerst Mein Garten), erst nach ausdrücklicher Freigabe.
+- P14 abgenommen (Abnahmeprotokoll). Nächster Schritt: P15 (weitere Apps, zuerst Mein Garten), erst nach ausdrücklicher Freigabe.
+
+## Mein Wetter 2.0 (ab 14.12.2026)
+Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe W1 umgesetzt (D090), zur Abnahme:
+- Neu: `Dienste/Wetterrechnung.swift`, `Modelle/WetterKachel.swift`, `Modelle/OrtRolle.swift`, `Bereiche/Wetter/KachelAnsicht.swift`; LifeConnect `Wetterdetails`.
+- Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W1_*.png`.
+- W1 abgenommen. Etappe W2 umgesetzt (D091) und abgenommen (14.12.2026):
+  - Neu: `Dienste/Astronomie.swift`, `Dienste/UmweltDienst.swift`; LifeConnect `Umwelt/Pollenflug.swift`, `Umwelt/Luftqualitaet.swift`, `Kern/Netz.swift`.
+  - Kacheln „Sonne und Mond“, „Pollenflug“, „Luftqualität und UV“; Schalter je Quelle in den Einstellungen.
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W2_*.png`.
+- Harald hat seit 14.12.2026 ein bezahltes Apple-Konto: TestFlight und WeatherKit als eigene Entscheidung vorlegen (D088 überholt).
+- Etappe W3 umgesetzt (D092) und abgenommen (14.12.2026):
+  - Neu: `Dienste/Gartenrechnung.swift`, `Dienste/GartenDienst.swift`, `Dienste/Sportrechnung.swift`, `Modelle/Sport.swift`, `Modelle/Schwelle.swift`, `Bereiche/Einstellungen/SportUndSchwellenAnsicht.swift`.
+  - Eigene Schwellen werden im `WarnungsMelder` mitgeprüft; Anzeige im Bereich „Warnungen“.
+  - Beispielorte im Oberflächentest: Musterstadt hat die Rolle Garten.
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W3_*.png`.
+- Etappe W4 umgesetzt (D093), abgenommen am 14.12.2026:
+  - Neu: `Modelle/Archivtag.swift` (eigener Speicher „Archiv“), `Dienste/ArchivDienst.swift`, `Dienste/Archivstatistik.swift`, `Dienste/Export.swift`, `Bereiche/Wetter/ArchivAnsicht.swift`; LifeConnect `Archivanbieter`.
+  - Sicherung (`OrteSicherung`) enthält Einstellungen und Archiv; Wiederherstellen braucht dafür `dienste`.
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W4_*.png`.
+- Etappe W5 umgesetzt (D094), abgenommen am 14.12.2026:
+  - Neu: LifeConnect `Wetter/Modellvergleich.swift`, `Karten/Regenradar.swift` (Radar und Warnkarten-Kacheln); App `Bereiche/Wetter/ModellKachel.swift`, `Bereiche/Wetter/RadarAnsicht.swift` (MapKit-Karte für iOS und macOS).
+  - `UmweltDienst` lädt auch Modellvergleich und Radar; Warnkarte nur, wenn `warnkachel` gesetzt ist (nicht bei Beispieldaten).
+  - Die Warnkarte wurde mit einer echten Kachel geprüft (curl), in der App nur mit Beispieldaten ohne Warnkarte.
+- Etappe W6 umgesetzt (D095), abgenommen am 15.12.2026:
+  - Neu: LifeConnect `Wetter/Reisewetter.swift`, `Wetter/OpenMeteoWetterAnbieter.swift` (mit `WeltweiterWetteranbieter`: Bright Sky, bei 404 Open-Meteo), `Orte/Route.swift` (MKDirections); App `Bereiche/Reise/ReiseAnsicht.swift` (mit `ReiseEinstellungen`), `Bereiche/Reise/RoutenAnsicht.swift`, `Dienste/RoutenDienst.swift`.
+  - Erreichbar über „Orte“ → Koffer-Symbol; Reise und Route als Umschalter.
+  - In der App nur mit Beispieldaten getestet (gerade Linie statt echter Route); Open-Meteo-Formate mit curl geprüft, Apple-Routen nicht automatisch getestet.
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W6_*.png`.
+- Etappe W7 umgesetzt (D096), abgenommen am 15.12.2026:
+  - Neu: `App/Kurzbefehle.swift` (App Intents, `KurzbefehlZugang` wird in `MeinWetterApp.init` gesetzt), `Dienste/Kurzantworten.swift`; Ziel `MeinWetterWidget` (Ordner `MeinWetterWidget/`, `MeinWetterWidget-Info.plist`, `MeinWetterWidget.entitlements`), eingebettet über die Phase „Embed Foundation Extensions“; `MeinWetter.entitlements` (App-Gruppe, nur `sdk=iphone*`).
+  - `Austausch` meldet Gießempfehlung (Garten-Kachel), Trainingsfenster (beim Laden des Wohnorts), Reisewetter (Reise-Ansicht) und lädt danach das Widget neu.
+  - Im Simulator geprüft: App-Gruppe vorhanden, `A10.json` mit echten Werten geschrieben, Widget zeigt sie, Kurzbefehle erscheinen in der App „Kurzbefehle“. Auf echten Geräten nicht geprüft (Team fehlt).
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W7_*.png`.
+- Etappe W8 umgesetzt (D097), wartet auf Abnahme:
+  - Paket `Packages/LifeAI`; App: `Bereiche/Assistent/`, `Dienste/Wetterfrage.swift` (baut den gesendeten Text), `AppDienste.ki` und `kiLimitEuro`.
+  - Preise und Modelle stehen fest in `KIDienst.swift` (Stand 15.12.2026); bei Änderungen der Anbieter dort anpassen.
+  - Mit echtem Schlüssel und echter KI-Antwort noch nicht ausprobiert; das Antwortformat ist nach der Dokumentation der Anbieter nachgebaut.
+  - Gemeinsamer Verbrauch (D098): `KIAbgleich.swift`, `KIVerbrauch.swift`. Berechtigung in `MeinWetter.entitlements` (nur `sdk=iphone*`). Auf dem Mac fehlt sie noch, weil dort ohne Team signiert wird und macOS die App sonst vermutlich nicht startet; sie zählt bis dahin nur sich selbst und zeigt einen Hinweis.
+  - Oberflächen-Test: `-KIFastHalb` startet mit 4,99 Euro Verbrauch.
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W8_*.png`.
+- Mit der Abnahme von W8 ist Mein Wetter 2.0 vollständig; danach geht es mit P15 (Mein Garten) weiter.

@@ -29,6 +29,9 @@
     }, {
       "kind": "local",
       "path": "../../Packages/LifeSettings",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeAI",
     },
   ],
   "files": [
@@ -39,11 +42,13 @@
         { "path": "<PRODUCTS>/MeinWetter.app", "id": "5484A50E30CF032A000F2C4E", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/MeinWetterTests.xctest", "id": "5486740C30CF032A0098DB15", "type": "wrapper.cfbundle", "index": false },
         { "path": "<PRODUCTS>/MeinWetterUITests.xctest", "id": "5489C72C30CF032B0038FA1C", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/MeinWetterWidget.appex", "id": "54C0762030D0B03E00DA7A26", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "MeinWetter/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
     { "kind": "folder", "path": "MeinWetter", "target-membership": [ "MeinWetter" ] },
     { "kind": "folder", "path": "MeinWetterTests", "target-membership": [ "MeinWetterTests" ] },
     { "kind": "folder", "path": "MeinWetterUITests", "target-membership": [ "MeinWetterUITests" ] },
+    { "kind": "folder", "path": "MeinWetterWidget", "target-membership": [ "MeinWetterWidget" ] },
   ],
   "targets": [
     {
@@ -51,10 +56,18 @@
       "id": "5484A50D30CF032A000F2C4E",
       "product": "Products/MeinWetter.app",
       "product-type": "application",
+      "dependencies": [
+        "MeinWetterWidget",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Foundation Extensions",
+          "bundle-base-path": "plugins-directory",
+        },
       ],
       "package-product-members": [
         {
@@ -68,6 +81,10 @@
         }, {
           "package": "LifeDesign",
           "product-name": "LifeDesign",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeAI",
+          "product-name": "LifeAI",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "LifeNotify",
@@ -85,6 +102,7 @@
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": "MeinWetter.entitlements",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
@@ -148,6 +166,40 @@
         "PRODUCT_BUNDLE_IDENTIFIER": "io.github.haraldcloude.meinwetter.uitests",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "TEST_TARGET_NAME": "MeinWetter",
+      },
+    }, {
+      "name": "MeinWetterWidget",
+      "id": "54C0761F30D0B03E00DA7A26",
+      "product": "Products/MeinWetterWidget.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "LifeConnect",
+          "product-name": "LifeConnect",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "APPLICATION_EXTENSION_API_ONLY": "YES",
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": "MeinWetterWidget.entitlements",
+        "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "MeinWetterWidget-Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Mein Wetter",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "io.github.haraldcloude.meinwetter.widget",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SKIP_INSTALL": "YES",
       },
     },
   ],

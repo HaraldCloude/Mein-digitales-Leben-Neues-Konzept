@@ -21,7 +21,8 @@ enum WarnungsMelder {
     static func pruefen(kontext: ModelContext, dienste: AppDienste, jetzt: Date = Date()) async -> Int {
         let dienst = WetterDienst(anbieter: dienste.wetter, warnAnbieter: dienste.warnungen, kontext: kontext, jetzt: { jetzt })
         var gefunden: [(ort: String, warnung: Warnung)] = []
-        for ort in OrteDienst(kontext: kontext).orteZumWischen() {
+        let orte = OrteDienst(kontext: kontext).orteZumWischen()
+        for ort in orte {
             let abfrage = Ortsabfrage(ort)
             guard let lage = try? await dienst.warnungen(abfrage, erzwingen: false) else { continue }
             gefunden += lage.warnungen.map { (abfrage.name, $0) }
@@ -34,7 +35,35 @@ enum WarnungsMelder {
         for (ort, warnung) in gefunden where neu.contains(warnung.kennung) && gemeldet.insert(warnung.kennung).inserted {
             await dienste.mitteilungen.senden(mitteilung(warnung, ort: ort, jetzt: jetzt))
         }
-        return gemeldet.count
+
+        // Eigene Schwellen (Etappe W3): aus der Vorhersage, keine amtliche Warnung.
+        var schwellen: [LokaleMitteilung] = []
+        for ort in orte where !dienste.schwellen.fuer(ort: ort.kennung).isEmpty {
+            let abfrage = Ortsabfrage(ort)
+            guard let wetter = try? await dienst.wetter(abfrage, erzwingen: false) else { continue }
+            for schwelle in dienste.schwellen.fuer(ort: ort.kennung) {
+                guard let treffer = Schwellenpruefung.pruefen(schwelle, stunden: wetter.vorhersage.stunden,
+                                                              jetzt: jetzt, kalender: .current) else { continue }
+                schwellen.append(mitteilung(treffer, ort: abfrage.name, ortKennung: ort.kennung, jetzt: jetzt))
+            }
+        }
+        let neueSchwellen = Set(dienste.einstellungen.neu(schwellen.map(\.kennung)))
+        for mitteilung in schwellen where neueSchwellen.contains(mitteilung.kennung) {
+            await dienste.mitteilungen.senden(mitteilung)
+        }
+        return gemeldet.count + neueSchwellen.count
+    }
+
+    static func mitteilung(_ treffer: Schwellenpruefung.Treffer, ort: String, ortKennung: UUID, jetzt: Date) -> LokaleMitteilung {
+        let wann = treffer.schwelle.art == .regen
+            ? Zeitangaben().tag(treffer.tag, jetzt: jetzt)
+            : Zeitangaben().tag(treffer.zeitpunkt, jetzt: jetzt) + ", " + Anzeige.uhrzeit(treffer.zeitpunkt) + " Uhr"
+        return LokaleMitteilung(
+            kennung: "\(treffer.id)-\(ortKennung.uuidString)",
+            appName: AppKennung.meinWetter.name,
+            titel: "\(treffer.schwelle.titel) – \(ort)",
+            text: "Vorhersage: \(treffer.wertText) (\(wann)).\n\(Schwellenpruefung.hinweis)",
+            sprungziel: Sprungziel(app: .meinWetter, bereich: Bereich.warnungen.rawValue).adresse)
     }
 
     /// Erinnert an eine Sicherung, wenn die letzte älter als 30 Tage ist (D027).

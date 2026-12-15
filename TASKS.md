@@ -22,8 +22,27 @@
 - [ ] Oberflächen-Tests auf dem Mac zuverlässig machen (finden das Fenster bei drei Bildschirmen nicht; Erlaubnis ist erteilt)
 - [x] Phase P13 Qualitätssicherung abgenommen (14.12.2026)
 - [ ] VoiceOver und „Erhöhter Kontrast“ einmal am eigenen iPhone ausprobieren (P13)
-- [ ] Phase P14 abnehmen
+- [x] Phase P14 abgenommen (14.12.2026)
 - [ ] GitHub Release „v1.0“ auf `main` anlegen (nach Übernahme des P14-Pull-Requests)
+- [x] Konzept „Mein Wetter 2.0“ abgenommen (14.12.2026)
+- [x] Etappe W1 abgenommen (14.12.2026)
+- [x] Etappe W2: Quellen DWD-Pollenflug und Open-Meteo freigegeben (14.12.2026)
+- [x] Etappe W2 abgenommen (14.12.2026)
+- [ ] Entscheidung: TestFlight und Apple Wetter (WeatherKit) mit dem bezahlten Konto (seit 14.12.2026)
+- [x] Frage G2 beantwortet (b: allgemeine Gießempfehlung je Garten-Ort, 14.12.2026)
+- [x] Etappe W3 abgenommen (14.12.2026)
+- [x] Etappe W4 abgenommen (Archiv, Statistik, Export, erweiterte Sicherung), 14.12.2026
+- [x] Quellen für W5 freigegeben (Bright Sky Radar, DWD-Kartendienst), 14.12.2026
+- [x] Etappe W5 abgenommen (Regenradar, Warnkarte, Modellvergleich), 14.12.2026
+- [x] Apple Karten für das Routenwetter freigegeben, 14.12.2026
+- [x] Etappe W6 abgenommen (Reise- und Routenwetter, Orte weltweit), 15.12.2026
+- [x] Etappe W7 abgenommen (Kurzbefehle, Austausch, Widget), 15.12.2026
+- [ ] Etappe W8: KI-Wetterassistent (umgesetzt, wartet auf Abnahme)
+- [ ] Wetter-Assistent mit echtem Zugangsschlüssel ausprobieren (Harald; je Dienst eine Frage)
+- [ ] Team in Xcode setzen, damit App-Gruppe, Widget und der gemeinsame KI-Verbrauch (iCloud) auf echten Geräten laufen (Harald)
+- [ ] Danach: iCloud-Berechtigung auch für die Mac-Version eintragen und Abgleich auf zwei Geräten prüfen
+- [ ] Mein Leben in die App-Gruppe aufnehmen, damit es die Austauschablage liest
+- [x] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) geklärt, 15.12.2026
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)

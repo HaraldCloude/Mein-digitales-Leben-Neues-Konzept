@@ -12,3 +12,9 @@ public protocol Wetteranbieter: Sendable {
     ///   - tage: Anzahl der Tage, für die Stundenwerte geladen werden.
     func vorhersage(fuer koordinate: Koordinate, ab: Date, tage: Int) async throws(WetterFehler) -> Wettervorhersage
 }
+
+/// Liefert gemessene Stundenwerte vergangener Tage (Archiv, ab Mein Wetter 2.0 W4).
+public protocol Archivanbieter: Sendable {
+    /// Stundenwerte im Zeitraum `von` (einschließlich) bis `bis` (ausschließlich).
+    func messwerte(fuer koordinate: Koordinate, von: Date, bis: Date) async throws(WetterFehler) -> [Wetterstunde]
+}

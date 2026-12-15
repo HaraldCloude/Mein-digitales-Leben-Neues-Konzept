@@ -66,14 +66,23 @@ enum Speicher {
         static var models: [any PersistentModel.Type] { [Wetterstand.self, Warnstand.self] }
     }
 
+    /// Wetterarchiv (Mein Wetter 2.0, W4): eigener Speicher, damit die vorhandenen Speicher unverändert bleiben.
+    enum ArchivV1: VersionedSchema {
+        static let versionIdentifier = Schema.Version(1, 0, 0)
+        static var models: [any PersistentModel.Type] { [Archivtag.self] }
+    }
+
     static func erstellen(nurImArbeitsspeicher: Bool) -> ModelContainer {
         let eigene = Schema(versionedSchema: EigeneDatenV1.self)
         let zwischen = Schema(versionedSchema: ZwischenspeicherV1.self)
-        let alles = Schema([Ort.self, Wetterstand.self, Warnstand.self])
+        let archiv = Schema(versionedSchema: ArchivV1.self)
+        let alles = Schema([Ort.self, Wetterstand.self, Warnstand.self, Archivtag.self])
         let konfigurationen = [
             ModelConfiguration("EigeneDaten", schema: eigene, isStoredInMemoryOnly: nurImArbeitsspeicher,
                                cloudKitDatabase: .none),
             ModelConfiguration("Zwischenspeicher", schema: zwischen, isStoredInMemoryOnly: nurImArbeitsspeicher,
+                               cloudKitDatabase: .none),
+            ModelConfiguration("Archiv", schema: archiv, isStoredInMemoryOnly: nurImArbeitsspeicher,
                                cloudKitDatabase: .none),
         ]
         do {

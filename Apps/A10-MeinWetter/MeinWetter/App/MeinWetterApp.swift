@@ -28,6 +28,9 @@ struct MeinWetterApp: App {
             Self.beispielorteAnlegen(in: speicher)
         }
         dienste = Self.istOberflaechenTest ? .beispiel() : .echt { navigation.oeffne($0) }
+        // Kurzbefehle und Siri nutzen dieselben Dienste (Etappe W7).
+        KurzbefehlZugang.speicher = speicher
+        KurzbefehlZugang.dienste = dienste
     }
 
     var body: some Scene {
@@ -41,6 +44,7 @@ struct MeinWetterApp: App {
         .onChange(of: phase) {
             switch phase {
             case .active:
+                dienste.ki.verbrauch.abgleichen()
                 Task {
                     await WarnungsMelder.pruefen(kontext: speicher.mainContext, dienste: dienste)
                     await WarnungsMelder.sicherungPruefen(dienste: dienste)
@@ -61,7 +65,11 @@ struct MeinWetterApp: App {
         let orte = OrteDienst(kontext: speicher.mainContext)
         Task {
             for name in ["Musterstadt", "Musterdorf"] {
-                if let treffer = try? await BeispielOrtssuche().suche(name).first { orte.hinzufuegen(treffer) }
+                if let treffer = try? await BeispielOrtssuche().suche(name).first {
+                    let ort = orte.hinzufuegen(treffer)
+                    // Musterstadt ist zugleich Garten-Ort, damit die Kachel „Garten heute“ erscheint (Etappe W3).
+                    if name == "Musterstadt" { orte.setzeRolle(.garten, fuer: ort) }
+                }
             }
         }
     }

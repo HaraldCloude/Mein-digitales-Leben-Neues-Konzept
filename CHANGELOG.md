@@ -2,6 +2,61 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Wetter 2.0, Etappe W8)
+- Wetter-Assistent (Funkeln-Symbol im Bereich „Wetter“): Fragen in normaler Sprache zu einem gespeicherten Ort, Vorschau mit allem, was gesendet wird, Antwort mit Kosten
+- Wahl zwischen Claude und ChatGPT, Zugangsschlüssel im Schlüsselbund des Geräts
+- Verbrauchsanzeige für den Monat, auf allen Geräten gleich (über die private iCloud), Limit 10 Euro für beide Dienste und alle Geräte zusammen, Warnung bei 50, 80 und 90 %, Sperre am Limit
+- „Alle Daten löschen“ entfernt auch die KI-Zugangsschlüssel
+- Links zu den Kostenseiten von Anthropic und OpenAI
+- Neues Paket LifeAI mit 14 Tests. Mein Wetter: 3 neue Logik-Tests, 1 neuer Oberflächen-Test
+
+### Hinzugefügt (15.12.2026, Mein Wetter 2.0, Etappe W7)
+- Kurzbefehle und Siri: „Wetter jetzt“, „Wetter morgen“, „Muss ich heute gießen?“ (erscheinen ohne Einrichten in der App „Kurzbefehle“)
+- Widget „Wetter am Wohnort“ für Home- und Sperrbildschirm (iPhone, iPad; Mac ohne Sperrbildschirm-Größen)
+- Austauschablage: Gießempfehlung (für Mein Garten), Trainingsfenster (für Mein Sport), Reisewetter (für Meine Reisen)
+- App-Gruppe für Mein Wetter und das Widget (iPhone, iPad)
+- LifeConnect: `GartenKurzinfo`, `Trainingsfenster`, `ReiseKurzinfo`, 1 neuer Test. Mein Wetter: 3 neue Logik-Tests
+
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W6)
+- Reisewetter (unter „Orte“, Koffer-Symbol): Ziel weltweit und Zeitraum bis 60 Tage; Vorhersage bis 16 Tage, danach Durchschnitt der letzten 3 Jahre
+- Routenwetter: Start, Ziel, Auto, Fahrrad oder zu Fuß, Abfahrt; Karte der Strecke mit Wetter an Punkten entlang der Route zur Ankunftszeit, Hinweise auf Regen, Glätte und Sturm
+- Orte ohne nahe DWD-Station (z. B. Sahara, Neuseeland) zeigen Wetter von Open-Meteo
+- Zwei neue Schalter: „Reisewetter und Orte im Ausland (Open-Meteo)“, „Routenwetter (Apple Karten)“
+- LifeConnect: `OpenMeteoReiseAnbieter`, `OpenMeteoWetterAnbieter`, `WeltweiterWetteranbieter`, `Route`/`AppleRoutenanbieter`, 5 neue Tests. Mein Wetter: 5 neue Logik-Tests, 1 neuer Oberflächen-Test, ein bestehender erweitert
+
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W5)
+- Kachel „Regenradar und Warnkarte“: „Regen ab etwa …“ für den Ort; Karte mit Regenradar (eine Stunde zurück, zwei Stunden voraus, abspielbar) und amtlichen Warngebieten des DWD
+- Kachel „Modellvergleich“: Temperatur und Regen von ICON, ECMWF, GFS und Météo-France übereinander, Einschätzung, wie sicher die Vorhersage ist
+- Drei neue Schalter unter „Zusätzliche Datenquellen“: Modellvergleich, Regenradar, Warnkarte
+- LifeConnect: `OpenMeteoModellAnbieter`, `BrightSkyRadarAnbieter`, `DWDWarnkarte`, 6 neue Tests. Mein Wetter: 5 neue Logik-Tests, 1 neuer Oberflächen-Test, ein bestehender erweitert
+
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W4)
+- Eigenes Wetterarchiv je gespeichertem Ort, rückwirkend bis zum 1. Januar des Vorjahres (Messwerte der DWD-Stationen über Bright Sky)
+- Kachel „Archiv und Statistik“: dieser Monat bisher gegen das Vorjahr; Archiv-Ansicht mit Monat und Jahr, Diagrammen und Kenntagen (Frost-, Eis-, Sommer-, heiße Tage, Regentage, längste Trockenphase)
+- Export: Archiv als CSV (für Numbers und Excel), Orte als JSON, mit Hinweis „nicht verschlüsselt“
+- Sicherung umfasst jetzt auch Kachel-Auswahl, Sport-Grenzwerte, eigene Schwellen und das Archiv
+- LifeConnect: `Archivanbieter` (Messwerte ohne aktuelles Wetter), 1 neuer Test. Mein Wetter: 7 neue Logik-Tests, 1 neuer Oberflächen-Test
+
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W3)
+- Kachel „Garten heute“ (nur bei Orten mit der Rolle Garten): Gießempfehlung aus Regen und Verdunstung der letzten 3 Tage, heute und morgen; Frost und Bodenfrost in der Nacht
+- Kachel „Sportwetter“: beste Zeiten der nächsten 3 Tage für Radfahren und Wandern; Grenzwerte in den Einstellungen änderbar
+- Eigene Schwellen (Frost, Hitze, Sturmböen, Starkregen) je Ort oder für alle Orte, mit Mitteilung und Anzeige unter „Warnungen“; gekennzeichnet als „keine amtliche Warnung“
+- LifeConnect: Sonneneinstrahlung aus Bright Sky. Mein Wetter: 10 neue Logik-Tests, 1 neuer Oberflächen-Test
+
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W2)
+- Kachel „Sonne und Mond“: Auf- und Untergang, Dämmerung, Tageslänge, Mondphase, nächster Voll- und Neumond; auf dem Gerät berechnet
+- Kachel „Pollenflug“ (DWD): acht Pollenarten für heute, morgen, übermorgen; Region aus dem Ort, Teilregion einmal wählbar
+- Kachel „Luftqualität und UV“ (Open-Meteo, Daten CAMS): Europäischer Luftqualitätsindex, Feinstaub, Stickstoffdioxid, Ozon, UV-Index heute und morgen
+- Einstellungen: Schalter je zusätzlicher Quelle; Quellenangaben ergänzt
+- LifeConnect: `DWDPollenAnbieter`, `OpenMeteoLuftAnbieter`, 8 neue Tests. Mein Wetter: 9 neue Logik-Tests, Oberflächen-Test erweitert
+
+### Hinzugefügt (14.12.2026, Mein Wetter 2.0, Etappe W1)
+- Konzept „Mein Wetter 2.0“ mit zwölf Bereichen und Etappenplan W1–W8 (`Dokumentation/Konzepte/MeinWetter-2.0_Konzept.md`)
+- Wetterseite aus Kacheln: Nächste Stunde, Stündlich, Verlauf (Diagramme Temperatur/Regen/Wind), 7 Tage, Wind, Luft, Sonne; Auswahl und Reihenfolge über „Kacheln anpassen“
+- Gefühlte Temperatur, Wind mit Richtung und Böen, Luftfeuchte, Taupunkt, Luftdruck mit Tendenz, Sicht, Bewölkung, Sonnenstunden
+- Rolle je Ort (Zuhause, Garten, Ferienhaus, Arbeit, Sonstiges), auch in der Sicherung
+- LifeConnect: `Wetterdetails`; Bright Sky liefert die weiteren Werte; 3 neue Tests. Mein Wetter: 16 neue Logik-Tests, 1 neuer Oberflächen-Test
+
 ## [1.0] – 14.12.2026 (Phase P14)
 Erste Version von Mein Leben und Mein Wetter (Version 1.0, Build 1). Versionshinweise: `Dokumentation/Veroeffentlichung/Versionshinweise_1.0.md`. Enthält alle Änderungen der Phasen P8 bis P13 (unten).
 

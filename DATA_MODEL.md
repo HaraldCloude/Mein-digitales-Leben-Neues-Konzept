@@ -52,6 +52,8 @@ Die Austauschablage wird nicht über iCloud abgeglichen. Jede App schreibt ihre 
 | Reihenfolge | Position in der Liste „Orte“ und beim Wischen | 1 |
 | Warngebiet | Nummer des DWD-Warngebiets (Gemeinde), einmal beim Anlegen ermittelt; ergänzt in P7 (D042) | – |
 | Angelegt am | Datum | 13.12.2026 |
+| Rolle | Freiwillig: Zuhause, Garten, Ferienhaus, Arbeit oder Sonstiges; zeigt ein Symbol, ab Etappe W3 auch passende Kacheln (Mein Wetter 2.0, D090) | Garten |
+| Pollenregion | Freiwillig: gewählte Teilregion des DWD-Pollenflug-Index, nur wo ein Bundesland mehrere hat (Mein Wetter 2.0, D091); auch in der Sicherung | 92 (Rhein-Main) |
 
 - Orte werden über die Ortssuche hinzugefügt, entfernt, sortiert, und einer wird als Wohnort markiert (NAVIGATION.md 3.3).
 - Der **aktuelle Standort ist kein gespeicherter Ort**. Er wird nur zum Laden des Wetters verwendet und nicht gespeichert. [bestätigt, Interview 4a]
@@ -66,7 +68,7 @@ Die zuletzt geladene Vorhersage je gespeichertem Ort. [bestätigt, Interview 5a]
 | Abgerufen am | Zeitpunkt des Ladens, angezeigt als „Stand: Uhrzeit“ |
 | Quelle | Name des Wetterdienstes (Datenquelle noch offen, O7) |
 | Aktuell | Temperatur, Wettersymbol, Höchst- und Tiefstwert des Tages |
-| Stündlich | Je Stunde für heute und morgen: Uhrzeit, Temperatur, Wettersymbol, Regenwahrscheinlichkeit [Vorschlag für die Werte] |
+| Stündlich | Je Stunde für heute und morgen: Uhrzeit, Temperatur, Wettersymbol, Regenwahrscheinlichkeit; ab Mein Wetter 2.0 zusätzlich Niederschlag, Wind, Böen, Windrichtung, Luftfeuchte, Taupunkt, Luftdruck, Sicht, Bewölkung, Sonnenschein (alle freiwillig, D090) |
 | Täglich | Je Tag für 7 Tage: Datum, Wettersymbol, Höchst- und Tiefstwert, Regenwahrscheinlichkeit [Vorschlag für die Werte] |
 
 - Beim nächsten erfolgreichen Laden wird der alte Stand ersetzt. Es wird kein Wetterverlauf aufbewahrt. [Vorschlag]
@@ -93,6 +95,20 @@ Die zuletzt geladene Vorhersage je gespeichertem Ort. [bestätigt, Interview 5a]
 - Datum der letzten Sicherung (für die Erinnerung nach 30 Tagen). [bestätigt, 6a]
 - Die Standortfreigabe selbst verwaltet das Betriebssystem; die App zeigt nur an, ob sie erteilt ist, und führt zu den Systemeinstellungen. [Vorschlag]
 - Weitere Inhalte der Einstellungen folgen in P6 (O11).
+- Reihenfolge und Auswahl der Wetter-Kacheln (Mein Wetter 2.0, nur auf diesem Gerät, D090).
+- Schalter je zusätzlicher Quelle (Pollenflug, Luftqualität, D091; Modellvergleich, Regenradar, Warnkarte, D094); Sport-Grenzwerte und eigene Schwellen (D092).
+
+### 3.5 Archivtag (eigene Daten, eigener Speicher „Archiv“, nur auf diesem Gerät, Mein Wetter 2.0, D093)
+
+| Feld | Bedeutung | Beispiel |
+|---|---|---|
+| Ort | Kennung des gespeicherten Ortes; wird ein Ort gelöscht, verschwindet sein Archiv | – |
+| Tag | Tagesbeginn | 13.12.2026 |
+| Höchst, Tiefst, Mittel | Temperatur in °C aus den Stundenwerten | 6,2 / 0,8 / 3,4 |
+| Regen, Sonne, Böe | Summe in mm, Summe in Stunden, stärkste Böe in km/h | 2,4 / 1,5 / 38 |
+| Stunden | Anzahl der Stunden mit Messwerten (24 = vollständig) | 24 |
+
+Gefüllt rückwirkend bis zum 1. Januar des Vorjahres aus den Messwerten der DWD-Stationen (Bright Sky).
 
 ## 4. Mein Leben (A01)
 
@@ -185,7 +201,7 @@ Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Hea
 | Speicherort | Die Person wählt den Ort selbst (z. B. Ordner auf dem Mac über die App „Dateien“). | [bestätigt, 6a] |
 | Erinnerung | Mitteilung, wenn die letzte Sicherung älter als 30 Tage ist (über LifeNotify). | [bestätigt, 6a] |
 | Verschlüsselung | Mit einem Passwort, das die Person beim Sichern festlegt. Das Passwort wird nicht gespeichert. Ohne Passwort ist die Sicherung nicht lesbar. | [bestätigt, 7a] |
-| Inhalt | Eigene Daten der App mit Versionsnummer des Datenmodells. Nicht enthalten: Zwischenspeicher, Austauschablage, Zugangsschlüssel. | [Vorschlag] |
+| Inhalt | Eigene Daten der App mit Versionsnummer des Datenmodells. Nicht enthalten: Zwischenspeicher, Austauschablage, Zugangsschlüssel. Mein Wetter ab 2.0 (W4): auch Kachel-Auswahl, Sport-Grenzwerte, eigene Schwellen und das Archiv; ältere Sicherungen bleiben lesbar. | [Vorschlag] |
 | Dateiformat | Eine Datei je App, bei „Alle Apps sichern“ eine Sammeldatei. Innen ein lesbares Format (JSON), außen verschlüsselt. | [Vorschlag] |
 | Wiederherstellen | Datei und Passwort auswählen; nach Rückfrage **ersetzt** die Sicherung die aktuellen Daten der App. Ältere Sicherungen werden auf die aktuelle Modellversion umgestellt. | [Vorschlag] |
 | Auch für Umzug | Dieselbe Datei dient zum Übertragen auf ein neues Gerät (Export/Import). | [Vorschlag] |

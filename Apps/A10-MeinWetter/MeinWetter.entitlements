@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- App-Gruppe für die Austauschablage (Mein Leben, Widget). Braucht auf echten Geräten das Team in Xcode (O16). -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.io.github.haraldcloude.meindigitalesleben</string>
+	</array>
+	<!-- Gemeinsamer KI-Verbrauchszähler über die private iCloud (D098), nur Beträge und Anzahl. -->
+	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
+	<string>$(TeamIdentifierPrefix)$(CFBundleIdentifier)</string>
+</dict>
+</plist>

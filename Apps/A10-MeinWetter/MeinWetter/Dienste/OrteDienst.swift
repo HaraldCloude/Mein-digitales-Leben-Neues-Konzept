@@ -47,6 +47,8 @@ struct OrteDienst {
         let kennung = ort.kennung.uuidString
         try? kontext.delete(model: Wetterstand.self, where: #Predicate { $0.ortKennung == kennung })
         try? kontext.delete(model: Warnstand.self, where: #Predicate { $0.ortKennung == kennung })
+        let ortKennung = ort.kennung
+        try? kontext.delete(model: Archivtag.self, where: #Predicate { $0.ort == ortKennung })   // Archiv des Ortes (W4)
         kontext.delete(ort)
         if warWohnort, let naechster = orte().first(where: { $0.kennung != ort.kennung }) {
             naechster.istWohnort = true
@@ -60,6 +62,19 @@ struct OrteDienst {
     }
 
     /// Verschiebt Orte wie in einer Liste (Positionen wie bei `onMove`).
+    /// Legt die Rolle fest (`nil` = keine).
+    func setzeRolle(_ rolle: OrtRolle?, fuer ort: Ort) {
+        ort.ortRolle = rolle
+        try? kontext.save()
+    }
+
+    /// Merkt sich die Teilregion für den Pollenflug.
+    func setzePollenregion(_ region: Int, fuerKennung kennung: UUID) {
+        guard let ort = orte().first(where: { $0.kennung == kennung }) else { return }
+        ort.pollenregion = region
+        try? kontext.save()
+    }
+
     func verschieben(von quellen: IndexSet, nach ziel: Int) {
         var liste = orte()
         liste.move(fromOffsets: quellen, toOffset: ziel)
