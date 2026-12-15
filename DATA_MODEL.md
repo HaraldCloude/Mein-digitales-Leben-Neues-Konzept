@@ -171,7 +171,7 @@ Nur die Datenarten, die sich aus APP_KATALOG.md ergeben. Felder, Beziehungen und
 
 | App | Eigene Daten | Liefert an andere Apps (Austauschablage) |
 |---|---|---|
-| A02 Mein Garten (MG1 gebaut: siehe 5.1) | Pflanzen, Beete, Gartenarbeiten mit Erinnerung, Ernten | Tagesaufgaben (z. B. gießen) → Mein Leben; Ernte → Meine Küche |
+| A02 Mein Garten (MG2 gebaut: siehe 5.1) | Pflanzen, Beete, Gartenarbeiten mit Erinnerung, Ernten | Tagesaufgaben (z. B. gießen) → Mein Leben; Ernte → Meine Küche |
 | A05 Meine Küche | Rezepte, Vorrat, Essensplan | Fehlende Zutaten → Mein Einkauf |
 | A06 Mein Einkauf | Einkaufslisten mit Einträgen | Einkaufsausgaben → Meine Finanzen |
 | A07 Meine Finanzen | Einnahmen und Ausgaben (nur selbst eingetragen); Monatsübersicht wird berechnet, nicht gespeichert | – |
@@ -183,10 +183,13 @@ Nur die Datenarten, die sich aus APP_KATALOG.md ergeben. Felder, Beziehungen und
 
 Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Health in iCloud abzulegen. Das ist ein weiterer Grund, sie nur anzuzeigen und nicht zu kopieren. Genau geprüft wird das vor dem Bau von A03.
 
-### 5.1 Mein Garten (A02), Stand MG1
+### 5.1 Mein Garten (A02), Stand MG2
 - **Beet:** Kennung, Name, Art (Beet, Hochbeet, Gewächshaus, Topf oder Kübel, Rasen, Sonstiges), Größe in m² (freiwillig), Lage (freiwillig), Notiz, angelegt am.
 - **Pflanze:** Kennung, Name, Sorte, Anzahl, gepflanzt am (freiwillig), Status (aktiv, abgeerntet, entfernt), frostempfindlich, Notiz, angelegt am, Beet (freiwillig).
-- Wird ein Beet gelöscht, bleiben seine Pflanzen ohne Beet erhalten. Die Sicherung enthält alle Beete und Pflanzen.
+- **Gartenarbeit:** Kennung, Titel, Art, fällig am (Tag, gespeichert als 12 Uhr), Wiederholung (Text, z. B. `tage:3`), erinnern, abgeschlossen, angelegt am, Beet oder Pflanze (freiwillig).
+- **Erledigung (Verlauf):** Kennung, Titel und „wofür“ als Kopie, erledigt am, war fällig am (für „Rückgängig“), Arbeit (freiwillig).
+- Wird ein Beet oder eine Pflanze gelöscht, bleiben Pflanzen und Arbeiten ohne diese Zuordnung erhalten. Wird eine Arbeit gelöscht, bleibt ihr Verlauf.
+- Die Sicherung enthält alles (Datenversion 2; Version 1 aus MG1 bleibt lesbar).
 
 ## 6. Abgleich zwischen den eigenen Geräten (iCloud)
 

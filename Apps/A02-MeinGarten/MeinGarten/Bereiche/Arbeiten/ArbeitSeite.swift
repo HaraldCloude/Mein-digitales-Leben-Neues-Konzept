@@ -33,7 +33,7 @@ private struct ArbeitInhalt: View {
         let verlauf = arbeit.verlauf
         List {
             Section("Angaben") {
-                LabeledContent("Art") { Label(arbeit.arbeitsArt.bezeichnung, systemImage: arbeit.arbeitsArt.symbol) }
+                LabeledContent("Art", value: arbeit.arbeitsArt.bezeichnung)
                 LabeledContent("Für", value: arbeit.wofuer ?? "Ganzer Garten")
                 LabeledContent("Fällig", value: arbeit.abgeschlossen ? "erledigt" : faelligText(arbeit.faelligAm, jetzt: Date()))
                 LabeledContent("Wiederholung", value: arbeit.rhythmus.text)

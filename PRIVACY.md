@@ -31,7 +31,7 @@ Ergänzt in Phase P5 (13.12.2026, abgenommen am 13.12.2026). Kennzeichnung wie i
 | Private iCloud der Person | Eigene Daten der App (z. B. Orte) | Nur wenn der Abgleich in der App eingeschaltet ist (anfangs aus) | [bestätigt, 1a, 2a] |
 | Anthropic oder OpenAI (LifeAI), Wetter-Assistent in Mein Wetter (D097) | Nur das, was die App vor dem Senden anzeigt: Frage, Ortsname, Wetterdaten, Warnungen, bei Garten-Orten die Gießempfehlung; keine Koordinaten. Dazu der eigene Zugangsschlüssel zur Anmeldung | Nur nach Bestätigung im Einzelfall, nie automatisch | [bestätigt, 8a; Dienste bestätigt 15.12.2026] |
 
-Mein Garten (Stand MG1) sendet nichts und braucht keine Berechtigungen.
+Mein Garten (Stand MG2) sendet nichts. Einzige Berechtigung: Mitteilungen, gefragt bei der ersten Arbeit mit Erinnerung. Die Erinnerungen plant das Gerät selbst; sie zeigen die Titel der fälligen Arbeiten, je nach Geräteeinstellung auch auf dem Sperrbildschirm.
 
 Sonst verlässt nichts das Gerät. Es gibt keine Werbung, kein Tracking, keine Analysedienste und keine Absturzberichte an Dritte. [bestätigt K4 / Projektregel]
 

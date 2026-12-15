@@ -67,16 +67,4 @@ enum ArbeitsArt: String, CaseIterable, Identifiable, Codable, Sendable {
         case .sonstiges: "Sonstiges"
         }
     }
-
-    var symbol: String {
-        switch self {
-        case .giessen: "drop"
-        case .duengen: "sparkles"
-        case .schneiden: "scissors"
-        case .saeen: "circle.grid.3x3"
-        case .pflanzen: "leaf"
-        case .jaeten: "trash"
-        case .sonstiges: "wrench.and.screwdriver"
-        }
-    }
 }
