@@ -52,7 +52,7 @@ final class MeinLebenUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Nachrichten"].exists)
         app.swipeUp()
         XCTAssertTrue(app.buttons["app-A10"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["app-A02"].exists)   // nicht gebaute Apps nicht auf „Heute“
+        XCTAssertFalse(app.buttons["app-A03"].exists)   // nicht gebaute Apps nicht auf „Heute“
     }
 
     @MainActor
@@ -61,7 +61,8 @@ final class MeinLebenUITests: XCTestCase {
         bereich("Apps", in: app)
         XCTAssertTrue(app.buttons["app-A01"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["app-A10"].isEnabled)
-        XCTAssertFalse(app.buttons["app-A02"].isEnabled)
+        XCTAssertTrue(app.buttons["app-A02"].isEnabled)
+        XCTAssertFalse(app.buttons["app-A03"].isEnabled)
         app.swipeUp()
         XCTAssertTrue(app.buttons["app-A16"].waitForExistence(timeout: 5))
     }
@@ -71,8 +72,31 @@ final class MeinLebenUITests: XCTestCase {
         let app = starteApp()
         bereich("Einstellungen", in: app)
         XCTAssertTrue(app.staticTexts["Freigaben"].waitForExistence(timeout: 5) || app.staticTexts["FREIGABEN"].exists)
-        XCTAssertTrue(app.staticTexts["Über die App"].exists || app.staticTexts["ÜBER DIE APP"].exists)
         XCTAssertTrue(app.buttons["alle-daten-loeschen"].exists)
+        let ueber = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Über die App'")).firstMatch
+        for _ in 0..<3 where !ueber.waitForExistence(timeout: 2) { app.swipeUp() }   // auf kleinen Geräten weiter unten
+        XCTAssertTrue(ueber.exists)
+    }
+
+    /// Ganz oben stehen Wochentag, Datum, Kalenderwoche und Uhrzeit; digital oder analog wählt man in den Einstellungen.
+    @MainActor
+    func testDatumUndUhrDigitalUndAnalog() throws {
+        let app = starteApp()
+        func kopf(_ art: String) -> XCUIElement {
+            app.descendants(matching: .any).matching(identifier: "datum-und-uhr-\(art)").firstMatch
+        }
+        XCTAssertTrue(kopf("digital").waitForExistence(timeout: 10))
+        XCTAssertTrue(kopf("digital").label.contains("Kalenderwoche"))
+        XCTAssertLessThan(kopf("digital").frame.maxY, app.otherElements["kachel-Wetter"].firstMatch.frame.minY)
+        bildschirmfoto("Digital", von: app)
+        bereich("Einstellungen", in: app)
+        let analog = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Analog'")).firstMatch
+        XCTAssertTrue(analog.waitForExistence(timeout: 5))
+        analog.tap()
+        bildschirmfoto("Wahl", von: app)
+        bereich("Heute", in: app)
+        XCTAssertTrue(kopf("analog").waitForExistence(timeout: 5))
+        bildschirmfoto("Analog", von: app)
     }
 
     /// iPad mit Tastatur und Mac: Tastenkürzel (Phase P12). Auf dem iPhone übersprungen.
@@ -109,7 +133,7 @@ final class MeinLebenUITests: XCTestCase {
 
         app.typeKey(",", modifierFlags: .command)                     // Einstellungen
         let loeschen = app.buttons["alle-daten-loeschen"]
-        if !loeschen.waitForExistence(timeout: 5) { app.swipeUp() }   // steht weiter unten in der Liste
+        for _ in 0..<4 where !loeschen.waitForExistence(timeout: 2) { app.swipeUp() }   // steht weiter unten in der Liste
         XCTAssertTrue(loeschen.waitForExistence(timeout: 5))
         app.typeKey("1", modifierFlags: .command)
         XCTAssertTrue(wetter.waitForExistence(timeout: 5))

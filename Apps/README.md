@@ -5,7 +5,7 @@ Hier liegen die eigenständigen Anwendungen von „Mein digitales Leben“. Jede
 | Nr. | App | Verzeichnis | Status |
 |---|---|---|---|
 | A01 | Mein Leben | `A01-MeinLeben/` | Geplant |
-| A02 | Mein Garten | `A02-MeinGarten/` | Geplant |
+| A02 | Mein Garten | `A02-MeinGarten/` | Etappe MG1 gebaut |
 | A03 | Meine Gesundheit | `A03-MeineGesundheit/` | Geplant |
 | A04 | Mein Sport | `A04-MeinSport/` | Geplant |
 | A05 | Meine Küche | `A05-MeineKueche/` | Geplant |

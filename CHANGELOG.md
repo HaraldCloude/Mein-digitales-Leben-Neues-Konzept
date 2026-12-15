@@ -2,6 +2,23 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (15.12.2026, Mein Leben)
+- „Heute“ zeigt ganz oben Wochentag, Datum, Kalenderwoche und Uhrzeit, digital oder analog (Wahl in den Einstellungen)
+
+### Hinzugefügt (15.12.2026, Mein Garten, Etappe MG1)
+- Neue App „Mein Garten“ für iPhone, iPad und Mac: Beete und Pflanzen anlegen, ändern, löschen und suchen
+- Verschlüsselte Sicherung, Wiederherstellen und „Alle Daten löschen“ in den Einstellungen
+- Mein Leben zeigt Mein Garten unter „Apps“ und „Heute“ als verfügbar
+
+### Behoben (15.12.2026)
+- Schrift in der Erkennungsfarbe war in allen Apps viel zu dunkel (D102)
+- Hinweise zu iCloud und „Alle Apps sichern“ nannten noch das fehlende Apple-Entwicklerkonto
+- Installationsanleitung: gemeinsame Projektdatei statt einzelner Projekte, damit die Pakete gefunden werden
+
+### Hinzugefügt (15.12.2026, Datenaustausch)
+- Mein Leben zeigt auf „Heute“ das Wetter aus Mein Wetter (App-Gruppe auf iPhone, iPad und Mac)
+- Widget und Austausch von Mein Wetter auch in der Mac-Version berechtigt
+
 ### Hinzugefügt (15.12.2026, Mein Wetter 2.0, Etappe W8)
 - Wetter-Assistent (Funkeln-Symbol im Bereich „Wetter“): Fragen in normaler Sprache zu einem gespeicherten Ort, Vorschau mit allem, was gesendet wird, Antwort mit Kosten
 - Wahl zwischen Claude und ChatGPT, Zugangsschlüssel im Schlüsselbund des Geräts

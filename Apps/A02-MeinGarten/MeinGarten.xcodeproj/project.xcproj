@@ -1,0 +1,176 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    "Debug",
+    "Release",
+  ],
+  "localizations": {
+    "development": "de",
+    "supported": [
+      "Base",
+    ],
+  },
+  "packages": [
+    {
+      "kind": "local",
+      "path": "../../Packages/LifeConnect",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeDesign",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeTime",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeNotify",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeBackup",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeSettings",
+    },
+  ],
+  "files": [
+    {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/MeinGarten.app", "id": "546E64FB30D1399E0069B4DF", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/MeinGartenTests.xctest", "id": "5473A23930D1399E005AD5F4", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/MeinGartenUITests.xctest", "id": "547502AF30D1399F00C96818", "type": "wrapper.cfbundle", "index": false },
+      ],
+    },
+    { "kind": "folder", "path": "MeinGarten", "target-membership": [ "MeinGarten" ] },
+    { "kind": "folder", "path": "MeinGartenTests", "target-membership": [ "MeinGartenTests" ] },
+    { "kind": "folder", "path": "MeinGartenUITests", "target-membership": [ "MeinGartenUITests" ] },
+  ],
+  "targets": [
+    {
+      "name": "MeinGarten",
+      "id": "546E64FA30D1399E0069B4DF",
+      "product": "Products/MeinGarten.app",
+      "product-type": "application",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "LifeBackup",
+          "product-name": "LifeBackup",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeConnect",
+          "product-name": "LifeConnect",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeDesign",
+          "product-name": "LifeDesign",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeNotify",
+          "product-name": "LifeNotify",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeSettings",
+          "product-name": "LifeSettings",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeTime",
+          "product-name": "LifeTime",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "DEVELOPMENT_TEAM": "7CP23T6B9N",
+        "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_HARDENED_RUNTIME": "YES",
+        "ENABLE_PREVIEWS": "YES",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "MeinGarten-Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Mein Garten",
+        "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
+        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
+        "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+        ],
+        "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]": [
+          "$(inherited)",
+          "@executable_path/../Frameworks",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "io.github.haraldcloude.meingarten",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+      },
+    }, {
+      "name": "MeinGartenTests",
+      "id": "5473A23830D1399E005AD5F4",
+      "product": "Products/MeinGartenTests.xctest",
+      "product-type": "bundle.unit-test",
+      "dependencies": [
+        "MeinGarten",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "BUNDLE_LOADER": "$(TEST_HOST)",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "PRODUCT_BUNDLE_IDENTIFIER": "io.github.haraldcloude.meingarten.tests",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/MeinGarten.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MeinGarten",
+      },
+    }, {
+      "name": "MeinGartenUITests",
+      "id": "547502AE30D1399F00C96818",
+      "product": "Products/MeinGartenUITests.xctest",
+      "product-type": "bundle.ui-testing",
+      "dependencies": [
+        "MeinGarten",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "PRODUCT_BUNDLE_IDENTIFIER": "io.github.haraldcloude.meingarten.uitests",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "TEST_TARGET_NAME": "MeinGarten",
+      },
+    },
+  ],
+  "build-settings": {
+    "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "CODE_SIGN_IDENTITY[sdk=macosx*]": "-",
+    "CODE_SIGN_STYLE": "Automatic",
+    "CURRENT_PROJECT_VERSION": "1",
+    "DEBUG_INFORMATION_FORMAT[config=Debug]": "dwarf",
+    "ENABLE_TESTABILITY[config=Debug]": "YES",
+    "ENABLE_USER_SCRIPT_SANDBOXING": "YES",
+    "IPHONEOS_DEPLOYMENT_TARGET": "26.0",
+    "MACOSX_DEPLOYMENT_TARGET": "26.0",
+    "MARKETING_VERSION": "0.1",
+    "ONLY_ACTIVE_ARCH[config=Debug]": "YES",
+    "SDKROOT": "auto",
+    "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator macosx",
+    "SUPPORTS_MACCATALYST": "NO",
+    "SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD": "NO",
+    "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG",
+    "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
+    "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
+    "SWIFT_STRICT_CONCURRENCY": "complete",
+    "SWIFT_TREAT_WARNINGS_AS_ERRORS": "NO",
+    "SWIFT_VERSION": "6.0",
+    "TARGETED_DEVICE_FAMILY": "1,2",
+  },
+}

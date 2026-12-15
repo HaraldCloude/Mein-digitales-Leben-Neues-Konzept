@@ -1,6 +1,12 @@
 # Aufgaben
 
 ## Offen
+- [x] Mein Leben: Datum und Uhr auf „Heute“ abgenommen (D103, 15.12.2026)
+- [x] P15 Mein Garten, Etappe MG1 abgenommen (15.12.2026)
+- [ ] P15 Mein Garten, vor MG4: Quelle der Aussaat- und Erntemonate zeigen und freigeben lassen
+- [ ] P15 Mein Garten: App-Kennung bei Apple anmelden (vorher fragen), danach auf dem iPhone installierbar
+- [ ] Mein Wetter und Mein Leben auf dem iPhone 13 Pro Max installieren (Auftraggeber, über `MeinDigitalesLeben.xcworkspace`)
+- [x] P15 Mein Garten: Konzept abgenommen (15.12.2026, D101)
 - [x] Swift- und Git-Version auf dem MacBook geprüft: Swift 6.4.2, Git 2.54.0 (P8, 13.12.2026)
 - [x] Phase P2 abgenommen (13.12.2026)
 - [ ] Aufgaben und Reihenfolge von A11–A16 festlegen (später)
@@ -41,7 +47,7 @@
 - [ ] Wetter-Assistent mit echtem Zugangsschlüssel ausprobieren (Harald; je Dienst eine Frage)
 - [x] Team in Xcode gesetzt, App-Gruppe und iCloud bei Apple angemeldet, Mac-Version eingerichtet (D099), 15.12.2026
 - [ ] Mein Wetter auf zwei echten Geräten starten und den gemeinsamen KI-Verbrauch vergleichen (Harald)
-- [ ] Mein Leben in die App-Gruppe aufnehmen, damit es die Austauschablage liest
+- [x] Mein Leben in die App-Gruppe aufgenommen, liest das Wetter aus der Austauschablage (D100), 15.12.2026
 - [x] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) geklärt, 15.12.2026
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)

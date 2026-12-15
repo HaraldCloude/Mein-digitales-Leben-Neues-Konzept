@@ -34,7 +34,9 @@ Weitere Regeln für alle Apps:
 
 ### 2.2 Bereich „Heute“ (Startbildschirm)
 
-Vier Kacheln untereinander, in dieser Reihenfolge [bestätigt]:
+Ganz oben: Wochentag, Datum, Kalenderwoche und Uhrzeit, digital oder analog (Wahl in den Einstellungen). [bestätigt, 15.12.2026, D103]
+
+Darunter vier Kacheln untereinander, in dieser Reihenfolge [bestätigt]:
 
 | Kachel | Inhalt | Tippen öffnet |
 |---|---|---|
@@ -82,6 +84,10 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 ### 3.4 Bereich „Warnungen“
 - Liste der aktiven DWD-Warnungen für alle gespeicherten Orte, die schwerste zuerst. Tippen zeigt den vollständigen Warntext. [Vorschlag]
 - Ohne Warnung: Hinweis „Keine Warnungen“. [Vorschlag]
+
+## 3a. Mein Garten (A02), Stand MG1
+- Bereiche: **Beete**, **Pflanzen**, **Einstellungen**. „Arbeiten“ folgt in MG2, „Ernte“ in MG4.
+- App-Adresse `meingarten://` mit `beete`, `pflanzen`, `einstellungen`.
 
 ## 4. Bildschirmübersicht (erste Referenz)
 

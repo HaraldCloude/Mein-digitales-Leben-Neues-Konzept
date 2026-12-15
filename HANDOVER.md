@@ -171,7 +171,14 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Paket `Packages/LifeAI`; App: `Bereiche/Assistent/`, `Dienste/Wetterfrage.swift` (baut den gesendeten Text), `AppDienste.ki` und `kiLimitEuro`.
   - Preise und Modelle stehen fest in `KIDienst.swift` (Stand 15.12.2026); bei Änderungen der Anbieter dort anpassen.
   - Mit echtem Schlüssel und echter KI-Antwort noch nicht ausprobiert; das Antwortformat ist nach der Dokumentation der Anbieter nachgebaut.
-  - Gemeinsamer Verbrauch (D098): `KIAbgleich.swift`, `KIVerbrauch.swift`. Berechtigung in `MeinWetter.entitlements` (iPhone, iPad) und `MeinWetter-Mac.entitlements` (Mac), Team 7CP23T6B9N (D099). Signierte Builds: `xcodebuild … -allowProvisioningUpdates`. Ohne Berechtigung zählt ein Gerät nur sich selbst und zeigt einen Hinweis.
+  - Gemeinsamer Verbrauch (D098): `KIAbgleich.swift`, `KIVerbrauch.swift`. Berechtigung in `MeinWetter.entitlements` (alle Plattformen, D100), Team 7CP23T6B9N (D099). Signierte Builds: `xcodebuild … -allowProvisioningUpdates`. Ohne Berechtigung zählt ein Gerät nur sich selbst und zeigt einen Hinweis.
   - Oberflächen-Test: `-KIFastHalb` startet mit 4,99 Euro Verbrauch.
   - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W8_*.png`.
-- Mein Wetter 2.0 (W1–W8) ist vollständig abgenommen. Als Nächstes folgt P15 (Mein Garten), erst nach ausdrücklicher Freigabe.
+- Datenaustausch (D100): Mein Leben liest über die App-Gruppe `A10.json` und zeigt das Wetter auf „Heute“. Trainingsfenster, Gießempfehlung und Reisewetter liegen in der Ablage, werden von Mein Leben aber noch nicht angezeigt.
+- Mein Wetter 2.0 (W1–W8) ist vollständig abgenommen. P15 (Mein Garten) ist seit 15.12.2026 begonnen: Konzept `Dokumentation/Konzepte/MeinGarten_Konzept.md` abgenommen (1a–5a, D101).
+- Mein Garten, Etappe MG1 (abgenommen am 15.12.2026): `Apps/A02-MeinGarten`, Zweig `feature/mein-garten-mg1`.
+  - Bereiche Beete, Pflanzen, Einstellungen. „Arbeiten“ kommt in MG2, „Ernte“ in MG4; ab MG2 wird „arbeiten“ der Startbereich.
+  - Logik in `Dienste/GartenDienst.swift`, Eingabe über Entwürfe (`Modelle/Entwurf.swift`), Sicherung in `Dienste/GartenSicherung.swift` (datenVersion 1). Seiten merken sich nur Kennungen (`Ziel`).
+  - Team ist eingetragen, die App-Kennung aber nicht bei Apple angemeldet. Vor dem ersten Build mit `-allowProvisioningUpdates` fragen. Keine App-Gruppe bis MG3, keine Mitteilungen bis MG2.
+  - Testargumente: `-Oberflaechentest`, `-Beispielgarten`.
+- Xcode immer über `MeinDigitalesLeben.xcworkspace` öffnen. Sind zwei App-Projekte einzeln offen, meldet Xcode „Missing package product“.

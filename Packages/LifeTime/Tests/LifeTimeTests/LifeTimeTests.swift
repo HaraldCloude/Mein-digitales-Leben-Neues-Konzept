@@ -49,3 +49,12 @@ private let jetzt = Date(timeIntervalSince1970: 1_797_186_600)
     #expect(zeit.aelterAls(tagen: 30, jetzt.addingTimeInterval(-31 * 86_400), jetzt: jetzt))
     #expect(!zeit.aelterAls(tagen: 30, jetzt.addingTimeInterval(-29 * 86_400), jetzt: jetzt))
 }
+
+@Test func wochentagDatumUndKalenderwoche() {
+    #expect(zeit.wochentag(jetzt) == "Sonntag")
+    #expect(zeit.datumLang(jetzt) == "13. Dezember 2026")
+    #expect(zeit.kalenderwoche(jetzt) == 50)                                     // Sonntag gehört zur alten Woche
+    #expect(zeit.kalenderwoche(jetzt.addingTimeInterval(86_400)) == 51)          // Montag, 14.12.2026
+    #expect(zeit.kalenderwoche(jetzt.addingTimeInterval(19 * 86_400)) == 53)     // 1.1.2027 liegt noch in KW 53
+    #expect(zeit.kalenderwoche(jetzt.addingTimeInterval(22 * 86_400)) == 1)      // Montag, 4.1.2027
+}

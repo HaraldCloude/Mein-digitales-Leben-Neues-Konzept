@@ -22,6 +22,7 @@ public struct LifeTheme: Sendable, Hashable {
     }
 
     public static let meinLeben = fuer("A01")
+    public static let meinGarten = fuer("A02")
     public static let meinWetter = fuer("A10")
 
     private static let alle: [String: LifeTheme] = Dictionary(uniqueKeysWithValues: [

@@ -1,7 +1,9 @@
 # A02 – Mein Garten
 
-Status: Geplant. Es gibt noch kein Konzept und keinen Programmcode.
+Status: Etappe MG1 abgenommen (15.12.2026). Konzept: `Dokumentation/Konzepte/MeinGarten_Konzept.md`.
 
-Diese App ist die erste Referenzimplementierung des Projekts.
+- Beete und Pflanzen anlegen, ändern, löschen und suchen
+- Einstellungen mit verschlüsselter Sicherung
+- Alle Daten bleiben auf dem Gerät, die App ruft nichts aus dem Internet ab
 
-Aufgaben, Funktionen und Abhängigkeiten werden erst in den Projektphasen festgelegt und hier ergänzt.
+Es folgen: Gartenarbeiten mit Erinnerung (MG2), Austausch mit Mein Wetter und Mein Leben (MG3), Ernte, Fotos und Pflanzenliste (MG4), iCloud-Abgleich (MG5).

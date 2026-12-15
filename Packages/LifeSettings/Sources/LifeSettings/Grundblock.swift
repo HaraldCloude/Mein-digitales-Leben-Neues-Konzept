@@ -118,12 +118,12 @@ extension LifeEinstellungen where Eigenes == EmptyView {
 
 // MARK: - Abschnitte
 
-/// Ohne bezahltes Apple-Entwicklerkonto gibt es keinen iCloud-Abgleich (O16): nur ein Hinweis.
+/// Der iCloud-Abgleich der eigenen Daten ist noch in keiner App eingebaut: nur ein Hinweis.
 struct ICloudAbschnitt: View {
     var body: some View {
         Section("iCloud-Abgleich") {
-            LifeNotice(.info, "Nicht verfügbar",
-                       nebentext: "Der Abgleich über iCloud braucht das bezahlte Apple-Entwicklerkonto. Deine Daten bleiben auf diesem Gerät.")
+            LifeNotice(.info, "Noch nicht verfügbar",
+                       nebentext: "Der Abgleich deiner Daten über iCloud ist in dieser App noch nicht eingebaut. Deine Daten bleiben auf diesem Gerät.")
         }
     }
 }
