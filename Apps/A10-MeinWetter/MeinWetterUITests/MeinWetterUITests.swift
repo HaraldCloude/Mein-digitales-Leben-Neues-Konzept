@@ -424,6 +424,57 @@ final class MeinWetterUITests: XCTestCase {
         XCTAssertTrue(scrolleBis(app.descendants(matching: .any)["kachel-wind"].firstMatch, in: app))
     }
 
+    // MARK: KI-Assistent (Etappe W8)
+
+    /// Schlüssel eingeben → Frage → Vorschau → Senden → Antwort und Warnung bei 50 %. Kein Internet, erfundene Antwort.
+    @MainActor
+    func testAssistentMitVorschauUndWarnung() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-Oberflaechentest", "-Beispielorte", "-KIFastHalb"]
+        #if os(macOS)
+        app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
+        #endif
+        app.launch()
+        app.activate()
+        let oeffnen = app.buttons["assistent-oeffnen"].firstMatch
+        XCTAssertTrue(oeffnen.waitForExistence(timeout: 10))
+        oeffnen.tap()
+
+        let einrichten = app.buttons["assistent-einrichten"].firstMatch
+        XCTAssertTrue(einrichten.waitForExistence(timeout: 5))
+        einrichten.tap()
+        let feld = app.secureTextFields["ki-schluessel-feld"].firstMatch
+        XCTAssertTrue(feld.waitForExistence(timeout: 5))
+        feld.tap()
+        feld.typeText("testschluessel")
+        app.buttons["ki-schluessel-speichern"].firstMatch.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["ki-schluessel-da"].firstMatch.waitForExistence(timeout: 5))
+        bild("W8-Einstellungen", in: app)
+        app.navigationBars.buttons.firstMatch.tap()
+
+        let beispiel = app.buttons["assistent-beispiel"].firstMatch
+        XCTAssertTrue(beispiel.waitForExistence(timeout: 5))
+        beispiel.tap()
+        bild("W8-Frage", in: app)
+        app.buttons["assistent-vorschau"].firstMatch.tap()
+
+        let senden = app.buttons["assistent-senden"].firstMatch
+        XCTAssertTrue(senden.waitForExistence(timeout: 10), "Vorschau fehlt")
+        XCTAssertTrue(scrolleBis(app.staticTexts["assistent-inhalt"].firstMatch, in: app), "Inhalt fehlt")
+        XCTAssertTrue(app.staticTexts["assistent-inhalt"].firstMatch.label.contains("Ort: Musterstadt"))
+        bild("W8-Vorschau", in: app)
+        for _ in 0..<6 where !senden.isHittable { app.swipeDown() }
+        senden.tap()
+
+        let warnung = app.alerts.firstMatch
+        XCTAssertTrue(warnung.waitForExistence(timeout: 10), "Warnung bei 50 % fehlt")
+        XCTAssertTrue(warnung.label.contains("50 %"))
+        bild("W8-Warnung", in: app)
+        warnung.buttons["OK"].tap()
+        XCTAssertTrue(scrolleBis(app.staticTexts["assistent-antwort"].firstMatch, in: app), "Antwort fehlt")
+        bild("W8-Antwort", in: app)
+    }
+
     // MARK: Startzeit (Phase P13)
 
     /// Misst die Startzeit (fünf Starts). Nur auf dem iPhone-Simulator, um das Prüfskript nicht zu verlängern.

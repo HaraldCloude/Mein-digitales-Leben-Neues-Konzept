@@ -162,7 +162,7 @@ Markierungen: **[vorhanden]** gibt es schon in 1.0 · **[neu]** · **[Frage]** b
 | DWD-Pollenflug | nichts Persönliches (Datei für ganz Deutschland) | Pollen | einzeln freigeben |
 | Open-Meteo | gerundete Koordinate | Modelle, Luftqualität, Verdunstung, Orte im Ausland | einzeln freigeben |
 | Apple Karten | Start und Ziel einer Route | Routenwetter | einzeln freigeben |
-| KI-Online-Dienst | Frage und Wetterdaten | nur falls K1 = online | Bestätigung je Anfrage |
+| KI-Online-Dienst (Anthropic oder OpenAI) | Frage, Ortsname und Wetterdaten | Wetter-Assistent | freigegeben 15.12.2026; Bestätigung je Anfrage |
 
 Jede Quelle lässt sich in den Einstellungen abschalten. Ist sie aus, fehlt nur der zugehörige Bereich, alles andere läuft weiter.
 
@@ -199,4 +199,4 @@ Die Reihenfolge geht vom Einfachen und Nützlichen zum Aufwendigen. Die Karten (
 | Nr. | Frage | Vorschlag | Bis |
 |---|---|---|---|
 | G2 | Woher kennt Mein Wetter die Beete, solange es Mein Garten noch nicht gibt? | **Antwort 14.12.2026: b** – vorerst eine allgemeine Gießempfehlung je Garten-Ort; Beete kommen mit Mein Garten | W3 |
-| K2 | Welcher KI-Dienst, wer legt den Zugangsschlüssel an, welches Kostenlimit? | z. B. Claude über die Anthropic-API; den Schlüssel legst du selbst an, er liegt nur im Schlüsselbund des Geräts | W8 |
+| K2 | Welcher KI-Dienst, wer legt den Zugangsschlüssel an, welches Kostenlimit? | **Antwort 15.12.2026:** Auswahl zwischen Claude und ChatGPT; Limit 10 Euro im Monat; Verbrauchsanzeige; Warnung bei 50, 80 und 90 %. Den Schlüssel legst du selbst an, er liegt nur im Schlüsselbund des Geräts (D097) | W8 |

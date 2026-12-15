@@ -37,10 +37,11 @@
 - [x] Apple Karten für das Routenwetter freigegeben, 14.12.2026
 - [x] Etappe W6 abgenommen (Reise- und Routenwetter, Orte weltweit), 15.12.2026
 - [x] Etappe W7 abgenommen (Kurzbefehle, Austausch, Widget), 15.12.2026
-- [ ] Etappe W8: KI-Wetterassistent (vorher K2 klären: Dienst, Zugangsschlüssel, Kostenlimit)
+- [ ] Etappe W8: KI-Wetterassistent (umgesetzt, wartet auf Abnahme)
+- [ ] Wetter-Assistent mit echtem Zugangsschlüssel ausprobieren (Harald; je Dienst eine Frage)
 - [ ] Team in Xcode setzen, damit App-Gruppe und Widget auf echten Geräten laufen (Harald)
 - [ ] Mein Leben in die App-Gruppe aufnehmen, damit es die Austauschablage liest
-- [ ] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) klären
+- [x] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) geklärt, 15.12.2026
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)

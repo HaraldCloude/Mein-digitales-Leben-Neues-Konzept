@@ -13,6 +13,7 @@ struct WetterAnsicht: View {
     @Query(sort: \Ort.reihenfolge) private var orte: [Ort]
     @State private var standortFreigabe: Freigabe = .nichtGefragt
     @State private var passtKachelnAn = false
+    @State private var zeigtAssistent = false
 
     /// Wohnort zuerst, dann die übrigen Orte.
     private var gespeicherte: [Ort] { orte.filter(\.istWohnort) + orte.filter { !$0.istWohnort } }
@@ -53,12 +54,19 @@ struct WetterAnsicht: View {
             .navigationTitle("Wetter")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
+                    Button { zeigtAssistent = true } label: {
+                        Label("Wetter-Assistent", systemImage: "sparkles")
+                    }
+                    .accessibilityIdentifier("assistent-oeffnen")
+                }
+                ToolbarItem(placement: .primaryAction) {
                     Button { passtKachelnAn = true } label: {
                         Label("Kacheln anpassen", systemImage: "square.grid.2x2")
                     }
                     .accessibilityIdentifier("kacheln-anpassen")
                 }
             }
+            .sheet(isPresented: $zeigtAssistent) { AssistentAnsicht(dienste: dienste) }
             .sheet(isPresented: $passtKachelnAn) { KachelnAnpassenAnsicht(kacheln: dienste.kacheln) }
         }
         .onAppear { standortFreigabe = dienste.standort.freigabe }

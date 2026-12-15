@@ -52,7 +52,7 @@ struct WarnAnzeige: Equatable {
 @MainActor
 final class WetterDienst {
     static let hoechstalter: TimeInterval = 30 * 60
-    static let tage = 7
+    nonisolated static let tage = 7
 
     private let anbieter: any Wetteranbieter
     private let warnAnbieter: any Warnungsanbieter

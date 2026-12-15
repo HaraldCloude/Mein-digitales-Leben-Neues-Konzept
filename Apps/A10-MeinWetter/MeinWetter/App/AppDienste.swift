@@ -3,6 +3,7 @@
 // Mein Wetter – steckt die Dienste zusammen (echte oder Beispieldaten).
 
 import Foundation
+import LifeAI
 import LifeBackup
 import LifeConnect
 import LifeNotify
@@ -32,6 +33,8 @@ final class AppDienste {
     let reise: ReiseEinstellungen
     /// Routenwetter (Etappe W6).
     let route: RoutenDienst
+    /// KI-Wetterassistent (Etappe W8): sendet nur nach Vorschau und Bestätigung.
+    let ki: KIAssistent
 
     init(wetter: any Wetteranbieter, warnungen: any Warnungsanbieter,
          ortssuche: any Ortssuche, standort: any Standortanbieter, ablage: any Austauschablage,
@@ -43,7 +46,8 @@ final class AppDienste {
          schwellen: SchwellenEinstellungen = SchwellenEinstellungen(speicher: .standard),
          archiv: (any Archivanbieter)? = nil,
          reise: ReiseEinstellungen = ReiseEinstellungen(speicher: .standard),
-         routen: (any Routenanbieter)? = nil) {
+         routen: (any Routenanbieter)? = nil,
+         ki: KIAssistent? = nil) {
         self.wetter = wetter
         self.warnungen = warnungen
         self.ortssuche = ortssuche
@@ -61,7 +65,11 @@ final class AppDienste {
         self.archiv = ArchivDienst(anbieter: archiv ?? BeispielAnbieter())
         self.reise = reise
         self.route = RoutenDienst(routen: routen ?? BeispielRoute(), wetter: wetter, quellen: self.umwelt.quellen)
+        self.ki = ki ?? BeispielKI.assistent(speicher: .standard)
     }
+
+    /// Monatslimit für alle KI-Dienste zusammen (Vorgabe von Harald, D097).
+    static let kiLimitEuro = 10
 
     /// Echte Dienste: Bright Sky, Apple-Ortssuche, Core Location, Apple-Mitteilungen.
     /// - Parameter beimAntippen: öffnet das Sprungziel einer angetippten Mitteilung.
@@ -77,7 +85,10 @@ final class AppDienste {
                           umwelt: UmweltDienst(pollen: DWDPollenAnbieter(), luft: OpenMeteoLuftAnbieter(), modelle: OpenMeteoModellAnbieter(),
                                                radar: BrightSkyRadarAnbieter(), warnkachel: { DWDWarnkarte.kachel(x: $0, y: $1, z: $2) },
                                                reise: OpenMeteoReiseAnbieter(), quellen: quellen),
-                          archiv: brightSky, routen: AppleRoutenanbieter())
+                          archiv: brightSky, routen: AppleRoutenanbieter(),
+                          ki: KIAssistent(anbieter: OnlineKI(),
+                                          schluessel: AppleSchluesselbund(app: "io.github.haraldcloude.meinwetter"),
+                                          verbrauch: KIVerbrauch(limitEuro: kiLimitEuro, speicher: .standard), speicher: .standard))
     }
 
     /// Erfundene Daten, kein Internet, kein Standort (Vorschauen, Oberflächen-Tests).
@@ -92,7 +103,8 @@ final class AppDienste {
                                         quellen: QuellenEinstellungen(speicher: testSpeicher)),
                    sport: SportEinstellungen(speicher: testSpeicher),
                    schwellen: SchwellenEinstellungen(speicher: testSpeicher),
-                   reise: ReiseEinstellungen(speicher: testSpeicher))
+                   reise: ReiseEinstellungen(speicher: testSpeicher),
+                   ki: BeispielKI.assistent(speicher: testSpeicher))
     }
 
     /// Leerer Einstellungsspeicher nur für diesen Lauf.

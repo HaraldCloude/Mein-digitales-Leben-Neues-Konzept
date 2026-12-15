@@ -2,6 +2,7 @@
 // Laufen ohne Internet mit erfundenen Daten.
 
 import Foundation
+import LifeAI
 import LifeConnect
 import LifeBackup
 import LifeNotify
@@ -857,4 +858,45 @@ private func zweiTage() -> Wettervorhersage {
     #expect(datei.reise?.tage.first?.istVorhersage == false)
     // Ohne App-Gruppe wird nichts geschrieben.
     Austausch.meldeReise(reise, ablage: OrdnerAblage(ordner: nil), jetzt: jetzt)
+}
+
+// MARK: - KI-Assistent (Etappe W8)
+
+@Test func wetterfrageEnthaeltNurDatenDerApp() {
+    let jetzt = beginn.addingTimeInterval(9 * 3600)
+    let warnung = Warnung(kennung: "w", art: "Frost", stufe: .gering, ueberschrift: "Amtliche WARNUNG vor FROST", text: "", gueltigVon: nil,
+                          gueltigBis: jetzt.addingTimeInterval(3600))
+    let trocken = Gartenrechnung.Giessempfehlung(regenVorher: 0, verdunstungVorher: 8, regenErwartet: 0, verdunstungErwartet: 5, menge: 15)
+    let frage = Wetterfrage.erstellen(frage: " Kann ich morgen Rasen mähen? ", ort: "Musterstadt", vorhersage: zweiTage(), warnungen: [warnung],
+                                      giessen: trocken, jetzt: jetzt, kalender: kalender)
+    let zeilen = frage.inhalt.components(separatedBy: "\n")
+    #expect(zeilen.first == "Ort: Musterstadt")
+    #expect(zeilen.last == "Frage: Kann ich morgen Rasen mähen?")
+    #expect(frage.inhalt.contains("Aktuell: 5°, bewölkt"))
+    #expect(frage.inhalt.contains("Wetterwarnung: Amtliche WARNUNG vor FROST"))
+    #expect(frage.inhalt.contains("Garten: Heute gießen: etwa 15 l/m²"))
+    #expect(frage.inhalt.contains("Regen, 4° bis 8°, Regen 70 %"))
+    // Vergangene Stunden von heute fehlen: 48 − 9 = 39 Stundenzeilen.
+    #expect(zeilen.drop { !$0.hasPrefix("Stunden") }.filter { $0.contains("°") }.count == 39)
+}
+
+@Test func wetterfrageFasstSpaetereStundenZusammen() {
+    let stunden = (0..<(7 * 24)).map { h in
+        Wetterstunde(zeit: beginn.addingTimeInterval(TimeInterval(h) * 3600), temperatur: 10, symbol: .regen, regenwahrscheinlichkeit: 50,
+                     details: Wetterdetails(niederschlag: 0.5, boeen: Double(h % 3) * 10))
+    }
+    let vorhersage = Wettervorhersage(abgerufenAm: beginn, aktuell: AktuellesWetter(zeit: beginn, temperatur: 10, symbol: .regen), stunden: stunden, quelle: "Test")
+    let frage = Wetterfrage.erstellen(frage: "Regen?", ort: "X", vorhersage: vorhersage, warnungen: nil, giessen: nil, jetzt: beginn, kalender: kalender)
+    let bloecke = frage.inhalt.components(separatedBy: "\n").filter { $0.hasPrefix("ab ") }
+    #expect(bloecke.count == 40)
+    #expect(bloecke.first?.contains("10°, Regen, Regen 50 %, 1,5 mm, Böen 20 km/h") == true)
+    #expect(frage.inhalt.contains("Amtliche Warnungen:\nnicht verfügbar"))
+    // Eine Frage bleibt bei beiden Diensten unter 25 Cent Höchstkosten.
+    #expect(KIDienst.allCases.allSatisfy { frage.hoechstkosten($0) < 250_000 })
+}
+
+@Test func euroAnzeige() {
+    #expect(Anzeige.euro(0) == "0,00 €")
+    #expect(Anzeige.euro(5_000) == "unter 0,01 €")
+    #expect(Anzeige.euro(1_234_567) == "1,23 €")
 }

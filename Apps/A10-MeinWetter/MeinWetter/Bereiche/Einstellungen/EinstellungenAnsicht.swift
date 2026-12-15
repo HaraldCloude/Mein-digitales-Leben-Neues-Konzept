@@ -2,6 +2,7 @@
 // Gemeinsamer Grundblock aus LifeSettings: iCloud (Hinweis), Sicherung der Orte, Mitteilungen bei Warnungen,
 // Freigabe Standort, Alle Daten löschen, Über die App.
 
+import LifeAI
 import LifeConnect
 import LifeSettings
 import SwiftData
@@ -29,6 +30,22 @@ struct EinstellungenAnsicht: View {
             } header: {
                 Text("Garten, Sport und Schwellen")
             }
+            Section {
+                NavigationLink {
+                    KIEinstellungenAnsicht(ki: dienste.ki)
+                } label: {
+                    LabeledContent {
+                        Text(dienste.ki.eingerichtet.isEmpty ? "Aus" : "\(dienste.ki.verbrauch.prozent) %")
+                    } label: {
+                        Label("Wetter-Assistent", systemImage: "sparkles")
+                    }
+                }
+                .accessibilityIdentifier("einstellung-ki")
+            } header: {
+                Text("KI")
+            } footer: {
+                Text("Claude oder ChatGPT, eigener Zugangsschlüssel, Verbrauch im Monat.")
+            }
             QuellenAbschnitt(quellen: dienste.umwelt.quellen)
             ExportAbschnitt()
         }
@@ -53,8 +70,11 @@ struct EinstellungenAnsicht: View {
                 exportieren: { try OrteSicherung.exportieren(kontext, dienste: dienste) },
                 wiederherstellen: { try OrteSicherung.wiederherstellen($0, datenVersion: $1, in: kontext, dienste: dienste) }),
             sicherungsStand: dienste.sicherungsStand,
-            loeschenText: "Löscht alle Orte, das gespeicherte Wetter und das Archiv auf diesem Gerät.",
-            loeschen: { DatenLoeschen.alles(in: kontext) })
+            loeschenText: "Löscht alle Orte, das gespeicherte Wetter, das Archiv und die KI-Zugangsschlüssel auf diesem Gerät.",
+            loeschen: {
+                DatenLoeschen.alles(in: kontext)
+                for dienst in KIDienst.allCases { dienste.ki.setzeSchluessel(nil, fuer: dienst) }
+            })
     }
 }
 

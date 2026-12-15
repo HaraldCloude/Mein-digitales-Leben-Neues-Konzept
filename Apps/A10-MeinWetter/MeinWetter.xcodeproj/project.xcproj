@@ -29,6 +29,9 @@
     }, {
       "kind": "local",
       "path": "../../Packages/LifeSettings",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeAI",
     },
   ],
   "files": [
@@ -78,6 +81,10 @@
         }, {
           "package": "LifeDesign",
           "product-name": "LifeDesign",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "LifeAI",
+          "product-name": "LifeAI",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "LifeNotify",

@@ -167,4 +167,10 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - `Austausch` meldet Gießempfehlung (Garten-Kachel), Trainingsfenster (beim Laden des Wohnorts), Reisewetter (Reise-Ansicht) und lädt danach das Widget neu.
   - Im Simulator geprüft: App-Gruppe vorhanden, `A10.json` mit echten Werten geschrieben, Widget zeigt sie, Kurzbefehle erscheinen in der App „Kurzbefehle“. Auf echten Geräten nicht geprüft (Team fehlt).
   - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W7_*.png`.
-- Nächste Etappe nach Abnahme: W8 (KI-Wetterassistent), vorher K2 klären.
+- Etappe W8 umgesetzt (D097), wartet auf Abnahme:
+  - Paket `Packages/LifeAI`; App: `Bereiche/Assistent/`, `Dienste/Wetterfrage.swift` (baut den gesendeten Text), `AppDienste.ki` und `kiLimitEuro`.
+  - Preise und Modelle stehen fest in `KIDienst.swift` (Stand 15.12.2026); bei Änderungen der Anbieter dort anpassen.
+  - Mit echtem Schlüssel und echter KI-Antwort noch nicht ausprobiert; das Antwortformat ist nach der Dokumentation der Anbieter nachgebaut.
+  - Oberflächen-Test: `-KIFastHalb` startet mit 4,99 Euro Verbrauch.
+  - Bildschirmfotos `Dokumentation/Konzepte/Prototyp/W8_*.png`.
+- Mit der Abnahme von W8 ist Mein Wetter 2.0 vollständig; danach geht es mit P15 (Mein Garten) weiter.

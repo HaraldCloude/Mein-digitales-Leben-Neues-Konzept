@@ -106,6 +106,12 @@ enum Anzeige {
         return "\(minuten / 60) Std. \(minuten % 60) Min."
     }
 
+    /// „1,23 €“ aus millionstel Euro; kleine Beträge als „unter 0,01 €“.
+    static func euro(_ mikro: Int) -> String {
+        if mikro > 0 && mikro < 10_000 { return "unter 0,01 €" }
+        return (Double(mikro) / 1_000_000).formatted(.number.precision(.fractionLength(2)).locale(Locale(identifier: "de_DE"))) + " €"
+    }
+
     /// „Fr. 25.12.“.
     static func tag(_ datum: Date) -> String {
         datum.formatted(.dateTime.weekday(.abbreviated).day(.twoDigits).month(.twoDigits).locale(Locale(identifier: "de_DE")))

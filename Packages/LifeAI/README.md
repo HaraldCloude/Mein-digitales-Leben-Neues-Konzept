@@ -1,9 +1,13 @@
 # LifeAI
 
-Status: Geplant. Gemeinsames Swift Package für mehrere Apps.
+Status: Umgesetzt seit 15.12.2026 (D097), genutzt von Mein Wetter. Gemeinsames Swift Package, nutzt kein anderes Life-Paket und keine fremde Bibliothek.
 
-Aufgabe und Schnittstellen werden nach technischer Prüfung festgelegt und hier beschrieben.
+Aufgabe: Fragen an den gewählten KI-Dienst (Claude oder ChatGPT) senden, Zugangsschlüssel verwahren, Kosten begrenzen.
 
-Festlegungen aus P5 (13.12.2026): Daten gehen nie automatisch an KI-Dienste; vor jedem Senden Anzeige und Bestätigung; Schlüssel im Apple-Schlüsselbund, nur auf diesem Gerät (PRIVACY.md Abschnitt 5, SECURITY.md).
+- `KIDienst`, `KIPreis`: Dienste, Modelle, Listenpreise. Bei Preisänderungen hier anpassen, auch `KIPreis.stand`.
+- `OnlineKI`: Abruf über HTTPS bei Anthropic (Messages API) und OpenAI (Responses API).
+- `AppleSchluesselbund`: Schlüssel nur auf diesem Gerät.
+- `KIVerbrauch`: zählt je Monat, warnt bei 50, 80 und 90 %, sperrt am Limit.
+- `KIAssistent`: verbindet die Teile für die App.
 
-Aufgaben und Schnittstellen aus P6 (abgenommen am 13.12.2026): PACKAGES.md Abschnitt 8.
+Pflicht für jede App: Daten gehen nie automatisch an KI-Dienste. Vor jedem Senden zeigt die App den vollständigen Inhalt und wartet auf Bestätigung (D028, PRIVACY.md Abschnitt 5, SECURITY.md).
