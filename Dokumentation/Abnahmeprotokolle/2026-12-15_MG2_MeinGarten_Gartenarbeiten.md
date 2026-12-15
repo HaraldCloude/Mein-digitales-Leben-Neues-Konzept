@@ -2,7 +2,7 @@
 
 - Datum: 15.12.2026
 - Grundlage: Konzept Mein Garten (D101), Festlegungen D104
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen** (Entscheidung A von Harald, 15.12.2026)
 
 ## Umfang
 - Neuer Startbereich „Arbeiten“ mit Überfällig, Heute und Demnächst; Arbeiten für den ganzen Garten, ein Beet oder eine Pflanze.

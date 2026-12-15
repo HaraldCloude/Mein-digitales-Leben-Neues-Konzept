@@ -180,7 +180,7 @@ Konzept abgenommen (D089), Arbeitszweig `feature/mein-wetter-2-konzept`. Etappe 
   - Bereiche Beete, Pflanzen, Einstellungen. „Ernte“ kommt in MG4.
   - Logik in `Dienste/GartenDienst.swift`, Eingabe über Entwürfe (`Modelle/Entwurf.swift`), Sicherung in `Dienste/GartenSicherung.swift` (datenVersion 1). Seiten merken sich nur Kennungen (`Ziel`).
   - Team ist eingetragen, die App-Kennung aber nicht bei Apple angemeldet. Vor dem ersten Build mit `-allowProvisioningUpdates` fragen. Keine App-Gruppe bis MG3.
-- Mein Garten, Etappe MG2 (gebaut am 15.12.2026, Abnahme offen): Zweig `feature/mein-garten-mg2`, enthält auch `feature/mein-leben-uhr` (D103).
+- Mein Garten, Etappe MG2 (abgenommen am 15.12.2026): Zweig `feature/mein-garten-mg2`, enthält auch `feature/mein-leben-uhr` (D103).
   - `Erinnerungsplan` berechnet die Mitteilungen (D104), `HauptAnsicht` plant sie bei jeder Änderung und beim Öffnen neu. Wird die App länger als 30 Tage nicht geöffnet, kommen nur noch Mitteilungen an neuen Fälligkeitstagen.
   - Neue Modelle ohne Umstellungsplan ergänzt; ein Test öffnet einen MG1-Speicher.
   - Testargumente: `-Oberflaechentest`, `-Beispielgarten`.
