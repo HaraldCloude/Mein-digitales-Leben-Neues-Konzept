@@ -44,6 +44,7 @@ struct MeinWetterApp: App {
         .onChange(of: phase) {
             switch phase {
             case .active:
+                dienste.ki.verbrauch.abgleichen()
                 Task {
                     await WarnungsMelder.pruefen(kontext: speicher.mainContext, dienste: dienste)
                     await WarnungsMelder.sicherungPruefen(dienste: dienste)

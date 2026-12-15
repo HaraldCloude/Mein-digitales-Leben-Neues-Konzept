@@ -61,6 +61,7 @@ struct EinstellungenAnsicht: View {
                            ("Pollenflug", "Deutscher Wetterdienst (DWD)"),
                            ("Luftqualität und UV", "Open-Meteo.com, Daten CAMS/Copernicus"),
                            ("Ortssuche", "Apple Karten")],
+            datenHinweis: "Deine Orte und Einstellungen bleiben auf diesem Gerät. Über deine private iCloud werden nur Beträge und Anzahl der KI-Fragen abgeglichen. Es gibt kein Konto, keine Werbung und keine Auswertung.",
             freigaben: [FreigabeZeile(art: .standort, stand: { standort.freigabe },
                                       anfragen: { await standort.freigabeAnfragen() })],
             freigabenHinweis: "Der Standort wird nur während der Nutzung abgefragt, auf etwa 1 km gerundet und nicht gespeichert.",

@@ -5,9 +5,10 @@
 ### Hinzugefügt (15.12.2026, Mein Wetter 2.0, Etappe W8)
 - Wetter-Assistent (Funkeln-Symbol im Bereich „Wetter“): Fragen in normaler Sprache zu einem gespeicherten Ort, Vorschau mit allem, was gesendet wird, Antwort mit Kosten
 - Wahl zwischen Claude und ChatGPT, Zugangsschlüssel im Schlüsselbund des Geräts
-- Verbrauchsanzeige für den Monat, Limit 10 Euro für beide Dienste zusammen, Warnung bei 50, 80 und 90 %, Sperre am Limit
+- Verbrauchsanzeige für den Monat, auf allen Geräten gleich (über die private iCloud), Limit 10 Euro für beide Dienste und alle Geräte zusammen, Warnung bei 50, 80 und 90 %, Sperre am Limit
 - „Alle Daten löschen“ entfernt auch die KI-Zugangsschlüssel
-- Neues Paket LifeAI mit 11 Tests. Mein Wetter: 3 neue Logik-Tests, 1 neuer Oberflächen-Test
+- Links zu den Kostenseiten von Anthropic und OpenAI
+- Neues Paket LifeAI mit 14 Tests. Mein Wetter: 3 neue Logik-Tests, 1 neuer Oberflächen-Test
 
 ### Hinzugefügt (15.12.2026, Mein Wetter 2.0, Etappe W7)
 - Kurzbefehle und Siri: „Wetter jetzt“, „Wetter morgen“, „Muss ich heute gießen?“ (erscheinen ohne Einrichten in der App „Kurzbefehle“)

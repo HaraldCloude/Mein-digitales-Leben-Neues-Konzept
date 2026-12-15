@@ -27,6 +27,7 @@ Ergänzt in Phase P5 (13.12.2026, abgenommen am 13.12.2026). Kennzeichnung wie i
 | Open-Meteo, Luftqualität und UV (D091) | Auf etwa 1 km gerundete Lage des angezeigten Ortes | Beim Anzeigen der Kachel „Luftqualität und UV“, höchstens stündlich je Ort; abschaltbar. Kostenfrei nur für nicht-kommerzielle Nutzung | [bestätigt, 14.12.2026] |
 | Apple-Ortssuche (D031) | Der eingegebene Ortsname | Beim Hinzufügen eines Ortes | [Vorschlag] |
 | DWD-Warnungen über Bright Sky (D030) | Gespeicherte Orte: nur die Nummer des Warngebiets (einmal beim Anlegen des Ortes dessen Koordinaten); aktueller Standort: auf etwa 1 km gerundeter Ort | Beim Laden der Warnungen | [bestätigt P7, 5a, D042] |
+| Private iCloud der Person: KI-Verbrauch in Mein Wetter (D098) | Nur Beträge, Anzahl der Fragen und eine zufällige Gerätekennung | Immer, sobald der Wetter-Assistent benutzt wird, damit alle Geräte dieselbe Summe zeigen | [bestätigt, 15.12.2026] |
 | Private iCloud der Person | Eigene Daten der App (z. B. Orte) | Nur wenn der Abgleich in der App eingeschaltet ist (anfangs aus) | [bestätigt, 1a, 2a] |
 | Anthropic oder OpenAI (LifeAI), Wetter-Assistent in Mein Wetter (D097) | Nur das, was die App vor dem Senden anzeigt: Frage, Ortsname, Wetterdaten, Warnungen, bei Garten-Orten die Gießempfehlung; keine Koordinaten. Dazu der eigene Zugangsschlüssel zur Anmeldung | Nur nach Bestätigung im Einzelfall, nie automatisch | [bestätigt, 8a; Dienste bestätigt 15.12.2026] |
 
@@ -53,7 +54,7 @@ Sonst verlässt nichts das Gerät. Es gibt keine Werbung, kein Tracking, keine A
 | Austauschablage (Meldungen an Mein Leben; ab D096 auch Gießempfehlung, Trainingsfenster, Reisewetter; liest auch das Widget) | Nur Gerät, Ordner der App-Gruppe | Bis erledigt, abgelaufen oder höchstens 7 Tage; Gießempfehlung 1 Tag, Trainingsfenster bis zu ihrem Ende, Reisewetter bis 1 Tag nach Reiseende |
 | Termine aus dem Apple Kalender | Werden nicht gespeichert, nur angezeigt | – |
 | Zugangsschlüssel (KI-Dienste) | Apple-Schlüsselbund, nur dieses Gerät | Bis die Person sie entfernt, auch über „Alle Daten löschen“ |
-| KI-Verbrauch (Beträge und Anzahl je Monat und Dienst, D097) | Nur Gerät | 13 Monate; bleibt bei „Alle Daten löschen“ erhalten, damit das Limit gilt |
+| KI-Verbrauch (Beträge und Anzahl je Monat und Dienst, zufällige Gerätekennung, D098) | Gerät und private iCloud | 13 Monate; bleibt bei „Alle Daten löschen“ erhalten, damit das Limit gilt |
 | Fragen und Antworten des Wetter-Assistenten | Werden nicht gespeichert | Bis die Ansicht geschlossen wird |
 | Sicherungsdateien | Ort, den die Person wählt; mit Passwort verschlüsselt | Liegt in der Hand der Person |
 

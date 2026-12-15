@@ -39,7 +39,8 @@
 - [x] Etappe W7 abgenommen (Kurzbefehle, Austausch, Widget), 15.12.2026
 - [ ] Etappe W8: KI-Wetterassistent (umgesetzt, wartet auf Abnahme)
 - [ ] Wetter-Assistent mit echtem Zugangsschlüssel ausprobieren (Harald; je Dienst eine Frage)
-- [ ] Team in Xcode setzen, damit App-Gruppe und Widget auf echten Geräten laufen (Harald)
+- [ ] Team in Xcode setzen, damit App-Gruppe, Widget und der gemeinsame KI-Verbrauch (iCloud) auf echten Geräten laufen (Harald)
+- [ ] Danach: iCloud-Berechtigung auch für die Mac-Version eintragen und Abgleich auf zwei Geräten prüfen
 - [ ] Mein Leben in die App-Gruppe aufnehmen, damit es die Austauschablage liest
 - [x] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) geklärt, 15.12.2026
 - [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)

@@ -45,6 +45,14 @@ public enum KIDienst: String, CaseIterable, Codable, Identifiable, Sendable {
         }
     }
 
+    /// Seite des Anbieters mit den tatsächlich berechneten Kosten.
+    public var abrechnungsSeite: URL {
+        switch self {
+        case .claude: URL(string: "https://platform.claude.com/spending/cost")!
+        case .chatGPT: URL(string: "https://platform.openai.com/settings/organization/usage")!
+        }
+    }
+
     public var preis: KIPreis {
         switch self {
         case .claude: KIPreis(eingabe: 4, ausgabe: 20)

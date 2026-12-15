@@ -70,8 +70,9 @@ private struct FesteKI: KIAnbieter {
 }
 
 @MainActor @Test func warnungenUndSperre() throws {
-    let defaults = speicher()
-    let v = KIVerbrauch(limitEuro: 10, speicher: defaults)
+    let datei = FileManager.default.temporaryDirectory.appending(path: "LifeAI-\(UUID())/stand.json")
+    defer { try? FileManager.default.removeItem(at: datei.deletingLastPathComponent()) }
+    let v = KIVerbrauch(limitEuro: 10, datei: datei, abgleich: TestAbgleich())
     func buche(_ euro: Double) -> Int? {
         let betrag = Int(euro * 1_000_000)
         return v.vormerken(betrag, dienst: .claude).flatMap { v.abrechnen($0, kosten: betrag) }
@@ -85,11 +86,11 @@ private struct FesteKI: KIAnbieter {
     #expect(v.vormerken(800_000, dienst: .chatGPT) != nil)
     #expect(v.rest == 0)
     // Übersteht einen Neustart.
-    #expect(KIVerbrauch(limitEuro: 10, speicher: defaults).rest == 0)
+    #expect(KIVerbrauch(limitEuro: 10, datei: datei, abgleich: TestAbgleich()).rest == 0)
 }
 
 @MainActor @Test func achtzigProzent() throws {
-    let v = KIVerbrauch(limitEuro: 10, speicher: speicher())
+    let v = KIVerbrauch(limitEuro: 10, datei: nil, abgleich: TestAbgleich())
     for (betrag, schwelle) in [(5_000_000, 50), (3_000_000, 80), (1_000_000, 90)] {
         let posten = try #require(v.vormerken(betrag, dienst: .claude))
         #expect(v.abrechnen(posten, kosten: betrag) == schwelle)
@@ -100,7 +101,7 @@ private struct FesteKI: KIAnbieter {
     var kalender = Calendar(identifier: .gregorian)
     kalender.timeZone = TimeZone(identifier: "Europe/Berlin")!
     var jetzt = kalender.date(from: DateComponents(year: 2026, month: 12, day: 31, hour: 23))!
-    let v = KIVerbrauch(limitEuro: 10, speicher: speicher(), jetzt: { jetzt }, kalender: kalender)
+    let v = KIVerbrauch(limitEuro: 10, datei: nil, abgleich: TestAbgleich(), jetzt: { jetzt }, kalender: kalender)
     let posten = try #require(v.vormerken(6_000_000, dienst: .claude))
     jetzt = jetzt.addingTimeInterval(2 * 3600)
     #expect(v.aktuell.summe == 0)
@@ -114,7 +115,7 @@ private struct FesteKI: KIAnbieter {
     func assistent(_ ergebnis: Result<KIAntwort, KIFehler>, schluessel: [KIDienst: String] = [.claude: "t"]) -> KIAssistent {
         let s = speicher()
         return KIAssistent(anbieter: FesteKI(ergebnis: ergebnis), schluessel: TestSchluessel(schluessel),
-                           verbrauch: KIVerbrauch(limitEuro: 10, speicher: s), speicher: s)
+                           verbrauch: KIVerbrauch(limitEuro: 10, datei: nil, abgleich: TestAbgleich()), speicher: s)
     }
     let gut = assistent(.success(KIAntwort(text: "Ja", eingabeToken: 3000, ausgabeToken: 1000)))
     #expect(try await gut.fragen(frage, an: .claude).kosten == 38_400)
@@ -135,11 +136,61 @@ private struct FesteKI: KIAnbieter {
 @MainActor @Test func schluesselPruefen() {
     let s = speicher()
     let a = KIAssistent(anbieter: FesteKI(ergebnis: .failure(.limitErreicht)), schluessel: TestSchluessel(),
-                        verbrauch: KIVerbrauch(limitEuro: 10, speicher: s), speicher: s)
+                        verbrauch: KIVerbrauch(limitEuro: 10, datei: nil, abgleich: TestAbgleich()), speicher: s)
     #expect(!a.setzeSchluessel("  ", fuer: .claude))
     #expect(!a.setzeSchluessel("zwei wörter", fuer: .claude))
     #expect(a.setzeSchluessel(" abc\n", fuer: .chatGPT))
     #expect(a.eingerichtet == [.chatGPT])
     #expect(a.setzeSchluessel(nil, fuer: .chatGPT))
     #expect(a.eingerichtet.isEmpty)
+}
+
+@MainActor @Test func alleGeraeteZaehlenGemeinsam() throws {
+    let iCloud = TestAbgleich()
+    let iPhone = KIVerbrauch(limitEuro: 10, datei: nil, abgleich: iCloud)
+    let iPad = KIVerbrauch(limitEuro: 10, datei: nil, abgleich: iCloud)
+    func buche(_ v: KIVerbrauch, _ betrag: Int, _ dienst: KIDienst) throws -> Int? {
+        v.abrechnen(try #require(v.vormerken(betrag, dienst: dienst)), kosten: betrag)
+    }
+    #expect(try buche(iPhone, 3_000_000, .claude) == nil)
+    #expect(iPad.aktuell.summe == 3_000_000)
+    #expect(try buche(iPad, 2_000_000, .chatGPT) == 50)      // zusammen 5 Euro
+    #expect(iPhone.aktuell == iPad.aktuell)
+    #expect(iPhone.geraete == 2)
+    #expect(iPhone.diesesGeraet.summe == 3_000_000)
+    #expect(try buche(iPhone, 1_000_000, .claude) == nil)    // 50 % wurde schon auf dem iPad gemeldet
+    #expect(iPad.vormerken(4_000_001, dienst: .claude) == nil)   // Limit gilt für alle zusammen
+    #expect(iPad.rest == 4_000_000)
+
+    // Ein neues Gerät sieht sofort den Gesamtstand.
+    #expect(KIVerbrauch(limitEuro: 10, datei: nil, abgleich: iCloud).aktuell.summe == 6_000_000)
+}
+
+@MainActor @Test func ohneICloudZaehltNurDiesesGeraet() throws {
+    let datei = FileManager.default.temporaryDirectory.appending(path: "LifeAI-\(UUID())/stand.json")
+    defer { try? FileManager.default.removeItem(at: datei.deletingLastPathComponent()) }
+    let v = KIVerbrauch(limitEuro: 10, datei: datei, abgleich: TestAbgleich(erreichbar: false))
+    _ = v.vormerken(1_000_000, dienst: .claude)
+    #expect(!v.abgleichMoeglich)
+    #expect(v.aktuell.summe == 1_000_000)
+
+    // Später mit iCloud: Der eigene Stand wird nachgetragen, einmal und nicht doppelt.
+    let iCloud = TestAbgleich()
+    let spaeter = KIVerbrauch(limitEuro: 10, datei: datei, abgleich: iCloud)
+    #expect(spaeter.abgleichMoeglich)
+    #expect(spaeter.aktuell.summe == 1_000_000)
+    #expect(iCloud.eintraege.count == 1)
+    #expect(KIVerbrauch(limitEuro: 10, datei: nil, abgleich: iCloud).aktuell.summe == 1_000_000)
+}
+
+@MainActor @Test func abgleichEnthaeltNurBetraegeUndAnzahl() async throws {
+    let iCloud = TestAbgleich()
+    let a = KIAssistent(anbieter: FesteKI(ergebnis: .success(KIAntwort(text: "Antworttext", eingabeToken: 3000, ausgabeToken: 1000))),
+                        schluessel: TestSchluessel([.claude: "geheim"]),
+                        verbrauch: KIVerbrauch(limitEuro: 10, datei: nil, abgleich: iCloud), speicher: speicher())
+    _ = try await a.fragen(frage, an: .claude)
+    let daten = try #require(iCloud.eintraege.values.first)
+    let monate = try #require(JSONSerialization.jsonObject(with: daten) as? [String: [String: Any]])
+    #expect(Set(try #require(monate.values.first).keys) == ["kosten", "fragen", "gewarnt"])
+    for geheim in ["Antworttext", "geheim", "Daten und Frage"] { #expect(!String(decoding: daten, as: UTF8.self).contains(geheim)) }
 }

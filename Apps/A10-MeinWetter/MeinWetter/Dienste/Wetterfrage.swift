@@ -113,7 +113,7 @@ struct BeispielKI: KIAnbieter {
 
     /// „-KIFastHalb“ (nur Oberflächen-Tests): Verbrauch knapp unter 50 %, damit die nächste Frage die Warnung auslöst.
     @MainActor static func assistent(speicher: UserDefaults) -> KIAssistent {
-        let verbrauch = KIVerbrauch(limitEuro: AppDienste.kiLimitEuro, speicher: speicher)
+        let verbrauch = KIVerbrauch(limitEuro: AppDienste.kiLimitEuro, datei: nil, abgleich: TestAbgleich())
         if ProcessInfo.processInfo.arguments.contains("-KIFastHalb"), let posten = verbrauch.vormerken(4_990_000, dienst: .claude) {
             verbrauch.abrechnen(posten, kosten: 4_990_000)
         }

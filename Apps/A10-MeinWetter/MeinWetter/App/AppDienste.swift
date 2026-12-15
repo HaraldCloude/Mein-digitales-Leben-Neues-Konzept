@@ -68,7 +68,7 @@ final class AppDienste {
         self.ki = ki ?? BeispielKI.assistent(speicher: .standard)
     }
 
-    /// Monatslimit für alle KI-Dienste zusammen (Vorgabe von Harald, D097).
+    /// Monatslimit für alle KI-Dienste und alle Geräte zusammen (Vorgabe von Harald, D097, D098).
     static let kiLimitEuro = 10
 
     /// Echte Dienste: Bright Sky, Apple-Ortssuche, Core Location, Apple-Mitteilungen.
@@ -88,7 +88,8 @@ final class AppDienste {
                           archiv: brightSky, routen: AppleRoutenanbieter(),
                           ki: KIAssistent(anbieter: OnlineKI(),
                                           schluessel: AppleSchluesselbund(app: "io.github.haraldcloude.meinwetter"),
-                                          verbrauch: KIVerbrauch(limitEuro: kiLimitEuro, speicher: .standard), speicher: .standard))
+                                          verbrauch: KIVerbrauch(limitEuro: kiLimitEuro, datei: KIVerbrauch.standardDatei, abgleich: ICloudAbgleich()),
+                                          speicher: .standard))
     }
 
     /// Erfundene Daten, kein Internet, kein Standort (Vorschauen, Oberflächen-Tests).

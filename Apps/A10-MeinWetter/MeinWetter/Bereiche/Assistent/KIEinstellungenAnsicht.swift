@@ -21,6 +21,13 @@ struct KIEinstellungenAnsicht: View {
             }
             SchluesselAbschnitt(ki: ki, dienst: ki.dienst).id(ki.dienst)
             KIVerbrauchAbschnitt(verbrauch: ki.verbrauch)
+            Section {
+                ForEach(KIDienst.allCases) { Link("Kosten bei \($0.anbieter) ansehen", destination: $0.abrechnungsSeite) }
+            } header: {
+                Text("Abrechnung")
+            } footer: {
+                Text("Verbindlich ist die Abrechnung beim Anbieter. Dort steht auch, was außerhalb dieser App verbraucht wurde.")
+            }
             if !ki.verbrauch.fruehere.isEmpty {
                 Section("Frühere Monate") {
                     ForEach(ki.verbrauch.fruehere, id: \.kennung) { eintrag in
@@ -103,10 +110,19 @@ struct KIVerbrauchAbschnitt: View {
                 let anzahl = monat.fragen[dienst.rawValue] ?? 0
                 LabeledContent("\(dienst.name), \(anzahl) \(anzahl == 1 ? "Frage" : "Fragen")", value: Anzeige.euro(monat.kosten[dienst.rawValue] ?? 0))
             }
+            if verbrauch.abgleichMoeglich {
+                LabeledContent("Davon auf diesem Gerät", value: Anzeige.euro(verbrauch.diesesGeraet.summe))
+                    .accessibilityIdentifier("ki-dieses-geraet")
+                LabeledContent("Geräte mit Verbrauch", value: "\(verbrauch.geraete)")
+            } else {
+                Label("Der iCloud-Abgleich ist nicht verfügbar. Es zählt nur dieses Gerät.", systemImage: "icloud.slash")
+                    .font(.footnote)
+                    .accessibilityIdentifier("ki-ohne-icloud")
+            }
         } header: {
-            Text("Verbrauch in diesem Monat")
+            Text("Gesamtverbrauch in diesem Monat")
         } footer: {
-            Text("Geschätzt aus den Listenpreisen vom \(KIPreis.stand), 1 US-Dollar zählt vorsichtig als 1,20 €. Es zählen nur Fragen von diesem Gerät. Warnung bei 50, 80 und 90 %, am Limit ist Schluss. Verbindlich ist die Abrechnung beim Anbieter.")
+            Text("Berechnet aus der Textmenge, die der Anbieter zu jeder Antwort meldet, und den Listenpreisen vom \(KIPreis.stand). 1 US-Dollar zählt als 1,20 €. Gezählt werden alle deine Geräte, die bei derselben iCloud angemeldet sind; neue Fragen erscheinen dort nach kurzer Zeit. In die iCloud gehen nur Beträge und Anzahl. Warnung bei 50, 80 und 90 %, am Limit ist Schluss.")
         }
     }
 }

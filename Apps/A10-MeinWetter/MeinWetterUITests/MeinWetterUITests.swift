@@ -450,6 +450,9 @@ final class MeinWetterUITests: XCTestCase {
         app.buttons["ki-schluessel-speichern"].firstMatch.tap()
         XCTAssertTrue(app.descendants(matching: .any)["ki-schluessel-da"].firstMatch.waitForExistence(timeout: 5))
         bild("W8-Einstellungen", in: app)
+        let diesesGeraet = app.descendants(matching: .any)["ki-dieses-geraet"].firstMatch
+        XCTAssertTrue(scrolleBis(diesesGeraet, in: app), "Anteil dieses Geräts fehlt")
+        bild("W8-Gesamtverbrauch", in: app)
         app.navigationBars.buttons.firstMatch.tap()
 
         let beispiel = app.buttons["assistent-beispiel"].firstMatch
