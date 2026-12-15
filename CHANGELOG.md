@@ -8,6 +8,7 @@
 - Verbrauchsanzeige für den Monat, auf allen Geräten gleich (über die private iCloud), Limit 10 Euro für beide Dienste und alle Geräte zusammen, Warnung bei 50, 80 und 90 %, Sperre am Limit
 - „Alle Daten löschen“ entfernt auch die KI-Zugangsschlüssel
 - Links zu den Kostenseiten von Anthropic und OpenAI
+- Signierung mit dem Team des bezahlten Apple-Kontos; gemeinsamer Verbrauch auch in der Mac-Version
 - Neues Paket LifeAI mit 14 Tests. Mein Wetter: 3 neue Logik-Tests, 1 neuer Oberflächen-Test
 
 ### Hinzugefügt (15.12.2026, Mein Wetter 2.0, Etappe W7)

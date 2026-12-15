@@ -71,6 +71,10 @@
       ],
       "package-product-members": [
         {
+          "package": "LifeAI",
+          "product-name": "LifeAI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "LifeBackup",
           "product-name": "LifeBackup",
           "build-phase": { "build-phase": "frameworks" },
@@ -81,10 +85,6 @@
         }, {
           "package": "LifeDesign",
           "product-name": "LifeDesign",
-          "build-phase": { "build-phase": "frameworks" },
-        }, {
-          "package": "LifeAI",
-          "product-name": "LifeAI",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "package": "LifeNotify",
@@ -103,6 +103,9 @@
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": "MeinWetter.entitlements",
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": "MeinWetter-Mac.entitlements",
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": "Apple Development",
+        "DEVELOPMENT_TEAM": "7CP23T6B9N",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
@@ -187,6 +190,8 @@
       "build-settings": {
         "APPLICATION_EXTENSION_API_ONLY": "YES",
         "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": "MeinWetterWidget.entitlements",
+        "CODE_SIGN_IDENTITY[sdk=macosx*]": "Apple Development",
+        "DEVELOPMENT_TEAM": "7CP23T6B9N",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
