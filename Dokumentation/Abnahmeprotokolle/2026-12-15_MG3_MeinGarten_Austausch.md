@@ -2,7 +2,7 @@
 
 - Datum: 15.12.2026
 - Grundlage: Konzept Mein Garten (D101), Festlegungen D105 und D106
-- Status: **zur Abnahme vorgelegt**
+- Status: **abgenommen** (Entscheidung A von Harald, 15.12.2026)
 
 ## Umfang
 - Mein Garten zeigt oben in „Arbeiten“ und bei Gießarbeiten das Gartenwetter aus Mein Wetter: gießen oder nicht, Begründung, Frost, Ort und Stand.

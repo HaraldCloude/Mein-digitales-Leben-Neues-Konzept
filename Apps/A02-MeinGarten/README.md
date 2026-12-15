@@ -1,6 +1,6 @@
 # A02 – Mein Garten
 
-Status: Etappen MG1 und MG2 abgenommen, MG3 zur Abnahme (15.12.2026). Konzept: `Dokumentation/Konzepte/MeinGarten_Konzept.md`.
+Status: Etappen MG1 bis MG3 abgenommen (15.12.2026). Konzept: `Dokumentation/Konzepte/MeinGarten_Konzept.md`.
 
 - Gartenarbeiten mit Wiederholung, Abhaken, Verlauf und täglicher Erinnerung
 - Gartenwetter aus Mein Wetter; fällige Arbeiten erscheinen in Mein Leben
