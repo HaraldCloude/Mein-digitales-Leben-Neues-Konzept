@@ -182,8 +182,16 @@ struct PflanzeEntwurf: Equatable {
     var status = PflanzenStatus.aktiv
     var frostempfindlich = false
     var notiz = ""
+    /// Kennung des Steckbriefs; leer = nach dem Namen suchen.
+    var steckbrief = ""
 
     init(beet: UUID? = nil) { self.beet = beet }
+
+    /// Vorausgefüllt aus der Wunschliste.
+    init(_ wunsch: Pflanzenwunsch, beete: [Beet]) {
+        (name, sorte, anzahl, notiz, steckbrief) = (wunsch.name, wunsch.sorte, String(wunsch.anzahl), wunsch.notiz, wunsch.steckbrief)
+        beet = beete.first { $0.kennung == wunsch.beet && !$0.ruht }?.kennung
+    }
 
     init(_ pflanze: Pflanze) {
         name = pflanze.name
@@ -195,9 +203,11 @@ struct PflanzeEntwurf: Equatable {
         status = pflanze.pflanzenStatus
         frostempfindlich = pflanze.frostempfindlich
         notiz = pflanze.notiz
+        steckbrief = pflanze.steckbrief
     }
 
-    private var stueck: Int? { Int(sauber(anzahl)).flatMap { (1...99_999).contains($0) ? $0 : nil } }
+    /// 0 Stück gibt es nur bei einer Pflanze, die nicht mehr wächst.
+    private var stueck: Int? { Int(sauber(anzahl)).flatMap { ((status == .aktiv ? 1 : 0)...99_999).contains($0) ? $0 : nil } }
     var anzahlGueltig: Bool { stueck != nil }
     var gueltig: Bool { !sauber(name).isEmpty && anzahlGueltig }
 
@@ -210,5 +220,100 @@ struct PflanzeEntwurf: Equatable {
         pflanze.status = status.rawValue
         pflanze.frostempfindlich = frostempfindlich
         pflanze.notiz = sauber(notiz)
+        pflanze.steckbrief = steckbrief
+    }
+}
+
+/// Zu- oder Abgang.
+struct BewegungEntwurf: Equatable {
+    let zugang: Bool
+    var art: Bewegungsart
+    var menge = "1"
+    var datum = Date()
+    var notiz = ""
+
+    init(zugang: Bool) {
+        self.zugang = zugang
+        art = zugang ? .gekauft : .abgestorben
+    }
+
+    var arten: [Bewegungsart] { zugang ? Bewegungsart.zugaenge : Bewegungsart.abgaenge }
+
+    /// Mit Vorzeichen; `nil`, wenn die Eingabe ungültig ist oder mehr abgeht, als da ist.
+    func aenderung(bestand: Int) -> Int? {
+        guard let zahl = Int(sauber(menge)), zahl > 0 else { return nil }
+        let neu = bestand + (zugang ? zahl : -zahl)
+        return (0...99_999).contains(neu) ? neu - bestand : nil
+    }
+}
+
+struct WunschEntwurf: Equatable {
+    var name = ""
+    var sorte = ""
+    var anzahl = "1"
+    var dringlichkeit = Dringlichkeit.normal
+    var steckbrief = ""
+    var beet: UUID?
+    var notiz = ""
+
+    init() {}
+
+    init(_ steckbrief: Steckbrief) { (name, self.steckbrief) = (steckbrief.name, steckbrief.id) }
+
+    init(_ wunsch: Pflanzenwunsch) {
+        (name, sorte, anzahl, dringlichkeit) = (wunsch.name, wunsch.sorte, String(wunsch.anzahl), wunsch.stufe)
+        (steckbrief, beet, notiz) = (wunsch.steckbrief, wunsch.beet, wunsch.notiz)
+    }
+
+    private var stueck: Int? { Int(sauber(anzahl)).flatMap { (1...99_999).contains($0) ? $0 : nil } }
+    var anzahlGueltig: Bool { stueck != nil }
+    var gueltig: Bool { !sauber(name).isEmpty && anzahlGueltig }
+
+    func uebertragen(auf wunsch: Pflanzenwunsch) {
+        (wunsch.name, wunsch.sorte, wunsch.anzahl) = (sauber(name), sauber(sorte), stueck ?? 1)
+        (wunsch.dringlichkeit, wunsch.steckbrief, wunsch.beet, wunsch.notiz) = (dringlichkeit.rawValue, steckbrief, beet, sauber(notiz))
+    }
+}
+
+/// Steckbrief zum Bearbeiten: jedes Feld als Text, leer = unbekannt.
+struct SteckbriefEntwurf: Equatable {
+    private(set) var basis: Steckbrief
+    var name: String
+    var werte: [Steckbrieffeld: String]
+    private let anfang: [Steckbrieffeld: String]
+
+    init(_ steckbrief: Steckbrief = Steckbrief(id: UUID().uuidString)) {
+        basis = steckbrief
+        name = steckbrief.name
+        werte = Dictionary(uniqueKeysWithValues: Steckbrieffeld.allCases.compactMap { f in Angabenleser.wert(f, in: steckbrief).map { (f, $0) } })
+        anfang = werte
+    }
+
+    subscript(feld: Steckbrieffeld) -> String {
+        get { werte[feld] ?? "" }
+        set { werte[feld] = newValue }
+    }
+
+    func feldGueltig(_ feld: Steckbrieffeld) -> Bool { sauber(self[feld]).isEmpty || Angabenleser.pruefen(feld, self[feld]) != nil }
+    var gueltig: Bool { !sauber(name).isEmpty && Steckbrieffeld.allCases.allSatisfy(feldGueltig) }
+
+    mutating func uebernehmen(_ angaben: [Angabe]) { for a in angaben { werte[a.feld] = a.wert } }
+
+    /// Merkt sich den Artikel, aus dem Angaben stammen.
+    mutating func merken(wikipedia titel: String, stand: Int, wikidata: String) {
+        (basis.wikipedia, basis.wikipediaStand, basis.wikidata) = (titel, stand, wikidata)
+    }
+
+    var steckbrief: Steckbrief {
+        var s = basis
+        s.name = sauber(name)
+        // Unverändertes bleibt, wie es war; so geht z. B. „in der Blüte“ bei der Höhe nicht verloren.
+        for feld in Steckbrieffeld.allCases where sauber(self[feld]) != anfang[feld] ?? "" {
+            Angabenleser.leeren(feld, in: &s)
+            Angabenleser.eintragen(feld, self[feld], in: &s)
+        }
+        // Ein anderer botanischer Name macht die Zuordnung zu Kew ungültig.
+        if s.botanisch != basis.botanisch { (s.akzeptierterName, s.ipni) = (nil, nil) }
+        return s
     }
 }

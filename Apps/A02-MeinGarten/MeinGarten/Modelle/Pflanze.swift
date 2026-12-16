@@ -15,9 +15,14 @@ final class Pflanze {
     var frostempfindlich: Bool = false
     var notiz: String = ""
     var angelegtAm: Date = Date.now
+    /// Kennung des gewählten Steckbriefs (MG5); leer = die App sucht nach dem Namen.
+    var steckbrief: String = ""
     var beet: Beet?
     /// Wird die Pflanze gelöscht, bleiben ihre Arbeiten erhalten.
     @Relationship(deleteRule: .nullify, inverse: \Gartenarbeit.pflanze) var arbeiten: [Gartenarbeit]?
+
+    @Relationship(deleteRule: .cascade, inverse: \Bestandsbewegung.pflanze) var bewegungen: [Bestandsbewegung]?
+    @Relationship(deleteRule: .cascade, inverse: \Pflanzenfoto.pflanze) var fotos: [Pflanzenfoto]?
 
     init(kennung: UUID = UUID(), angelegtAm: Date = .now) {
         self.kennung = kennung
@@ -25,6 +30,15 @@ final class Pflanze {
     }
 
     var pflanzenStatus: PflanzenStatus { PflanzenStatus(rawValue: status) ?? .aktiv }
+
+    /// Neueste zuerst.
+    var verlauf: [Bestandsbewegung] { (bewegungen ?? []).sorted { $0.angelegtAm > $1.angelegtAm } }
+    var bilder: [Pflanzenfoto] { (fotos ?? []).sorted { $0.aufgenommenAm > $1.aufgenommenAm } }
+    /// Anzahl vor der ersten Bewegung.
+    var anfangsbestand: Int { anzahl - (bewegungen ?? []).reduce(0) { $0 + $1.menge } }
+
+    /// Gewählter Steckbrief, sonst der zum Namen passende.
+    func steckbrief(in bibliothek: Bibliothek) -> Steckbrief? { bibliothek[steckbrief] ?? bibliothek.finde(name) }
 
     /// Frost am Wetterort des Gartens, in dem die Pflanze steht.
     func frostGefahr(_ wetter: GartenWetter) -> Bool {

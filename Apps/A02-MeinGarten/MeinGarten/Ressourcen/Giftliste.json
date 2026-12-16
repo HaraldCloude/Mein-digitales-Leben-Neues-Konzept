@@ -1,0 +1,281 @@
+{
+ "quelle": "BAnz AT 02.07.2021 B4",
+ "eintraege": [
+  {
+   "botanisch": "Aconitum napellus",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Aconitum tauricum",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Aconitum lycococtonum",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Arum maculatum",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Asclepias",
+   "teile": "Milchsaft, Wurzel",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Atropa belladonna",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Brugmansia suaveolens",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Bryonia alba",
+   "teile": "Rhizom, Wurzel, Früchte",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Bryonia dioica",
+   "teile": "Rhizom, Wurzel, Früchte",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Chelidonium majus",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Cicuta virosa",
+   "teile": "Blätter, Wurzel",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Colchicum autumnale",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Conium maculatum",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Convallaria majalis",
+   "teile": "Blüten, Samen, Blätter",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Cucurbita pepo",
+   "teile": "Früchte",
+   "kategorie": 2,
+   "nameInDerListe": "Zierkürbis"
+  },
+  {
+   "botanisch": "Daphne mezereum",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Datura stramonium",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Delphinium",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Dictamnus albus",
+   "teile": "Blätter",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Digitalis",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Euphorbia myrsinites",
+   "teile": "Alle (insbesondere Milchsaft)",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Euphorbia lathyris",
+   "teile": "Alle (insbesondere Milchsaft)",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Euphorbia fulgens",
+   "teile": "Alle (insbesondere Milchsaft)",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Euphorbia millii",
+   "teile": "Alle (insbesondere Milchsaft)",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Euphorbia trigona",
+   "teile": "Alle (insbesondere Milchsaft)",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Euphorbia leuconeura",
+   "teile": "Alle (insbesondere Milchsaft)",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Euphorbia cyparissias",
+   "teile": "Alle (insbesondere Milchsaft)",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Fritillaria imperialis",
+   "teile": "Zwiebeln, Knollen",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Gloriosa superba",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Helleborus",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Heracleum mantegazzianum",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Heracleum sphondylium",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Hyoscyamus niger",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Ipomoea",
+   "teile": "Alle (außer der Wurzel)",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Juniperus sabina",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Laburnum anagyroides",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Mandragora officinarum",
+   "teile": "Wurzel",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Narcissus",
+   "teile": "Blätter, Zwiebeln",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Nerium oleander",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Papaver somniferum",
+   "teile": "Milchsaft, Mohnkapseln, Blätter",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Parthenocissus quinquefolia",
+   "teile": "Früchte",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Parthenocissus tricuspidata",
+   "teile": "Früchte",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Phaseolus vulgaris",
+   "teile": "Samen, Früchte",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Phaseolus coccineus",
+   "teile": "Samen, Früchte",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Phytolacca americana",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Rhododendron",
+   "teile": "Blätter, Blüten, Nektar",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Rhus toxicodendron",
+   "teile": "Milchsaft, Blätter, Früchte",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Ricinus communis",
+   "teile": "Samen",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Robinia pseudoacacia",
+   "teile": "Samen",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Ruta graveolens",
+   "teile": "Blätter, Wurzeln",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Sambucus nigra",
+   "teile": "Rohe Früchte, Blätter",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Taxus baccata",
+   "teile": "Alle (außer das rote Fruchtfleisch)",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Thuja",
+   "teile": "Alle",
+   "kategorie": 2
+  },
+  {
+   "botanisch": "Veratrum album",
+   "teile": "Alle",
+   "kategorie": 3
+  },
+  {
+   "botanisch": "Wisteria",
+   "teile": "Samen",
+   "kategorie": 2
+  }
+ ]
+}

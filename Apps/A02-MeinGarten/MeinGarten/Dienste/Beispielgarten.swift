@@ -1,7 +1,10 @@
 // Mein Garten – erfundener Garten für Oberflächen-Tests und Bildschirmfotos („-Beispielgarten“).
 
+import CoreGraphics
 import Foundation
+import ImageIO
 import SwiftData
+import UniformTypeIdentifiers
 
 enum Beispielgarten {
     @MainActor static func anlegen(in kontext: ModelContext) {
@@ -47,5 +50,47 @@ enum Beispielgarten {
         pflanze("Salat", "", 6, hochbeet, status: .abgeerntet)
         pflanze("Schnittlauch", "", 1, kraeuter)
         pflanze("Apfelbaum", "Boskoop", 1, nil)
+
+        // MG5: Bestandsverlauf, Fotos, Wünsche, eigener Steckbrief
+        if let tomate = try? dienst.pflanzen().first(where: { $0.name == "Tomate" }) {
+            var zugang = BewegungEntwurf(zugang: true)
+            (zugang.art, zugang.menge, zugang.datum) = (.gezogen, "2", Date().addingTimeInterval(-12 * 86_400))
+            try? dienst.buchen(zugang, bei: tomate)
+            var abgang = BewegungEntwurf(zugang: false)
+            (abgang.art, abgang.notiz) = (.abgestorben, "Schnecken")
+            try? dienst.buchen(abgang, bei: tomate)
+            let bilder = [0.32, 0.22].compactMap(bild).map { Fotowerkzeug.Foto(daten: $0, aufgenommenAm: nil) }
+            try? dienst.fotosHinzufuegen(bilder, zu: tomate)
+        }
+        func wunsch(_ name: String, _ anzahl: Int, _ stufe: Dringlichkeit, _ notiz: String = "") {
+            var e = WunschEntwurf()
+            (e.name, e.anzahl, e.dringlichkeit, e.notiz) = (name, String(anzahl), stufe, notiz)
+            _ = try? dienst.sichern(e)
+        }
+        wunsch("Himbeere", 3, .hoch, "für den Zaun")
+        wunsch("Fliederbusch", 1, .irgendwann)
+        var eigen = Steckbrief(id: "beispiel-musterblume", name: "Musterblume", botanisch: "Exemplum hortense")
+        (eigen.gruppe, eigen.hoeheVon, eigen.hoeheBis, eigen.abstand, eigen.quelle) = (.stauden, 40, 60, "30 cm", "Beispielgärtnerei")
+        eigen.bluete = Monatsspanne(von: 6, bis: 9)
+        try? dienst.sichern([eigen])
+    }
+
+    /// Gemaltes Blatt statt eines echten Fotos.
+    private static func bild(_ farbton: Double) -> Data? {
+        let kante = 600
+        guard let c = CGContext(data: nil, width: kante, height: kante, bitsPerComponent: 8, bytesPerRow: 0,
+                                space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
+        c.setFillColor(red: 0.85, green: 0.92, blue: farbton + 0.4, alpha: 1)
+        c.fill(CGRect(x: 0, y: 0, width: kante, height: kante))
+        c.setFillColor(red: farbton, green: 0.55, blue: 0.25, alpha: 1)
+        c.move(to: CGPoint(x: 300, y: 60))
+        c.addQuadCurve(to: CGPoint(x: 300, y: 540), control: CGPoint(x: 20, y: 320))
+        c.addQuadCurve(to: CGPoint(x: 300, y: 60), control: CGPoint(x: 580, y: 320))
+        c.fillPath()
+        let daten = NSMutableData()
+        guard let bild = c.makeImage(),
+              let ziel = CGImageDestinationCreateWithData(daten, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(ziel, bild, nil)
+        return CGImageDestinationFinalize(ziel) ? daten as Data : nil
     }
 }

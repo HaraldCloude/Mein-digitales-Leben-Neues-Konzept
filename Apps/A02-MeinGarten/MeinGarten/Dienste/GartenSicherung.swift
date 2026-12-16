@@ -5,8 +5,9 @@ import Foundation
 import SwiftData
 
 enum GartenSicherung {
-    /// 1 = MG1 (Beete, Pflanzen), 2 = MG2 (dazu Arbeiten und Verlauf), 3 = MG4 (dazu Gärten, Bereiche, Vorlagen, Archiv).
-    static let datenVersion = 3
+    /// 1 = MG1 (Beete, Pflanzen), 2 = MG2 (dazu Arbeiten und Verlauf), 3 = MG4 (dazu Gärten, Bereiche, Vorlagen, Archiv),
+    /// 4 = MG5 (dazu Bestandsverlauf, Fotos, Wunschliste, eigene Steckbriefe).
+    static let datenVersion = 4
 
     struct GesicherterGarten: Codable, Equatable {
         var kennung: UUID
@@ -81,6 +82,8 @@ enum GartenSicherung {
         var angelegtAm: Date
         /// Kennung des Beetes; `nil` = ohne Beet.
         var beet: UUID?
+        /// Fehlt bis Version 3.
+        var steckbrief: String?
     }
 
     struct GesicherteArbeit: Codable, Equatable {
@@ -108,6 +111,40 @@ enum GartenSicherung {
         var arbeit: UUID?
     }
 
+    struct GesicherteBewegung: Codable, Equatable {
+        var kennung: UUID
+        var art: String
+        var menge: Int
+        var datum: Date
+        var notiz: String
+        var angelegtAm: Date
+        var pflanze: UUID?
+    }
+
+    struct GesichertesFoto: Codable, Equatable {
+        var kennung: UUID
+        var aufgenommenAm: Date
+        var bild: Data
+        var pflanze: UUID?
+    }
+
+    struct GesicherterWunsch: Codable, Equatable {
+        var kennung: UUID
+        var name: String
+        var sorte: String
+        var anzahl: Int
+        var dringlichkeit: Int
+        var steckbrief: String
+        var beet: UUID?
+        var notiz: String
+        var angelegtAm: Date
+    }
+
+    struct GesicherterSteckbrief: Codable, Equatable {
+        var steckbrief: Steckbrief
+        var angelegtAm: Date
+    }
+
     struct Inhalt: Codable, Equatable {
         var beete: [GesichertesBeet]
         var pflanzen: [GesichertePflanze]
@@ -118,6 +155,11 @@ enum GartenSicherung {
         var gaerten: [GesicherterGarten]?
         var bereiche: [GesicherterBereich]?
         var vorlagen: [GesicherteVorlage]?
+        /// Fehlen bis Version 3.
+        var bewegungen: [GesicherteBewegung]?
+        var fotos: [GesichertesFoto]?
+        var wuensche: [GesicherterWunsch]?
+        var steckbriefe: [GesicherterSteckbrief]?
     }
 
     @MainActor static func exportieren(_ kontext: ModelContext) throws -> Data {
@@ -138,7 +180,7 @@ enum GartenSicherung {
             pflanzen: try dienst.pflanzen().map {
                 GesichertePflanze(kennung: $0.kennung, name: $0.name, sorte: $0.sorte, anzahl: $0.anzahl,
                                   gepflanztAm: $0.gepflanztAm, status: $0.status, frostempfindlich: $0.frostempfindlich,
-                                  notiz: $0.notiz, angelegtAm: $0.angelegtAm, beet: $0.beet?.kennung)
+                                  notiz: $0.notiz, angelegtAm: $0.angelegtAm, beet: $0.beet?.kennung, steckbrief: $0.steckbrief)
             },
             arbeiten: try dienst.arbeiten().map {
                 GesicherteArbeit(kennung: $0.kennung, titel: $0.titel, art: $0.art, faelligAm: $0.faelligAm,
@@ -163,6 +205,20 @@ enum GartenSicherung {
             vorlagen: try dienst.vorlagen().map {
                 GesicherteVorlage(kennung: $0.kennung, name: $0.name, typen: $0.typen, groesse: $0.groesse, lage: $0.lage,
                                   ziel: $0.ziel, zugang: $0.zugang, hoehe: $0.hoehe, notiz: $0.notiz, angelegtAm: $0.angelegtAm)
+            },
+            bewegungen: try kontext.fetch(FetchDescriptor<Bestandsbewegung>(sortBy: [SortDescriptor(\.angelegtAm)])).map {
+                GesicherteBewegung(kennung: $0.kennung, art: $0.art, menge: $0.menge, datum: $0.datum, notiz: $0.notiz,
+                                   angelegtAm: $0.angelegtAm, pflanze: $0.pflanze?.kennung)
+            },
+            fotos: try kontext.fetch(FetchDescriptor<Pflanzenfoto>(sortBy: [SortDescriptor(\.aufgenommenAm)])).map {
+                GesichertesFoto(kennung: $0.kennung, aufgenommenAm: $0.aufgenommenAm, bild: $0.bild, pflanze: $0.pflanze?.kennung)
+            },
+            wuensche: try dienst.wuensche().map {
+                GesicherterWunsch(kennung: $0.kennung, name: $0.name, sorte: $0.sorte, anzahl: $0.anzahl, dringlichkeit: $0.dringlichkeit,
+                                  steckbrief: $0.steckbrief, beet: $0.beet, notiz: $0.notiz, angelegtAm: $0.angelegtAm)
+            },
+            steckbriefe: try dienst.eigeneSteckbriefe().compactMap { e in
+                e.steckbrief.map { GesicherterSteckbrief(steckbrief: $0, angelegtAm: e.angelegtAm) }
             })
     }
 
@@ -248,8 +304,27 @@ enum GartenSicherung {
                 pflanze.frostempfindlich = g.frostempfindlich
                 pflanze.notiz = g.notiz
                 pflanze.beet = g.beet.flatMap { beete[$0] }
+                pflanze.steckbrief = g.steckbrief ?? ""
                 pflanzen[g.kennung] = pflanze
             }
+            for g in inhalt.bewegungen ?? [] {
+                let bewegung = Bestandsbewegung(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(bewegung)
+                (bewegung.art, bewegung.menge, bewegung.datum, bewegung.notiz) = (g.art, g.menge, g.datum, g.notiz)
+                bewegung.pflanze = g.pflanze.flatMap { pflanzen[$0] }
+            }
+            for g in inhalt.fotos ?? [] {
+                let foto = Pflanzenfoto(kennung: g.kennung, aufgenommenAm: g.aufgenommenAm, bild: g.bild)
+                kontext.insert(foto)
+                foto.pflanze = g.pflanze.flatMap { pflanzen[$0] }
+            }
+            for g in inhalt.wuensche ?? [] {
+                let wunsch = Pflanzenwunsch(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(wunsch)
+                (wunsch.name, wunsch.sorte, wunsch.anzahl, wunsch.dringlichkeit) = (g.name, g.sorte, g.anzahl, g.dringlichkeit)
+                (wunsch.steckbrief, wunsch.beet, wunsch.notiz) = (g.steckbrief, g.beet, g.notiz)
+            }
+            for g in inhalt.steckbriefe ?? [] { kontext.insert(EigenerSteckbrief(g.steckbrief, angelegtAm: g.angelegtAm)) }
             var arbeiten: [UUID: Gartenarbeit] = [:]
             for g in inhalt.arbeiten ?? [] {
                 let arbeit = Gartenarbeit(kennung: g.kennung, angelegtAm: g.angelegtAm)

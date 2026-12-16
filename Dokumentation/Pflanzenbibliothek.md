@@ -1,0 +1,48 @@
+# Pflanzenbibliothek von Mein Garten: Quellen und Regeln
+
+Stand: 16.12.2026 (Etappe MG5, D117). Quellen freigegeben durch den Auftraggeber am 16.12.2026.
+
+Die App bringt 100 Steckbriefe mit (`Apps/A02-MeinGarten/MeinGarten/Ressourcen/Pflanzenbibliothek.json`): 35 Gemüse, 15 Kräuter, 10 Obst, 29 Stauden und Farne, 11 Gehölze. Dazu kommt die amtliche Giftliste (`Giftliste.json`, 55 Einträge).
+
+## Quellen
+
+| Angabe | Quelle | Lizenz |
+|---|---|---|
+| Höhe, Blütezeit, Lebensdauer | Artikel der deutschen Wikipedia, einzeln gelesen. Titel und Fassung stehen bei jeder Pflanze, der Link in der App öffnet genau diese Fassung | CC BY-SA 4.0 |
+| Kennungen, Familie | Wikidata | CC0 |
+| Heute akzeptierter Name, Familie | WCVP, Royal Botanic Gardens, Kew (abgefragt über GBIF) | CC BY 4.0 |
+| Licht, Wasser | EIVE 1.0, Dengler u. a. 2023, <https://zenodo.org/records/7534792>; vereinfacht, siehe unten | CC BY 4.0 |
+| Giftigkeit | Liste besonders giftiger Pflanzen des Bundesinstituts für Risikobewertung, BAnz AT 02.07.2021 B4 | Amtliche Bekanntmachung; dass sie frei nutzbar ist (§ 5 UrhG), ist eine Einschätzung von Claude, keine Rechtsberatung |
+
+## Regeln
+- Steht ein Wert nicht in der Quelle, bleibt er leer und erscheint als „unbekannt“. Nichts ist geschätzt.
+- **Pflanzabstand, Aussaat, Ernte, Boden, Schnitt und Winterhärte** haben in den mitgelieferten Steckbriefen keine freigegebene Quelle. Wer sie kennt, trägt sie selbst ein. Aussaat und Ernte folgen in MG8, nach eigener Freigabe der Quellen.
+- **Höhe „in der Blüte“:** Die Angabe gilt für die blühende Pflanze, nicht für das Gemüse zur Erntezeit.
+- **Licht und Wasser** beschreiben den Standort in der Natur. Verwendet werden nur Werte aus mindestens drei Quellen von EIVE. Eigene Vereinfachung von Claude: Licht unter 4 schattig, unter 6,5 halbschattig, sonst sonnig; Feuchte unter 3,5 eher trocken, bis 5,5 mäßig feucht, darüber feucht.
+- **Giftigkeit** kommt nie aus dem Internet-Nachschlagen. Verglichen wird der botanische Name; nennt die Liste eine ganze Gattung, gilt sie für jede Art. Steht eine Pflanze nicht auf der Liste, sagt die App das und nie „ungiftig“.
+- **Namen:** Vier Pflanzen führt Kew heute unter anderem Namen (Feldsalat, Rettich, Erbse, Herbst-Anemone). Bei Sorten und Unterarten (z. B. Kohl, Möhre) gibt es keine Aussage von Kew.
+
+## Vollständigkeit (von 100)
+Höhe 83, Blütezeit 69, Lebensdauer 87, Licht 68, Wasser 67.
+
+## Eigene Steckbriefe
+1. **Nachschlagen:** Nur nach einem Tipp geht der Pflanzenname an Wikipedia und Wikidata. Die App zeigt Vorschläge mit der Textstelle.
+2. **Text einer Gärtnerei einfügen:** Der Nutzer kopiert die Beschreibung selbst. Die App ruft keine Shop-Seiten ab und speichert nur die gewählten Werte und den Link. Diese Werte bleiben auf dem Gerät und kommen nie in das Repository.
+3. **Markdown-Datei:** Vorschau vor dem Sichern; Vorhandenes ändert sich nur auf ausdrückliche Wahl.
+
+```
+# Kapuzinerkresse
+- Botanischer Name: Tropaeolum majus
+- Höhe: 30 bis 300 cm
+- Blütezeit: Juli bis Oktober
+- Pflanzabstand: 25 cm
+- Aussaat: April bis Mai
+```
+
+Mögliche Beschriftungen: Botanischer Name, Weitere Namen, Familie, Gruppe (Gemüse, Kräuter, Obst, Stauden und Farne, Gehölze), Lebensdauer, Höhe, Blütezeit, Licht, Wasser, Pflanzabstand, Aussaat, Ernte, Boden, Schnitt, Winterhärte, Notiz, Quelle, Link.
+
+### Wie zuverlässig ist die Texterkennung?
+Gemessen am 16.12.2026 an den 100 Artikeln, verglichen mit den von Hand geprüften Werten: Höhe 81, Blütezeit 86 und Lebensdauer 88 von 100 gleich. Falsche Vorschläge kommen vor (Höhe 10, Blütezeit 3, Lebensdauer 2 von 100). Deshalb steht bei jedem Vorschlag die Textstelle, und übernommen wird nur nach Bestätigung.
+
+## Geprüft und nicht verwendet
+Bayerische Landesanstalt (Zustimmung nötig), Gartenakademie Rheinland-Pfalz (urheberrechtlich geschützt), BZfE und BZL (keine Bearbeitung erlaubt), FloraVeg (keine Lizenz genannt), OpenFarm (abgeschaltet).

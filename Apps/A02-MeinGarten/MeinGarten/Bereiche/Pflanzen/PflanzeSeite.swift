@@ -24,6 +24,7 @@ private struct PflanzeInhalt: View {
     let pflanze: Pflanze
     @Environment(\.modelContext) private var kontext
     @Environment(\.dismiss) private var schliessen
+    @Query private var eigene: [EigenerSteckbrief]
     @State private var bearbeitet = false
     @State private var fragtLoeschen = false
     @State private var fehler = false
@@ -32,7 +33,6 @@ private struct PflanzeInhalt: View {
         List {
             Section("Angaben") {
                 if !pflanze.sorte.isEmpty { LabeledContent("Sorte", value: pflanze.sorte) }
-                LabeledContent("Anzahl", value: String(pflanze.anzahl))
                 LabeledContent("Beet", value: pflanze.beet?.name ?? "ohne Beet")
                 if let garten = pflanze.beet?.garten { LabeledContent("Garten", value: garten.name) }
                 if let datum = pflanze.gepflanztAm {
@@ -40,7 +40,13 @@ private struct PflanzeInhalt: View {
                 }
                 LabeledContent("Status", value: pflanze.pflanzenStatus.bezeichnung)
                 LabeledContent("Frostempfindlich", value: pflanze.frostempfindlich ? "Ja" : "Nein")
+                if let steckbrief = pflanze.steckbrief(in: Bibliothek(eigene: eigene)) {
+                    NavigationLink(value: Ziel.steckbrief(steckbrief.id)) { LabeledContent("Steckbrief", value: steckbrief.name) }
+                        .accessibilityIdentifier("zum-steckbrief")
+                }
             }
+            BestandAbschnitt(pflanze: pflanze)
+            FotoAbschnitt(pflanze: pflanze)
             if !pflanze.notiz.isEmpty { Section("Notiz") { Text(pflanze.notiz) } }
             ArbeitenAbschnitt(arbeiten: pflanze.arbeiten ?? [], zuordnung: .pflanze(pflanze.kennung))
             Section {
@@ -64,7 +70,7 @@ private struct PflanzeInhalt: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Ihre Arbeiten bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen. Wächst sie nur nicht mehr, kannst du stattdessen den Status ändern.")
+            Text("Bestandsverlauf und Fotos werden mitgelöscht, ihre Arbeiten bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen. Wächst sie nur nicht mehr, kannst du stattdessen den Status ändern.")
         }
         .fehlerHinweis($fehler)
     }

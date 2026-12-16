@@ -2,6 +2,19 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG5)
+- Bereich „Pflanzen“ mit drei Teilen: Im Garten, Bibliothek, Wünsche
+- Bibliothek mit 100 Steckbriefen, Suche und Filter nach Gruppe, Standort und Blütemonat; Quellen bei jeder Pflanze, Hinweis auf Giftigkeit nach der amtlichen Liste
+- Steckbriefe anpassen und eigene anlegen: im Internet nachschlagen, Text einer Gärtnerei einfügen, Markdown-Datei importieren; Steckbrief als Text weitergeben
+- Bestand: Zu- und Abgänge mit Grund, Datum und Notiz; letzter Eintrag lässt sich zurücknehmen
+- Fotos je Pflanze, verkleinert und ohne Aufnahmeort
+- Wunschliste; „In den Garten übernehmen“ macht aus dem Wunsch eine Pflanze
+- Sicherung und „Alle Daten löschen“ umfassen alles Neue
+
+### Behoben (16.12.2026, Mein Leben, Mein Wetter, Mein Garten)
+- Auf dem Mac öffneten sich die Fenster zum Speichern und Öffnen einer Sicherung nicht, weil der App die Berechtigung für selbst gewählte Dateien fehlte
+- Mein Leben: Die Uhrzeiten am Rand der Tages- und Wochenansicht sind jetzt auch für die Sprachausgabe (VoiceOver) lesbar
+
 ### Hinzugefügt (15.12.2026, Mein Wetter, Etappe W13)
 - Neue Kachel „Polarlicht“ für Orte nördlich des 60. Breitengrads: Aussicht gering, mittel oder gut für drei Nächte, beste Zeit, Bewölkung
 - Bei Dunkelheit zusätzlich die Stärke für etwa die nächste Stunde

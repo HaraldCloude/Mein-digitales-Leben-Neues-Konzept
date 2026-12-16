@@ -35,13 +35,17 @@ struct GartenDienst {
         }
     }
 
-    /// Legt eine Pflanze an oder ändert eine vorhandene.
+    /// Legt eine Pflanze an oder ändert eine vorhandene. Eine geänderte Anzahl steht danach im Bestandsverlauf.
+    /// - Parameter wunsch: Verschwindet von der Wunschliste, weil er hiermit erfüllt ist.
     @discardableResult
-    func sichern(_ entwurf: PflanzeEntwurf, in vorhanden: Pflanze? = nil) throws -> Pflanze {
+    func sichern(_ entwurf: PflanzeEntwurf, in vorhanden: Pflanze? = nil, erfuellt wunsch: Pflanzenwunsch? = nil) throws -> Pflanze {
         try speichernd {
             let pflanze = vorhanden ?? Pflanze()
+            let vorher = pflanze.anzahl
             if vorhanden == nil { kontext.insert(pflanze) }
             entwurf.uebertragen(auf: pflanze, beete: try beete())
+            if vorhanden != nil, pflanze.anzahl != vorher { eintragen(.korrektur, menge: pflanze.anzahl - vorher, bei: pflanze) }
+            if let wunsch { kontext.delete(wunsch) }
             return pflanze
         }
     }
@@ -113,6 +117,10 @@ struct GartenDienst {
 
     /// Löscht ohne zu speichern, damit das Wiederherstellen einer Sicherung ganz oder gar nicht passiert.
     func leeren() throws {
+        for bewegung in try kontext.fetch(FetchDescriptor<Bestandsbewegung>()) { kontext.delete(bewegung) }
+        for foto in try kontext.fetch(FetchDescriptor<Pflanzenfoto>()) { kontext.delete(foto) }
+        for wunsch in try wuensche() { kontext.delete(wunsch) }
+        for steckbrief in try eigeneSteckbriefe() { kontext.delete(steckbrief) }
         for eintrag in try erledigungen() { kontext.delete(eintrag) }
         for arbeit in try arbeiten() { kontext.delete(arbeit) }
         for pflanze in try pflanzen() { kontext.delete(pflanze) }

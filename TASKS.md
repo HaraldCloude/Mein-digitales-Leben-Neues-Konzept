@@ -9,7 +9,7 @@
 - [x] P15 Mein Garten, Etappe MG1 abgenommen (15.12.2026)
 - [x] P15 Mein Garten: Umsetzungsplan nach Modulkonzept M02 abgenommen, D107 (`Dokumentation/Konzepte/MeinGarten_Umsetzungsplan.md`)
 - [ ] P15 Mein Garten, vor MG6: bei Pl@ntNet deutsche Namen und Aufruf direkt aus der App prüfen; Konto legt der Auftraggeber an
-- [ ] P15 Mein Garten, vor MG5 und MG8: Quellen der Pflanzendaten, Aussaat- und Erntemonate zeigen und freigeben lassen
+- [ ] P15 Mein Garten, vor MG8: Quellen für Aussaat- und Erntemonate, Mischkultur und Fruchtfolge zeigen und freigeben lassen
 - [ ] P15 Mein Garten: App-Kennung samt App-Gruppe bei Apple anmelden (vorher fragen), danach auf dem iPhone installierbar
 - [ ] Mein Wetter und Mein Leben auf dem iPhone 13 Pro Max installieren (Auftraggeber, über `MeinDigitalesLeben.xcworkspace`)
 - [x] P15 Mein Garten: Konzept abgenommen (15.12.2026, D101)
@@ -22,7 +22,9 @@
 - [x] Quelle für Schulferien freigegeben (OpenHolidays API), Feiertage berechnet das Gerät, 15.12.2026
 - [x] Etappe ML3 abgenommen (Kalender in Mein Leben), 15.12.2026
 - [x] Etappe W13 abgenommen (Polarlicht in Mein Wetter, D115), 15.12.2026
-- [ ] Etappe MG5: Quellen für Pflanzendaten freigeben lassen, danach bauen
+- [x] Quellen für Pflanzendaten freigegeben (D117), 16.12.2026
+- [ ] Etappe MG5 abnehmen (Pflanzenbibliothek, Bestand, Fotos, Wunschliste)
+- [ ] Sicherung und Import auf dem Mac in einer signierten App ausprobieren (Dateifenster berichtigt am 16.12.2026)
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)
 - [x] Reihenfolge von A11–A16 festgelegt: A12, A11, A13, A16, A15, A14 (15.12.2026)

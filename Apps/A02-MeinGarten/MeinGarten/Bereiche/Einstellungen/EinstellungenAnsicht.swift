@@ -22,8 +22,9 @@ struct EinstellungenAnsicht: View {
         let kontext = kontext
         return GrundblockKonfiguration(
             app: .meinGarten,
-            datenquellen: [("Daten", "nur deine Eingaben")],
-            datenHinweis: "Deine Gärten, Beete, Pflanzen und Arbeiten bleiben auf diesem Gerät. Die App ruft nichts aus dem Internet ab. Es gibt kein Konto, keine Werbung und keine Auswertung.",
+            datenquellen: [("Eigene Daten", "nur deine Eingaben"),
+                           ("Bibliothek", "Wikipedia (CC BY-SA 4.0), Wikidata (CC0), WCVP Kew Gardens und EIVE 1.0 (CC BY 4.0), Giftliste des BfR")],
+            datenHinweis: "Deine Gärten, Pflanzen, Fotos und Arbeiten bleiben auf diesem Gerät. Ins Internet geht die App nur, wenn du bei einem Steckbrief auf „Nachschlagen“ tippst. Dann geht nur der Pflanzenname an Wikipedia und Wikidata. Es gibt kein Konto, keine Werbung und keine Auswertung.",
             freigaben: [],
             mitteilungen: (dienste.mitteilungen, dienste.einstellungen),
             mitteilungsHinweis: "Bei fälligen Gartenarbeiten und wenn eine Sicherung fällig ist.",
@@ -33,7 +34,7 @@ struct EinstellungenAnsicht: View {
                 exportieren: { try GartenSicherung.exportieren(kontext) },
                 wiederherstellen: { try GartenSicherung.wiederherstellen($0, datenVersion: $1, in: kontext) }),
             sicherungsStand: dienste.sicherungsStand,
-            loeschenText: "Löscht alle Gärten, Beete, Vorlagen, Pflanzen und Arbeiten samt Verlauf auf diesem Gerät.",
+            loeschenText: "Löscht alle Gärten, Beete, Vorlagen, Pflanzen, Fotos, Wünsche, eigenen Steckbriefe und Arbeiten samt Verlauf auf diesem Gerät.",
             loeschen: {
                 do { try GartenDienst(kontext: kontext).allesLoeschen() } catch { fehler = true }
             })

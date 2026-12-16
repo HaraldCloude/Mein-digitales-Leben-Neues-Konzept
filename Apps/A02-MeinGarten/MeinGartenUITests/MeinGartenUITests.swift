@@ -67,7 +67,9 @@ final class MeinGartenUITests: XCTestCase {
     @MainActor
     private func zeigt(_ text: String, in app: XCUIApplication) {
         let element = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", text, text)).firstMatch
-        XCTAssertTrue(element.waitForExistence(timeout: 5), "„\(text)“ fehlt")
+        if element.waitForExistence(timeout: 5) { return }
+        for _ in 0..<5 where !element.exists { app.swipeUp() }           // bei großer Schrift steht er weiter unten
+        XCTAssertTrue(element.exists, "„\(text)“ fehlt")
     }
 
     @MainActor
@@ -110,6 +112,156 @@ final class MeinGartenUITests: XCTestCase {
         tippe("pflanze-Gurke", in: app)
         zeigt("ohne Beet", in: app)
         XCTAssertTrue(app.buttons["bearbeiten"].firstMatch.exists)       // Detailseite der Pflanze
+    }
+
+    // MARK: Pflanzen, Etappe MG5
+
+    /// Umschalter „Im Garten“, „Bibliothek“, „Wünsche“.
+    @MainActor
+    private func teil(_ name: String, in app: XCUIApplication) {
+        #if os(macOS)
+        let knopf = app.radioButtons[name].firstMatch
+        #else
+        let knopf = app.segmentedControls.buttons[name].firstMatch
+        #endif
+        XCTAssertTrue(knopf.waitForExistence(timeout: 10), "\(name) fehlt")
+        knopf.tap()
+    }
+
+    @MainActor
+    private func suche(_ text: String, in app: XCUIApplication) {
+        let feld = app.searchFields.firstMatch
+        XCTAssertTrue(feld.waitForExistence(timeout: 5), "Suchfeld fehlt")
+        feld.tap()
+        feld.typeText(text)
+    }
+
+    @MainActor
+    private func neuerSteckbrief(in app: XCUIApplication, eintrag: String = "Neuer Steckbrief") {
+        let menue = app.descendants(matching: .any)["steckbrief-anlegen"].firstMatch
+        XCTAssertTrue(menue.waitForExistence(timeout: 5))
+        menue.tap()
+        #if os(macOS)
+        app.menuItems[eintrag].firstMatch.tap()
+        #else
+        tippe(eintrag, in: app)
+        #endif
+    }
+
+    @MainActor
+    func testBibliothekMitSteckbrief() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Pflanzen", in: app)
+        teil("Bibliothek", in: app)
+        XCTAssertTrue(app.buttons["steckbrief-Aubergine"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Bibliothek", von: app)
+        suche("Digitalis", in: app)
+        tippe("steckbrief-Roter Fingerhut", in: app)
+        zeigt("Digitalis purpurea", in: app)
+        zeigt("Mittleres Vergiftungsrisiko", in: app)
+        bildschirmfoto("Steckbrief", von: app)
+        app.swipeUp()
+        app.swipeUp()
+        bildschirmfoto("SteckbriefQuellen", von: app)
+        tippe("steckbrief-wuenschen", in: app)
+        XCTAssertTrue(app.textFields["feld-name"].firstMatch.waitForExistence(timeout: 5))
+        tippe("sichern", in: app)
+    }
+
+    @MainActor
+    func testSteckbriefImInternetNachschlagen() throws {
+        let app = starteApp()
+        bereich("Pflanzen", in: app)
+        teil("Bibliothek", in: app)
+        neuerSteckbrief(in: app)
+        schreibe("Musterkresse", in: "feld-name", app: app)
+        bildschirmfoto("NeuerSteckbrief", von: app)
+        tippe("nachschlagen", in: app)
+        tippe("suche-starten", in: app)
+        tippe("treffer-Musterkresse", in: app)
+        zeigt("30 bis 80 cm", in: app)
+        bildschirmfoto("Vorschlaege", von: app)
+        rolle(zu: "vorschlaege-uebernehmen", in: app)
+        tippe("vorschlaege-uebernehmen", in: app)
+        XCTAssertTrue(app.textFields["feld-botanisch"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["feld-botanisch"].firstMatch.value as? String, "Exemplum majus")
+        tippe("sichern", in: app)
+        suche("Musterkresse", in: app)
+        tippe("steckbrief-Musterkresse", in: app)
+        zeigt("Juli bis Oktober", in: app)
+    }
+
+    @MainActor
+    func testMarkdownImportMitVorschau() throws {
+        let app = starteApp()
+        bereich("Pflanzen", in: app)
+        teil("Bibliothek", in: app)
+        neuerSteckbrief(in: app, eintrag: "Markdown-Datei importieren")
+        zeigt("2 Pflanzen gefunden", in: app)
+        zeigt("Lieblingsfarbe", in: app)
+        bildschirmfoto("Import", von: app)
+        tippe("sichern", in: app)
+        suche("Musterkresse", in: app)
+        tippe("steckbrief-Musterkresse", in: app)
+        zeigt("30 bis 80 cm", in: app)
+    }
+
+    @MainActor
+    func testTextEinerGaertnereiEinfuegen() throws {
+        let app = starteApp()
+        bereich("Pflanzen", in: app)
+        teil("Bibliothek", in: app)
+        neuerSteckbrief(in: app)
+        schreibe("Musterstaude", in: "feld-name", app: app)
+        tippe("text-einfuegen", in: app)
+        let feld = app.descendants(matching: .any)["einfuegetext"].firstMatch
+        XCTAssertTrue(feld.waitForExistence(timeout: 5))
+        feld.tap()
+        feld.typeText("Sie wird 60 cm hoch. Pflanzabstand: 30 cm")
+        schreibe("https://www.beispiel.de/staude", in: "einfuegelink", app: app)
+        tippe("angaben-suchen", in: app)
+        zeigt("60 cm", in: app)
+        bildschirmfoto("TextEinfuegen", von: app)
+        rolle(zu: "vorschlaege-uebernehmen", in: app)
+        tippe("vorschlaege-uebernehmen", in: app)
+        XCTAssertTrue(app.textFields["feld-hoehe"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["feld-hoehe"].firstMatch.value as? String, "60 cm")
+    }
+
+    @MainActor
+    func testBestandUndWunschliste() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Pflanzen", in: app)
+        bildschirmfoto("Pflanzen", von: app)
+        tippe("pflanze-Tomate", in: app)
+        rolle(zu: "abgang", in: app)
+        bildschirmfoto("Pflanze", von: app)
+        tippe("abgang", in: app)
+        XCTAssertTrue(app.textFields["feld-menge"].firstMatch.waitForExistence(timeout: 5))
+        zeigt("Danach: 3 Stück", in: app)
+        bildschirmfoto("Abgang", von: app)
+        tippe("sichern", in: app)
+        rolle(zu: "bewegung-zuruecknehmen", in: app)
+        tippe("bewegung-zuruecknehmen", in: app)
+        rolle(zu: "fotos-hinzufuegen", in: app)
+        bildschirmfoto("Fotos", von: app)
+
+        #if os(iOS)
+        app.buttons["BackButton"].firstMatch.tap()
+        #else
+        bereich("Garten", in: app)
+        bereich("Pflanzen", in: app)
+        #endif
+        teil("Wünsche", in: app)
+        bildschirmfoto("Wuensche", von: app)
+        tippe("wunsch-Himbeere", in: app)
+        rolle(zu: "wunsch-uebernehmen", in: app)
+        tippe("wunsch-uebernehmen", in: app)
+        tippe("sichern", in: app)
+        XCTAssertTrue(app.buttons["wunsch-Fliederbusch"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["wunsch-Himbeere"].firstMatch.waitForNonExistence(timeout: 5))
+        teil("Im Garten", in: app)
+        XCTAssertTrue(app.buttons["pflanze-Himbeere"].firstMatch.waitForExistence(timeout: 5))
     }
 
     @MainActor

@@ -9,6 +9,8 @@ struct PflanzeFormular: View {
     @Environment(\.modelContext) private var kontext
     @Query(sort: \Beet.name) private var beete: [Beet]
     @State private var entwurf: PflanzeEntwurf
+    private let wunsch: Pflanzenwunsch?
+    private let nachSichern: () -> Void
 
     /// Beete im Archiv sind nur noch wählbar, wenn die Pflanze schon dort steht.
     private var waehlbar: [Beet] { beete.filter { !$0.ruht || $0.kennung == entwurf.beet } }
@@ -16,13 +18,32 @@ struct PflanzeFormular: View {
 
     /// - Parameter beet: Vorauswahl für eine neue Pflanze.
     init(pflanze: Pflanze?, beet: UUID?) {
+        self.init(pflanze: pflanze, entwurf: pflanze.map { PflanzeEntwurf($0) } ?? PflanzeEntwurf(beet: beet))
+    }
+
+    /// Neue Pflanze zu einem Steckbrief.
+    init(steckbrief: Steckbrief) {
+        var entwurf = PflanzeEntwurf()
+        (entwurf.name, entwurf.steckbrief) = (steckbrief.name, steckbrief.id)
+        self.init(pflanze: nil, entwurf: entwurf)
+    }
+
+    /// Wunsch übernehmen; mit „Sichern“ verschwindet er von der Wunschliste.
+    init(wunsch: Pflanzenwunsch, beete: [Beet], nachSichern: @escaping () -> Void) {
+        self.init(pflanze: nil, entwurf: PflanzeEntwurf(wunsch, beete: beete), wunsch: wunsch, nachSichern: nachSichern)
+    }
+
+    private init(pflanze: Pflanze?, entwurf: PflanzeEntwurf, wunsch: Pflanzenwunsch? = nil, nachSichern: @escaping () -> Void = {}) {
         self.pflanze = pflanze
-        _entwurf = State(initialValue: pflanze.map(PflanzeEntwurf.init) ?? PflanzeEntwurf(beet: beet))
+        self.wunsch = wunsch
+        self.nachSichern = nachSichern
+        _entwurf = State(initialValue: entwurf)
     }
 
     var body: some View {
         FormularRahmen(titel: pflanze == nil ? "Neue Pflanze" : "Pflanze bearbeiten", gueltig: entwurf.gueltig) {
-            try GartenDienst(kontext: kontext).sichern(entwurf, in: pflanze)
+            try GartenDienst(kontext: kontext).sichern(entwurf, in: pflanze, erfuellt: wunsch)
+            nachSichern()
         } inhalt: {
             Section {
                 EingabeZeile("Name", text: $entwurf.name, hinweis: "z. B. Tomate")
@@ -35,6 +56,7 @@ struct PflanzeFormular: View {
                 if !entwurf.anzahlGueltig {
                     LifeNotice(.warnung, "Bitte gib eine ganze Zahl ab 1 ein.")
                 }
+                SteckbriefWahl(auswahl: $entwurf.steckbrief, name: entwurf.name)
             }
             Section {
                 Picker("Beet", selection: $entwurf.beet) {

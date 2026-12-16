@@ -71,6 +71,7 @@ struct HauptAnsicht: View {
         .lifeSeitenleiste()
         .lifeAkzent(LifeTheme.meinGarten.farbe)
         .environment(\.gartenWetter, navigation.wetter)
+        .environment(\.pflanzenauskunft, dienste.pflanzenauskunft)
         .task(id: meldung) { Aufgabenmeldung.melden(meldung.aufgaben, ablage: dienste.ablage) }
         .task(id: planung) { await dienste.planen(planung.plan) }
         .onChange(of: phase, initial: true) {

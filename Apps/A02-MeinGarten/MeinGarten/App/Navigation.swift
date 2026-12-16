@@ -63,6 +63,7 @@ enum Ziel: Hashable {
     case vorlagen
     case beet(UUID)
     case pflanze(UUID)
+    case steckbrief(String)
     case arbeit(UUID)
     case verlauf
 }
@@ -77,6 +78,7 @@ extension View {
             case .vorlagen: VorlagenSeite()
             case .beet(let kennung): BeetSeite(kennung: kennung)
             case .pflanze(let kennung): PflanzeSeite(kennung: kennung)
+            case .steckbrief(let id): SteckbriefSeite(id: id)
             case .arbeit(let kennung): ArbeitSeite(kennung: kennung)
             case .verlauf: VerlaufSeite()
             }

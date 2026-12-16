@@ -1,44 +1,111 @@
-// Mein Garten – Bereich „Pflanzen“: alle Pflanzen mit Suche (Konzept Abschnitt 2).
+// Mein Garten – Bereich „Pflanzen“: Bestand, Bibliothek und Wunschliste (Konzept Abschnitt 2, MG5).
 
 import LifeDesign
 import SwiftData
 import SwiftUI
 
 struct PflanzenAnsicht: View {
-    @Query(sort: \Pflanze.name) private var pflanzen: [Pflanze]
+    private enum Teil: String, CaseIterable, Identifiable {
+        case bestand = "Im Garten", bibliothek = "Bibliothek", wuensche = "Wünsche"
+        var id: String { rawValue }
+        var suchhinweis: String {
+            switch self {
+            case .bestand: "Name, Sorte oder Beet"
+            case .bibliothek: "Name, botanischer Name oder Familie"
+            case .wuensche: "Name oder Sorte"
+            }
+        }
+    }
+
+    private enum Blatt: String, Identifiable {
+        case pflanze, steckbrief, wunsch
+        var id: String { rawValue }
+    }
+
+    @Environment(\.modelContext) private var kontext
+    @State private var teil = Teil.bestand
     @State private var suchtext = ""
-    @State private var neu = false
+    @State private var filter = Bibliotheksfilter()
+    @State private var blatt: Blatt?
+    @State private var waehltDatei = false
 
     var body: some View {
-        let treffer = pflanzen.filter { $0.passt(zu: suchtext) }
         NavigationStack {
-            Group {
-                if pflanzen.isEmpty {
-                    LifeEmptyState("Noch keine Pflanze", symbol: "leaf",
-                                   text: "Trage ein, was in deinem Garten wächst. Ein Beet ist dafür nicht nötig.") {
-                        Button("Pflanze eintragen") { neu = true }
-                            .buttonStyle(.bordered)
-                            .accessibilityIdentifier("pflanze-anlegen-leer")
+            VStack(spacing: 0) {
+                Picker("Ansicht", selection: $teil) { ForEach(Teil.allCases) { Text($0.rawValue).tag($0) } }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .accessibilityIdentifier("pflanzen-teil")
+                Group {
+                    switch teil {
+                    case .bestand: BestandListe(suchtext: suchtext) { blatt = .pflanze }
+                    case .bibliothek: BibliothekListe(suchtext: suchtext, filter: $filter)
+                    case .wuensche: WunschListe(suchtext: suchtext) { blatt = .wunsch }
                     }
-                } else {
-                    List {
-                        abschnitt("Aktiv", treffer.filter { $0.pflanzenStatus == .aktiv && $0.beet?.ruht != true })
-                        abschnitt("Im Archiv", treffer.filter { $0.pflanzenStatus == .aktiv && $0.beet?.ruht == true })
-                        abschnitt("Früher", treffer.filter { $0.pflanzenStatus != .aktiv })
-                    }
-                    .overlay { if treffer.isEmpty { ContentUnavailableView.search(text: suchtext) } }
-                    .searchable(text: $suchtext, prompt: "Name, Sorte oder Beet")
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .searchable(text: $suchtext, prompt: teil.suchhinweis)
             .navigationTitle("Pflanzen")
             .gartenZiele()
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button { neu = true } label: { Label("Pflanze eintragen", systemImage: "plus") }
-                        .accessibilityIdentifier("pflanze-anlegen")
+                if teil == .bibliothek { ToolbarItem { FilterMenue(filter: $filter) } }
+                ToolbarItem(placement: .primaryAction) { hinzufuegen }
+            }
+            .sheet(item: $blatt) { blatt in
+                switch blatt {
+                case .pflanze: PflanzeFormular(pflanze: nil, beet: nil)
+                case .steckbrief: SteckbriefFormular(steckbrief: nil)
+                case .wunsch: WunschFormular(entwurf: WunschEntwurf())
                 }
             }
-            .sheet(isPresented: $neu) { PflanzeFormular(pflanze: nil, beet: nil) }
+            .markdownImport(waehlt: $waehltDatei) {
+                Bibliothek(eigene: (try? GartenDienst(kontext: kontext).eigeneSteckbriefe()) ?? [])
+            }
+        }
+        .onChange(of: teil) { suchtext = "" }
+    }
+
+    @ViewBuilder
+    private var hinzufuegen: some View {
+        switch teil {
+        case .bestand:
+            Button { blatt = .pflanze } label: { Label("Pflanze eintragen", systemImage: "plus") }.accessibilityIdentifier("pflanze-anlegen")
+        case .wuensche:
+            Button { blatt = .wunsch } label: { Label("Wunsch eintragen", systemImage: "plus") }.accessibilityIdentifier("wunsch-anlegen")
+        case .bibliothek:
+            Menu {
+                Button("Neuer Steckbrief", systemImage: "square.and.pencil") { blatt = .steckbrief }
+                Button("Markdown-Datei importieren", systemImage: "doc.text") { waehltDatei = true }
+            } label: { Label("Hinzufügen", systemImage: "plus") }
+                .accessibilityIdentifier("steckbrief-anlegen")
+        }
+    }
+}
+
+private struct BestandListe: View {
+    @Query(sort: \Pflanze.name) private var pflanzen: [Pflanze]
+    let suchtext: String
+    let neu: () -> Void
+
+    var body: some View {
+        let treffer = pflanzen.filter { $0.passt(zu: suchtext) }
+        if pflanzen.isEmpty {
+            LifeEmptyState("Noch keine Pflanze", symbol: "leaf",
+                           text: "Trage ein, was in deinem Garten wächst. Ein Beet ist dafür nicht nötig.") {
+                Button("Pflanze eintragen", action: neu)
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("pflanze-anlegen-leer")
+            }
+        } else {
+            List {
+                abschnitt("Aktiv", treffer.filter { $0.pflanzenStatus == .aktiv && $0.beet?.ruht != true })
+                abschnitt("Im Archiv", treffer.filter { $0.pflanzenStatus == .aktiv && $0.beet?.ruht == true })
+                abschnitt("Früher", treffer.filter { $0.pflanzenStatus != .aktiv })
+            }
+            .overlay { if treffer.isEmpty { ContentUnavailableView.search(text: suchtext) } }
         }
     }
 
@@ -84,6 +151,7 @@ struct PflanzenZeile: View {
                 if frostGefahr {
                     Label("Frost", systemImage: "snowflake")
                         .font(.subheadline.weight(.semibold))
+                        .fixedSize()
                         .accessibilityLabel("frostempfindlich, heute Frost erwartet")
                 } else {
                     Image(systemName: "snowflake")

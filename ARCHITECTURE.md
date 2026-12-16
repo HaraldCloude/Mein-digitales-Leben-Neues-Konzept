@@ -172,13 +172,23 @@ Regeln:
 | Dunkelheit, Wolken | Sonne mindestens 8° unter dem Horizont (eigene Festlegung); ab 60 % Wolken eine Stufe schlechter, ab 85 % „gering“ (eigene Festlegung) |
 | Ausfall | Letzter Stand der Sitzung, sonst ein Hinweis in der Kachel; eine veraltete Karte wird nicht gezeigt |
 
+### 5.6 Pflanzen nachschlagen: Wikipedia und Wikidata (Mein Garten, MG5, D117)
+
+| Punkt | Ergebnis (geprüft am 16.12.2026) |
+|---|---|
+| Ablauf | Suche in der deutschen Wikipedia (bis 8 Treffer), botanischer Name aus Wikidata (P225), danach der Text des gewählten Artikels mit seiner Fassung. Ohne Schlüssel |
+| Auswahl | Gezeigt werden nur Artikel mit botanischem Namen oder genau passendem Titel |
+| Erkennung | `Angabenleser` auf dem Gerät, ohne KI; dieselbe Erkennung für eingefügten Text und Markdown |
+| Lizenz | Wikipedia CC BY-SA 4.0, Wikidata CC0; Link auf die Fassung steht im Steckbrief |
+| Ausfall | Hinweis; alle Angaben lassen sich von Hand eintragen. Wikipedia begrenzt sehr schnelle Abrufe |
+
 ## 6. Plattformen
 
 | Thema | iPhone | iPad | Mac |
 |---|---|---|---|
 | Navigation | Tab-Leiste | Seitenleiste | Seitenleiste + Menüleiste, Tastenkürzel (D016) |
 | Hintergrundaktualisierung | Apple-Hintergrundaufgaben | wie iPhone | nur bei geöffneter App |
-| Standort, Kalender, Mitteilungen | System-Freigaben | wie iPhone | System-Freigaben; zusätzlich „App Sandbox“ mit genau den nötigen Berechtigungen (Internet, Standort, Kalender) |
+| Standort, Kalender, Mitteilungen | System-Freigaben | wie iPhone | System-Freigaben; zusätzlich „App Sandbox“ mit genau den nötigen Berechtigungen (Internet, Standort, Kalender, selbst gewählte Dateien) |
 
 [Vorschlag; Navigation bestätigt D016]
 
