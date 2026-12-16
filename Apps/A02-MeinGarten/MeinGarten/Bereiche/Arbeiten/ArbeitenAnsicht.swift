@@ -54,6 +54,13 @@ struct ArbeitenAnsicht: View {
                     NavigationLink(value: Ziel.verlauf) { Label("Verlauf", systemImage: "clock.arrow.circlepath") }
                         .accessibilityIdentifier("verlauf")
                 }
+                ToolbarItem {
+                    Menu {
+                        NavigationLink(value: Ziel.arbeitsvorlagen) { Label("Arbeitsvorlagen", systemImage: "list.clipboard") }.accessibilityIdentifier("vorlagen-oeffnen")
+                        NavigationLink(value: Ziel.vertretung) { Label("Urlaubsvertretung", systemImage: "person.2") }.accessibilityIdentifier("vertretung-oeffnen")
+                    } label: { Label("Mehr", systemImage: "ellipsis.circle") }
+                        .accessibilityIdentifier("arbeiten-menue")
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button { neu = true } label: { Label("Arbeit eintragen", systemImage: "plus") }
                         .accessibilityIdentifier("arbeit-anlegen")
@@ -105,16 +112,18 @@ struct ArbeitZeile: View {
     let jetzt: Date
     var mitWofuer = true
     let abhaken: () -> Void
+    /// Ist Zeit gemessen, fragt die App erst nach der Dauer.
+    @State private var traegtEin = false
 
     private var untertitel: String {
-        [faelligText(arbeit.faelligAm, jetzt: jetzt), mitWofuer ? arbeit.wofuer : nil,
+        [arbeit.zeitSeit == nil ? nil : "Zeit läuft", faelligText(arbeit.faelligAm, jetzt: jetzt), mitWofuer ? arbeit.wofuer : nil,
          arbeit.rhythmus == .einmalig ? nil : arbeit.rhythmus.text]
             .compactMap(\.self).joined(separator: " · ")
     }
 
     var body: some View {
         HStack(spacing: 12) {
-            Button(action: abhaken) {
+            Button { if arbeit.gemesseneZeit { traegtEin = true } else { abhaken() } } label: {
                 Image(systemName: "circle")
                     .font(.title2)
                     .frame(minWidth: 44, minHeight: 44)
@@ -123,6 +132,7 @@ struct ArbeitZeile: View {
             .buttonStyle(.borderless)
             .accessibilityLabel("„\(arbeit.titel)“ abhaken")
             .accessibilityIdentifier("abhaken-\(arbeit.titel)")
+            .sheet(isPresented: $traegtEin) { AusfuehrungFormular(arbeit: arbeit) }
             NavigationLink(value: Ziel.arbeit(arbeit.kennung)) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(arbeit.titel)

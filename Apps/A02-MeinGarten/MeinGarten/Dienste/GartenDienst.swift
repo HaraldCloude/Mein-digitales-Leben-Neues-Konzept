@@ -64,21 +64,7 @@ struct GartenDienst {
     /// Hakt die Arbeit ab und setzt den nächsten Termin. Liefert die Kennung des Verlaufseintrags für „Rückgängig“.
     @discardableResult
     func abhaken(_ arbeit: Gartenarbeit, jetzt: Date = Date()) throws -> UUID {
-        try speichernd {
-            let eintrag = Erledigung()
-            kontext.insert(eintrag)
-            eintrag.titel = arbeit.titel
-            eintrag.wofuer = arbeit.wofuer
-            eintrag.erledigtAm = jetzt
-            eintrag.warFaelligAm = arbeit.faelligAm
-            eintrag.arbeit = arbeit
-            if let naechster = zeit.naechsterTermin(arbeit.rhythmus, faellig: arbeit.faelligAm, erledigt: jetzt) {
-                arbeit.faelligAm = naechster
-            } else {
-                arbeit.abgeschlossen = true
-            }
-            return eintrag.kennung
-        }
+        try speichernd { verbuchen(arbeit, am: jetzt, teilweise: false).kennung }
     }
 
     /// Nimmt das letzte Abhaken einer Arbeit zurück: alter Termin, kein Verlaufseintrag.
@@ -87,6 +73,8 @@ struct GartenDienst {
         try speichernd {
             arbeit.faelligAm = eintrag.warFaelligAm
             arbeit.abgeschlossen = false
+            // Die eingetragene Dauer steht danach wieder als gemessene Zeit bereit.
+            arbeit.zeitGesammelt += Double((eintrag.minuten ?? 0) * 60)
             kontext.delete(eintrag)
         }
     }
@@ -119,6 +107,12 @@ struct GartenDienst {
 
     /// Löscht ohne zu speichern, damit das Wiederherstellen einer Sicherung ganz oder gar nicht passiert.
     func leeren() throws {
+        for vorlage in try eigeneVorlagen() { kontext.delete(vorlage) }
+        for eintrag in try wasser() { kontext.delete(eintrag) }
+        for messung in try messungen() { kontext.delete(messung) }
+        for gabe in try gaben() { kontext.delete(gabe) }
+        for ereignis in try kontext.fetch(FetchDescriptor<Kompostereignis>()) { kontext.delete(ereignis) }
+        for kompost in try komposte() { kontext.delete(kompost) }
         for anbau in try anbauten() { kontext.delete(anbau) }
         for anzucht in try anzuchten() { kontext.delete(anzucht) }
         for ernte in try ernten() { kontext.delete(ernte) }

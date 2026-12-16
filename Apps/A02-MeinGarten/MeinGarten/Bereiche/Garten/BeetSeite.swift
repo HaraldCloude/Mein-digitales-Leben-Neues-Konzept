@@ -62,6 +62,7 @@ private struct BeetInhalt: View {
                     .accessibilityIdentifier("pflanze-in-beet")
             }
             BeetAnbauAbschnitt(beet: beet)
+            BeetWasserAbschnitt(beet: beet)
             ArbeitenAbschnitt(arbeiten: beet.arbeiten ?? [], zuordnung: .beet(beet.kennung))
             Section {
                 Button(vorlageGesichert ? "Als Vorlage gesichert" : "Als Vorlage sichern") {
@@ -91,7 +92,7 @@ private struct BeetInhalt: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Pflanzen, Arbeiten und Ernten bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen.")
+            Text("Pflanzen, Arbeiten, Ernten, Gießmengen und Messwerte bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen.")
         }
         .fehlerHinweis($fehler)
     }

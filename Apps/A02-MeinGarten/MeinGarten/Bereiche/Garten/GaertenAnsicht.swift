@@ -40,6 +40,7 @@ struct GaertenAnsicht: View {
                 ToolbarItem {
                     Menu {
                         NavigationLink(value: Ziel.anbau) { Label("Gemüse anbauen", systemImage: "calendar") }.accessibilityIdentifier("anbau-oeffnen")
+                        NavigationLink(value: Ziel.wasserBoden) { Label("Wasser, Boden, Kompost", systemImage: "drop") }.accessibilityIdentifier("boden-oeffnen")
                         NavigationLink(value: Ziel.archiv) { Label("Archiv", systemImage: "archivebox") }
                         NavigationLink(value: Ziel.vorlagen) { Label("Eigene Beetvorlagen", systemImage: "doc.on.doc") }
                     } label: { Label("Mehr", systemImage: "ellipsis.circle") }
@@ -56,12 +57,13 @@ struct GaertenAnsicht: View {
 
     private var karten: some View {
         ScrollView {
-            NavigationLink(value: Ziel.anbau) { AnbauKarte() }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("anbau-oeffnen")
-                .padding([.horizontal, .top])
-                .frame(maxWidth: LifeMass.inhaltBreiteMax)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: LifeMass.kartenAbstand)], spacing: LifeMass.kartenAbstand) {
+                NavigationLink(value: Ziel.anbau) { ThemenKarte(titel: "Gemüse anbauen", text: "Kalender, Plan und Anzucht", symbol: "calendar") }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("anbau-oeffnen")
+                NavigationLink(value: Ziel.wasserBoden) { ThemenKarte(titel: "Wasser, Boden, Kompost", text: "Gießmengen, Messwerte und Düngung", symbol: "drop") }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("boden-oeffnen")
                 ForEach(gaerten) { garten in
                     NavigationLink(value: Ziel.garten(garten.kennung)) { GartenKarte(garten: garten) }
                         .buttonStyle(.plain)
@@ -103,14 +105,17 @@ struct GaertenAnsicht: View {
     }
 }
 
-/// Führt zu Kalender, Plan und Anzucht.
-private struct AnbauKarte: View {
+private struct ThemenKarte: View {
+    let titel: String
+    let text: String
+    let symbol: String
+
     var body: some View {
         HStack {
-            Image(systemName: "calendar").font(.title2).foregroundStyle(.tint).accessibilityHidden(true)
+            Image(systemName: symbol).font(.title2).foregroundStyle(.tint).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
-                Text("Gemüse anbauen").font(.headline)
-                Text("Kalender, Plan und Anzucht").font(.subheadline).foregroundStyle(.secondary)
+                Text(titel).font(.headline)
+                Text(text).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()
             Image(systemName: "chevron.right").foregroundStyle(.secondary).accessibilityHidden(true)

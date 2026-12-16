@@ -27,6 +27,8 @@ private struct ArbeitInhalt: View {
     @Environment(\.dismiss) private var schliessen
     @State private var bearbeitet = false
     @State private var fragtLoeschen = false
+    @Query private var eigene: [EigeneArbeitsvorlage]
+    @State private var traegtEin = false
     @State private var fehler = false
 
     var body: some View {
@@ -39,11 +41,15 @@ private struct ArbeitInhalt: View {
                 LabeledContent("Fällig", value: arbeit.abgeschlossen ? "erledigt" : faelligText(arbeit.faelligAm, jetzt: Date()))
                 LabeledContent("Wiederholung", value: arbeit.rhythmus.text)
                 LabeledContent("Erinnerung", value: arbeit.erinnern ? "Ja" : "Nein")
+                if let minuten = arbeit.geplanteMinuten { LabeledContent("Geschätzte Dauer", value: dauerText(minuten)) }
             }
             Section {
                 if !arbeit.abgeschlossen {
-                    Button { versuche { try $0.abhaken(arbeit) } } label: { Label("Abhaken", systemImage: "checkmark.circle") }
+                    Button { if arbeit.gemesseneZeit { traegtEin = true } else { versuche { try $0.abhaken(arbeit) } } } label: { Label("Abhaken", systemImage: "checkmark.circle") }
                         .accessibilityIdentifier("arbeit-abhaken")
+                    Button { traegtEin = true } label: { Label("Mit Dauer oder Notiz abhaken", systemImage: "square.and.pencil") }
+                        .accessibilityIdentifier("arbeit-ausfuehrung")
+                        .sheet(isPresented: $traegtEin) { AusfuehrungFormular(arbeit: arbeit) }
                 }
                 if let letzte = verlauf.first {
                     Button { versuche { try $0.rueckgaengig(letzte) } } label: {
@@ -52,10 +58,21 @@ private struct ArbeitInhalt: View {
                     .accessibilityIdentifier("letztes-rueckgaengig")
                 }
             }
+            if !arbeit.abgeschlossen {
+                ZeitAbschnitt(arbeit: arbeit)
+                if !arbeit.anleitung.isEmpty {
+                    Section("Schritte") { ForEach(Array(zeilen(arbeit.anleitung).enumerated()), id: \.offset) { Text("\($0.offset + 1). \($0.element)") } }
+                }
+                if let vorlage = eigene.finde(arbeit.vorlage) { VorlagenHinweise(vorlage: vorlage, tag: arbeit.faelligAm, garten: arbeit.imGarten) }
+            }
             if arbeit.arbeitsArt == .giessen, !arbeit.abgeschlossen { WetterHinweis(mitFrost: false, garten: arbeit.imGarten) }
             if !verlauf.isEmpty {
                 Section("Zuletzt erledigt") {
-                    ForEach(verlauf.prefix(10)) { Text($0.erledigtAm.formatted(date: .long, time: .omitted)) }
+                    ForEach(verlauf.prefix(10)) { e in
+                        NavigationLink(value: Ziel.erledigung(e.kennung)) {
+                            LabeledContent(e.erledigtAm.formatted(date: .long, time: .omitted), value: [e.teilweise ? "teilweise" : nil, e.minuten.map(dauerText)].compactMap(\.self).joined(separator: " · "))
+                        }
+                    }
                 }
             }
             Section {
@@ -100,14 +117,11 @@ struct VerlaufSeite: View {
                 LifeEmptyState("Noch nichts erledigt", symbol: "clock.arrow.circlepath", text: "Abgehakte Arbeiten erscheinen hier.")
             } else {
                 List {
+                    ArbeitszeitAbschnitt(verlauf: verlauf)
                     ForEach(tage.keys.sorted(by: >), id: \.self) { tag in
                         Section(tag.formatted(date: .long, time: .omitted)) {
                             ForEach(tage[tag] ?? []) { eintrag in
-                                if let arbeit = eintrag.arbeit {
-                                    NavigationLink(value: Ziel.arbeit(arbeit.kennung)) { zeile(eintrag) }
-                                } else {
-                                    zeile(eintrag)
-                                }
+                                NavigationLink(value: Ziel.erledigung(eintrag.kennung)) { zeile(eintrag) }
                             }
                         }
                     }
@@ -120,7 +134,8 @@ struct VerlaufSeite: View {
     private func zeile(_ eintrag: Erledigung) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(eintrag.titel)
-            if let wofuer = eintrag.wofuer { Text(wofuer).font(.subheadline).foregroundStyle(.secondary) }
+            let zusatz = [eintrag.wofuer, eintrag.teilweise ? "teilweise" : nil, eintrag.minuten.map(dauerText)].compactMap(\.self).joined(separator: " · ")
+            if !zusatz.isEmpty { Text(zusatz).font(.subheadline).foregroundStyle(.secondary) }
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("verlauf-\(eintrag.titel)")

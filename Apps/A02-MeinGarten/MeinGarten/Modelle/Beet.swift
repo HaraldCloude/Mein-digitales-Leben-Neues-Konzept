@@ -24,6 +24,12 @@ final class Beet {
     var zugang: String = ""
     var notiz: String = ""
     var favorit: Bool = false
+    /// Bodenart, Bodenstufe und Wasserabzug als Text; `nil` = unbekannt.
+    var bodenart: String?
+    var humus: String?
+    var verdichtung: String?
+    var wasserabzug: String?
+    var bodennotiz: String = ""
     /// Gesetzt, solange das Beet im Archiv liegt.
     var archiviertAm: Date?
     var angelegtAm: Date = Date.now
@@ -37,6 +43,9 @@ final class Beet {
     @Relationship(deleteRule: .nullify, inverse: \Gartenarbeit.beet) var arbeiten: [Gartenarbeit]?
     @Relationship(deleteRule: .nullify, inverse: \Ernte.beet) var ernten: [Ernte]?
     @Relationship(deleteRule: .nullify, inverse: \Anbau.beet) var anbauten: [Anbau]?
+    @Relationship(deleteRule: .nullify, inverse: \Wassereintrag.beet) var wasser: [Wassereintrag]?
+    @Relationship(deleteRule: .nullify, inverse: \Bodenmessung.beet) var messungen: [Bodenmessung]?
+    @Relationship(deleteRule: .nullify, inverse: \Bodengabe.beet) var gaben: [Bodengabe]?
 
     init(kennung: UUID = UUID(), angelegtAm: Date = .now) {
         self.kennung = kennung

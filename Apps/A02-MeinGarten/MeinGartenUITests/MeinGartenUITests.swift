@@ -526,6 +526,249 @@ final class MeinGartenUITests: XCTestCase {
         pruefeBarrierefreiheit("Fruchtfolge", in: app)
     }
 
+    // MARK: Pflege, Wasser und Boden, Etappe MG9
+
+    @MainActor
+    private func zurueck(in app: XCUIApplication) {
+        #if os(iOS)
+        let knopf = app.buttons["BackButton"].firstMatch
+        XCTAssertTrue(knopf.waitForExistence(timeout: 5), "Zurück fehlt")
+        knopf.tap()
+        sleep(1)
+        #endif
+    }
+
+    @MainActor
+    private func vorlagenOeffnen(in app: XCUIApplication) {
+        tippe("arbeiten-menue", in: app)
+        tippeMenue("vorlagen-oeffnen", "Arbeitsvorlagen", in: app)
+        XCTAssertTrue(app.buttons["vorlage-anlegen"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    /// Einträge eines Menüs heißen auf dem Mac nur nach ihrem Text.
+    @MainActor
+    private func tippeMenue(_ kennung: String, _ text: String, in app: XCUIApplication) {
+        #if os(macOS)
+        app.menuItems[text].firstMatch.tap()
+        #else
+        let knopf = app.buttons[kennung].firstMatch
+        if knopf.waitForExistence(timeout: 5) { knopf.tap() } else { tippe(text, in: app) }
+        #endif
+    }
+
+    @MainActor
+    private func bodenOeffnen(in app: XCUIApplication) {
+        bereich("Garten", in: app)
+        rolle(zu: "boden-oeffnen", in: app)
+        tippe("boden-oeffnen", in: app)
+        XCTAssertTrue(app.navigationBars["Wasser, Boden, Kompost"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testArbeitAusVorlage() throws {
+        let app = starteApp(beispiel: true)
+        vorlagenOeffnen(in: app)
+        XCTAssertTrue(app.buttons["vorlage-Teich reinigen"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Arbeitsvorlagen", von: app)
+        rolle(zu: "vorlage-Heckenpflege", in: app)
+        tippe("vorlage-Heckenpflege", in: app)
+        zeigt("Vögel und Schnittzeit", in: app)
+        bildschirmfoto("Arbeitsvorlage", von: app)
+        rolle(zu: "vorlage-verwenden", in: app)
+        if !app.buttons["vorlage-verwenden"].firstMatch.exists { for _ in 0..<6 { app.swipeDown() } }
+        tippe("vorlage-verwenden", in: app)
+        XCTAssertTrue(app.buttons["sichern"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("ArbeitAusVorlage", von: app)
+        tippe("sichern", in: app)
+        XCTAssertTrue(app.buttons["sichern"].firstMatch.waitForNonExistence(timeout: 5))
+        for _ in 0..<2 { zurueck(in: app) }
+        rolle(zu: "arbeit-Heckenpflege", in: app)
+        XCTAssertTrue(app.buttons["arbeit-Heckenpflege"].firstMatch.exists)
+    }
+
+    @MainActor
+    func testEigeneVorlageAnlegenUndLoeschen() throws {
+        let app = starteApp()
+        vorlagenOeffnen(in: app)
+        tippe("vorlage-anlegen", in: app)
+        XCTAssertFalse(app.buttons["sichern"].firstMatch.isEnabled)
+        schreibe("Vogelbad reinigen", in: "feld-name", app: app)
+        tippe("sichern", in: app)
+        tippe("vorlage-Vogelbad reinigen", in: app)
+        rolle(zu: "vorlage-loeschen", in: app)
+        tippe("vorlage-loeschen", in: app)
+        tippe("Löschen", in: app)
+        XCTAssertTrue(app.buttons["vorlage-Boden lockern"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["vorlage-Vogelbad reinigen"].firstMatch.exists)
+    }
+
+    @MainActor
+    func testZeitMessenUndMitDauerAbhaken() throws {
+        let app = starteApp(beispiel: true)
+        XCTAssertTrue(app.buttons["arbeiten-menue"].firstMatch.waitForExistence(timeout: 10))
+        rolle(zu: "arbeit-Hochbeet gießen", in: app)
+        tippe("arbeit-Hochbeet gießen", in: app)
+        rolle(zu: "zeit-starten", in: app)
+        tippe("zeit-starten", in: app)
+        XCTAssertTrue(app.buttons["zeit-pause"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Zeitmessung", von: app)
+        tippe("zeit-pause", in: app)
+        for _ in 0..<6 where !app.buttons["arbeit-ausfuehrung"].firstMatch.isHittable { app.swipeDown() }
+        tippe("arbeit-ausfuehrung", in: app)
+        let dauer = app.textFields["feld-minuten"].firstMatch
+        for _ in 0..<4 where !dauer.waitForExistence(timeout: 2) { app.swipeUp() }
+        XCTAssertEqual(dauer.value as? String, "1")
+        bildschirmfoto("Ausfuehrung", von: app)
+        schreibe("2", in: "feld-minuten", app: app)
+        tippe("sichern", in: app)
+        XCTAssertTrue(app.buttons["zeit-starten"].firstMatch.waitForExistence(timeout: 5) || app.buttons["arbeit-abhaken"].firstMatch.exists)
+        zurueck(in: app)
+        tippe("verlauf", in: app)
+        zeigt("Arbeitszeit", in: app)
+        bildschirmfoto("VerlaufMitZeit", von: app)
+    }
+
+    @MainActor
+    func testUrlaubsvertretung() throws {
+        let app = starteApp(beispiel: true)
+        tippe("arbeiten-menue", in: app)
+        tippeMenue("vertretung-oeffnen", "Urlaubsvertretung", in: app)
+        XCTAssertTrue(app.switches["vertretung-Hochbeet gießen"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Urlaubsvertretung", von: app)
+        rolle(zu: "vertretung-teilen", in: app)
+        XCTAssertTrue(app.buttons["vertretung-teilen"].firstMatch.exists)
+        zeigt("Gartenvertretung vom", in: app)
+        bildschirmfoto("UrlaubsvertretungText", von: app)
+    }
+
+    @MainActor
+    func testWasserEintragenAendernLoeschen() throws {
+        let app = starteApp(beispiel: true)
+        bodenOeffnen(in: app)
+        bildschirmfoto("Wasser", von: app)
+        rolle(zu: "zufuhr-Hochbeet Süd", in: app)
+        tippe("zufuhr-Hochbeet Süd", in: app)
+        zeigt("Sandiger Lehm", in: app)
+        bildschirmfoto("BeetBoden", von: app)
+        rolle(zu: "giessen-anlegen", in: app)
+        tippe("giessen-anlegen", in: app)
+        schreibe("0", in: "feld-menge", app: app)
+        XCTAssertFalse(app.buttons["sichern"].firstMatch.isEnabled)
+        tippe("Abbrechen", in: app)
+        tippe("giessen-anlegen", in: app)
+        schreibe("15", in: "feld-menge", app: app)
+        zeigt("6 l/m²", in: app)
+        bildschirmfoto("GiessenEintragen", von: app)
+        tippe("sichern", in: app)
+        rolle(zu: "wasser-Hochbeet Süd", in: app)
+        let neu = app.buttons.matching(NSPredicate(format: "identifier == 'wasser-Hochbeet Süd' AND label CONTAINS '15 l'")).firstMatch
+        XCTAssertTrue(neu.waitForExistence(timeout: 5))
+        neu.tap()
+        rolle(zu: "wasser-loeschen", in: app)
+        tippe("wasser-loeschen", in: app)
+        XCTAssertTrue(neu.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testMesswertUndDuengung() throws {
+        let app = starteApp(beispiel: true)
+        bodenOeffnen(in: app)
+        teil("Boden", in: app)
+        bildschirmfoto("BodenListe", von: app)
+        tippe("boden-Kräuterbeet", in: app)
+        rolle(zu: "messung-anlegen", in: app)
+        tippe("messung-anlegen", in: app)
+        schreibe("15", in: "feld-wert", app: app)
+        XCTAssertFalse(app.buttons["sichern"].firstMatch.isEnabled)          // pH geht nur bis 14
+        tippe("Abbrechen", in: app)
+        tippe("messung-anlegen", in: app)
+        schreibe("7", in: "feld-wert", app: app)
+        bildschirmfoto("Messwert", von: app)
+        tippe("sichern", in: app)
+        zeigt("pH-Wert", in: app)
+        rolle(zu: "gabe-anlegen", in: app)
+        tippe("gabe-anlegen", in: app)
+        schreibe("Hornspäne", in: "feld-name", app: app)
+        bildschirmfoto("Duengung", von: app)
+        tippe("sichern", in: app)
+        zeigt("Hornspäne: Menge unbekannt", in: app)
+    }
+
+    @MainActor
+    func testKompost() throws {
+        let app = starteApp(beispiel: true)
+        bodenOeffnen(in: app)
+        teil("Kompost", in: app)
+        tippe("kompost-Linker Behälter", in: app)
+        zeigt("Umgesetzt", in: app)
+        bildschirmfoto("Kompost", von: app)
+        for _ in 0..<4 where !app.buttons["ereignis-anlegen"].firstMatch.isHittable { app.swipeDown() }
+        tippe("ereignis-anlegen", in: app)
+        schreibe("30", in: "feld-wert", app: app)
+        tippe("sichern", in: app)
+        zeigt("30 Liter", in: app)
+    }
+
+    @MainActor
+    func testWasserBodenKompostLeer() throws {
+        let app = starteApp()
+        bereich("Garten", in: app)
+        #if os(iOS)
+        if !app.buttons["boden-oeffnen"].firstMatch.exists { tippe("garten-menue", in: app) }
+        #endif
+        tippe("boden-oeffnen", in: app)
+        zeigt("Noch nichts eingetragen", in: app)
+        teil("Boden", in: app)
+        zeigt("Noch kein Beet", in: app)
+        teil("Kompost", in: app)
+        tippe("kompost-anlegen-leer", in: app)
+        schreibe("Testhaufen", in: "feld-name", app: app)
+        tippe("sichern", in: app)
+        XCTAssertTrue(app.buttons["kompost-Testhaufen"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    /// Eigener Start: Nach vielen Prüfungen in einem Lauf meldete Apples Prüfung hier auf dem iPad manchmal einen Text ohne Element.
+    /// In 44 Durchgängen nach frischem Start kam das nie vor.
+    @MainActor
+    func testBarrierefreiheitUrlaubsvertretung() throws {
+        continueAfterFailure = true
+        let app = starteApp(beispiel: true)
+        tippe("arbeiten-menue", in: app)
+        tippeMenue("vertretung-oeffnen", "Urlaubsvertretung", in: app)
+        pruefeBarrierefreiheit("Urlaubsvertretung", in: app)
+    }
+
+    @MainActor
+    func testBarrierefreiheitPflegeUndBoden() throws {
+        continueAfterFailure = true
+        let app = starteApp(beispiel: true)
+        bodenOeffnen(in: app)
+        for name in ["Wasser", "Kompost", "Boden"] {
+            teil(name, in: app)
+            pruefeBarrierefreiheit(name, in: app)
+        }
+        tippe("boden-Hochbeet Süd", in: app)
+        pruefeBarrierefreiheit("Boden des Beetes", in: app)
+        rolle(zu: "messung-anlegen", in: app)
+        tippe("messung-anlegen", in: app)
+        pruefeBarrierefreiheit("Messwert", in: app, fenster: true)
+        tippe("Abbrechen", in: app)
+        bereich("Arbeiten", in: app)
+        XCTAssertTrue(app.buttons["arbeiten-menue"].firstMatch.waitForExistence(timeout: 10))
+        rolle(zu: "arbeit-Hochbeet gießen", in: app)
+        tippe("arbeit-Hochbeet gießen", in: app)
+        pruefeBarrierefreiheit("Arbeit", in: app)
+        tippe("arbeit-ausfuehrung", in: app)
+        pruefeBarrierefreiheit("Arbeit erledigt", in: app, fenster: true)
+        tippe("Abbrechen", in: app)
+        zurueck(in: app)
+        vorlagenOeffnen(in: app)
+        pruefeBarrierefreiheit("Arbeitsvorlagen", in: app)
+        suche("Heckenpflege", in: app)
+        tippe("vorlage-Heckenpflege", in: app)
+        pruefeBarrierefreiheit("Arbeitsvorlage", in: app)
+    }
+
     // MARK: Bestimmung per Foto, Etappe MG6
 
     /// Öffnet die Bestimmung; die Test-App legt zwei gemalte Bilder hinein.
@@ -655,7 +898,7 @@ final class MeinGartenUITests: XCTestCase {
         bildschirmfoto("NeuesBeet", von: app)
         tippe("wahl-typen", in: app)
         bildschirmfoto("Typen", von: app)
-        app.navigationBars.buttons.firstMatch.tap()
+        zurueck(in: app)
         tippe("sichern", in: app)
         XCTAssertTrue(app.buttons["beet-Gemüse-Reihenbeet"].firstMatch.waitForExistence(timeout: 5))
     }

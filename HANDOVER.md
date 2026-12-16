@@ -275,6 +275,17 @@ Arbeitszweig: `feature/mein-garten-mg8` (aus `feature/mein-garten-mg7`).
 - Große Schrift: nach `simctl ui … content_size` immer mit demselben Befehl ohne Wert nachsehen. Er brach einmal mit „Connection interrupted“ ab, und der Durchlauf lief unbemerkt mit normaler Schrift.
 - Noch offen aus M02.05: Gewächshaus und geschützter Anbau, Düngung, Ernteprognose, Erinnerungen aus dem Anbauplan.
 
+## MG9 Pflege, Wasser und Boden in Mein Garten (gebaut am 16.12.2026, Abnahme offen)
+Arbeitszweig: `feature/mein-garten-mg9` (aus `feature/mein-garten-mg8`).
+- Vorlagen: `Ressourcen/Arbeitsvorlagen.json`, gelesen von `Modelle/Arbeitsvorlage.swift`; dort steht auch der Text zu § 39 BNatSchG mit Quelle (gelesen am 16.12.2026). Die Schritte hat Claude allgemein formuliert, sie stammen nicht aus einer geprüften Quelle. Alle Vorlagen beginnen mit 15 Minuten als Schätzung (`anfangsMinuten`).
+- `GartenDienst.verbuchen` ist der einzige Weg, eine Arbeit zu erledigen (Abhaken und Ausführung). Dauer wird nie aus dem Abhaken abgeleitet. Ist Zeit gemessen, fragt die App beim Abhaken nach.
+- Urlaubsvertretung: `Vertretungsplan` in `Dienste/GartenDienst+Pflege.swift`, wird nicht gespeichert und hakt nichts ab.
+- Wasser, Boden, Kompost: `Modelle/WasserBoden.swift`, `Dienste/GartenDienst+Boden.swift`, Ansichten in `Bereiche/Boden/`. Wer ein Beet löscht, muss `bodenLoesen(von:)` aufrufen, bei einem Garten `regenLoesen(von:)`.
+- `testBarrierefreiheitUrlaubsvertretung` startet die App eigens neu: Am Ende eines langen Laufs meldete Apples Prüfung auf dem iPad dort manchmal einen Text ohne Element, Ursache unbekannt.
+- Lange Prüfungen mit `nohup … & disown` starten, sonst enden sie mit der Sitzung.
+- Keine Bilanz (Verdunstung und Versickerung unbekannt), keine Bewertung von Messwerten, keine Düngermengen.
+- Noch offen aus M02.07 und M02.08: Jahreszeiten in den Vorlagen (keine freigegebene Quelle), Hinweise zu Hitze, Wind und Regen (Mein Wetter liefert sie nicht), Fotos der Arbeiten (MG12), Bewässerungsanlagen und Sensoren.
+
 ## TestFlight (eingerichtet am 16.12.2026)
 - Einträge in App Store Connect hat Harald angelegt, je App eine interne Testgruppe. Installation auf seinem iPhone bestätigt, Daten erhalten.
 - Neue Version: abgenommenen Stand mit `git archive` nach `build/testflight/quelle` holen, dort `xcodebuild archive` über den Workspace, danach `xcodebuild -exportArchive … -allowProvisioningUpdates` mit `method` = `app-store-connect`, `destination` = `upload`, `testFlightInternalTestingOnly` = ja. Vorher `CURRENT_PROJECT_VERSION` der App erhöhen und committen; jede Build-Nummer geht nur einmal. Nach einer Abnahme ohne Nachfrage (D119), sonst Harald fragen.

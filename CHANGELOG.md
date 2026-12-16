@@ -6,6 +6,14 @@
 - Mein Leben 1.0, Mein Wetter 1.0 und Mein Garten 0.1 (Stand MG5) über TestFlight, nur für interne Tests
 - App-Symbole für das iPhone ohne Transparenz-Kanal, Aussehen unverändert; Angabe zur Verschlüsselung (nur Apple-eigene) in allen drei Apps
 
+### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG9)
+- 48 Arbeitsvorlagen mit Schritten, Werkzeug, Material und Sicherheitshinweisen, dazu eigene Vorlagen
+- Hinweis auf Nester und die Schutzzeit vom 1. März bis 30. September bei Arbeiten an Hecken und Gehölzen
+- Arbeitszeit messen oder eintragen; Arbeiten auch teilweise, mit mehreren Personen und mit Notiz erledigen; Summe des Jahres im Verlauf
+- Urlaubsvertretung: Zeitraum und Arbeiten wählen, Text ansehen und selbst weitergeben
+- „Wasser, Boden, Kompost“ im Bereich „Garten“: Gießmengen und Regenmesser, Bodenart, Messwerte, Düngung und Kompost mit Verlauf
+- Sicherung und „Alle Daten löschen“ umfassen alles Neue
+
 ### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG8)
 - „Gemüse anbauen“ im Bereich „Garten“ mit drei Teilen: Kalender, Plan, Anzucht
 - Anbaukalender: je Monat, was sich vorziehen, säen, pflanzen und ernten lässt; auf Wunsch nur Geplantes und Angebautes

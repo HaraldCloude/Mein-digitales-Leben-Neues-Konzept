@@ -1,0 +1,955 @@
+[
+ {
+  "id": "VL01",
+  "name": "Boden lockern",
+  "gruppe": "boden",
+  "art": "boden",
+  "schritte": [
+   "Prüfen, ob der Boden weder nass noch hart ist",
+   "Erde mit Grabegabel oder Sauzahn lockern, ohne sie zu wenden",
+   "Wurzeln vorhandener Pflanzen schonen",
+   "Grobe Klumpen zerkleinern"
+  ],
+  "werkzeug": [
+   "Grabegabel",
+   "Sauzahn"
+  ],
+  "material": [],
+  "sicherheit": [],
+  "frostfrei": true
+ },
+ {
+  "id": "VL02",
+  "name": "Kompost aufbringen",
+  "gruppe": "boden",
+  "art": "boden",
+  "schritte": [
+   "Prüfen, ob der Kompost reif ist",
+   "Kompost sieben, wenn er grob ist",
+   "Gleichmäßig auf dem Beet verteilen",
+   "Nur oberflächlich einarbeiten",
+   "Unter „Wasser, Boden, Kompost“ eintragen"
+  ],
+  "werkzeug": [
+   "Schaufel",
+   "Sieb",
+   "Schubkarre",
+   "Harke"
+  ],
+  "material": [
+   "Reifer Kompost"
+  ],
+  "sicherheit": [
+   "Handschuhe tragen und danach Hände waschen."
+  ],
+  "frostfrei": true
+ },
+ {
+  "id": "VL03",
+  "name": "Mulchen",
+  "gruppe": "boden",
+  "art": "boden",
+  "schritte": [
+   "Beikraut entfernen",
+   "Trockenen Boden vorher gießen",
+   "Mulch locker und gleichmäßig verteilen",
+   "Rund um Stängel und Stämme etwas Platz lassen"
+  ],
+  "werkzeug": [
+   "Schubkarre",
+   "Harke"
+  ],
+  "material": [
+   "Mulch, z. B. angetrockneter Rasenschnitt oder Laub"
+  ],
+  "sicherheit": []
+ },
+ {
+  "id": "VL04",
+  "name": "Jäten",
+  "gruppe": "boden",
+  "art": "jaeten",
+  "schritte": [
+   "Beikraut mit der Wurzel herausziehen oder ausstechen",
+   "Vor der Samenreife entfernen",
+   "Boden danach flach lockern",
+   "Samenstände nicht auf den Kompost geben"
+  ],
+  "werkzeug": [
+   "Unkrautstecher",
+   "Hacke",
+   "Eimer"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Handschuhe tragen, einige Pflanzen reizen die Haut."
+  ]
+ },
+ {
+  "id": "VL05",
+  "name": "Beet vorbereiten",
+  "gruppe": "boden",
+  "art": "boden",
+  "schritte": [
+   "Reste und Beikraut entfernen",
+   "Boden lockern",
+   "Bei Bedarf Kompost einarbeiten",
+   "Fläche glatt harken",
+   "Reihen oder Abstände markieren"
+  ],
+  "werkzeug": [
+   "Grabegabel",
+   "Harke",
+   "Schnur"
+  ],
+  "material": [],
+  "sicherheit": [],
+  "frostfrei": true
+ },
+ {
+  "id": "VL06",
+  "name": "Beet abräumen",
+  "gruppe": "boden",
+  "art": "aufraeumen",
+  "schritte": [
+   "Letzte Ernte einbringen",
+   "Abgestorbene Pflanzen entfernen",
+   "Kranke Pflanzenteile aussortieren und nicht kompostieren",
+   "Stützen und Schnüre einsammeln",
+   "Boden bedecken, z. B. mit Mulch"
+  ],
+  "werkzeug": [
+   "Gartenschere",
+   "Eimer"
+  ],
+  "material": [],
+  "sicherheit": []
+ },
+ {
+  "id": "VL07",
+  "name": "Pflanzen setzen",
+  "gruppe": "pflanzen",
+  "art": "pflanzen",
+  "schritte": [
+   "Abstand im Steckbrief nachsehen",
+   "Wurzelballen wässern",
+   "Pflanzloch größer als den Ballen ausheben",
+   "Pflanze einsetzen, Erde auffüllen und andrücken",
+   "Angießen"
+  ],
+  "werkzeug": [
+   "Pflanzschaufel",
+   "Gießkanne"
+  ],
+  "material": [
+   "Pflanzen"
+  ],
+  "sicherheit": [],
+  "frostfrei": true
+ },
+ {
+  "id": "VL08",
+  "name": "Umpflanzen",
+  "gruppe": "pflanzen",
+  "art": "pflanzen",
+  "schritte": [
+   "Neuen Platz vorbereiten",
+   "Pflanze wässern",
+   "Mit möglichst viel Erde ausgraben",
+   "Gleich wieder einsetzen und andrücken",
+   "Angießen und in der nächsten Zeit feucht halten"
+  ],
+  "werkzeug": [
+   "Spaten",
+   "Schubkarre",
+   "Gießkanne"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Schwere Ballen zu zweit tragen."
+  ],
+  "frostfrei": true
+ },
+ {
+  "id": "VL09",
+  "name": "Stauden teilen",
+  "gruppe": "pflanzen",
+  "art": "pflanzen",
+  "schritte": [
+   "Staude rundherum ausgraben",
+   "Wurzelballen mit Spaten oder Messer teilen",
+   "Alte und kranke Teile entfernen",
+   "Teilstücke einsetzen und angießen",
+   "Neue Pflanzen im Bestand eintragen"
+  ],
+  "werkzeug": [
+   "Spaten",
+   "Messer",
+   "Gießkanne"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Handschuhe tragen und vom Körper weg schneiden."
+  ],
+  "frostfrei": true
+ },
+ {
+  "id": "VL10",
+  "name": "Stauden stützen",
+  "gruppe": "pflanzen",
+  "art": "pflegen",
+  "schritte": [
+   "Stützen setzen, bevor die Pflanze umfällt",
+   "Stäbe oder Ringe außerhalb der Wurzelmitte einstecken",
+   "Triebe locker anbinden",
+   "Halt nach Wind und Regen prüfen"
+  ],
+  "werkzeug": [
+   "Schere"
+  ],
+  "material": [
+   "Stäbe oder Staudenringe",
+   "Schnur"
+  ],
+  "sicherheit": [
+   "Spitze Stäbe oben abdecken, damit sich niemand am Auge verletzt."
+  ]
+ },
+ {
+  "id": "VL11",
+  "name": "Ausputzen",
+  "gruppe": "pflanzen",
+  "art": "schneiden",
+  "schritte": [
+   "Verblühtes abschneiden oder abzupfen",
+   "Gelbe und kranke Blätter entfernen",
+   "Samenstände stehen lassen, wenn du Samen ernten oder Vögel füttern willst"
+  ],
+  "werkzeug": [
+   "Gartenschere",
+   "Eimer"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Handschuhe tragen und vom Körper weg schneiden."
+  ]
+ },
+ {
+  "id": "VL12",
+  "name": "Staudenrückschnitt",
+  "gruppe": "pflanzen",
+  "art": "schneiden",
+  "schritte": [
+   "Prüfen, ob Tiere in den Stängeln überwintern",
+   "Abgestorbene Triebe bodennah abschneiden",
+   "Neuen Austrieb schonen",
+   "Schnittgut entfernen"
+  ],
+  "werkzeug": [
+   "Gartenschere",
+   "Eimer"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Handschuhe tragen und vom Körper weg schneiden."
+  ]
+ },
+ {
+  "id": "VL13",
+  "name": "Gehölzkontrolle",
+  "gruppe": "schnitt",
+  "art": "kontrollieren",
+  "schritte": [
+   "Nach toten, gebrochenen und scheuernden Ästen sehen",
+   "Stamm und Rinde auf Risse, Pilze und Fraßspuren ansehen",
+   "Bindungen und Pfähle prüfen",
+   "Befund notieren, bei großen Bäumen Fachleute fragen"
+  ],
+  "werkzeug": [],
+  "material": [],
+  "sicherheit": [
+   "Nicht unter angebrochenen Ästen stehen bleiben."
+  ]
+ },
+ {
+  "id": "VL14",
+  "name": "Erziehungsschnitt",
+  "gruppe": "schnitt",
+  "art": "schneiden",
+  "schritte": [
+   "Schnittanleitung für die Art nachlesen",
+   "Gerüstäste auswählen",
+   "Konkurrierende und nach innen wachsende Triebe entfernen",
+   "Glatt schneiden, ohne Stummel zu lassen"
+  ],
+  "werkzeug": [
+   "Gartenschere",
+   "Astschere",
+   "Säge"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Handschuhe tragen und vom Körper weg schneiden.",
+   "Leiter nur auf festem, ebenem Boden aufstellen und nicht allein arbeiten."
+  ],
+  "schnittrecht": true,
+  "frostfrei": true
+ },
+ {
+  "id": "VL15",
+  "name": "Erhaltungsschnitt",
+  "gruppe": "schnitt",
+  "art": "schneiden",
+  "schritte": [
+   "Schnittanleitung für die Art nachlesen",
+   "Totes und krankes Holz entfernen",
+   "Zu dichte Stellen auslichten",
+   "Schnittgut entfernen"
+  ],
+  "werkzeug": [
+   "Gartenschere",
+   "Astschere",
+   "Säge"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Handschuhe tragen und vom Körper weg schneiden.",
+   "Leiter nur auf festem, ebenem Boden aufstellen und nicht allein arbeiten."
+  ],
+  "schnittrecht": true,
+  "frostfrei": true
+ },
+ {
+  "id": "VL16",
+  "name": "Verjüngungsschnitt",
+  "gruppe": "schnitt",
+  "art": "schneiden",
+  "schritte": [
+   "Prüfen, ob die Art einen starken Rückschnitt verträgt",
+   "Älteste Triebe bodennah entfernen, besser auf mehrere Jahre verteilt",
+   "Junge kräftige Triebe stehen lassen",
+   "Schnittgut entfernen"
+  ],
+  "werkzeug": [
+   "Astschere",
+   "Säge"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Handschuhe tragen und vom Körper weg schneiden.",
+   "Leiter nur auf festem, ebenem Boden aufstellen und nicht allein arbeiten."
+  ],
+  "schnittrecht": true,
+  "frostfrei": true
+ },
+ {
+  "id": "VL17",
+  "name": "Heckenpflege",
+  "gruppe": "schnitt",
+  "art": "schneiden",
+  "schritte": [
+   "Hecke auf Nester absuchen",
+   "Schnur für eine gerade Kante spannen",
+   "Nur den Zuwachs schneiden, unten breiter als oben",
+   "Schnittgut entfernen"
+  ],
+  "werkzeug": [
+   "Heckenschere",
+   "Schnur",
+   "Plane"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Schutzbrille, Gehörschutz und Handschuhe tragen.",
+   "Leiter nur auf festem, ebenem Boden aufstellen und nicht allein arbeiten.",
+   "Kabel immer hinter dem Gerät führen."
+  ],
+  "schnittrecht": true,
+  "frostfrei": true
+ },
+ {
+  "id": "VL18",
+  "name": "Brutkontrolle",
+  "gruppe": "schnitt",
+  "art": "kontrollieren",
+  "schritte": [
+   "Gehölz aus einigem Abstand beobachten: Fliegen Vögel ein und aus?",
+   "Von außen vorsichtig nach Nestern sehen, nichts berühren",
+   "Bei einem Nest oder Zweifel den Schnitt verschieben",
+   "Ergebnis mit Datum notieren"
+  ],
+  "werkzeug": [
+   "Fernglas"
+  ],
+  "material": [],
+  "sicherheit": [],
+  "schnittrecht": true
+ },
+ {
+  "id": "VL19",
+  "name": "Rasen mähen",
+  "gruppe": "rasen",
+  "art": "rasen",
+  "schritte": [
+   "Fläche nach Steinen, Spielzeug und Tieren absuchen",
+   "Schnitthöhe einstellen",
+   "In Bahnen mähen, nasses Gras meiden",
+   "Schnittgut zum Mulchen oder Kompostieren nutzen"
+  ],
+  "werkzeug": [
+   "Rasenmäher",
+   "Harke"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Feste Schuhe tragen, Kinder und Tiere fernhalten.",
+   "Gerät ausschalten und Stecker oder Akku ziehen, bevor du es reinigst oder einstellst.",
+   "Mähroboter nicht in der Dämmerung und nachts laufen lassen, dann sind Igel unterwegs."
+  ]
+ },
+ {
+  "id": "VL20",
+  "name": "Rasenkanten",
+  "gruppe": "rasen",
+  "art": "rasen",
+  "schritte": [
+   "Verlauf mit Schnur oder Brett festlegen",
+   "Kante abstechen oder schneiden",
+   "Reste aufsammeln"
+  ],
+  "werkzeug": [
+   "Kantenstecher oder Rasenkantenschere",
+   "Schnur"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Feste Schuhe tragen."
+  ]
+ },
+ {
+  "id": "VL21",
+  "name": "Vertikutieren",
+  "gruppe": "rasen",
+  "art": "rasen",
+  "schritte": [
+   "Rasen vorher kurz mähen",
+   "Auf trockenen Rasen achten",
+   "Längs und quer vertikutieren, ohne tief in den Boden zu gehen",
+   "Moos und Filz abharken",
+   "Kahle Stellen nachsäen"
+  ],
+  "werkzeug": [
+   "Vertikutierer",
+   "Harke"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Feste Schuhe und Schutzbrille tragen.",
+   "Gerät ausschalten und Stecker oder Akku ziehen, bevor du es reinigst oder einstellst."
+  ],
+  "frostfrei": true
+ },
+ {
+  "id": "VL22",
+  "name": "Nachsäen",
+  "gruppe": "rasen",
+  "art": "saeen",
+  "schritte": [
+   "Kahle Stelle lockern und glatt harken",
+   "Rasensamen nach Packungsangabe ausstreuen",
+   "Leicht einharken und andrücken",
+   "Bis zum Auflaufen feucht halten",
+   "Fläche in dieser Zeit nicht betreten"
+  ],
+  "werkzeug": [
+   "Harke",
+   "Gießkanne mit Brause"
+  ],
+  "material": [
+   "Rasensamen"
+  ],
+  "sicherheit": [],
+  "frostfrei": true
+ },
+ {
+  "id": "VL23",
+  "name": "Laub sammeln",
+  "gruppe": "rasen",
+  "art": "aufraeumen",
+  "schritte": [
+   "Laub von Rasen, Wegen und Teich entfernen",
+   "Unter Sträuchern und auf Beeten liegen lassen",
+   "Einen Haufen als Unterschlupf für Igel anlegen",
+   "Rest kompostieren"
+  ],
+  "werkzeug": [
+   "Laubrechen",
+   "Schubkarre"
+  ],
+  "material": [],
+  "sicherheit": []
+ },
+ {
+  "id": "VL24",
+  "name": "Wege kehren",
+  "gruppe": "wege",
+  "art": "aufraeumen",
+  "schritte": [
+   "Laub und Erde zusammenkehren",
+   "Rutschige Stellen reinigen",
+   "Lose Platten notieren"
+  ],
+  "werkzeug": [
+   "Besen",
+   "Schaufel"
+  ],
+  "material": [],
+  "sicherheit": []
+ },
+ {
+  "id": "VL25",
+  "name": "Fugenpflege",
+  "gruppe": "wege",
+  "art": "jaeten",
+  "schritte": [
+   "Bewuchs mit dem Fugenkratzer entfernen",
+   "Fugen auskehren",
+   "Bei Bedarf Fugensand einkehren"
+  ],
+  "werkzeug": [
+   "Fugenkratzer",
+   "Besen"
+  ],
+  "material": [
+   "Fugensand"
+  ],
+  "sicherheit": [
+   "Kein Salz, keinen Essig und kein Unkrautmittel auf Wegen und Terrassen verwenden. Das ist dort meist verboten."
+  ]
+ },
+ {
+  "id": "VL26",
+  "name": "Terrassenpflege",
+  "gruppe": "wege",
+  "art": "aufraeumen",
+  "schritte": [
+   "Möbel und Kübel zur Seite stellen",
+   "Fläche kehren und mit Wasser und Bürste reinigen",
+   "Abläufe frei machen",
+   "Auf lose Dielen und Platten prüfen"
+  ],
+  "werkzeug": [
+   "Besen",
+   "Bürste",
+   "Eimer"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Nasse Flächen sind rutschig, feste Schuhe tragen."
+  ]
+ },
+ {
+  "id": "VL27",
+  "name": "Rankhilfe prüfen",
+  "gruppe": "pflanzen",
+  "art": "kontrollieren",
+  "schritte": [
+   "Befestigung und Pfosten auf festen Sitz prüfen",
+   "Morsche oder rostige Teile erneuern",
+   "Einschnürende Bindungen lösen"
+  ],
+  "werkzeug": [
+   "Schraubendreher",
+   "Schere"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Leiter nur auf festem, ebenem Boden aufstellen und nicht allein arbeiten."
+  ]
+ },
+ {
+  "id": "VL28",
+  "name": "Anbinden",
+  "gruppe": "pflanzen",
+  "art": "pflegen",
+  "schritte": [
+   "Triebe auswählen, die Halt brauchen",
+   "Schnur in einer lockeren Acht um Stütze und Trieb legen",
+   "Platz zum Dickerwerden lassen",
+   "Alte Bindungen prüfen"
+  ],
+  "werkzeug": [
+   "Schere"
+  ],
+  "material": [
+   "Weiche Schnur oder Bast"
+  ],
+  "sicherheit": []
+ },
+ {
+  "id": "VL29",
+  "name": "Gießen",
+  "gruppe": "wasser",
+  "art": "giessen",
+  "schritte": [
+   "Mit dem Finger prüfen, ob der Boden unter der Oberfläche trocken ist",
+   "Am Boden gießen, nicht über die Blätter",
+   "Langsam gießen, damit das Wasser einsickert",
+   "Menge unter „Wasser, Boden, Kompost“ eintragen, wenn du sie festhalten willst"
+  ],
+  "werkzeug": [
+   "Gießkanne oder Schlauch"
+  ],
+  "material": [],
+  "sicherheit": []
+ },
+ {
+  "id": "VL30",
+  "name": "Bewässerung prüfen",
+  "gruppe": "wasser",
+  "art": "kontrollieren",
+  "schritte": [
+   "Anlage einschalten und jede Leitung ansehen",
+   "Undichte Stellen und verstopfte Düsen suchen",
+   "Zeitschaltuhr und Batterie prüfen",
+   "Filter reinigen"
+  ],
+  "werkzeug": [],
+  "material": [],
+  "sicherheit": [
+   "Strom abschalten, bevor du an Pumpen arbeitest."
+  ],
+  "frostfrei": true
+ },
+ {
+  "id": "VL31",
+  "name": "Bodenprobe",
+  "gruppe": "boden",
+  "art": "boden",
+  "schritte": [
+   "Anleitung des Labors lesen, sie geht vor",
+   "An mehreren Stellen gleich tief Erde entnehmen",
+   "In einem sauberen Eimer mischen",
+   "Teil abfüllen und beschriften: Beet, Tiefe, Datum",
+   "Ergebnis später bei den Messwerten eintragen"
+  ],
+  "werkzeug": [
+   "Spaten oder Bohrstock",
+   "Eimer"
+  ],
+  "material": [
+   "Beutel des Labors"
+  ],
+  "sicherheit": [],
+  "frostfrei": true
+ },
+ {
+  "id": "VL32",
+  "name": "Düngebedarf prüfen",
+  "gruppe": "boden",
+  "art": "kontrollieren",
+  "schritte": [
+   "Letzte Messwerte und Düngungen des Beetes ansehen",
+   "Bedarf der Pflanzen nachlesen",
+   "Angaben auf der Düngerpackung beachten",
+   "Ohne Bodenbefund lieber zurückhaltend düngen"
+  ],
+  "werkzeug": [],
+  "material": [],
+  "sicherheit": [
+   "Die App empfiehlt keine Mengen. Es gilt die Packung."
+  ]
+ },
+ {
+  "id": "VL33",
+  "name": "Schadbild beobachten",
+  "gruppe": "pflanzen",
+  "art": "kontrollieren",
+  "schritte": [
+   "Betroffene Teile ansehen, auch die Blattunterseite",
+   "Ort, Umfang und Datum notieren",
+   "Nach einigen Tagen vergleichen",
+   "Bei Unsicherheit Pflanzenschutzdienst oder Gartenfachberatung fragen"
+  ],
+  "werkzeug": [
+   "Lupe"
+  ],
+  "material": [],
+  "sicherheit": []
+ },
+ {
+  "id": "VL34",
+  "name": "Schnecken kontrollieren",
+  "gruppe": "pflanzen",
+  "art": "kontrollieren",
+  "schritte": [
+   "In der Dämmerung oder nach Regen nachsehen",
+   "Unter Brettern und Töpfen suchen",
+   "Schnecken absammeln",
+   "Junge Pflanzen mit Barrieren schützen"
+  ],
+  "werkzeug": [
+   "Taschenlampe",
+   "Eimer"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Schneckenkorn nur nach Packung und unerreichbar für Kinder und Tiere verwenden."
+  ]
+ },
+ {
+  "id": "VL35",
+  "name": "Frostschutz",
+  "gruppe": "winter",
+  "art": "winterschutz",
+  "schritte": [
+   "Wetterbericht ansehen",
+   "Empfindliche Pflanzen mit Vlies abdecken oder hineinstellen",
+   "Vlies gegen Wind sichern",
+   "Tagsüber lüften oder abnehmen"
+  ],
+  "werkzeug": [],
+  "material": [
+   "Gartenvlies",
+   "Klammern oder Steine"
+  ],
+  "sicherheit": []
+ },
+ {
+  "id": "VL36",
+  "name": "Kübel schützen",
+  "gruppe": "winter",
+  "art": "winterschutz",
+  "schritte": [
+   "Empfindliche Kübelpflanzen rechtzeitig hineinstellen",
+   "Winterharte Kübel an eine geschützte Wand rücken",
+   "Auf Holz oder Füße stellen",
+   "Topf mit Vlies oder Jute einpacken",
+   "An frostfreien Tagen sparsam gießen"
+  ],
+  "werkzeug": [
+   "Sackkarre"
+  ],
+  "material": [
+   "Vlies oder Jute",
+   "Holzleisten"
+  ],
+  "sicherheit": [
+   "Schwere Kübel zu zweit oder mit der Sackkarre bewegen."
+  ]
+ },
+ {
+  "id": "VL37",
+  "name": "Leitungen entleeren",
+  "gruppe": "winter",
+  "art": "winterschutz",
+  "schritte": [
+   "Absperrhahn im Haus schließen",
+   "Außenhahn öffnen und Leitung leer laufen lassen",
+   "Schläuche, Pumpen und Regentonne entleeren",
+   "Außenhahn offen lassen",
+   "Im Frühjahr Dichtheit prüfen"
+  ],
+  "werkzeug": [
+   "Eimer"
+  ],
+  "material": [],
+  "sicherheit": [
+   "Strom abschalten, bevor du an Pumpen arbeitest."
+  ]
+ },
+ {
+  "id": "VL38",
+  "name": "Winterabdeckung",
+  "gruppe": "winter",
+  "art": "winterschutz",
+  "schritte": [
+   "Beikraut entfernen",
+   "Empfindliche Stauden mit Laub oder Reisig abdecken",
+   "Bei Rosen die Veredelungsstelle mit Erde anhäufeln",
+   "Abdeckung luftig halten"
+  ],
+  "werkzeug": [
+   "Schubkarre",
+   "Schaufel"
+  ],
+  "material": [
+   "Laub",
+   "Reisig"
+  ],
+  "sicherheit": []
+ },
+ {
+  "id": "VL39",
+  "name": "Winterschutz kontrollieren",
+  "gruppe": "winter",
+  "art": "kontrollieren",
+  "schritte": [
+   "Nach Sturm und Tauwetter Abdeckungen richten",
+   "Auf Nässe und Schimmel prüfen",
+   "Kübel auf trockene Erde prüfen",
+   "Schutz abnehmen, wenn es dauerhaft milder wird"
+  ],
+  "werkzeug": [],
+  "material": [],
+  "sicherheit": []
+ },
+ {
+  "id": "VL40",
+  "name": "Sturmschäden prüfen",
+  "gruppe": "winter",
+  "art": "kontrollieren",
+  "schritte": [
+   "Erst hinausgehen, wenn der Sturm vorbei ist",
+   "Von unten nach losen Ästen sehen",
+   "Zäune, Rankhilfen und Gewächshaus prüfen",
+   "Schäden für die Versicherung fotografieren",
+   "Gefährliche Bäume von Fachleuten beurteilen lassen"
+  ],
+  "werkzeug": [],
+  "material": [],
+  "sicherheit": [
+   "Nicht unter beschädigte Bäume gehen. Bei Stromleitungen Abstand halten und den Netzbetreiber anrufen."
+  ]
+ },
+ {
+  "id": "VL41",
+  "name": "Gewächshaus lüften",
+  "gruppe": "gewaechshaus",
+  "art": "pflegen",
+  "schritte": [
+   "Temperatur und Feuchte ansehen",
+   "Fenster und Tür öffnen, bevor es zu heiß wird",
+   "Auf Kondenswasser an den Pflanzen achten",
+   "Abends rechtzeitig schließen"
+  ],
+  "werkzeug": [
+   "Thermometer"
+  ],
+  "material": [],
+  "sicherheit": []
+ },
+ {
+  "id": "VL42",
+  "name": "Frühbeet kontrollieren",
+  "gruppe": "gewaechshaus",
+  "art": "kontrollieren",
+  "schritte": [
+   "Temperatur und Bodenfeuchte prüfen",
+   "Bei Sonne lüften",
+   "Auf Schnecken und Schimmel achten",
+   "In kalten Nächten abdecken"
+  ],
+  "werkzeug": [
+   "Thermometer"
+  ],
+  "material": [
+   "Vlies oder Matte"
+  ],
+  "sicherheit": []
+ },
+ {
+  "id": "VL43",
+  "name": "Werkzeug reinigen",
+  "gruppe": "geraete",
+  "art": "aufraeumen",
+  "schritte": [
+   "Erde und Pflanzensaft entfernen",
+   "Schneiden nach kranken Pflanzen desinfizieren",
+   "Trocknen lassen",
+   "Metall dünn einölen"
+  ],
+  "werkzeug": [
+   "Bürste",
+   "Lappen"
+  ],
+  "material": [
+   "Öl"
+  ],
+  "sicherheit": [
+   "Gerät ausschalten und Stecker oder Akku ziehen, bevor du es reinigst oder einstellst.",
+   "Ölige Lappen ausgebreitet trocknen lassen, sie können sich selbst entzünden."
+  ]
+ },
+ {
+  "id": "VL44",
+  "name": "Werkzeug warten",
+  "gruppe": "geraete",
+  "art": "aufraeumen",
+  "schritte": [
+   "Schrauben und Stiele auf festen Sitz prüfen",
+   "Klingen schärfen",
+   "Kabel und Akkus auf Schäden ansehen",
+   "Wartung nach Anleitung des Herstellers erledigen"
+  ],
+  "werkzeug": [
+   "Schleifstein",
+   "Schraubendreher"
+  ],
+  "material": [
+   "Öl"
+  ],
+  "sicherheit": [
+   "Gerät ausschalten und Stecker oder Akku ziehen, bevor du es reinigst oder einstellst.",
+   "Schadhafte Kabel und Akkus nicht mehr benutzen."
+  ]
+ },
+ {
+  "id": "VL45",
+  "name": "Material inventarisieren",
+  "gruppe": "geraete",
+  "art": "aufraeumen",
+  "schritte": [
+   "Bereich „Ernte“, „Bestand“ öffnen",
+   "Saatgut, Dünger und Material zählen",
+   "Abweichungen als Inventur eintragen",
+   "Abgelaufenes aussortieren"
+  ],
+  "werkzeug": [],
+  "material": [],
+  "sicherheit": [
+   "Reste von Pflanzenschutzmitteln bei der Schadstoffsammlung abgeben."
+  ]
+ },
+ {
+  "id": "VL46",
+  "name": "Urlaubsübergabe",
+  "gruppe": "planung",
+  "art": "sonstiges",
+  "schritte": [
+   "Im Bereich „Arbeiten“ die Urlaubsvertretung zusammenstellen",
+   "Plan ansehen und verschicken oder ausdrucken",
+   "Garten gemeinsam ablaufen",
+   "Wasserhähne, Schlüssel und Telefonnummer besprechen"
+  ],
+  "werkzeug": [],
+  "material": [],
+  "sicherheit": []
+ },
+ {
+  "id": "VL47",
+  "name": "Saisonrückblick",
+  "gruppe": "planung",
+  "art": "sonstiges",
+  "schritte": [
+   "Verlauf, Ernten und Anbauplan durchsehen",
+   "Notieren, was gut und was schlecht lief",
+   "Ideen und Wünsche für das nächste Jahr festhalten"
+  ],
+  "werkzeug": [],
+  "material": [],
+  "sicherheit": []
+ },
+ {
+  "id": "VL48",
+  "name": "Individuelle Arbeit",
+  "gruppe": "planung",
+  "art": "sonstiges",
+  "schritte": [
+   "Beschreibe hier deine eigenen Schritte"
+  ],
+  "werkzeug": [],
+  "material": [],
+  "sicherheit": []
+ }
+]

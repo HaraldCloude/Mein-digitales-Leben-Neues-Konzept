@@ -29,6 +29,7 @@ final class Garten {
     @Relationship(deleteRule: .nullify, inverse: \Gartenbereich.garten) var bereiche: [Gartenbereich]?
     @Relationship(deleteRule: .nullify, inverse: \Beet.garten) var beete: [Beet]?
     @Relationship(deleteRule: .nullify, inverse: \Gartenarbeit.garten) var arbeiten: [Gartenarbeit]?
+    @Relationship(deleteRule: .nullify, inverse: \Wassereintrag.garten) var regen: [Wassereintrag]?
 
     init(kennung: UUID = UUID(), angelegtAm: Date = .now) {
         self.kennung = kennung

@@ -8,8 +8,9 @@ enum GartenSicherung {
     /// 1 = MG1 (Beete, Pflanzen), 2 = MG2 (dazu Arbeiten und Verlauf), 3 = MG4 (dazu Gärten, Bereiche, Vorlagen, Archiv),
     /// 4 = MG5 (dazu Bestandsverlauf, Fotos, Wunschliste, eigene Steckbriefe),
     /// 5 = MG7 (dazu Ernten mit Verwendung und Fotos, Gartenbestand mit Buchungen, Keimtests und Ausleihen),
-    /// 6 = MG8 (dazu Anbauplan und Anzucht).
-    static let datenVersion = 6
+    /// 6 = MG8 (dazu Anbauplan und Anzucht),
+    /// 7 = MG9 (dazu Arbeitsvorlagen, Dauer und Anleitung, Wasser, Boden und Kompost).
+    static let datenVersion = 7
 
     struct GesicherterGarten: Codable, Equatable {
         var kennung: UUID
@@ -70,6 +71,12 @@ enum GartenSicherung {
         var archiviertAm: Date?
         var garten: UUID?
         var bereich: UUID?
+        /// Fehlen bis Version 6.
+        var bodenart: String?
+        var humus: String?
+        var verdichtung: String?
+        var wasserabzug: String?
+        var bodennotiz: String?
     }
 
     struct GesichertePflanze: Codable, Equatable {
@@ -102,6 +109,12 @@ enum GartenSicherung {
         /// Fehlen in Sicherungen der Versionen 1 und 2.
         var garten: UUID?
         var bereich: UUID?
+        /// Fehlen bis Version 6.
+        var vorlage: String?
+        var anleitung: String?
+        var geplanteMinuten: Int?
+        var zeitSeit: Date?
+        var zeitGesammelt: Double?
     }
 
     struct GesicherteErledigung: Codable, Equatable {
@@ -111,6 +124,14 @@ enum GartenSicherung {
         var erledigtAm: Date
         var warFaelligAm: Date
         var arbeit: UUID?
+        /// Fehlen bis Version 6.
+        var art: String?
+        var minuten: Int?
+        var geplanteMinuten: Int?
+        var personen: Int?
+        var teilweise: Bool?
+        var notiz: String?
+        var geaendertAm: Date?
     }
 
     struct GesicherteBewegung: Codable, Equatable {
@@ -239,6 +260,82 @@ enum GartenSicherung {
         var saatgut: UUID?
     }
 
+    struct GesicherteArbeitsvorlage: Codable, Equatable {
+        var kennung: UUID
+        var name: String
+        var art: String
+        var schritte: String
+        var werkzeug: String
+        var material: String
+        var sicherheit: String
+        var schnittrecht: Bool
+        var frostfrei: Bool
+        var minuten: Int?
+        var angelegtAm: Date
+    }
+
+    struct GesicherterWassereintrag: Codable, Equatable {
+        var kennung: UUID
+        var art: String
+        var menge: Double
+        var datum: Date
+        var quelle: String?
+        var notiz: String
+        var ortName: String
+        var angelegtAm: Date
+        var beet: UUID?
+        var garten: UUID?
+    }
+
+    struct GesicherteMessung: Codable, Equatable {
+        var kennung: UUID
+        var groesse: String
+        var eigenerName: String
+        var wert: Double
+        var einheit: String
+        var datum: Date
+        var verfahren: String
+        var tiefe: Double?
+        var notiz: String
+        var beetName: String
+        var angelegtAm: Date
+        var beet: UUID?
+    }
+
+    struct GesicherteGabe: Codable, Equatable {
+        var kennung: UUID
+        var art: String
+        var name: String
+        var menge: Double?
+        var einheit: String
+        var datum: Date
+        var ausBestand: Bool
+        var notiz: String
+        var beetName: String
+        var angelegtAm: Date
+        var beet: UUID?
+    }
+
+    struct GesicherterKompost: Codable, Equatable {
+        var kennung: UUID
+        var name: String
+        var ort: String
+        var begonnenAm: Date
+        var phase: String
+        var notiz: String
+        var angelegtAm: Date
+    }
+
+    struct GesichertesKompostereignis: Codable, Equatable {
+        var kennung: UUID
+        var art: String
+        var wert: Double?
+        var datum: Date
+        var notiz: String
+        var angelegtAm: Date
+        var kompost: UUID?
+    }
+
     struct GesicherterWunsch: Codable, Equatable {
         var kennung: UUID
         var name: String
@@ -281,6 +378,13 @@ enum GartenSicherung {
         /// Fehlen bis Version 5.
         var anbauten: [GesicherterAnbau]?
         var anzuchten: [GesicherteAnzucht]?
+        /// Fehlen bis Version 6.
+        var arbeitsvorlagen: [GesicherteArbeitsvorlage]?
+        var wasser: [GesicherterWassereintrag]?
+        var messungen: [GesicherteMessung]?
+        var gaben: [GesicherteGabe]?
+        var komposte: [GesicherterKompost]?
+        var kompostereignisse: [GesichertesKompostereignis]?
     }
 
     @MainActor static func exportieren(_ kontext: ModelContext) throws -> Data {
@@ -296,7 +400,8 @@ enum GartenSicherung {
                 GesichertesBeet(kennung: $0.kennung, name: $0.name, art: $0.art, groesse: $0.groesse, lage: $0.lage,
                                 notiz: $0.notiz, angelegtAm: $0.angelegtAm, typen: $0.typen, hoehe: $0.hoehe, ziel: $0.ziel,
                                 zugang: $0.zugang, favorit: $0.favorit, archiviertAm: $0.archiviertAm,
-                                garten: $0.garten?.kennung, bereich: $0.bereich?.kennung)
+                                garten: $0.garten?.kennung, bereich: $0.bereich?.kennung,
+                                bodenart: $0.bodenart, humus: $0.humus, verdichtung: $0.verdichtung, wasserabzug: $0.wasserabzug, bodennotiz: $0.bodennotiz)
             },
             pflanzen: try dienst.pflanzen().map {
                 GesichertePflanze(kennung: $0.kennung, name: $0.name, sorte: $0.sorte, anzahl: $0.anzahl,
@@ -307,11 +412,14 @@ enum GartenSicherung {
                 GesicherteArbeit(kennung: $0.kennung, titel: $0.titel, art: $0.art, faelligAm: $0.faelligAm,
                                  wiederholung: $0.wiederholung, erinnern: $0.erinnern, abgeschlossen: $0.abgeschlossen,
                                  angelegtAm: $0.angelegtAm, beet: $0.beet?.kennung, pflanze: $0.pflanze?.kennung,
-                                 garten: $0.garten?.kennung, bereich: $0.bereich?.kennung)
+                                 garten: $0.garten?.kennung, bereich: $0.bereich?.kennung, vorlage: $0.vorlage,
+                                 anleitung: $0.anleitung, geplanteMinuten: $0.geplanteMinuten, zeitSeit: $0.zeitSeit, zeitGesammelt: $0.zeitGesammelt)
             },
             erledigungen: try dienst.erledigungen().map {
                 GesicherteErledigung(kennung: $0.kennung, titel: $0.titel, wofuer: $0.wofuer, erledigtAm: $0.erledigtAm,
-                                     warFaelligAm: $0.warFaelligAm, arbeit: $0.arbeit?.kennung)
+                                     warFaelligAm: $0.warFaelligAm, arbeit: $0.arbeit?.kennung, art: $0.art, minuten: $0.minuten,
+                                     geplanteMinuten: $0.geplanteMinuten, personen: $0.personen, teilweise: $0.teilweise, notiz: $0.notiz,
+                                     geaendertAm: $0.geaendertAm)
             },
             gaerten: try dienst.gaerten().map {
                 GesicherterGarten(kennung: $0.kennung, name: $0.name, arten: $0.arten, groesse: $0.groesse, adresse: $0.adresse,
@@ -377,6 +485,30 @@ enum GartenSicherung {
                                   gesaet: $0.gesaet, gekeimt: $0.gekeimt, gekeimtAm: $0.gekeimtAm, pikiertAm: $0.pikiertAm,
                                   verloren: $0.verloren, ausgepflanzt: $0.ausgepflanzt, ort: $0.ort, notiz: $0.notiz, beendet: $0.beendet,
                                   saatgutName: $0.saatgutName, angelegtAm: $0.angelegtAm, saatgut: $0.saatgut?.kennung)
+            },
+            arbeitsvorlagen: try dienst.eigeneVorlagen().map {
+                GesicherteArbeitsvorlage(kennung: $0.kennung, name: $0.name, art: $0.art, schritte: $0.schritte, werkzeug: $0.werkzeug, material: $0.material,
+                                         sicherheit: $0.sicherheit, schnittrecht: $0.schnittrecht, frostfrei: $0.frostfrei, minuten: $0.minuten, angelegtAm: $0.angelegtAm)
+            },
+            wasser: try dienst.wasser().map {
+                GesicherterWassereintrag(kennung: $0.kennung, art: $0.art, menge: $0.menge, datum: $0.datum, quelle: $0.quelle, notiz: $0.notiz,
+                                         ortName: $0.ortName, angelegtAm: $0.angelegtAm, beet: $0.beet?.kennung, garten: $0.garten?.kennung)
+            },
+            messungen: try dienst.messungen().map {
+                GesicherteMessung(kennung: $0.kennung, groesse: $0.groesse, eigenerName: $0.eigenerName, wert: $0.wert, einheit: $0.einheit, datum: $0.datum,
+                                  verfahren: $0.verfahren, tiefe: $0.tiefe, notiz: $0.notiz, beetName: $0.beetName, angelegtAm: $0.angelegtAm, beet: $0.beet?.kennung)
+            },
+            gaben: try dienst.gaben().map {
+                GesicherteGabe(kennung: $0.kennung, art: $0.art, name: $0.name, menge: $0.menge, einheit: $0.einheit, datum: $0.datum,
+                               ausBestand: $0.ausBestand, notiz: $0.notiz, beetName: $0.beetName, angelegtAm: $0.angelegtAm, beet: $0.beet?.kennung)
+            },
+            komposte: try dienst.komposte().map {
+                GesicherterKompost(kennung: $0.kennung, name: $0.name, ort: $0.ort, begonnenAm: $0.begonnenAm, phase: $0.phase, notiz: $0.notiz,
+                                   angelegtAm: $0.angelegtAm)
+            },
+            kompostereignisse: try kontext.fetch(FetchDescriptor<Kompostereignis>(sortBy: [SortDescriptor(\.angelegtAm)])).map {
+                GesichertesKompostereignis(kennung: $0.kennung, art: $0.art, wert: $0.wert, datum: $0.datum, notiz: $0.notiz, angelegtAm: $0.angelegtAm,
+                                           kompost: $0.kompost?.kennung)
             })
     }
 
@@ -446,6 +578,8 @@ enum GartenSicherung {
                 beet.zugang = g.zugang ?? ""
                 beet.favorit = g.favorit ?? false
                 beet.archiviertAm = g.archiviertAm
+                (beet.bodenart, beet.humus, beet.verdichtung, beet.wasserabzug) = (g.bodenart, g.humus, g.verdichtung, g.wasserabzug)
+                beet.bodennotiz = g.bodennotiz ?? ""
                 beet.garten = g.garten.flatMap { gaerten[$0] }
                 beet.bereich = g.bereich.flatMap { bereiche[$0] }
                 beete[g.kennung] = beet
@@ -531,6 +665,47 @@ enum GartenSicherung {
                 (anzucht.beendet, anzucht.saatgutName) = (g.beendet, g.saatgutName)
                 anzucht.saatgut = g.saatgut.flatMap { artikel[$0] }
             }
+            for g in inhalt.arbeitsvorlagen ?? [] {
+                let neu = EigeneArbeitsvorlage(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                (neu.name, neu.art, neu.schritte, neu.werkzeug, neu.material) = (g.name, g.art, g.schritte, g.werkzeug, g.material)
+                (neu.sicherheit, neu.schnittrecht, neu.frostfrei, neu.minuten) = (g.sicherheit, g.schnittrecht, g.frostfrei, g.minuten)
+            }
+            for g in inhalt.wasser ?? [] {
+                let neu = Wassereintrag(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                (neu.art, neu.menge, neu.datum, neu.quelle, neu.notiz) = (g.art, g.menge, g.datum, g.quelle, g.notiz)
+                neu.ortName = g.ortName
+                neu.beet = g.beet.flatMap { beete[$0] }
+                neu.garten = g.garten.flatMap { gaerten[$0] }
+            }
+            for g in inhalt.messungen ?? [] {
+                let neu = Bodenmessung(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                (neu.groesse, neu.eigenerName, neu.wert, neu.einheit, neu.datum) = (g.groesse, g.eigenerName, g.wert, g.einheit, g.datum)
+                (neu.verfahren, neu.tiefe, neu.notiz, neu.beetName) = (g.verfahren, g.tiefe, g.notiz, g.beetName)
+                neu.beet = g.beet.flatMap { beete[$0] }
+            }
+            for g in inhalt.gaben ?? [] {
+                let neu = Bodengabe(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                (neu.art, neu.name, neu.menge, neu.einheit, neu.datum) = (g.art, g.name, g.menge, g.einheit, g.datum)
+                (neu.ausBestand, neu.notiz, neu.beetName) = (g.ausBestand, g.notiz, g.beetName)
+                neu.beet = g.beet.flatMap { beete[$0] }
+            }
+            var komposte: [UUID: Kompost] = [:]
+            for g in inhalt.komposte ?? [] {
+                let neu = Kompost(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                (neu.name, neu.ort, neu.begonnenAm, neu.phase, neu.notiz) = (g.name, g.ort, g.begonnenAm, g.phase, g.notiz)
+                komposte[g.kennung] = neu
+            }
+            for g in inhalt.kompostereignisse ?? [] {
+                let neu = Kompostereignis(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                (neu.art, neu.wert, neu.datum, neu.notiz) = (g.art, g.wert, g.datum, g.notiz)
+                neu.kompost = g.kompost.flatMap { komposte[$0] }
+            }
             for g in inhalt.fotos ?? [] {
                 let foto = Pflanzenfoto(kennung: g.kennung, aufgenommenAm: g.aufgenommenAm, bild: g.bild)
                 kontext.insert(foto)
@@ -554,6 +729,8 @@ enum GartenSicherung {
                 arbeit.wiederholung = g.wiederholung
                 arbeit.erinnern = g.erinnern
                 arbeit.abgeschlossen = g.abgeschlossen
+                (arbeit.vorlage, arbeit.anleitung, arbeit.geplanteMinuten) = (g.vorlage ?? "", g.anleitung ?? "", g.geplanteMinuten)
+                (arbeit.zeitSeit, arbeit.zeitGesammelt) = (g.zeitSeit, g.zeitGesammelt ?? 0)
                 arbeit.garten = g.garten.flatMap { gaerten[$0] }
                 arbeit.bereich = g.bereich.flatMap { bereiche[$0] }
                 arbeit.beet = g.beet.flatMap { beete[$0] }
@@ -567,6 +744,8 @@ enum GartenSicherung {
                 eintrag.wofuer = g.wofuer
                 eintrag.erledigtAm = g.erledigtAm
                 eintrag.warFaelligAm = g.warFaelligAm
+                (eintrag.art, eintrag.minuten, eintrag.geplanteMinuten, eintrag.geaendertAm) = (g.art, g.minuten, g.geplanteMinuten, g.geaendertAm)
+                (eintrag.personen, eintrag.teilweise, eintrag.notiz) = (g.personen ?? 1, g.teilweise ?? false, g.notiz ?? "")
                 eintrag.arbeit = g.arbeit.flatMap { arbeiten[$0] }
             }
             try dienst.beeteUebernehmen()

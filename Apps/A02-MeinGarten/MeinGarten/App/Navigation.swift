@@ -74,6 +74,13 @@ enum Ziel: Hashable {
     case anbauEintrag(UUID)
     case beetAnbau(UUID)
     case anzucht(UUID)
+    case arbeitsvorlagen
+    case arbeitsvorlage(String)
+    case vertretung
+    case erledigung(UUID)
+    case wasserBoden
+    case beetBoden(UUID)
+    case kompost(UUID)
 }
 
 extension View {
@@ -95,6 +102,13 @@ extension View {
             case .anbauEintrag(let kennung): AnbauSeite(kennung: kennung)
             case .beetAnbau(let kennung): BeetAnbauSeite(kennung: kennung)
             case .anzucht(let kennung): AnzuchtSeite(kennung: kennung)
+            case .arbeitsvorlagen: ArbeitsvorlagenAnsicht()
+            case .arbeitsvorlage(let id): ArbeitsvorlageSeite(id: id)
+            case .vertretung: VertretungAnsicht()
+            case .erledigung(let kennung): ErledigungSeite(kennung: kennung)
+            case .wasserBoden: WasserBodenAnsicht()
+            case .beetBoden(let kennung): BeetBodenSeite(kennung: kennung)
+            case .kompost(let kennung): KompostSeite(kennung: kennung)
             }
         }
     }

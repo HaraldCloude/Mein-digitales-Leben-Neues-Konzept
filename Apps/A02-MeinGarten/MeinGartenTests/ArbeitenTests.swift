@@ -148,7 +148,7 @@ private func plan(_ arbeiten: [(String, Date)], jetzt: Date, minuten: Int = 480)
     let daten = try GartenSicherung.exportieren(quelle.kontext)
     try GartenSicherung.wiederherstellen(daten, datenVersion: 2, in: ziel.kontext)
     #expect(try GartenSicherung.exportieren(ziel.kontext).count == daten.count)
-    #expect(try ziel.arbeiten().count == 3)
+    #expect(try ziel.arbeiten().count == 4)
     #expect(try ziel.erledigungen().first?.arbeit != nil)
 }
 

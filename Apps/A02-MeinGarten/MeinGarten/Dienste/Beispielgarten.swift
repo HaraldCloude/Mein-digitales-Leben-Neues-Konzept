@@ -75,6 +75,58 @@ enum Beispielgarten {
         try? dienst.sichern([eigen])
         ernteUndBestand(dienst)
         anbau(dienst, beet: hochbeet)
+        pflegeUndBoden(dienst, garten: haus, hochbeet: hochbeet, kraeuter: kraeuter)
+    }
+
+    /// MG9: Vorlagen, Arbeitszeiten, Wasser, Bodenwerte und Kompost
+    @MainActor private static func pflegeUndBoden(_ dienst: GartenDienst, garten: Garten, hochbeet: UUID?, kraeuter: UUID?) {
+        func vor(_ tage: Int) -> Date { Date().addingTimeInterval(Double(-tage) * 86_400) }
+        var teich = VorlagenEntwurf()
+        (teich.name, teich.art, teich.schritte, teich.minuten) = ("Teich reinigen", .aufraeumen, "Laub abfischen\nPumpe reinigen", "40")
+        _ = try? dienst.sichern(teich)
+        if let mulchen = Arbeitsvorlage.mitgeliefert.first(where: { $0.name == "Mulchen" }), let hochbeet {
+            var e = ArbeitEntwurf(mulchen, zuordnung: .beet(hochbeet))
+            e.faelligAm = vor(-3)
+            if let arbeit = try? dienst.sichern(e) {
+                var a = AusfuehrungEntwurf(arbeit)
+                (a.datum, a.teilweise, a.minuten, a.personen, a.notiz) = (vor(1), true, "35", 2, "Rechte Hälfte fehlt noch")
+                _ = try? dienst.erledigen(arbeit, a)
+            }
+        }
+        func wasser(_ art: Wasserart, _ ort: UUID?, _ menge: String, vorTagen tage: Int, _ quelle: Wasserquelle? = nil) {
+            var e = WasserEntwurf(art, ort: ort)
+            (e.menge, e.datum, e.quelle) = (menge, vor(tage), quelle)
+            _ = try? dienst.sichern(e)
+        }
+        wasser(.gegossen, hochbeet, "25", vorTagen: 1, .regenwasser)
+        wasser(.gegossen, hochbeet, "20", vorTagen: 4, .leitung)
+        wasser(.gegossen, kraeuter, "12", vorTagen: 2)
+        wasser(.regen, garten.kennung, "6,5", vorTagen: 3)
+        guard let beet = try? dienst.beete().first(where: { $0.kennung == hochbeet }) else { return }
+        var boden = BodenEntwurf(beet)
+        (boden.bodenart, boden.humus, boden.wasserabzug) = (.sandigerLehm, .mittel, .normal)
+        try? dienst.sichern(boden, bei: beet)
+        func messung(_ groesse: Messgroesse, _ wert: String, vorTagen tage: Int, _ verfahren: String) {
+            var m = MessungEntwurf()
+            m.groesse = groesse
+            (m.wert, m.datum, m.verfahren, m.tiefe) = (wert, vor(tage), verfahren, "20")
+            _ = try? dienst.eintragen(m, bei: beet)
+        }
+        messung(.ph, "6,2", vorTagen: 400, "Teststreifen")
+        messung(.ph, "6,5", vorTagen: 30, "Labor")
+        messung(.kalium, "18", vorTagen: 30, "Labor")
+        var gabe = GabeEntwurf()
+        (gabe.art, gabe.name, gabe.menge, gabe.datum) = (.duenger, "Hornspäne", "0,2", vor(40))
+        _ = try? dienst.eintragen(gabe, bei: beet)
+        var k = KompostEntwurf()
+        (k.name, k.ort, k.begonnenAm, k.phase) = ("Linker Behälter", "hinter dem Schuppen", vor(90), .rotte)
+        if let kompost = try? dienst.sichern(k) {
+            for (art, wert, tage) in [(Kompostart.gruen, "60", 90), (.braun, "40", 88), (.temperatur, "48", 70), (.umgesetzt, "", 30)] {
+                var e = KompostereignisEntwurf()
+                (e.art, e.wert, e.datum) = (art, wert, vor(tage))
+                _ = try? dienst.eintragen(e, bei: kompost)
+            }
+        }
     }
 
     /// MG8: Anbauplan über mehrere Jahre und zwei Anzuchten

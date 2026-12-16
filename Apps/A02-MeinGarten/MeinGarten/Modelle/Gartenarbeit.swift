@@ -18,6 +18,16 @@ final class Gartenarbeit {
     /// Einmalige Arbeit, die abgehakt ist. Sie steht nur noch im Verlauf.
     var abgeschlossen: Bool = false
     var angelegtAm: Date = Date.now
+    /// Kennung der Arbeitsvorlage; leer = ohne Vorlage.
+    var vorlage: String = ""
+    /// Schritte, je Zeile einer. Aus der Vorlage kopiert oder selbst geschrieben.
+    var anleitung: String = ""
+    /// Geschätzte Dauer.
+    var geplanteMinuten: Int?
+    /// Läuft die Zeitmessung, ihr letzter Start.
+    var zeitSeit: Date?
+    /// Schon gemessene Sekunden aus früheren Abschnitten.
+    var zeitGesammelt: Double = 0
     /// Höchstens eines davon ist gesetzt; keines = alle Gärten.
     var garten: Garten?
     var bereich: Gartenbereich?
@@ -39,6 +49,9 @@ final class Gartenarbeit {
     var imGarten: Garten? { pflanze?.beet?.garten ?? beet?.garten ?? bereich?.garten ?? garten }
     /// Arbeiten in archivierten Beeten und Gärten erscheinen nicht und erinnern nicht.
     var ruht: Bool { (pflanze?.beet ?? beet)?.ruht == true || imGarten?.archiviert == true }
+    var gemesseneZeit: Bool { zeitSeit != nil || zeitGesammelt > 0 }
+    /// Gemessene Sekunden ohne Pausen.
+    func sekunden(_ jetzt: Date) -> Double { zeitGesammelt + (zeitSeit.map { max(0, jetzt.timeIntervalSince($0)) } ?? 0) }
     /// Neueste zuerst.
     var verlauf: [Erledigung] { (erledigungen ?? []).sorted { $0.erledigtAm > $1.erledigtAm } }
 }
@@ -53,13 +66,34 @@ final class Erledigung {
     var erledigtAm: Date = Date.now
     /// Fälligkeit vor dem Abhaken, für „Rückgängig“.
     var warFaelligAm: Date = Date.now
+    /// ArbeitsArt als Text; `nil` bei Einträgen aus der Zeit vor MG9.
+    var art: String?
+    /// Tatsächliche Dauer ohne Pausen; `nil` = nicht eingetragen. Wird nie aus dem Abhaken abgeleitet.
+    var minuten: Int?
+    var geplanteMinuten: Int?
+    var personen: Int = 1
+    /// Nur ein Teil ist geschafft; die Arbeit bleibt fällig.
+    var teilweise: Bool = false
+    var notiz: String = ""
+    /// Gesetzt, wenn der Eintrag später geändert wurde.
+    var geaendertAm: Date?
     var arbeit: Gartenarbeit?
 
     init(kennung: UUID = UUID()) { self.kennung = kennung }
+
+    var arbeitsArt: ArbeitsArt? { (art ?? arbeit?.art).flatMap(ArbeitsArt.init(rawValue:)) }
+    /// Minuten aller Beteiligten zusammen.
+    var personenMinuten: Int? { minuten.map { $0 * max(1, personen) } }
+}
+
+/// „45 min“, „1 h“, „2 h 5 min“
+func dauerText(_ minuten: Int) -> String {
+    let (h, m) = (minuten / 60, minuten % 60)
+    return h == 0 ? "\(m) min" : m == 0 ? "\(h) h" : "\(h) h \(m) min"
 }
 
 enum ArbeitsArt: String, CaseIterable, Identifiable, Codable, Sendable {
-    case giessen, duengen, schneiden, saeen, pflanzen, jaeten, sonstiges
+    case giessen, duengen, schneiden, saeen, pflanzen, jaeten, boden, pflegen, rasen, kontrollieren, winterschutz, aufraeumen, sonstiges
 
     var id: String { rawValue }
 
@@ -71,6 +105,12 @@ enum ArbeitsArt: String, CaseIterable, Identifiable, Codable, Sendable {
         case .saeen: "Säen"
         case .pflanzen: "Pflanzen"
         case .jaeten: "Jäten"
+        case .boden: "Boden bearbeiten"
+        case .pflegen: "Pflanzen pflegen"
+        case .rasen: "Rasen pflegen"
+        case .kontrollieren: "Kontrollieren"
+        case .winterschutz: "Winterschutz"
+        case .aufraeumen: "Aufräumen und reinigen"
         case .sonstiges: "Sonstiges"
         }
     }

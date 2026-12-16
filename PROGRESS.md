@@ -15,6 +15,7 @@ Stand: 14.12.2026
 - P1 Anforderungsanalyse abgenommen (13.12.2026), siehe REQUIREMENTS.md.
 
 ## In Arbeit
+- 16.12.2026 (Mein Garten, MG9 Pflege, Wasser und Boden), `./Scripts/pruefen.sh`: alle 23 Schritte grün, fünf davon nach einer Unterbrechung einzeln ausgeführt, drei erst in der Wiederholung (Einzelheiten im Abnahmeprotokoll). Abnahme offen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.
 - 16.12.2026 (Mein Garten, MG8 Gemüse anbauen), `./Scripts/pruefen.sh`: 22 von 23 Schritten grün; der letzte (Mein Wetter, iPad) wurde von außen unterbrochen und danach einzeln wiederholt: grün. Abgenommen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac, Dateiauswahl des Systems, echte PDF-Dateien.
 - 16.12.2026 (Mein Garten, MG7 Ernte und Gartenbestand), `./Scripts/pruefen.sh`: 23 von 23 Schritten grün. Abgenommen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.
 - 16.12.2026 (Mein Garten, MG6 Bestimmung per Foto), `./Scripts/pruefen.sh`: 22 von 23 Schritten grün. Rot: Logik-Tests von Mein Wetter auf dem Mac; die App wurde dort beendet, bevor ein Test anfing, Ursache unbekannt. Derselbe Schritt danach zweimal einzeln wiederholt: beide Male grün. Abgenommen. Nicht geprüft: echte Bestimmung mit Schlüssel, Aufnahme mit der Kamera, echte Geräte, Oberfläche auf dem Mac.

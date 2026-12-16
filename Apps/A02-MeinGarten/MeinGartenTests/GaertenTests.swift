@@ -112,7 +112,7 @@ private func beet(_ name: String, _ groesse: String = "", garten: Garten, bereic
     try dienst.loeschen(haus)
     #expect(try dienst.gaerten().map(\.name) == ["Balkon"])
     #expect(try dienst.beete().isEmpty && dienst.bereiche().isEmpty)
-    #expect(try dienst.pflanzen().count == 4 && dienst.arbeiten().count == 3)
+    #expect(try dienst.pflanzen().count == 4 && dienst.arbeiten().count == 4)
     #expect(try dienst.arbeiten().allSatisfy { $0.wofuer == nil })
 }
 
@@ -160,7 +160,7 @@ private func beet(_ name: String, _ groesse: String = "", garten: Garten, bereic
     let haus = try #require(try dienst.gaerten().first)
     let hochbeet = try #require(try dienst.beete().first { $0.name == "Hochbeet Süd" })
     let bald = Date()
-    #expect(try Aufgabenmeldung.aufgaben(dienst.arbeiten(), jetzt: bald).count == 3)
+    #expect(try Aufgabenmeldung.aufgaben(dienst.arbeiten(), jetzt: bald).count == 4)
     try dienst.archivieren(hochbeet, true)
     #expect(haus.aktiveBeete.map(\.name) == ["Kräuterbeet"])
     #expect(try Aufgabenmeldung.aufgaben(dienst.arbeiten(), jetzt: bald).count == 2)
@@ -170,7 +170,7 @@ private func beet(_ name: String, _ groesse: String = "", garten: Garten, bereic
     #expect(try dienst.standardGarten().name == "Balkon")
     try dienst.archivieren(haus, false)
     try dienst.archivieren(hochbeet, false)
-    #expect(try Aufgabenmeldung.aufgaben(dienst.arbeiten(), jetzt: bald).count == 3)
+    #expect(try Aufgabenmeldung.aufgaben(dienst.arbeiten(), jetzt: bald).count == 4)
 }
 
 // MARK: - Vorlagen

@@ -12,6 +12,7 @@ struct ArbeitFormular: View {
     @Query(sort: \Gartenbereich.name) private var alleBereiche: [Gartenbereich]
     @Query(sort: \Beet.name) private var alleBeete: [Beet]
     @Query(sort: \Pflanze.name) private var pflanzen: [Pflanze]
+    @Query(sort: \EigeneArbeitsvorlage.name) private var eigene: [EigeneArbeitsvorlage]
     @State private var entwurf: ArbeitEntwurf
 
     /// - Parameter zuordnung: Vorauswahl für eine neue Arbeit.
@@ -20,10 +21,34 @@ struct ArbeitFormular: View {
         _entwurf = State(initialValue: arbeit.map(ArbeitEntwurf.init) ?? ArbeitEntwurf(zuordnung: zuordnung))
     }
 
+    init(vorlage: Arbeitsvorlage) {
+        arbeit = nil
+        _entwurf = State(initialValue: ArbeitEntwurf(vorlage))
+    }
+
     var body: some View {
         FormularRahmen(titel: arbeit == nil ? "Neue Arbeit" : "Arbeit bearbeiten", gueltig: entwurf.gueltig) {
             try GartenDienst(kontext: kontext).sichern(entwurf, in: arbeit)
         } inhalt: {
+            if arbeit == nil {
+                Section {
+                    Picker("Vorlage", selection: Binding(get: { entwurf.vorlage }, set: { id in
+                        if let v = eigene.finde(id) { entwurf.waehlen(v) } else { entwurf.vorlage = "" }
+                    })) {
+                        Text("Keine").tag("")
+                        if !eigene.isEmpty { Section("Eigene Vorlagen") { ForEach(eigene) { Text($0.name).tag($0.kennung.uuidString) } } }
+                        ForEach(Vorlagengruppe.allCases) { gruppe in
+                            Section(gruppe.bezeichnung) { ForEach(Arbeitsvorlage.mitgeliefert.filter { $0.gruppe == gruppe }) { Text($0.name).tag($0.id) } }
+                        }
+                    }
+                    .accessibilityIdentifier("wahl-vorlage")
+                } footer: {
+                    Text("Eine Vorlage füllt Art, Titel, Dauer und Schritte aus. Alles lässt sich ändern.")
+                }
+            }
+            if let v = eigene.finde(entwurf.vorlage), v.schnittrecht == true, Schnittrecht.schutzzeit(entwurf.faelligAm) {
+                Section { LifeNotice(.warnung, "Der Termin liegt in der Schutzzeit vom 1. März bis 30. September. \(Schnittrecht.nester)") }
+            }
             Section {
                 Picker("Art", selection: $entwurf.art) {
                     ForEach(ArbeitsArt.allCases) { Text($0.bezeichnung).tag($0) }
@@ -74,6 +99,11 @@ struct ArbeitFormular: View {
                 if entwurf.rhythmus == .wochentage, entwurf.wochentage.isEmpty {
                     entwurf.wochentage = [Calendar.current.component(.weekday, from: entwurf.faelligAm)]
                 }
+            }
+            Section("Ablauf") {
+                MinutenZeile(titel: "Geschätzte Minuten", text: $entwurf.minuten)
+                TextField("Schritte", text: $entwurf.anleitung, prompt: Text("Schritte, je Zeile einer"), axis: .vertical)
+                    .labelsHidden().lineLimit(2...12).accessibilityIdentifier("feld-schritte")
             }
             Section {
                 Toggle("Erinnern", isOn: $entwurf.erinnern)

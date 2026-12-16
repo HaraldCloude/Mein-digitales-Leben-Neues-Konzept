@@ -88,6 +88,7 @@ extension GartenDienst {
     func loeschen(_ garten: Garten) throws {
         try speichernd {
             for arbeit in garten.arbeiten ?? [] { arbeit.garten = nil }
+            regenLoesen(von: garten)
             for beet in garten.beete ?? [] { entfernen(beet) }
             for bereich in garten.bereiche ?? [] {
                 for arbeit in bereich.arbeiten ?? [] { arbeit.bereich = nil }
@@ -103,6 +104,7 @@ extension GartenDienst {
         for arbeit in beet.arbeiten ?? [] { arbeit.beet = nil }
         erntenLoesen(von: beet)
         anbauLoesen(von: beet)
+        bodenLoesen(von: beet)
         kontext.delete(beet)
     }
 
