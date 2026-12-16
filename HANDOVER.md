@@ -275,7 +275,7 @@ Arbeitszweig: `feature/mein-garten-mg8` (aus `feature/mein-garten-mg7`).
 - Große Schrift: nach `simctl ui … content_size` immer mit demselben Befehl ohne Wert nachsehen. Er brach einmal mit „Connection interrupted“ ab, und der Durchlauf lief unbemerkt mit normaler Schrift.
 - Noch offen aus M02.05: Gewächshaus und geschützter Anbau, Düngung, Ernteprognose, Erinnerungen aus dem Anbauplan.
 
-## MG9 Pflege, Wasser und Boden in Mein Garten (gebaut am 16.12.2026, Abnahme offen)
+## MG9 Pflege, Wasser und Boden in Mein Garten (abgenommen am 16.12.2026)
 Arbeitszweig: `feature/mein-garten-mg9` (aus `feature/mein-garten-mg8`).
 - Vorlagen: `Ressourcen/Arbeitsvorlagen.json`, gelesen von `Modelle/Arbeitsvorlage.swift`; dort steht auch der Text zu § 39 BNatSchG mit Quelle (gelesen am 16.12.2026). Die Schritte hat Claude allgemein formuliert, sie stammen nicht aus einer geprüften Quelle. Alle Vorlagen beginnen mit 15 Minuten als Schätzung (`anfangsMinuten`).
 - `GartenDienst.verbuchen` ist der einzige Weg, eine Arbeit zu erledigen (Abhaken und Ausführung). Dauer wird nie aus dem Abhaken abgeleitet. Ist Zeit gemessen, fragt die App beim Abhaken nach.

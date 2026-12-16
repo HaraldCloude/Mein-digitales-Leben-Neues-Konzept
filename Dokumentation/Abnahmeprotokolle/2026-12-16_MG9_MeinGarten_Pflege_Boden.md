@@ -2,7 +2,7 @@
 
 - Datum: 16.12.2026
 - Grundlage: Umsetzungsplan (D107), Modulkonzepte M02.07 und M02.08, Entscheidung D123
-- Status: **Abnahme offen**
+- Status: **abgenommen am 16.12.2026**
 
 ## Umfang
 - 48 Arbeitsvorlagen und eigene Vorlagen; Hinweis auf Nester und Schnittzeit nach § 39 Bundesnaturschutzgesetz
@@ -24,4 +24,4 @@
 - Noch nicht enthalten: Jahreszeiten in den Vorlagen, Hinweise zu Hitze, Wind und Regen, Fotos der Arbeiten, Bewässerungsanlagen und Sensoren.
 
 ## Entscheidung
-Offen.
+**A, abgenommen** durch den Auftraggeber am 16.12.2026.
