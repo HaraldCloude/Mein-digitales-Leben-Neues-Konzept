@@ -146,6 +146,11 @@ func png(_ bild: CGImage, kante neu: Int) -> Data {
     return ziel.representation(using: .png, properties: [:])!
 }
 
+/// Ohne Transparenz-Kanal: App Store Connect lehnt iPhone-Symbole mit Transparenz-Kanal ab.
+func pngDeckend(_ bild: CGImage) -> Data {
+    NSBitmapImageRep(cgImage: bild).representation(using: .png, properties: [:])!
+}
+
 func speichere(_ bild: CGImage, app: String) throws {
     let wurzel = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
     let katalog = wurzel.appending(path: "Apps").appending(path: app.ordner).appending(path: app.name)
@@ -155,7 +160,7 @@ func speichere(_ bild: CGImage, app: String) throws {
     try Data(#"{"info":{"author":"xcode","version":1}}"#.utf8).write(to: katalog.appending(path: "Contents.json"))
 
     var bilder: [[String: String]] = []
-    try png(bild, kante: 1024).write(to: satz.appending(path: "AppIcon-1024.png"))
+    try pngDeckend(bild).write(to: satz.appending(path: "AppIcon-1024.png"))
     bilder.append(["filename": "AppIcon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"])
     for (punkte, faktor) in groessenMac {
         let datei = "AppIcon-mac-\(punkte)@\(faktor)x.png"

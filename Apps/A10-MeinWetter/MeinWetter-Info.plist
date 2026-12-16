@@ -24,5 +24,8 @@
 	<array>
 		<string>fetch</string>
 	</array>
+	<!-- Nur Apple-eigene Verschlüsselung (Sicherung mit CryptoKit/CommonCrypto, HTTPS): keine Unterlagen nötig, App Store Connect fragt nicht mehr nach. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
