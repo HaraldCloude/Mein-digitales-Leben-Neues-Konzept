@@ -30,6 +30,7 @@
 - [x] Etappe MG7 abgenommen (Ernte und Gartenbestand), 16.12.2026
 - [x] Etappe MG8 abgenommen (Gemüse anbauen, Import der Steckbriefe), 16.12.2026
 - [x] Etappe MG9 abgenommen (Pflege, Wasser und Boden, Kompost), 16.12.2026
+- [x] Mein Garten 0.1 (5) mit MG9 zu TestFlight hochgeladen (nur interne Tests), 16.12.2026
 - [x] Mein Garten 0.1 (4) mit MG8 zu TestFlight hochgeladen (nur interne Tests), 16.12.2026
 - [ ] Sicherung und Import auf dem Mac in einer signierten App ausprobieren (Dateifenster berichtigt am 16.12.2026)
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
