@@ -46,3 +46,18 @@ Gemessen am 16.12.2026 an den 100 Artikeln, verglichen mit den von Hand geprüft
 
 ## Geprüft und nicht verwendet
 Bayerische Landesanstalt (Zustimmung nötig), Gartenakademie Rheinland-Pfalz (urheberrechtlich geschützt), BZfE und BZL (keine Bearbeitung erlaubt), FloraVeg (keine Lizenz genannt), OpenFarm (abgeschaltet).
+
+## Quellensuche für MG8 (16.12.2026, Freigabe offen)
+
+| Angabe | Vorschlag | Lizenz | Reichweite |
+|---|---|---|---|
+| Aussaat, Pflanzung, Ernte | Deutsche Wikipedia, Artikel einzeln gelesen | CC BY-SA 4.0 | Aussaat bei etwa 17 von 35 Gemüsearten. Keine Monate z. B. bei Tomate, Paprika, Gurke, Möhre |
+| Anbaupause | Deutsche Wikipedia und „Handbuch Gemüsebau“ (Wikibooks) | CC BY-SA 4.0 | Zahlen z. B. bei Möhre (3 Jahre), Sellerie, Kürbis, Dill (4), Erbse (6 bis 8) |
+| Pflanzenfamilie | Schon vorhanden (Wikidata, WCVP) | CC0, CC BY 4.0 | Alle 35 |
+| Mischkultur | Englische Wikipedia, „List of companion plants“, dazu einzelne deutsche Artikel | CC BY-SA 4.0 | Viele Paare; laut Artikel meist Überlieferung, wenig wissenschaftlich geprüft |
+
+Geprüft und nicht vorgeschlagen:
+- **CropGraph** (Daten laut Datei CC BY 4.0): für Nordamerika. Mit deutschen Frostterminen gerechnet ergeben sich unpassende Zeiten, z. B. Rosenkohl ab Juni statt April bis Mai. Anbaupausen kürzer als in den deutschen Quellen (Erbse 2 statt 6 bis 8 Jahre).
+- **Plant Variety Database** (CC BY 4.0): Termine nach amerikanischen Klimazonen, Tomaten z. B. ab April ins Freie.
+- **Growstuff, Permapeople** (CC BY-SA): Growstuff mischt Nord- und Südhalbkugel; Permapeople nicht inhaltlich geprüft.
+- **DLR Rheinland-Pfalz, Bayerische Gartenakademie, BZfE:** inhaltlich am besten geeignet, aber ohne offene Lizenz oder ohne Erlaubnis zur Bearbeitung. Nur mit schriftlicher Zustimmung.
