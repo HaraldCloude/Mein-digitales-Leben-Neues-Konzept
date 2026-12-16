@@ -69,6 +69,7 @@
 - [ ] Mein Wetter auf zwei echten Geräten starten und den gemeinsamen KI-Verbrauch vergleichen (Harald)
 - [x] Mein Leben in die App-Gruppe aufgenommen, liest das Wetter aus der Austauschablage (D100), 15.12.2026
 - [x] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) geklärt, 15.12.2026
+- [x] Mein Garten 0.1 (2) mit MG6 zu TestFlight hochgeladen, 16.12.2026
 - [x] TestFlight eingerichtet: Mein Leben 1.0, Mein Wetter 1.0, Mein Garten 0.1 (MG5) auf dem eigenen iPhone, Daten erhalten, 16.12.2026
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)
