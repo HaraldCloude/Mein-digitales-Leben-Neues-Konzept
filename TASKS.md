@@ -10,7 +10,8 @@
 - [x] P15 Mein Garten: Umsetzungsplan nach Modulkonzept M02 abgenommen, D107 (`Dokumentation/Konzepte/MeinGarten_Umsetzungsplan.md`)
 - [x] P15 Mein Garten, vor MG6: Anleitung von Pl@ntNet geprüft (Deutsch wird unterstützt; zu Telefon-Apps steht nichts Ausdrückliches), 16.12.2026
 - [ ] P15 Mein Garten: kostenloses Konto bei Pl@ntNet anlegen und Schlüssel in der App eingeben (Auftraggeber), danach eine echte Bestimmung prüfen
-- [ ] P15 Mein Garten, vor MG8: Quellen für Aussaat- und Erntemonate, Mischkultur und Fruchtfolge zeigen und freigeben lassen
+- [x] P15 Mein Garten, vor MG8: Quellen für Aussaat- und Erntemonate, Mischkultur und Fruchtfolge freigegeben (D121), 16.12.2026
+- [x] P15 Mein Garten: sechs Beispiele der eigenen Steckbrief-Sammlung erhalten (Markdown aus Obsidian), Import angepasst, 16.12.2026
 - [ ] P15 Mein Garten: App-Kennung samt App-Gruppe bei Apple anmelden (vorher fragen), danach auf dem iPhone installierbar
 - [ ] Mein Wetter und Mein Leben auf dem iPhone 13 Pro Max installieren (Auftraggeber, über `MeinDigitalesLeben.xcworkspace`)
 - [x] P15 Mein Garten: Konzept abgenommen (15.12.2026, D101)
@@ -27,6 +28,7 @@
 - [x] Etappe MG5 abgenommen (Pflanzenbibliothek, Bestand, Fotos, Wunschliste), 16.12.2026
 - [x] Etappe MG6 abgenommen (Pflanzen per Foto bestimmen), 16.12.2026
 - [x] Etappe MG7 abgenommen (Ernte und Gartenbestand), 16.12.2026
+- [ ] Etappe MG8 abnehmen (Gemüse anbauen)
 - [ ] Sicherung und Import auf dem Mac in einer signierten App ausprobieren (Dateifenster berichtigt am 16.12.2026)
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)

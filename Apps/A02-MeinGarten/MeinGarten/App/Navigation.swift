@@ -70,6 +70,10 @@ enum Ziel: Hashable {
     case ernte(UUID)
     case lager(UUID)
     case verlauf
+    case anbau
+    case anbauEintrag(UUID)
+    case beetAnbau(UUID)
+    case anzucht(UUID)
 }
 
 extension View {
@@ -87,6 +91,10 @@ extension View {
             case .ernte(let kennung): ErnteSeite(kennung: kennung)
             case .lager(let kennung): LagerSeite(kennung: kennung)
             case .verlauf: VerlaufSeite()
+            case .anbau: AnbauAnsicht()
+            case .anbauEintrag(let kennung): AnbauSeite(kennung: kennung)
+            case .beetAnbau(let kennung): BeetAnbauSeite(kennung: kennung)
+            case .anzucht(let kennung): AnzuchtSeite(kennung: kennung)
             }
         }
     }

@@ -6,8 +6,8 @@ import Foundation
 import LifeConnect
 
 enum Steckbrieffeld: String, CaseIterable, Identifiable, Sendable {
-    case botanisch, weitereNamen, familie, gruppe, lebensdauer, hoehe, bluete, licht, wasser, abstand, aussaat, ernte, boden, schnitt,
-         winterhaerte, notiz, quelle, quelleLink
+    case botanisch, weitereNamen, familie, gruppe, lebensdauer, hoehe, bluete, licht, wasser, abstand, vorkultur, aussaat, pflanzung, ernte, boden, schnitt,
+         winterhaerte, anbaupause, guteNachbarn, schlechteNachbarn, notiz, quelle, quelleLink
 
     var id: String { rawValue }
 
@@ -23,7 +23,12 @@ enum Steckbrieffeld: String, CaseIterable, Identifiable, Sendable {
         case .licht: "Licht"
         case .wasser: "Wasser"
         case .abstand: "Pflanzabstand"
+        case .vorkultur: "Vorziehen"
         case .aussaat: "Aussaat"
+        case .pflanzung: "Auspflanzen"
+        case .anbaupause: "Anbaupause"
+        case .guteNachbarn: "Gute Nachbarn"
+        case .schlechteNachbarn: "Schlechte Nachbarn"
         case .ernte: "Ernte"
         case .boden: "Boden"
         case .schnitt: "Schnitt"
@@ -48,6 +53,11 @@ enum Steckbrieffeld: String, CaseIterable, Identifiable, Sendable {
         case .wasser: ["wasser", "wasserbedarf", "feuchtigkeit", "bodenfeuchte"]
         case .abstand: ["pflanzabstand", "abstand", "standweite", "pflanzenabstand"]
         case .aussaat: ["aussaat", "aussaatzeit", "direktsaat", "aussaat im freiland", "saatzeit"]
+        case .vorkultur: ["vorziehen", "vorkultur", "voranzucht", "anzucht", "aussaat im haus", "aussaat unter glas", "vorzucht"]
+        case .pflanzung: ["auspflanzen", "auspflanzung", "pflanzung", "pflanzzeit", "pflanzen", "pflanztermin"]
+        case .anbaupause: ["anbaupause", "fruchtfolge"]
+        case .guteNachbarn: ["gute nachbarn", "gute partner", "gute mischkulturpartner", "verträgt sich mit"]
+        case .schlechteNachbarn: ["schlechte nachbarn", "ungünstige nachbarn", "schlechte partner", "schlechte mischkulturpartner", "verträgt sich nicht mit"]
         case .ernte: ["ernte", "erntezeit", "erntemonate"]
         case .boden: ["boden", "bodenart", "bodenansprüche"]
         case .schnitt: ["schnitt", "rückschnitt"]
@@ -111,6 +121,19 @@ enum Angabenleser {
         return nil
     }
 
+    /// „4 Jahre“, „mindestens vier Jahre“, „3–4 Jahre“ (dann zählt die kleinere Zahl).
+    static func jahre(_ text: String) -> Int? {
+        let text = text.replacing(#/(?i)\b(einem|einen|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\b/#) { zahlwoerter[String($0.1).lowercased()] ?? String($0.0) }
+        guard let fund = text.firstMatch(of: #/(?i)(\d{1,2})(?:\s*(?:bis|[\-–—])\s*\d{1,2})?\s*(?:jahren?\b|$)/#), let zahl = Int(fund.1) else { return nil }
+        return (1...20).contains(zahl) ? zahl : nil
+    }
+
+    /// „Möhren, Salat und Dill“
+    static func namen(_ text: String, und: Bool = true) -> [String] {
+        (und ? text.replacing(" und ", with: ",") : text).split(whereSeparator: { ",;".contains($0) })
+            .map { $0.trimmingCharacters(in: CharacterSet(charactersIn: " .")) }.filter { !$0.isEmpty }
+    }
+
     static func licht(_ text: String) -> Lichtbedarf? {
         let t = text.lowercased()
         // Bei mehreren Angaben zählt die erste: „sonnig bis halbschattig“.
@@ -149,13 +172,14 @@ enum Angabenleser {
         switch feld {
         case .hoehe: return laenge(t)?.text
         case .abstand: return laenge(t) == nil && t.firstMatch(of: /\d/) == nil ? nil : String(t.prefix(80))
-        case .bluete, .aussaat, .ernte: return monate(t)?.text
+        case .bluete, .vorkultur, .aussaat, .pflanzung, .ernte: return monate(t)?.text
+        case .anbaupause: return jahre(t).map { $0 == 1 ? "1 Jahr" : "\($0) Jahre" }
         case .licht: return licht(t)?.bezeichnung
         case .wasser: return wasser(t)?.bezeichnung
         case .lebensdauer: return lebensdauer(t)?.bezeichnung
         case .gruppe: return Pflanzengruppe.allCases.first { $0.bezeichnung.localizedCaseInsensitiveCompare(t) == .orderedSame }?.bezeichnung
         case .quelleLink: return URL(string: t).flatMap { ["http", "https"].contains($0.scheme?.lowercased()) && $0.host() != nil ? t : nil }
-        default: return String(t.prefix(feld == .notiz ? 2000 : 300))
+        default: return String(t.prefix(feld == .notiz ? 20_000 : 300))
         }
     }
 
@@ -171,7 +195,12 @@ enum Angabenleser {
         case .licht: s.licht = nil
         case .wasser: s.wasser = nil
         case .abstand: s.abstand = nil
+        case .vorkultur: s.vorkultur = nil
         case .aussaat: s.aussaat = nil
+        case .pflanzung: s.pflanzung = nil
+        case .anbaupause: s.anbaupause = nil
+        case .guteNachbarn: s.guteNachbarn = nil
+        case .schlechteNachbarn: s.schlechteNachbarn = nil
         case .ernte: s.ernte = nil
         case .boden: s.boden = nil
         case .schnitt: s.schnitt = nil
@@ -186,7 +215,7 @@ enum Angabenleser {
         guard let wert = pruefen(feld, wert) else { return }
         switch feld {
         case .botanisch: s.botanisch = wert
-        case .weitereNamen: s.weitereNamen = wert.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        case .weitereNamen: s.weitereNamen = namen(wert, und: false)
         case .familie:
             // „Korbblütler (Asteraceae)“ oder nur einer der beiden Namen.
             let teile = wert.split(whereSeparator: { "()".contains($0) }).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
@@ -199,7 +228,12 @@ enum Angabenleser {
         case .licht: s.licht = licht(wert)
         case .wasser: s.wasser = wasser(wert)
         case .abstand: s.abstand = wert
+        case .vorkultur: s.vorkultur = monate(wert)
         case .aussaat: s.aussaat = monate(wert)
+        case .pflanzung: s.pflanzung = monate(wert)
+        case .anbaupause: s.anbaupause = jahre(wert)
+        case .guteNachbarn: s.guteNachbarn = namen(wert)
+        case .schlechteNachbarn: s.schlechteNachbarn = namen(wert)
         case .ernte: s.ernte = monate(wert)
         case .boden: s.boden = wert
         case .schnitt: s.schnitt = wert
@@ -225,7 +259,12 @@ enum Angabenleser {
         case .licht: s.licht?.bezeichnung
         case .wasser: s.wasser?.bezeichnung
         case .abstand: s.abstand
+        case .vorkultur: s.vorkultur?.text
         case .aussaat: s.aussaat?.text
+        case .pflanzung: s.pflanzung?.text
+        case .anbaupause: s.anbaupause.map { $0 == 1 ? "1 Jahr" : "\($0) Jahre" }
+        case .guteNachbarn: s.guteNachbarn?.joined(separator: ", ")
+        case .schlechteNachbarn: s.schlechteNachbarn?.joined(separator: ", ")
         case .ernte: s.ernte?.text
         case .boden: s.boden
         case .schnitt: s.schnitt
@@ -328,11 +367,32 @@ enum Angabenleser {
         var steckbrief: Steckbrief
         /// Zeilen mit einer Beschriftung, deren Wert oder Name die App nicht versteht.
         var nichtErkannt: [String]
+        /// Aus frei formulierten Sätzen gelesen; da irrt sich die App öfter.
+        var ausFliesstext = false
 
-        static func == (a: Self, b: Self) -> Bool { a.steckbrief == b.steckbrief && a.nichtErkannt == b.nichtErkannt }
+        static func == (a: Self, b: Self) -> Bool { a.steckbrief == b.steckbrief && a.nichtErkannt == b.nichtErkannt && a.ausFliesstext == b.ausFliesstext }
+    }
+
+    /// Überschriften, die einen Abschnitt meinen und keine Pflanze.
+    private static let abschnitte: Set<String> = ["steckbrief", "pflege", "anbau", "allgemein", "allgemeines", "übersicht", "überblick", "eigenschaften", "merkmale",
+                                                  "beschreibung", "mischkultur", "nachbarn", "quellen", "notizen", "hinweise", "tipps", "verwendung", "vermehrung",
+                                                  "krankheiten", "schädlinge", "krankheiten und schädlinge", "düngung", "gießen", "standort und boden",
+                                                  "aussaat und pflanzung", "anbau und pflege", "sorten", "inhalt", "daten", "kalender"]
+
+    /// Eine Datei mit einem oder mehreren Steckbriefen. Ohne beschriftete Zeilen sucht die App in den Sätzen.
+    static func datei(_ text: String, dateiname: String) -> [Importpflanze] {
+        if let notiz = Notizleser.lesen(text, dateiname: dateiname) { return [notiz] }
+        let pflanzen = markdown(text, dateiname: dateiname)
+        guard pflanzen.isEmpty else { return pflanzen }
+        let angaben = lesen(text)
+        guard angaben.count > 1 else { return [] }
+        var steckbrief = Steckbrief(id: UUID().uuidString, name: dateiname)
+        for a in angaben { eintragen(a.feld, a.wert, in: &steckbrief) }
+        return [Importpflanze(steckbrief: steckbrief, nichtErkannt: [], ausFliesstext: true)]
     }
 
     /// Jede Überschrift, unter der mindestens eine Angabe steht, ist eine Pflanze. Ohne Überschrift gilt der Dateiname.
+    /// Eigenschaften am Dateianfang zwischen zwei Zeilen „---“ (wie in Obsidian) gehören zur ersten Pflanze.
     static func markdown(_ text: String, dateiname: String) -> [Importpflanze] {
         var ergebnis: [Importpflanze] = []
         var name = dateiname, gefunden = 0, aktuell = Steckbrief(id: UUID().uuidString), fremd: [String] = []
@@ -343,20 +403,43 @@ enum Angabenleser {
             }
             (gefunden, aktuell, fremd) = (0, Steckbrief(id: UUID().uuidString), [])
         }
-        for z in text.components(separatedBy: .newlines) {
-            if let kopf = z.firstMatch(of: /^\s*#{1,6}\s+(.+?)[\s#]*$/) {
-                let titel = String(kopf.1).replacing("**", with: "")
-                // Unter-Überschriften wie „## Pflege“ gehören zur Pflanze darüber.
-                if z.trimmingCharacters(in: .whitespaces).hasPrefix("###") && gefunden > 0 { continue }
-                abschliessen()
+        let zeilen = text.replacing("\r\n", with: "\n").components(separatedBy: .newlines)
+        let vorspannEnde = zeilen.first == "---" ? zeilen.dropFirst().firstIndex(of: "---") : nil
+        var nurVorspann = vorspannEnde != nil
+        // Überschrift wie „## Standort“: Der Wert steht in der Zeile darunter.
+        var wartet: Steckbrieffeld?
+        for (nummer, z) in zeilen.enumerated() {
+            let imVorspann = vorspannEnde.map { nummer <= $0 } ?? false
+            if !imVorspann, let kopf = z.firstMatch(of: /^\s*(#{1,6})\s+(.+?)[\s#]*$/) {
+                let titel = String(kopf.2).replacing("**", with: "")
+                wartet = feld(zu: titel)
+                if wartet != nil || abschnitte.contains(titel.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " :"))) { continue }
+                // Unter-Überschriften wie „### Sonstiges“ gehören zur Pflanze darüber.
+                if kopf.1.count >= 3 && gefunden > 0 { continue }
+                if nurVorspann {
+                    nurVorspann = false
+                    if kopf.1.count > 1 { continue }
+                } else { abschliessen() }
                 name = titel
                 continue
             }
-            guard let (beschriftung, wert) = zeile(z), beschriftung.firstMatch(of: #/^[\s\-]+$/#) == nil else { continue }
+            guard let (beschriftung, roh) = zeile(z), beschriftung.firstMatch(of: #/^[\s\-]+$/#) == nil else {
+                let wert = z.trimmingCharacters(in: CharacterSet(charactersIn: " \t-*+>"))
+                if let f = wartet, !wert.isEmpty {
+                    if pruefen(f, wert) != nil, Self.wert(f, in: aktuell) == nil {
+                        eintragen(f, wert, in: &aktuell)
+                        gefunden += 1
+                    }
+                    wartet = nil
+                }
+                continue
+            }
+            wartet = nil
+            let wert = imVorspann ? roh.trimmingCharacters(in: CharacterSet(charactersIn: "\"'[] ")) : roh
             if let feld = feld(zu: beschriftung), pruefen(feld, wert) != nil {
                 eintragen(feld, wert, in: &aktuell)
                 gefunden += 1
-            } else if !wert.isEmpty, wert.lowercased() != "unbekannt" {
+            } else if !imVorspann, !wert.isEmpty, wert.lowercased() != "unbekannt" {
                 fremd.append("\(beschriftung): \(wert)")
             }
         }

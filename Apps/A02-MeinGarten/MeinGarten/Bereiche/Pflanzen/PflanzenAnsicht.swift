@@ -84,7 +84,7 @@ struct PflanzenAnsicht: View {
         case .bibliothek:
             Menu {
                 Button("Neuer Steckbrief", systemImage: "square.and.pencil") { blatt = .steckbrief }
-                Button("Markdown-Datei importieren", systemImage: "doc.text") { waehltDatei = true }
+                Button("Aus Dateien importieren", systemImage: "doc.text") { waehltDatei = true }
             } label: { Label("Hinzufügen", systemImage: "plus") }
                 .accessibilityIdentifier("steckbrief-anlegen")
         }

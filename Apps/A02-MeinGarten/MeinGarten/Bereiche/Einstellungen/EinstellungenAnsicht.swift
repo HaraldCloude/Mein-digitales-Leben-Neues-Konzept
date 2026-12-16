@@ -28,8 +28,9 @@ struct EinstellungenAnsicht: View {
             datenquellen: [("Eigene Daten", "nur deine Eingaben"),
                            ("Bibliothek", "Wikipedia (CC BY-SA 4.0), Wikidata (CC0), WCVP Kew Gardens und EIVE 1.0 (CC BY 4.0), Giftliste des BfR"),
                            // Wortlaut vom Dienst für die kostenlose Nutzung vorgegeben.
+                           ("Anbau", "Wikipedia und Wikibooks (CC BY-SA 4.0), Mischkultur vor allem aus „List of companion plants“ der englischen Wikipedia"),
                            ("Bestimmung per Foto", "The image-based plant species identification service used, is based on the Pl@ntNet recognition API")],
-            datenHinweis: "Deine Gärten, Pflanzen, Fotos, Arbeiten, Ernten und dein Gartenbestand bleiben auf diesem Gerät. Ins Internet geht die App nur, wenn du es auslöst: Bei „Nachschlagen“ geht der Pflanzenname an Wikipedia und Wikidata, bei der Bestimmung per Foto gehen die gezeigten Fotos ohne Aufnahmeort und dein Zugangsschlüssel an Pl@ntNet. In der App gibt es kein Konto, keine Werbung und keine Auswertung.",
+            datenHinweis: "Deine Gärten, Pflanzen, Fotos, Arbeiten, Ernten, dein Anbauplan und dein Gartenbestand bleiben auf diesem Gerät. Ins Internet geht die App nur, wenn du es auslöst: Bei „Nachschlagen“ geht der Pflanzenname an Wikipedia und Wikidata, bei der Bestimmung per Foto gehen die gezeigten Fotos ohne Aufnahmeort und dein Zugangsschlüssel an Pl@ntNet. In der App gibt es kein Konto, keine Werbung und keine Auswertung.",
             freigaben: Kamera.vorhanden ? [FreigabeZeile(art: .kamera, stand: { Kamera.freigabe }, anfragen: { await Kamera.anfragen() })] : [],
             freigabenHinweis: "Die Kamera braucht die App nur, um eine Pflanze zum Bestimmen zu fotografieren.",
             mitteilungen: (dienste.mitteilungen, dienste.einstellungen),
@@ -40,7 +41,7 @@ struct EinstellungenAnsicht: View {
                 exportieren: { try GartenSicherung.exportieren(kontext) },
                 wiederherstellen: { try GartenSicherung.wiederherstellen($0, datenVersion: $1, in: kontext) }),
             sicherungsStand: dienste.sicherungsStand,
-            loeschenText: "Löscht alle Gärten, Beete, Vorlagen, Pflanzen, Fotos, Wünsche, eigenen Steckbriefe, Arbeiten samt Verlauf, Ernten und den Gartenbestand sowie den Schlüssel für Pl@ntNet auf diesem Gerät.",
+            loeschenText: "Löscht alle Gärten, Beete, Vorlagen, Pflanzen, Fotos, Wünsche, eigenen Steckbriefe, Arbeiten samt Verlauf, Ernten, Anbauplan, Anzuchten und den Gartenbestand sowie den Schlüssel für Pl@ntNet auf diesem Gerät.",
             loeschen: {
                 if !bestimmung.setze(nil) { fehler = true }
                 do { try GartenDienst(kontext: kontext).allesLoeschen() } catch { fehler = true }

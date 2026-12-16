@@ -36,6 +36,7 @@ final class Beet {
     /// Auch die Arbeiten bleiben dann ohne Beet erhalten.
     @Relationship(deleteRule: .nullify, inverse: \Gartenarbeit.beet) var arbeiten: [Gartenarbeit]?
     @Relationship(deleteRule: .nullify, inverse: \Ernte.beet) var ernten: [Ernte]?
+    @Relationship(deleteRule: .nullify, inverse: \Anbau.beet) var anbauten: [Anbau]?
 
     init(kennung: UUID = UUID(), angelegtAm: Date = .now) {
         self.kennung = kennung

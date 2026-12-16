@@ -74,6 +74,37 @@ enum Beispielgarten {
         eigen.bluete = Monatsspanne(von: 6, bis: 9)
         try? dienst.sichern([eigen])
         ernteUndBestand(dienst)
+        anbau(dienst, beet: hochbeet)
+    }
+
+    /// MG8: Anbauplan über mehrere Jahre und zwei Anzuchten
+    @MainActor private static func anbau(_ dienst: GartenDienst, beet: UUID?) {
+        let jahr = Calendar.current.component(.year, from: Date())
+        func tag(_ jahre: Int, _ monat: Int, _ tag: Int) -> Date {
+            Calendar.current.date(from: DateComponents(year: jahr + jahre, month: monat, day: tag, hour: 12)) ?? Date()
+        }
+        func plan(_ name: String, _ von: Date, _ bis: Date?, _ stand: Anbaustand, _ anzahl: String = "") {
+            var e = AnbauEntwurf(beet: beet, beginn: von)
+            (e.name, e.mitEnde, e.ende, e.stand, e.anzahl) = (name, bis != nil, bis ?? von, stand, anzahl)
+            _ = try? dienst.sichern(e)
+        }
+        plan("Möhre", tag(-2, 4, 5), tag(-2, 9, 20), .beendet)
+        plan("Buschbohne", tag(-1, 5, 20), tag(-1, 8, 30), .beendet)
+        plan("Mangold", tag(0, 4, 2), tag(0, 10, 15), .beendet, "8")
+        plan("Kartoffel", tag(1, 4, 10), tag(1, 7, 20), .geplant, "12")
+        plan("Sellerie", tag(1, 5, 20), nil, .geplant, "6")
+        plan("Gurke", tag(1, 5, 25), nil, .geplant, "2")
+        func anzucht(_ name: String, _ sorte: String, _ samen: String, vorTagen tage: Int) -> Anzucht? {
+            var e = AnzuchtEntwurf()
+            (e.name, e.sorte, e.gesaet, e.ort, e.gesaetAm) = (name, sorte, samen, "Fensterbank", Date().addingTimeInterval(Double(-tage) * 86_400))
+            return try? dienst.sichern(e)
+        }
+        _ = anzucht("Paprika", "", "12", vorTagen: 4)
+        if let tomate = anzucht("Tomate", "Roma", "20", vorTagen: 30) {
+            var s = AnzuchtstandEntwurf(tomate)
+            (s.gekeimt, s.verloren, s.pikiert) = ("17", "2", true)
+            try? dienst.eintragen(s, bei: tomate)
+        }
     }
 
     /// MG7: Ernten aus zwei Jahren und ein kleiner Gartenbestand

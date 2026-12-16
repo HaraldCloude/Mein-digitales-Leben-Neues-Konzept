@@ -61,6 +61,7 @@ final class Lagerartikel {
     @Relationship(deleteRule: .cascade, inverse: \Lagerbewegung.artikel) var bewegungen: [Lagerbewegung]?
     @Relationship(deleteRule: .cascade, inverse: \Keimtest.artikel) var keimtests: [Keimtest]?
     @Relationship(deleteRule: .cascade, inverse: \Ausleihe.artikel) var ausleihen: [Ausleihe]?
+    @Relationship(deleteRule: .nullify, inverse: \Anzucht.saatgut) var anzuchten: [Anzucht]?
 
     init(kennung: UUID = UUID(), angelegtAm: Date = .now) {
         self.kennung = kennung

@@ -102,6 +102,7 @@ extension GartenDienst {
         for pflanze in beet.pflanzen ?? [] { pflanze.beet = nil }
         for arbeit in beet.arbeiten ?? [] { arbeit.beet = nil }
         erntenLoesen(von: beet)
+        anbauLoesen(von: beet)
         kontext.delete(beet)
     }
 

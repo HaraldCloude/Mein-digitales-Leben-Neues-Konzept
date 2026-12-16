@@ -26,14 +26,28 @@ private struct SteckbriefInhalt: View {
     @Environment(\.dismiss) private var schliessen
     @State private var bearbeitet = false
     @State private var pflanzt = false
+    @State private var plant = false
     @State private var wuenscht = false
     @State private var fragtLoeschen = false
     @State private var fehler = false
 
-    private static let eigeneFelder: [Steckbrieffeld] = [.abstand, .aussaat, .ernte, .boden, .schnitt, .winterhaerte]
+    private var imBeet: Bool { [.gemuese, .kraeuter].contains(steckbrief.gruppe) }
+
+    /// Vorziehen, Auspflanzen und Anbaupause nur, wo es passt oder jemand etwas eingetragen hat.
+    private var anbaufelder: [Steckbrieffeld] {
+        [.abstand, .vorkultur, .aussaat, .pflanzung, .ernte, .boden, .schnitt, .winterhaerte, .anbaupause]
+            .filter { imBeet || ![.vorkultur, .pflanzung, .anbaupause].contains($0) || anbauwert($0) != nil }
+    }
+
+    /// Eigene Angabe, sonst die mitgelieferte.
+    private func anbauwert(_ feld: Steckbrieffeld) -> String? {
+        let anbau = Anbauangaben(steckbrief)
+        return Angabenleser.wert(feld, in: steckbrief) ?? Anbauschritt(rawValue: feld.rawValue).flatMap(anbau.text) ?? (feld == .anbaupause ? anbau.pausenText : nil)
+    }
 
     var body: some View {
-        let fehlend = Self.eigeneFelder.filter { Angabenleser.wert($0, in: steckbrief) == nil }
+        let felder = anbaufelder
+        let fehlend = felder.filter { anbauwert($0) == nil }
         List {
             Section("Name") {
                 LabeledContent("Botanisch", value: steckbrief.botanisch.isEmpty ? "unbekannt" : steckbrief.botanisch)
@@ -56,16 +70,19 @@ private struct SteckbriefInhalt: View {
             }
             giftigkeit
             Section("Anbau und Pflege") {
-                ForEach(Self.eigeneFelder.filter { !fehlend.contains($0) }) { angabe($0) }
+                ForEach(felder.filter { !fehlend.contains($0) }) { LabeledContent($0.bezeichnung, value: anbauwert($0) ?? "") }
+                if let hinweis = Anbaudaten.art(steckbrief.id)?.hinweis { Text(hinweis).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
                 if !fehlend.isEmpty {
                     Text("Unbekannt: \(fehlend.map(\.bezeichnung).joined(separator: ", ")). Über „Bearbeiten“ kannst du es selbst eintragen.")
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
+            NachbarnAbschnitt(steckbrief: steckbrief)
             if let notiz = steckbrief.notiz { Section("Notiz") { Text(notiz) } }
             Section {
                 Button("In den Garten eintragen") { pflanzt = true }.accessibilityIdentifier("steckbrief-pflanzen")
+                if imBeet { Button("In den Anbauplan eintragen") { plant = true }.accessibilityIdentifier("steckbrief-planen") }
                 Button("Auf die Wunschliste") { wuenscht = true }.accessibilityIdentifier("steckbrief-wuenschen")
             }
             quellen
@@ -87,6 +104,7 @@ private struct SteckbriefInhalt: View {
         }
         .sheet(isPresented: $bearbeitet) { SteckbriefFormular(steckbrief: steckbrief) }
         .sheet(isPresented: $pflanzt) { PflanzeFormular(steckbrief: steckbrief) }
+        .sheet(isPresented: $plant) { AnbauFormular(entwurf: AnbauEntwurf(steckbrief)) }
         .sheet(isPresented: $wuenscht) { WunschFormular(entwurf: WunschEntwurf(steckbrief)) }
         .confirmationDialog(herkunft == .eigen ? "„\(steckbrief.name)“ löschen?" : "Änderungen an „\(steckbrief.name)“ verwerfen?",
                             isPresented: $fragtLoeschen, titleVisibility: .visible) {
@@ -138,6 +156,9 @@ private struct SteckbriefInhalt: View {
             if let titel = steckbrief.wikipedia, let adresse = Pflanzenartikel.adresse(titel: titel, stand: steckbrief.wikipediaStand) {
                 Link("Wikipedia: \(titel)", destination: adresse)
             }
+            ForEach(Anbaudaten.art(steckbrief.id)?.quellen ?? [], id: \.self) { q in
+                if let adresse = q.adresse { Link("Anbau nach \(q.name)", destination: adresse) }
+            }
             if let kennung = steckbrief.wikidata, let adresse = URL(string: "https://www.wikidata.org/wiki/\(kennung)") {
                 Link("Wikidata: \(kennung)", destination: adresse)
             }
@@ -148,9 +169,43 @@ private struct SteckbriefInhalt: View {
             Text("Quellen")
         } footer: {
             if herkunft != .eigen {
-                Text("Höhe, Blütezeit und Lebensdauer: Wikipedia (CC BY-SA 4.0). Namen: Wikidata (CC0) und WCVP, Kew Gardens (CC BY 4.0). Licht und Wasser: vereinfacht nach EIVE 1.0 (CC BY 4.0).")
+                Text("Höhe, Blütezeit und Lebensdauer: Wikipedia (CC BY-SA 4.0). Anbauzeiten und Anbaupausen: Wikipedia und Wikibooks (CC BY-SA 4.0). Namen: Wikidata (CC0) und WCVP, Kew Gardens (CC BY 4.0). Licht und Wasser: vereinfacht nach EIVE 1.0 (CC BY 4.0).")
             } else if steckbrief.wikipedia != nil {
                 Text("Wikipedia-Texte stehen unter CC BY-SA 4.0, Wikidata unter CC0.")
+            }
+        }
+    }
+}
+
+/// Gute und schlechte Nachbarn im Beet; nur wenn eine Quelle oder eine eigene Angabe etwas sagt.
+private struct NachbarnAbschnitt: View {
+    let steckbrief: Steckbrief
+    @Query private var eigene: [EigenerSteckbrief]
+
+    var body: some View {
+        let funde = Bibliothek(eigene: eigene).alle.compactMap { s in Anbauberatung.nachbarn(steckbrief, s).map { (name: s.name, urteil: $0.urteil) } }
+        if !funde.isEmpty {
+            Section {
+                ForEach([Anbauberatung.Urteil.gut, .schlecht, .umstritten], id: \.self) { urteil in
+                    let namen = funde.filter { $0.urteil == urteil }.map(\.name)
+                    if !namen.isEmpty {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(urteil.bezeichnung)
+                                Text(namen.joined(separator: ", ")).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
+                        } icon: { Image(systemName: urteil.symbol) }
+                            .accessibilityElement(children: .combine)
+                    }
+                }
+                ForEach(Anbaudaten.nachbarquellen(fuer: steckbrief.id), id: \.self) { q in
+                    if let adresse = q.adresse { Link(q.name, destination: adresse) }
+                }
+            } header: {
+                Text("Mischkultur")
+            } footer: {
+                Text(mischkulturHinweis)
             }
         }
     }

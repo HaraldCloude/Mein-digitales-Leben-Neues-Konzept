@@ -59,13 +59,24 @@ struct SteckbriefFormular: View {
                 wahl(.licht, Lichtbedarf.allCases.map(\.bezeichnung))
                 wahl(.wasser, Wasserbedarf.allCases.map(\.bezeichnung))
             }
-            Section("Anbau und Pflege") {
+            Section {
                 feld(.abstand, "z. B. 40 cm")
-                feld(.aussaat, "z. B. April bis Mai")
-                feld(.ernte, "z. B. Juli bis September")
+                feld(.vorkultur, mitgeliefert(.vorkultur) ?? "z. B. Februar bis März")
+                feld(.aussaat, mitgeliefert(.aussaat) ?? "z. B. April bis Mai")
+                feld(.pflanzung, mitgeliefert(.pflanzung) ?? "z. B. Mai")
+                feld(.ernte, mitgeliefert(.ernte) ?? "z. B. Juli bis September")
                 feld(.boden)
                 feld(.schnitt)
                 feld(.winterhaerte)
+            } header: {
+                Text("Anbau und Pflege")
+            } footer: {
+                Text("Vorziehen heißt: drinnen säen. Was du einträgst, gilt statt der mitgelieferten Angabe.")
+            }
+            Section("Beetplanung") {
+                feld(.anbaupause, Anbauangaben(entwurf.basis).pausenText ?? "z. B. 4 Jahre")
+                feld(.guteNachbarn, "mit Komma getrennt")
+                feld(.schlechteNachbarn, "mit Komma getrennt")
             }
             Section("Quelle") {
                 feld(.quelle, "z. B. Gärtnerei")
@@ -77,6 +88,8 @@ struct SteckbriefFormular: View {
         }
     }
 
+    private func mitgeliefert(_ schritt: Anbauschritt) -> String? { Anbauangaben(entwurf.basis).text(schritt) }
+
     @ViewBuilder
     private func feld(_ feld: Steckbrieffeld, _ hinweis: String = "unbekannt") -> some View {
         EingabeZeile(feld.bezeichnung, text: $entwurf[feld], hinweis: hinweis).accessibilityIdentifier("feld-\(feld.rawValue)")
@@ -87,6 +100,7 @@ struct SteckbriefFormular: View {
         switch feld {
         case .hoehe: "30 bis 120 cm"
         case .abstand: "40 cm"
+        case .anbaupause: "4 Jahre"
         case .quelleLink: "https://www.beispiel.de"
         default: "Juli bis Oktober"
         }

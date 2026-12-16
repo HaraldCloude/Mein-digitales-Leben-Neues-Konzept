@@ -263,6 +263,18 @@ Arbeitszweig: `feature/mein-garten-mg7` (aus `feature/mein-garten-mg6`).
 - **Logik-Tests auf dem Mac brauchen einen wachen Bildschirm.** Am 16.12.2026 wurde die Test-App bei schlafendem Bildschirm mehrmals von außen beendet; welches Programm das tat, stand nicht im Protokoll. Mit `caffeinate -dis` davor liefen alle Tests durch. Das passt auch zum roten Schritt von Mein Wetter bei MG6.
 - Noch offen aus M02.10 und M02.11: Reservierungen, Ertrag je Fläche, Lagerorte in Ebenen, Wartung und Zustand von Werkzeug, Fotos beim Artikel, Übergabe an Meine Küche und Mein Einkauf, Ernteprognose (nach MG8).
 
+## MG8 Gemüse anbauen in Mein Garten (Abnahme offen)
+Arbeitszweig: `feature/mein-garten-mg8` (aus `feature/mein-garten-mg7`).
+- Daten: `Ressourcen/Anbaudaten.json` (Zeiten in Monatsdritteln 1 bis 36, Pausen, Nachbarpaare, Quellen mit Fassung), gelesen von `Modelle/Anbaudaten.swift`. `Anbauangaben(steckbrief)` gibt eigene Angaben vor mitgelieferten zurück; Ansichten nie direkt auf die Datei zugreifen lassen.
+- Modelle: `Modelle/Anbau.swift` (Anbau, Anzucht), Entwürfe in `Modelle/AnbauEntwurf.swift`. Regeln ohne Oberfläche: `Dienste/Anbauberatung.swift`. Buchungen: `Dienste/GartenDienst+Anbau.swift`. Ansichten: `Bereiche/Anbau/`.
+- Die Fruchtfolge nimmt den Anbauplan und dazu Gemüse und Kräuter mit Pflanzdatum, die keinen Planeintrag haben. Eine Pflanze aus dem Plan zählt deshalb nicht doppelt.
+- Pause „4 Jahre“ heißt: frühestens im fünften Jahr wieder. Ohne Zahl aus einer Quelle gibt es kein „zu früh“.
+- Wer ein Beet löscht, muss `anbauLoesen(von:)` aufrufen, beim Löschen von Saatgut `anzuchtenLoesen(von:)`; beide schreiben den letzten Namen hinein.
+- Einlesen: `Angabenleser.datei` versucht zuerst beschriftete Zeilen, sonst sucht es in den Sätzen und kennzeichnet das. Überschriften wie „Anbau“ oder „Standort“ zählen nicht als Pflanze.
+- Obsidian-Notizen (`type: pflanze` oder `botanisch` in den Eigenschaften) liest `Dienste/Notizleser.swift`. Die Beispiele des Auftraggebers sind seine persönlichen Daten: nie ins Repository, in Tests stehen nur erfundene Notizen.
+- Große Schrift: nach `simctl ui … content_size` immer mit demselben Befehl ohne Wert nachsehen. Er brach einmal mit „Connection interrupted“ ab, und der Durchlauf lief unbemerkt mit normaler Schrift.
+- Noch offen aus M02.05: Gewächshaus und geschützter Anbau, Düngung, Ernteprognose, Erinnerungen aus dem Anbauplan.
+
 ## TestFlight (eingerichtet am 16.12.2026)
 - Einträge in App Store Connect hat Harald angelegt, je App eine interne Testgruppe. Installation auf seinem iPhone bestätigt, Daten erhalten.
 - Neue Version: abgenommenen Stand mit `git archive` nach `build/testflight/quelle` holen, dort `xcodebuild archive` über den Workspace, danach `xcodebuild -exportArchive … -allowProvisioningUpdates` mit `method` = `app-store-connect`, `destination` = `upload`, `testFlightInternalTestingOnly` = ja. Vorher `CURRENT_PROJECT_VERSION` der App erhöhen und committen; jede Build-Nummer geht nur einmal. Nach einer Abnahme ohne Nachfrage (D119), sonst Harald fragen.

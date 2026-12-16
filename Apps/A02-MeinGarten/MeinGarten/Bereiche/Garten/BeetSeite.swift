@@ -61,6 +61,7 @@ private struct BeetInhalt: View {
                 Button { neuePflanze = true } label: { Label("Pflanze hinzufügen", systemImage: "plus") }
                     .accessibilityIdentifier("pflanze-in-beet")
             }
+            BeetAnbauAbschnitt(beet: beet)
             ArbeitenAbschnitt(arbeiten: beet.arbeiten ?? [], zuordnung: .beet(beet.kennung))
             Section {
                 Button(vorlageGesichert ? "Als Vorlage gesichert" : "Als Vorlage sichern") {

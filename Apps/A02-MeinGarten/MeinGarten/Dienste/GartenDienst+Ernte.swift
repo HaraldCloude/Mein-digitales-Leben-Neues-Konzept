@@ -96,7 +96,12 @@ extension GartenDienst {
         }
     }
 
-    func loeschen(_ artikel: Lagerartikel) throws { try speichernd { kontext.delete(artikel) } }
+    func loeschen(_ artikel: Lagerartikel) throws {
+        try speichernd {
+            anzuchtenLoesen(von: artikel)
+            kontext.delete(artikel)
+        }
+    }
 
     func buchen(_ entwurf: BuchungEntwurf, bei artikel: Lagerartikel) throws {
         guard let menge = entwurf.aenderung(bestand: artikel.menge) else { throw Mengenfehler.ungueltig }

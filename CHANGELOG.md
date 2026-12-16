@@ -6,6 +6,16 @@
 - Mein Leben 1.0, Mein Wetter 1.0 und Mein Garten 0.1 (Stand MG5) über TestFlight, nur für interne Tests
 - App-Symbole für das iPhone ohne Transparenz-Kanal, Aussehen unverändert; Angabe zur Verschlüsselung (nur Apple-eigene) in allen drei Apps
 
+### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG8, Abnahme offen)
+- „Gemüse anbauen“ im Bereich „Garten“ mit drei Teilen: Kalender, Plan, Anzucht
+- Anbaukalender: je Monat, was sich vorziehen, säen, pflanzen und ernten lässt; auf Wunsch nur Geplantes und Angebautes
+- Anbauplan je Beet und Jahr, auch für frühere Jahre; auf Knopfdruck wird daraus eine Pflanze im Garten
+- Fruchtfolge über vier Jahre und Nachbarn je Beet, mit Hinweisen beim Eintragen
+- Anzucht von der Aussaat bis zum Auspflanzen mit Keimquote, Pikieren, Verlusten und Saatgut aus dem Gartenbestand
+- Steckbriefe zeigen Anbauzeiten, Anbaupause und Mischkultur mit Quellen; eigene Angaben gehen vor
+- Steckbriefe aus mehreren Dateien auf einmal einlesen, jetzt auch Pflanzennotizen aus Obsidian, PDF und frei geschriebenen Text; für schon Vorhandenes gibt es eine gemeinsame Wahl
+- Sicherung und „Alle Daten löschen“ umfassen alles Neue
+
 ### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG7)
 - Neuer Bereich „Ernte“ mit drei Teilen: Ernten, Vergleich, Bestand
 - Ernte eintragen mit Pflanze, Beet, Datum, Menge, Qualität, Verlust, Fotos und Notiz; Verwendung festhalten, die App zeigt den Rest

@@ -52,7 +52,7 @@ final class MeinGartenUITests: XCTestCase {
     /// Listen laden Zeilen erst beim Rollen.
     @MainActor
     private func rolle(zu kennung: String, in app: XCUIApplication) {
-        for _ in 0..<6 where !app.buttons[kennung].firstMatch.exists || !app.buttons[kennung].firstMatch.isHittable { app.swipeUp() }
+        for _ in 0..<16 where !app.buttons[kennung].firstMatch.exists || !app.buttons[kennung].firstMatch.isHittable { app.swipeUp() }
     }
 
     @MainActor
@@ -205,8 +205,8 @@ final class MeinGartenUITests: XCTestCase {
         let app = starteApp()
         bereich("Pflanzen", in: app)
         teil("Bibliothek", in: app)
-        neuerSteckbrief(in: app, eintrag: "Markdown-Datei importieren")
-        zeigt("2 Pflanzen gefunden", in: app)
+        neuerSteckbrief(in: app, eintrag: "Aus Dateien importieren")
+        zeigt("3 Pflanzen gefunden", in: app)
         zeigt("Lieblingsfarbe", in: app)
         bildschirmfoto("Import", von: app)
         tippe("sichern", in: app)
@@ -413,6 +413,117 @@ final class MeinGartenUITests: XCTestCase {
         tippe("ernte-Zucchini", in: app)
         pruefeBarrierefreiheit("Ernte im Detail", in: app)
         #endif
+    }
+
+    // MARK: Gemüse anbauen, Etappe MG8
+
+    @MainActor
+    func testAnbaukalender() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Garten", in: app)
+        tippe("anbau-oeffnen", in: app)
+        XCTAssertTrue(app.buttons["anbau-anlegen"].firstMatch.waitForExistence(timeout: 5))
+        tippe("kalender-monat", in: app)
+        // Bei großer Schrift passt das Menü nicht auf den Bildschirm und beginnt weiter unten.
+        if !app.buttons["April"].firstMatch.waitForExistence(timeout: 3) {
+            bildschirmfoto("Monatsmenue", von: app)
+            app.swipeDown()
+        }
+        tippe("April", in: app)
+        zeigt("Ins Beet säen", in: app)
+        bildschirmfoto("Anbaukalender", von: app)
+        rolle(zu: "pflanzung-Kartoffel", in: app)
+        tippe("pflanzung-Kartoffel", in: app)
+        rolle(zu: "steckbrief-planen", in: app)
+        bildschirmfoto("SteckbriefAnbau", von: app)
+        tippe("steckbrief-planen", in: app)
+        XCTAssertTrue(app.buttons["sichern"].firstMatch.waitForExistence(timeout: 5))
+        tippe("Abbrechen", in: app)
+    }
+
+    @MainActor
+    func testAnbauplanMitHinweisen() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Garten", in: app)
+        tippe("anbau-oeffnen", in: app)
+        teil("Plan", in: app)
+        XCTAssertTrue(app.buttons["anbau-Sellerie"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Anbauplan", von: app)
+        rolle(zu: "fruchtfolge-Hochbeet Süd", in: app)
+        tippe("fruchtfolge-Hochbeet Süd", in: app)
+        zeigt("stand hier Möhre", in: app)
+        bildschirmfoto("Fruchtfolge", von: app)
+        rolle(zu: "anbau-im-beet", in: app)
+        tippe("anbau-im-beet", in: app)
+        schreibe("Rote Bete", in: "feld-name", app: app)
+        zeigt("Du kannst trotzdem sichern", in: app)
+        bildschirmfoto("AnbauHinweise", von: app)
+        tippe("sichern", in: app)
+        rolle(zu: "anbau-im-beet", in: app)
+        XCTAssertTrue(app.buttons["anbau-im-beet"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testAnzuchtBisInsBeet() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Garten", in: app)
+        tippe("anbau-oeffnen", in: app)
+        teil("Anzucht", in: app)
+        bildschirmfoto("Anzuchten", von: app)
+        tippe("anzucht-Paprika", in: app)
+        rolle(zu: "anzucht-stand", in: app)
+        XCTAssertFalse(app.buttons["anzucht-auspflanzen"].firstMatch.isEnabled)
+        tippe("anzucht-stand", in: app)
+        schreibe("13", in: "feld-gekeimt", app: app)
+        XCTAssertFalse(app.buttons["sichern"].firstMatch.isEnabled)      // mehr als gesät
+        tippe("Abbrechen", in: app)
+        tippe("anzucht-stand", in: app)
+        schreibe("9", in: "feld-gekeimt", app: app)
+        tippe("sichern", in: app)
+        zeigt("75 %", in: app)
+        bildschirmfoto("Anzucht", von: app)
+        rolle(zu: "anzucht-auspflanzen", in: app)
+        tippe("anzucht-auspflanzen", in: app)
+        bildschirmfoto("Auspflanzen", von: app)
+        tippe("sichern", in: app)
+        zeigt("Ausgepflanzt", in: app)
+    }
+
+    @MainActor
+    func testAnzuchtAnlegen() throws {
+        let app = starteApp()
+        bereich("Garten", in: app)
+        #if os(iOS)
+        if !app.buttons["anbau-oeffnen"].firstMatch.exists { tippe("garten-menue", in: app) }
+        #endif
+        tippe("anbau-oeffnen", in: app)
+        teil("Plan", in: app)
+        zeigt("Noch kein Anbauplan", in: app)
+        teil("Anzucht", in: app)
+        tippe("anzucht-anlegen-leer", in: app)
+        schreibe("Kohlrabi", in: "feld-name", app: app)
+        if !app.textFields["feld-gesaet"].firstMatch.exists { app.swipeUp() }
+        schreibe("10", in: "feld-gesaet", app: app)
+        tippe("sichern", in: app)
+        XCTAssertTrue(app.buttons["anzucht-Kohlrabi"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testBarrierefreiheitAnbau() throws {
+        continueAfterFailure = true
+        let app = starteApp(beispiel: true)
+        bereich("Garten", in: app)
+        tippe("anbau-oeffnen", in: app)
+        for name in ["Kalender", "Anzucht", "Plan"] {
+            teil(name, in: app)
+            pruefeBarrierefreiheit(name, in: app)
+        }
+        tippe("anbau-anlegen", in: app)
+        pruefeBarrierefreiheit("Anbau eintragen", in: app, fenster: true)
+        tippe("Abbrechen", in: app)
+        rolle(zu: "fruchtfolge-Hochbeet Süd", in: app)
+        tippe("fruchtfolge-Hochbeet Süd", in: app)
+        pruefeBarrierefreiheit("Fruchtfolge", in: app)
     }
 
     // MARK: Bestimmung per Foto, Etappe MG6

@@ -7,8 +7,9 @@ import SwiftData
 enum GartenSicherung {
     /// 1 = MG1 (Beete, Pflanzen), 2 = MG2 (dazu Arbeiten und Verlauf), 3 = MG4 (dazu Gärten, Bereiche, Vorlagen, Archiv),
     /// 4 = MG5 (dazu Bestandsverlauf, Fotos, Wunschliste, eigene Steckbriefe),
-    /// 5 = MG7 (dazu Ernten mit Verwendung und Fotos, Gartenbestand mit Buchungen, Keimtests und Ausleihen).
-    static let datenVersion = 5
+    /// 5 = MG7 (dazu Ernten mit Verwendung und Fotos, Gartenbestand mit Buchungen, Keimtests und Ausleihen),
+    /// 6 = MG8 (dazu Anbauplan und Anzucht).
+    static let datenVersion = 6
 
     struct GesicherterGarten: Codable, Equatable {
         var kennung: UUID
@@ -202,6 +203,42 @@ enum GartenSicherung {
         var artikel: UUID?
     }
 
+    struct GesicherterAnbau: Codable, Equatable {
+        var kennung: UUID
+        var name: String
+        var sorte: String
+        var steckbrief: String
+        var beginn: Date
+        var ende: Date?
+        var stand: String
+        var anzahl: Int?
+        var notiz: String
+        var beetName: String
+        var angelegtAm: Date
+        var beet: UUID?
+        var pflanze: UUID?
+    }
+
+    struct GesicherteAnzucht: Codable, Equatable {
+        var kennung: UUID
+        var name: String
+        var sorte: String
+        var steckbrief: String
+        var gesaetAm: Date
+        var gesaet: Int
+        var gekeimt: Int?
+        var gekeimtAm: Date?
+        var pikiertAm: Date?
+        var verloren: Int
+        var ausgepflanzt: Int
+        var ort: String
+        var notiz: String
+        var beendet: Bool
+        var saatgutName: String
+        var angelegtAm: Date
+        var saatgut: UUID?
+    }
+
     struct GesicherterWunsch: Codable, Equatable {
         var kennung: UUID
         var name: String
@@ -241,6 +278,9 @@ enum GartenSicherung {
         var lagerbewegungen: [GesicherteLagerbewegung]?
         var keimtests: [GesicherterKeimtest]?
         var ausleihen: [GesicherteAusleihe]?
+        /// Fehlen bis Version 5.
+        var anbauten: [GesicherterAnbau]?
+        var anzuchten: [GesicherteAnzucht]?
     }
 
     @MainActor static func exportieren(_ kontext: ModelContext) throws -> Data {
@@ -326,6 +366,17 @@ enum GartenSicherung {
             ausleihen: try kontext.fetch(FetchDescriptor<Ausleihe>(sortBy: [SortDescriptor(\.angelegtAm)])).map {
                 GesicherteAusleihe(kennung: $0.kennung, an: $0.an, seit: $0.seit, zurueckAm: $0.zurueckAm, notiz: $0.notiz,
                                    angelegtAm: $0.angelegtAm, artikel: $0.artikel?.kennung)
+            },
+            anbauten: try dienst.anbauten().map {
+                GesicherterAnbau(kennung: $0.kennung, name: $0.name, sorte: $0.sorte, steckbrief: $0.steckbrief, beginn: $0.beginn, ende: $0.ende,
+                                 stand: $0.stand, anzahl: $0.anzahl, notiz: $0.notiz, beetName: $0.beetName, angelegtAm: $0.angelegtAm,
+                                 beet: $0.beet?.kennung, pflanze: $0.pflanze?.kennung)
+            },
+            anzuchten: try dienst.anzuchten().map {
+                GesicherteAnzucht(kennung: $0.kennung, name: $0.name, sorte: $0.sorte, steckbrief: $0.steckbrief, gesaetAm: $0.gesaetAm,
+                                  gesaet: $0.gesaet, gekeimt: $0.gekeimt, gekeimtAm: $0.gekeimtAm, pikiertAm: $0.pikiertAm,
+                                  verloren: $0.verloren, ausgepflanzt: $0.ausgepflanzt, ort: $0.ort, notiz: $0.notiz, beendet: $0.beendet,
+                                  saatgutName: $0.saatgutName, angelegtAm: $0.angelegtAm, saatgut: $0.saatgut?.kennung)
             })
     }
 
@@ -462,6 +513,23 @@ enum GartenSicherung {
                 kontext.insert(ausleihe)
                 (ausleihe.an, ausleihe.seit, ausleihe.zurueckAm, ausleihe.notiz) = (g.an, g.seit, g.zurueckAm, g.notiz)
                 ausleihe.artikel = g.artikel.flatMap { artikel[$0] }
+            }
+            for g in inhalt.anbauten ?? [] {
+                let anbau = Anbau(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(anbau)
+                (anbau.name, anbau.sorte, anbau.steckbrief, anbau.beginn, anbau.ende) = (g.name, g.sorte, g.steckbrief, g.beginn, g.ende)
+                (anbau.stand, anbau.anzahl, anbau.notiz, anbau.beetName) = (g.stand, g.anzahl, g.notiz, g.beetName)
+                anbau.beet = g.beet.flatMap { beete[$0] }
+                anbau.pflanze = g.pflanze.flatMap { pflanzen[$0] }
+            }
+            for g in inhalt.anzuchten ?? [] {
+                let anzucht = Anzucht(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(anzucht)
+                (anzucht.name, anzucht.sorte, anzucht.steckbrief, anzucht.gesaetAm, anzucht.gesaet) = (g.name, g.sorte, g.steckbrief, g.gesaetAm, g.gesaet)
+                (anzucht.gekeimt, anzucht.gekeimtAm, anzucht.pikiertAm) = (g.gekeimt, g.gekeimtAm, g.pikiertAm)
+                (anzucht.verloren, anzucht.ausgepflanzt, anzucht.ort, anzucht.notiz) = (g.verloren, g.ausgepflanzt, g.ort, g.notiz)
+                (anzucht.beendet, anzucht.saatgutName) = (g.beendet, g.saatgutName)
+                anzucht.saatgut = g.saatgut.flatMap { artikel[$0] }
             }
             for g in inhalt.fotos ?? [] {
                 let foto = Pflanzenfoto(kennung: g.kennung, aufgenommenAm: g.aufgenommenAm, bild: g.bild)

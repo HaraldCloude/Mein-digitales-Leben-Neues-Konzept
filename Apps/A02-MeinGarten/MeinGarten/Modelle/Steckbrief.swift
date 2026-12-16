@@ -99,10 +99,19 @@ struct Steckbrief: Codable, Equatable, Identifiable, Sendable {
     var wikipediaStand: Int?
     var ipni: String?
 
-    // Ab hier nur eigene Angaben; die mitgelieferten Steckbriefe haben dafür keine Quelle.
+    // Ab hier nur eigene Angaben. Mitgelieferte Zeiten, Pausen und Nachbarn stehen in Anbaudaten.json (MG8).
     var abstand: String?
+    /// Drinnen vorziehen.
+    var vorkultur: Monatsspanne?
+    /// Ins Beet säen.
     var aussaat: Monatsspanne?
+    /// Ins Beet pflanzen.
+    var pflanzung: Monatsspanne?
     var ernte: Monatsspanne?
+    /// Jahre, bis wieder dieselbe Familie ins Beet soll.
+    var anbaupause: Int?
+    var guteNachbarn: [String]?
+    var schlechteNachbarn: [String]?
     var boden: String?
     var schnitt: String?
     var winterhaerte: String?
@@ -165,7 +174,12 @@ extension Steckbrief {
         wikipediaStand = lies(.wikipediaStand)
         ipni = lies(.ipni)
         abstand = lies(.abstand)
+        vorkultur = lies(.vorkultur)
         aussaat = lies(.aussaat)
+        pflanzung = lies(.pflanzung)
+        anbaupause = lies(.anbaupause)
+        guteNachbarn = lies(.guteNachbarn)
+        schlechteNachbarn = lies(.schlechteNachbarn)
         ernte = lies(.ernte)
         boden = lies(.boden)
         schnitt = lies(.schnitt)

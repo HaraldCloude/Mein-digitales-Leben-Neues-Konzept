@@ -39,6 +39,7 @@ struct GaertenAnsicht: View {
             .toolbar {
                 ToolbarItem {
                     Menu {
+                        NavigationLink(value: Ziel.anbau) { Label("Gemüse anbauen", systemImage: "calendar") }.accessibilityIdentifier("anbau-oeffnen")
                         NavigationLink(value: Ziel.archiv) { Label("Archiv", systemImage: "archivebox") }
                         NavigationLink(value: Ziel.vorlagen) { Label("Eigene Beetvorlagen", systemImage: "doc.on.doc") }
                     } label: { Label("Mehr", systemImage: "ellipsis.circle") }
@@ -55,6 +56,11 @@ struct GaertenAnsicht: View {
 
     private var karten: some View {
         ScrollView {
+            NavigationLink(value: Ziel.anbau) { AnbauKarte() }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("anbau-oeffnen")
+                .padding([.horizontal, .top])
+                .frame(maxWidth: LifeMass.inhaltBreiteMax)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: LifeMass.kartenAbstand)], spacing: LifeMass.kartenAbstand) {
                 ForEach(gaerten) { garten in
                     NavigationLink(value: Ziel.garten(garten.kennung)) { GartenKarte(garten: garten) }
@@ -94,6 +100,26 @@ struct GaertenAnsicht: View {
     private func trifft(_ texte: [String]) -> Bool {
         let suche = suchtext.trimmingCharacters(in: .whitespaces)
         return texte.contains { $0.localizedStandardContains(suche) }
+    }
+}
+
+/// Führt zu Kalender, Plan und Anzucht.
+private struct AnbauKarte: View {
+    var body: some View {
+        HStack {
+            Image(systemName: "calendar").font(.title2).foregroundStyle(.tint).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Gemüse anbauen").font(.headline)
+                Text("Kalender, Plan und Anzucht").font(.subheadline).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Image(systemName: "chevron.right").foregroundStyle(.secondary).accessibilityHidden(true)
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background.secondary, in: .rect(cornerRadius: LifeMass.kartenRadius, style: .continuous))
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
     }
 }
 
