@@ -112,7 +112,6 @@ struct StundenAnsicht: View {
                 .id(nummer)
             }
         }
-        .accessibilityHidden(true)
     }
 
     private func spalte(_ tag: Date) -> some View {

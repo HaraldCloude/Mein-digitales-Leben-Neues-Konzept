@@ -184,6 +184,8 @@ setze INFOPLIST_KEY_LSApplicationCategoryType "public.app-category.lifestyle" --
 setze ENABLE_APP_SANDBOX YES --target "$NAME"
 setze ENABLE_HARDENED_RUNTIME YES --target "$NAME"
 setze ENABLE_PREVIEWS YES --target "$NAME"
+# Der Mac braucht das für „Sichern unter …“ und „Öffnen …“ (Sicherung, Import); nur vom Nutzer gewählte Dateien.
+setze ENABLE_USER_SELECTED_FILES readwrite --target "$NAME"
 setze_liste "LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" --target "$NAME" -- "\$(inherited)" "@executable_path/../Frameworks"
 setze_liste LD_RUNPATH_SEARCH_PATHS --target "$NAME" -- "\$(inherited)" "@executable_path/Frameworks"
 

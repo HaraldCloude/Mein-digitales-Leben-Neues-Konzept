@@ -447,9 +447,11 @@ final class MeinWetterUITests: XCTestCase {
         let kachel = app.descendants(matching: .any)["kachel-polarlicht"].firstMatch
         XCTAssertTrue(scrolleBis(kachel, in: app), "Polarlicht fehlt")
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Heute Nacht'")).firstMatch.exists)
-        // Die ganze Kachel ins Bild holen.
+        // Die ganze Kachel ins Bild holen. Am Ende festhalten, sonst rollt die Liste weiter und geprüft wird eine andere Kachel.
         let mitte = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
-        mitte.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+        mitte.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)),
+                    withVelocity: .slow, thenHoldForDuration: 0.5)
+        XCTAssertTrue(kachel.isHittable, "Polarlicht ist nicht im Bild")
         bild("W13-Polarlicht", in: app)
         try pruefeBarrierefreiheit("Polarlicht", in: app)
     }
