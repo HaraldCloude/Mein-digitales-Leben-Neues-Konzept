@@ -2,7 +2,7 @@
 
 - Datum: 16.12.2026
 - Grundlage: Umsetzungsplan (D107), Konzept Abschnitt 9, Entscheidung D118
-- Status: **gebaut, Abnahme offen**
+- Status: **abgenommen am 16.12.2026**
 
 ## Umfang
 - Bis zu 5 Fotos derselben Pflanze aufnehmen (iPhone, iPad) oder auswählen
@@ -24,4 +24,4 @@
 - Nicht geprüft: echte Geräte, echte Aufnahme mit der Kamera, Oberfläche auf dem Mac.
 
 ## Entscheidung
-Offen: A (abnehmen), B (ändern), C (mehr Infos), D (unterbrechen), E (zurück zum letzten freigegebenen Stand).
+**A, abgenommen** durch den Auftraggeber am 16.12.2026. Die echte Bestimmung mit Schlüssel steht noch aus.

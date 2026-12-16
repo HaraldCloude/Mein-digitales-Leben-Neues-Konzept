@@ -243,7 +243,7 @@ Arbeitszweig: `feature/mein-garten-mg5` (aus `feature/wetter-polarlicht`).
 - Mac: `ENABLE_USER_SELECTED_FILES = readwrite` ist für alle Dateifenster nötig, auch in neuen Apps (`Scripts/app-anlegen.sh`).
 - Noch offen aus M02.04: Zustände wie „In Anzucht“ und „Ruhephase“, Preisrahmen bei Wünschen, Quelle je einzelnem Feld.
 
-## MG6 Bestimmung per Foto in Mein Garten (gebaut am 16.12.2026, Abnahme offen)
+## MG6 Bestimmung per Foto in Mein Garten (abgenommen am 16.12.2026)
 Arbeitszweig: `feature/mein-garten-mg6` (aus `feature/mein-garten-mg5`).
 - Abruf: LifeConnect `Pflanzen/Pflanzenbestimmung.swift`. App: `Dienste/Bestimmungszugang.swift` (Schlüssel, Meldungen, Entwürfe), `Dienste/Kamera.swift`, `Bereiche/Pflanzen/BestimmungAnsicht.swift`. Einstieg: Kamera-Knopf im Bereich „Pflanzen“.
 - Schlüssel: `Schluesselfach` in LifeAI, auch Grundlage von `AppleSchluesselbund`; die Ablage von Mein Wetter ist unverändert.
