@@ -2,7 +2,7 @@
 
 - Datum: 16.12.2026
 - Grundlage: Umsetzungsplan (D107), Modulkonzept M02.05, Entscheidungen D121 und D122
-- Status: **Abnahme offen**
+- Status: **abgenommen am 16.12.2026**
 
 ## Umfang
 - „Gemüse anbauen“ im Bereich „Garten“ mit Kalender, Plan und Anzucht
@@ -26,4 +26,4 @@
 - Noch nicht enthalten: Gewächshaus, Düngung, Ernteprognose, Erinnerungen aus dem Anbauplan.
 
 ## Entscheidung
-Offen: A abnehmen, B ändern, C mehr Infos, D unterbrechen, E zurück zum letzten freigegebenen Stand.
+**A, abgenommen** durch den Auftraggeber am 16.12.2026.

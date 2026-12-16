@@ -263,7 +263,7 @@ Arbeitszweig: `feature/mein-garten-mg7` (aus `feature/mein-garten-mg6`).
 - **Logik-Tests auf dem Mac brauchen einen wachen Bildschirm.** Am 16.12.2026 wurde die Test-App bei schlafendem Bildschirm mehrmals von außen beendet; welches Programm das tat, stand nicht im Protokoll. Mit `caffeinate -dis` davor liefen alle Tests durch. Das passt auch zum roten Schritt von Mein Wetter bei MG6.
 - Noch offen aus M02.10 und M02.11: Reservierungen, Ertrag je Fläche, Lagerorte in Ebenen, Wartung und Zustand von Werkzeug, Fotos beim Artikel, Übergabe an Meine Küche und Mein Einkauf, Ernteprognose (nach MG8).
 
-## MG8 Gemüse anbauen in Mein Garten (Abnahme offen)
+## MG8 Gemüse anbauen in Mein Garten (abgenommen am 16.12.2026)
 Arbeitszweig: `feature/mein-garten-mg8` (aus `feature/mein-garten-mg7`).
 - Daten: `Ressourcen/Anbaudaten.json` (Zeiten in Monatsdritteln 1 bis 36, Pausen, Nachbarpaare, Quellen mit Fassung), gelesen von `Modelle/Anbaudaten.swift`. `Anbauangaben(steckbrief)` gibt eigene Angaben vor mitgelieferten zurück; Ansichten nie direkt auf die Datei zugreifen lassen.
 - Modelle: `Modelle/Anbau.swift` (Anbau, Anzucht), Entwürfe in `Modelle/AnbauEntwurf.swift`. Regeln ohne Oberfläche: `Dienste/Anbauberatung.swift`. Buchungen: `Dienste/GartenDienst+Anbau.swift`. Ansichten: `Bereiche/Anbau/`.

@@ -6,7 +6,7 @@
 - Mein Leben 1.0, Mein Wetter 1.0 und Mein Garten 0.1 (Stand MG5) über TestFlight, nur für interne Tests
 - App-Symbole für das iPhone ohne Transparenz-Kanal, Aussehen unverändert; Angabe zur Verschlüsselung (nur Apple-eigene) in allen drei Apps
 
-### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG8, Abnahme offen)
+### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG8)
 - „Gemüse anbauen“ im Bereich „Garten“ mit drei Teilen: Kalender, Plan, Anzucht
 - Anbaukalender: je Monat, was sich vorziehen, säen, pflanzen und ernten lässt; auf Wunsch nur Geplantes und Angebautes
 - Anbauplan je Beet und Jahr, auch für frühere Jahre; auf Knopfdruck wird daraus eine Pflanze im Garten

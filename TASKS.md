@@ -28,7 +28,7 @@
 - [x] Etappe MG5 abgenommen (Pflanzenbibliothek, Bestand, Fotos, Wunschliste), 16.12.2026
 - [x] Etappe MG6 abgenommen (Pflanzen per Foto bestimmen), 16.12.2026
 - [x] Etappe MG7 abgenommen (Ernte und Gartenbestand), 16.12.2026
-- [ ] Etappe MG8 abnehmen (Gemüse anbauen)
+- [x] Etappe MG8 abgenommen (Gemüse anbauen, Import der Steckbriefe), 16.12.2026
 - [ ] Sicherung und Import auf dem Mac in einer signierten App ausprobieren (Dateifenster berichtigt am 16.12.2026)
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)
