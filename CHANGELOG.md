@@ -2,6 +2,19 @@
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt (16.12.2026, TestFlight)
+- Mein Leben 1.0, Mein Wetter 1.0 und Mein Garten 0.1 (Stand MG5) über TestFlight, nur für interne Tests
+- App-Symbole für das iPhone ohne Transparenz-Kanal, Aussehen unverändert; Angabe zur Verschlüsselung (nur Apple-eigene) in allen drei Apps
+
+### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG6)
+- Pflanze per Foto bestimmen: bis zu 5 Fotos aufnehmen oder auswählen, ansehen und erst auf Knopfdruck an Pl@ntNet senden
+- Vorschläge mit Wahrscheinlichkeit; in den Garten, auf die Wunschliste oder als Steckbrief übernehmen
+- Hinweis, dass das Ergebnis falsch sein kann und nichts über Essbarkeit sagt; Warnung bei Pflanzen der amtlichen Giftliste
+- Eigener Zugangsschlüssel für Pl@ntNet im Apple-Schlüsselbund; „Alle Daten löschen“ entfernt ihn mit
+
+### Behoben (16.12.2026, Mein Wetter)
+- Überschrift des Vergleichs in „Archiv und Statistik“ und der Luftdruck mit Tendenz sind jetzt für die Sprachausgabe (VoiceOver) lesbar
+
 ### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG5)
 - Bereich „Pflanzen“ mit drei Teilen: Im Garten, Bibliothek, Wünsche
 - Bibliothek mit 100 Steckbriefen, Suche und Filter nach Gruppe, Standort und Blütemonat; Quellen bei jeder Pflanze, Hinweis auf Giftigkeit nach der amtlichen Liste

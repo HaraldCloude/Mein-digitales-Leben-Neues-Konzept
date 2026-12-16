@@ -13,13 +13,15 @@ struct AppDienste {
     let ablage: any Austauschablage
     let sperre: AppSperre
     let pflanzenauskunft: any Pflanzenauskunft
+    let bestimmung: Bestimmungszugang
 
     var einstellungen: MitteilungsEinstellungen { MitteilungsEinstellungen(speicher: speicher) }
     var sicherungsStand: SicherungsStand { SicherungsStand(speicher: speicher) }
 
     static func echt(beimAntippen: @escaping @MainActor @Sendable (URL) -> Void) -> AppDienste {
         AppDienste(mitteilungen: AppleMitteilungen(beimAntippen: beimAntippen), speicher: .standard,
-                   ablage: OrdnerAblage.appGruppe(), sperre: AppSperre(), pflanzenauskunft: WikipediaPflanzenauskunft())
+                   ablage: OrdnerAblage.appGruppe(), sperre: AppSperre(), pflanzenauskunft: WikipediaPflanzenauskunft(),
+                   bestimmung: .echt())
     }
 
     /// - Parameters:
@@ -36,7 +38,8 @@ struct AppDienste {
         }
         let speicher = UserDefaults(suiteName: "Oberflaechentest-\(ProcessInfo.processInfo.processIdentifier)")!
         return AppDienste(mitteilungen: TestMitteilungen(), speicher: speicher, ablage: ablage,
-                          sperre: .test(speicher: speicher, gesperrt: gesperrt), pflanzenauskunft: Testauskunft())
+                          sperre: .test(speicher: speicher, gesperrt: gesperrt), pflanzenauskunft: Testauskunft(),
+                          bestimmung: .test())
     }
 
     /// Ohne Internet, mit erfundenem Artikel.

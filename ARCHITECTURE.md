@@ -182,6 +182,16 @@ Regeln:
 | Lizenz | Wikipedia CC BY-SA 4.0, Wikidata CC0; Link auf die Fassung steht im Steckbrief |
 | Ausfall | Hinweis; alle Angaben lassen sich von Hand eintragen. Wikipedia begrenzt sehr schnelle Abrufe |
 
+### 5.7 Pflanzen per Foto bestimmen: Pl@ntNet (Mein Garten, MG6, D118)
+
+| Punkt | Ergebnis (geprüft am 16.12.2026, Anleitung auf my.plantnet.org) |
+|---|---|
+| Abruf | `POST https://my-api.plantnet.org/v2/identify/all`, 1 bis 5 JPEG derselben Pflanze, Sprache `de`, 5 Vorschläge. Den Schlüssel nimmt der Dienst nur in der Adresse an; die App schreibt diese Adresse nirgends auf und nutzt eine Sitzung ohne Zwischenspeicher |
+| Schlüssel | Eigenes kostenloses Konto des Nutzers, Schlüssel im Apple-Schlüsselbund (`Schluesselfach` in LifeAI). Im Konto muss „expose my API key“ ausgeschaltet bleiben, sonst nimmt der Dienst Anfragen aus Apps nicht an |
+| Kosten | Kostenlos bis 500 Bestimmungen am Tag, Rückstellung um Mitternacht Weltzeit. Der vorgegebene Hinweissatz auf Pl@ntNet steht in den Einstellungen unter „Über die App“ |
+| Fehler | 401/403 Schlüssel abgelehnt, 404 keine Pflanze erkannt, 429 Tageslimit; jeweils eigene deutsche Meldung, die Fotos bleiben stehen |
+| Offen | Die Anleitung sagt nichts Ausdrückliches zu Apps auf dem Telefon. Eine echte Bestimmung ist noch nicht gelaufen, dafür ist ein Schlüssel nötig |
+
 ## 6. Plattformen
 
 | Thema | iPhone | iPad | Mac |

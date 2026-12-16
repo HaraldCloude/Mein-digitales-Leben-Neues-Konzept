@@ -33,6 +33,11 @@ struct PflanzeFormular: View {
         self.init(pflanze: nil, entwurf: PflanzeEntwurf(wunsch, beete: beete), wunsch: wunsch, nachSichern: nachSichern)
     }
 
+    /// Neue Pflanze mit ausgefülltem Entwurf, z. B. nach der Bestimmung per Foto.
+    init(entwurf: PflanzeEntwurf, nachSichern: @escaping () -> Void) {
+        self.init(pflanze: nil, entwurf: entwurf, wunsch: nil, nachSichern: nachSichern)
+    }
+
     private init(pflanze: Pflanze?, entwurf: PflanzeEntwurf, wunsch: Pflanzenwunsch? = nil, nachSichern: @escaping () -> Void = {}) {
         self.pflanze = pflanze
         self.wunsch = wunsch

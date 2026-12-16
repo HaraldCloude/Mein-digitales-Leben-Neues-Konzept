@@ -29,6 +29,9 @@
     }, {
       "kind": "local",
       "path": "../../Packages/LifeSettings",
+    }, {
+      "kind": "local",
+      "path": "../../Packages/LifeAI",
     },
   ],
   "files": [
@@ -58,6 +61,10 @@
       ],
       "package-product-members": [
         {
+          "package": "LifeAI",
+          "product-name": "LifeAI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "LifeBackup",
           "product-name": "LifeBackup",
           "build-phase": { "build-phase": "frameworks" },
@@ -97,6 +104,7 @@
         "INFOPLIST_FILE": "MeinGarten-Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Mein Garten",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.lifestyle",
+        "INFOPLIST_KEY_NSCameraUsageDescription": "Mein Garten nutzt die Kamera nur, wenn du eine Pflanze zum Bestimmen fotografierst. Gesendet wird das Foto erst, wenn du es bestätigst.",
         "INFOPLIST_KEY_NSFaceIDUsageDescription": "Mein Garten entsperrst du mit Face ID, wenn du die Sperre in den Einstellungen eingeschaltet hast.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",

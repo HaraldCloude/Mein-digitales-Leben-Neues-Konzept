@@ -21,7 +21,7 @@ public enum Freigabe: Sendable, Equatable {
 
 /// Freigaben, die eine App nutzen kann.
 public enum FreigabeArt: String, Sendable, CaseIterable, Identifiable {
-    case standort, kalender
+    case standort, kalender, kamera
 
     public var id: String { rawValue }
 
@@ -29,6 +29,7 @@ public enum FreigabeArt: String, Sendable, CaseIterable, Identifiable {
         switch self {
         case .standort: "Standort"
         case .kalender: "Kalender"
+        case .kamera: "Kamera"
         }
     }
 
@@ -36,6 +37,7 @@ public enum FreigabeArt: String, Sendable, CaseIterable, Identifiable {
         switch self {
         case .standort: "location.fill"
         case .kalender: "calendar"
+        case .kamera: "camera.fill"
         }
     }
 
@@ -44,6 +46,7 @@ public enum FreigabeArt: String, Sendable, CaseIterable, Identifiable {
         switch self {
         case .standort: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices")
         case .kalender: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars")
+        case .kamera: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera")
         }
     }
 }

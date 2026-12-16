@@ -242,3 +242,18 @@ Arbeitszweig: `feature/mein-garten-mg5` (aus `feature/wetter-polarlicht`).
 - Blätter und Hinweise in Listen an eine Zeile hängen, nie an den Abschnitt: sonst bekommt jede Zeile eines.
 - Mac: `ENABLE_USER_SELECTED_FILES = readwrite` ist für alle Dateifenster nötig, auch in neuen Apps (`Scripts/app-anlegen.sh`).
 - Noch offen aus M02.04: Zustände wie „In Anzucht“ und „Ruhephase“, Preisrahmen bei Wünschen, Quelle je einzelnem Feld.
+
+## MG6 Bestimmung per Foto in Mein Garten (gebaut am 16.12.2026, Abnahme offen)
+Arbeitszweig: `feature/mein-garten-mg6` (aus `feature/mein-garten-mg5`).
+- Abruf: LifeConnect `Pflanzen/Pflanzenbestimmung.swift`. App: `Dienste/Bestimmungszugang.swift` (Schlüssel, Meldungen, Entwürfe), `Dienste/Kamera.swift`, `Bereiche/Pflanzen/BestimmungAnsicht.swift`. Einstieg: Kamera-Knopf im Bereich „Pflanzen“.
+- Schlüssel: `Schluesselfach` in LifeAI, auch Grundlage von `AppleSchluesselbund`; die Ablage von Mein Wetter ist unverändert.
+- Oberflächen-Tests senden nichts: `Bestimmungszugang.test()` liefert erfundene Vorschläge und zwei gemalte Bilder; der Schlüssel „falsch“ wird abgelehnt.
+- Auf dem iPad meldet Apples Bedienungshilfen-Prüfung bei jedem offenen Fenster den abgedunkelten Text dahinter. Dafür gibt es `pruefeBarrierefreiheit(…, fenster: true)`.
+- Mein Wetter: Die Bedienungshilfen-Prüfung läuft in zwei Teilen, zuerst die harten Punkte, dann Kontrast und Schrift. Apples Schriftprüfung verstellt die Schriftgröße, dabei springt eine lange Liste; in einem Durchgang gab das wechselnde Falschmeldungen.
+- Der Simulator meldet mit Xcode 27.3 eine Kamera. Aufgenommen wurde damit nichts.
+- Noch offen: echte Bestimmung mit Schlüssel; Ergebnis für eine schon vorhandene Pflanze übernehmen; Verlauf der Bestimmungen (M02.04).
+
+## TestFlight (eingerichtet am 16.12.2026)
+- Einträge in App Store Connect hat Harald angelegt, je App eine interne Testgruppe. Installation auf seinem iPhone bestätigt, Daten erhalten.
+- Neue Version: abgenommenen Stand mit `git archive` nach `build/testflight/quelle` holen, dort `xcodebuild archive` über den Workspace, danach `xcodebuild -exportArchive … -allowProvisioningUpdates` mit `method` = `app-store-connect`, `destination` = `upload`, `testFlightInternalTestingOnly` = ja. Vor jedem Hochladen Harald fragen.
+- Jede Version läuft nach 90 Tagen ab (die ersten Mitte März 2027).

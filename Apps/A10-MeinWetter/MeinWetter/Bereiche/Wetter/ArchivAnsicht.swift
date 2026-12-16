@@ -125,7 +125,8 @@ private struct VergleichsTabelle: View {
                 Text("Jetzt").font(.caption).foregroundStyle(.secondary).gridColumnAlignment(.trailing)
                 Text("Vorjahr").font(.caption).foregroundStyle(.secondary).gridColumnAlignment(.trailing)
             }
-            .accessibilityHidden(true)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(titel), Vergleich mit dem Vorjahr")
             ForEach(zeilen) { zeile in
                 GridRow {
                     Text(zeile.name)

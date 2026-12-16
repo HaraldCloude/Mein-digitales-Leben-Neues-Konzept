@@ -13,18 +13,28 @@ extension EnvironmentValues {
 
 struct SteckbriefFormular: View {
     let neu: Bool
+    private let nachSichern: () -> Void
     @Environment(\.modelContext) private var kontext
     @Query private var eigene: [EigenerSteckbrief]
     @State private var entwurf: SteckbriefEntwurf
 
     init(steckbrief: Steckbrief?) {
         neu = steckbrief == nil
+        nachSichern = {}
         _entwurf = State(initialValue: steckbrief.map(SteckbriefEntwurf.init) ?? SteckbriefEntwurf())
+    }
+
+    /// Neuer Steckbrief mit schon ausgefüllten Angaben, z. B. nach der Bestimmung per Foto.
+    init(vorausgefuellt: Steckbrief, nachSichern: @escaping () -> Void) {
+        neu = true
+        self.nachSichern = nachSichern
+        _entwurf = State(initialValue: SteckbriefEntwurf(vorausgefuellt))
     }
 
     var body: some View {
         FormularRahmen(titel: neu ? "Neuer Steckbrief" : "Steckbrief bearbeiten", gueltig: entwurf.gueltig) {
             try GartenDienst(kontext: kontext).sichern([entwurf.steckbrief])
+            nachSichern()
         } inhalt: {
             Section {
                 EingabeZeile("Name", text: $entwurf.name, hinweis: "z. B. Kapuzinerkresse").accessibilityIdentifier("feld-name")

@@ -8,7 +8,8 @@
 - [x] P15 Mein Garten, Etappe MG2 abgenommen (15.12.2026)
 - [x] P15 Mein Garten, Etappe MG1 abgenommen (15.12.2026)
 - [x] P15 Mein Garten: Umsetzungsplan nach Modulkonzept M02 abgenommen, D107 (`Dokumentation/Konzepte/MeinGarten_Umsetzungsplan.md`)
-- [ ] P15 Mein Garten, vor MG6: bei Pl@ntNet deutsche Namen und Aufruf direkt aus der App prüfen; Konto legt der Auftraggeber an
+- [x] P15 Mein Garten, vor MG6: Anleitung von Pl@ntNet geprüft (Deutsch wird unterstützt; zu Telefon-Apps steht nichts Ausdrückliches), 16.12.2026
+- [ ] P15 Mein Garten: kostenloses Konto bei Pl@ntNet anlegen und Schlüssel in der App eingeben (Auftraggeber), danach eine echte Bestimmung prüfen
 - [ ] P15 Mein Garten, vor MG8: Quellen für Aussaat- und Erntemonate, Mischkultur und Fruchtfolge zeigen und freigeben lassen
 - [ ] P15 Mein Garten: App-Kennung samt App-Gruppe bei Apple anmelden (vorher fragen), danach auf dem iPhone installierbar
 - [ ] Mein Wetter und Mein Leben auf dem iPhone 13 Pro Max installieren (Auftraggeber, über `MeinDigitalesLeben.xcworkspace`)
@@ -24,6 +25,7 @@
 - [x] Etappe W13 abgenommen (Polarlicht in Mein Wetter, D115), 15.12.2026
 - [x] Quellen für Pflanzendaten freigegeben (D117), 16.12.2026
 - [x] Etappe MG5 abgenommen (Pflanzenbibliothek, Bestand, Fotos, Wunschliste), 16.12.2026
+- [ ] Etappe MG6 abnehmen (Pflanzen per Foto bestimmen)
 - [ ] Sicherung und Import auf dem Mac in einer signierten App ausprobieren (Dateifenster berichtigt am 16.12.2026)
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)
@@ -52,7 +54,7 @@
 - [x] Etappe W1 abgenommen (14.12.2026)
 - [x] Etappe W2: Quellen DWD-Pollenflug und Open-Meteo freigegeben (14.12.2026)
 - [x] Etappe W2 abgenommen (14.12.2026)
-- [ ] Entscheidung: TestFlight und Apple Wetter (WeatherKit) mit dem bezahlten Konto (seit 14.12.2026)
+- [ ] Entscheidung: Apple Wetter (WeatherKit) mit dem bezahlten Konto (seit 14.12.2026; TestFlight seit 16.12.2026 eingerichtet)
 - [x] Frage G2 beantwortet (b: allgemeine Gießempfehlung je Garten-Ort, 14.12.2026)
 - [x] Etappe W3 abgenommen (14.12.2026)
 - [x] Etappe W4 abgenommen (Archiv, Statistik, Export, erweiterte Sicherung), 14.12.2026
@@ -67,7 +69,7 @@
 - [ ] Mein Wetter auf zwei echten Geräten starten und den gemeinsamen KI-Verbrauch vergleichen (Harald)
 - [x] Mein Leben in die App-Gruppe aufgenommen, liest das Wetter aus der Austauschablage (D100), 15.12.2026
 - [x] Vor W8: Frage K2 (KI-Dienst, Schlüssel, Kosten) geklärt, 15.12.2026
-- [ ] TestFlight einrichten, sobald das bezahlte Konto da ist (O16, D088)
+- [x] TestFlight eingerichtet: Mein Leben 1.0, Mein Wetter 1.0, Mein Garten 0.1 (MG5) auf dem eigenen iPhone, Daten erhalten, 16.12.2026
 - [ ] Mitteilungen und Sicherung einmal auf dem eigenen iPhone ausprobieren (Erlaubnis-Abfrage, Hintergrund und „Sichern unter“ sind im Simulator-Test nicht abgedeckt)
 - [ ] Standort und Kalender einmal auf dem eigenen iPhone oder Mac ausprobieren (Freigabe-Abfragen sind im Simulator-Test nicht abgedeckt)
 - [x] Präfix der App-Kennungen festgelegt: io.github.haraldcloude (O22, D047, 13.12.2026)

@@ -170,6 +170,7 @@ In der ersten Version gibt es **keine KI-Funktion**. Das Paket wird hier beschri
 - **Zugangsschlüssel:** in den Einstellungen der App eingeben, im Apple-Schlüsselbund nur auf diesem Gerät gespeichert, nie in Sicherungen, Protokollen oder auf GitHub. [bestätigt D028; Vorschlag aus P5]
 - **Ohne Schlüssel oder Internet:** Die KI-Funktion ist ausgegraut mit Hinweis; die App funktioniert sonst normal (R3). [Vorschlag]
 - **Umgesetzt (15.12.2026, D097):** `KIDienst` (Claude, ChatGPT mit Modell und Preisen), `OnlineKI` (Abruf), `AppleSchluesselbund`, `KIVerbrauch` (Monatslimit, Warnstufen, Sperre über alle Geräte), `ICloudAbgleich` (D098), `KIAssistent` (Zusammenspiel). Schlüssel vorerst je App getrennt.
+- **Ergänzt (16.12.2026, D118):** `Schluesselfach` für einen einzelnen Schlüssel, auch für Dienste ohne KI-Chat (Pl@ntNet in Mein Garten).
 - **Offen (O20):** Welche weiteren KI-Funktionen es gibt und in welchen Apps; ob ein Schlüssel für alle Apps gemeinsam gelten soll (braucht dann ebenfalls das Entwicklerkonto). [Vorschlag]
 
 ## 9. LifeTime – Zeitverwaltung und Timer

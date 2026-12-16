@@ -16,6 +16,7 @@ Kennzeichnung wie in DATA_MODEL.md: **[bestätigt]** = vom Auftraggeber entschie
 
 ### Zugangsschlüssel
 - API-Schlüssel für Anthropic oder OpenAI werden in der App eingegeben und im Apple-Schlüsselbund gespeichert. [bestätigt, 8a]
+- Ebenso der Schlüssel für Pl@ntNet in Mein Garten. [bestätigt, D118]
 - Sie bleiben **nur auf diesem Gerät** (nicht im iCloud-Schlüsselbund, nicht in Sicherungen) und müssen auf jedem Gerät einmal eingegeben werden. [Vorschlag]
 - Sie erscheinen nie im Programmcode, in Protokollen oder auf GitHub. [Projektregel]
 

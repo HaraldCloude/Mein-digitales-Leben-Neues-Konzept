@@ -30,6 +30,7 @@ import Testing
     #expect(Freigabe.abgelehnt.text == "nicht erteilt")
     #expect(FreigabeArt.standort.name == "Standort")
     #expect(FreigabeArt.kalender.name == "Kalender")
+    #expect(FreigabeArt.kamera.name == "Kamera")
 }
 
 @Test func freigabenFuehrenZurPassendenSystemeinstellung() {

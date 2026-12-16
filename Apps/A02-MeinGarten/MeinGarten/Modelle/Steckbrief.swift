@@ -232,6 +232,12 @@ struct Bibliothek {
 
     func finde(_ name: String) -> Steckbrief? { alle.first { $0.heisst(name) } }
 
+    /// Nur der genaue botanische Name zählt, früher oder heute gültig; eine ähnliche Art wäre geraten.
+    func finde(botanisch: String) -> Steckbrief? {
+        guard !botanisch.isEmpty else { return nil }
+        return alle.first { s in [s.botanisch, s.akzeptierterName ?? ""].contains { $0.caseInsensitiveCompare(botanisch) == .orderedSame } }
+    }
+
     enum Herkunft { case mitgeliefert, angepasst, eigen }
 
     func herkunft(_ id: String) -> Herkunft {

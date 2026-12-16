@@ -140,10 +140,12 @@ private struct LuftKachel: View {
                 HStack(spacing: 4) {
                     Text(Anzeige.hektopascal(jetzt?.luftdruck))
                     if let tendenz = viewModel.drucktendenz {
-                        Image(systemName: tendenz.symbol).accessibilityHidden(true)
+                        Image(systemName: tendenz.symbol)
                         Text(tendenz.text)
                     }
                 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel([Anzeige.hektopascal(jetzt?.luftdruck), viewModel.drucktendenz?.text].compactMap { $0 }.joined(separator: ", "))
             }
             LabeledContent("Sicht", value: Anzeige.sicht(jetzt?.sicht))
             LabeledContent("Bewölkung", value: Anzeige.prozent(jetzt?.bewoelkung))

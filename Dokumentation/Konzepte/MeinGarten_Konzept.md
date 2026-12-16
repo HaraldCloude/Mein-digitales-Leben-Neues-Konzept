@@ -100,7 +100,7 @@ Empfohlen ist jeweils **a**.
 
 ## 9. Nachtrag: Pflanzen per Foto bestimmen
 
-Wunsch des Auftraggebers vom 15.12.2026 („pflanzenbestimmung mit ki (plantsnap)“). Dienst und Etappe sind abgenommen (D107), der Ablauf ist **[Vorschlag]**.
+Wunsch des Auftraggebers vom 15.12.2026 („pflanzenbestimmung mit ki (plantsnap)“). Dienst und Etappe sind abgenommen (D107), der Ablauf ist am 16.12.2026 freigegeben (D118) und in MG6 gebaut. Noch nicht gebaut: den Namen in eine schon vorhandene Pflanze übernehmen.
 
 **Ablauf**
 - Im Bereich Pflanzen: Foto aufnehmen oder auswählen. Die App zeigt das verkleinerte Foto und den Empfänger und sendet erst nach Bestätigung (wie D028).
@@ -117,7 +117,7 @@ Wunsch des Auftraggebers vom 15.12.2026 („pflanzenbestimmung mit ki (plantsnap
 | **Pl@ntNet** (empfohlen) | Ja, mit kostenlosem Konto und Schlüssel | Kostenlos bis 500 Bestimmungen am Tag | Laut Anbieter nicht gespeichert und nicht zum Training genutzt; Datum und Uhrzeit der Anfragen werden gespeichert |
 | Plant.id (Kindwise) | Ja, rät aber davon ab, den Dienst direkt aus einer App aufzurufen | 100 Bestimmungen zum Testen frei, danach etwa 5 Cent je Bestimmung | Werden gespeichert, Dauer nicht geprüft |
 
-Vor dem Bau noch zu prüfen: deutsche Pflanzennamen bei Pl@ntNet und ob der Schlüssel direkt aus der App benutzt werden darf.
+Geprüft am 16.12.2026: Pl@ntNet bietet Deutsch als Sprache an. Zu Telefon-Apps sagt die Anleitung nichts Ausdrückliches; Einzelheiten in `ARCHITECTURE.md` 5.7.
 
 **Einordnung:** eigene Etappe MG6 nach dem Umsetzungsplan zum Modulkonzept M02 (`MeinGarten_Umsetzungsplan.md`, D107), mit Pl@ntNet.
 

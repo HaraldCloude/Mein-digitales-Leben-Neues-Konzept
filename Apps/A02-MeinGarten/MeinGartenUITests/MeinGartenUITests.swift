@@ -264,6 +264,104 @@ final class MeinGartenUITests: XCTestCase {
         XCTAssertTrue(app.buttons["pflanze-Himbeere"].firstMatch.waitForExistence(timeout: 5))
     }
 
+    // MARK: Bestimmung per Foto, Etappe MG6
+
+    /// Öffnet die Bestimmung; die Test-App legt zwei gemalte Bilder hinein.
+    @MainActor
+    private func bestimmungOeffnen(schluessel: String, in app: XCUIApplication) {
+        bereich("Pflanzen", in: app)
+        tippe("pflanze-bestimmen", in: app)
+        XCTAssertTrue(app.buttons["foto-entfernen-2"].firstMatch.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["bestimmung-senden"].firstMatch.exists)     // ohne Schlüssel geht nichts hinaus
+        let feld = app.secureTextFields["plantnet-schluessel-feld"].firstMatch
+        bildschirmfoto("BestimmungFotos", von: app)
+        for _ in 0..<5 where !feld.exists || !feld.isHittable { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(feld.exists)
+        bildschirmfoto("BestimmungSchluessel", von: app)
+        feld.tap()
+        feld.typeText(schluessel + "\n")                                         // die Eingabetaste speichert
+    }
+
+    @MainActor
+    func testPflanzePerFotoBestimmen() throws {
+        let app = starteApp(beispiel: true)
+        bestimmungOeffnen(schluessel: "erfunden", in: app)
+        zeigt("2 Fotos", in: app)
+        XCTAssertFalse(app.buttons["bestimmung-Exemplum majus"].firstMatch.exists)   // erst nach dem Tippen
+        bildschirmfoto("BestimmungSenden", von: app)
+        rolle(zu: "bestimmung-senden", in: app)
+        tippe("bestimmung-senden", in: app)
+        zeigt("Iss nichts", in: app)
+        bildschirmfoto("BestimmungVorschlaege", von: app)
+
+        rolle(zu: "bestimmung-Digitalis purpurea", in: app)
+        tippe("bestimmung-Digitalis purpurea", in: app)
+        zeigt("Mittleres Vergiftungsrisiko", in: app)
+        bildschirmfoto("BestimmungGiftig", von: app)
+        rolle(zu: "bestimmung-wuenschen", in: app)
+        tippe("bestimmung-wuenschen", in: app)
+        XCTAssertEqual(app.textFields["feld-name"].firstMatch.value as? String, "Roter Fingerhut")
+        tippe("sichern", in: app)
+        zeigt("Steht jetzt auf der Wunschliste", in: app)
+        #if os(iOS)
+        app.navigationBars["Roter Fingerhut"].buttons.firstMatch.tap()
+        #else
+        app.buttons["Per Foto bestimmen"].firstMatch.tap()
+        #endif
+
+        tippe("bestimmung-Exemplum majus", in: app)
+        rolle(zu: "bestimmung-anlegen", in: app)
+        tippe("bestimmung-anlegen", in: app)
+        XCTAssertTrue(app.textFields["feld-name"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.textFields["feld-botanisch"].firstMatch.value as? String, "Exemplum majus")
+        tippe("sichern", in: app)
+        zeigt("Steht jetzt in der Bibliothek", in: app)
+        rolle(zu: "bestimmung-pflanzen", in: app)
+        tippe("bestimmung-pflanzen", in: app)
+        XCTAssertEqual(app.textFields["feld-name"].firstMatch.value as? String, "Musterkresse")
+        tippe("sichern", in: app)
+        zeigt("Steht jetzt unter", in: app)
+        bildschirmfoto("BestimmungUebernommen", von: app)
+        rolle(zu: "bestimmung-steckbrief", in: app)                             // der neue Steckbrief ist zugeordnet
+        XCTAssertTrue(app.buttons["bestimmung-steckbrief"].firstMatch.exists)
+        #if os(iOS)
+        app.navigationBars["Musterkresse"].buttons.firstMatch.tap()
+        #else
+        app.buttons["Per Foto bestimmen"].firstMatch.tap()
+        #endif
+        tippe("bestimmung-schliessen", in: app)
+        XCTAssertTrue(app.buttons["pflanze-Musterkresse"].firstMatch.waitForExistence(timeout: 5))
+        teil("Wünsche", in: app)
+        XCTAssertTrue(app.buttons["wunsch-Roter Fingerhut"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testFalscherSchluesselLaesstSichErsetzen() throws {
+        let app = starteApp()
+        bestimmungOeffnen(schluessel: "falsch", in: app)
+        rolle(zu: "bestimmung-senden", in: app)
+        tippe("bestimmung-senden", in: app)
+        zeigt("nimmt den Zugangsschlüssel nicht an", in: app)
+        bildschirmfoto("BestimmungAbgelehnt", von: app)
+        rolle(zu: "plantnet-schluessel-entfernen", in: app)
+        tippe("plantnet-schluessel-entfernen", in: app)
+        tippe("Entfernen", in: app)
+        XCTAssertTrue(app.buttons["plantnet-schluessel-entfernen"].firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["bestimmung-senden"].firstMatch.exists)
+    }
+
+    @MainActor
+    func testBestimmungIstBarrierefrei() throws {
+        continueAfterFailure = true
+        let app = starteApp()
+        bestimmungOeffnen(schluessel: "erfunden", in: app)
+        pruefeBarrierefreiheit("Bestimmung", in: app, fenster: true)
+        rolle(zu: "bestimmung-senden", in: app)
+        tippe("bestimmung-senden", in: app)
+        XCTAssertTrue(app.buttons["bestimmung-Exemplum majus"].firstMatch.waitForExistence(timeout: 5))
+        pruefeBarrierefreiheit("Vorschläge", in: app, fenster: true)
+    }
+
     @MainActor
     func testGartenMitBereichenUndArchiv() throws {
         let app = starteApp(beispiel: true)
@@ -369,7 +467,8 @@ final class MeinGartenUITests: XCTestCase {
         let app = starteApp(beispiel: true)
         XCTAssertTrue(app.buttons["arbeit-Hochbeet gießen"].firstMatch.waitForExistence(timeout: 10))
         bereich("Einstellungen", in: app)
-        XCTAssertTrue(app.buttons["sicherung-erstellen"].firstMatch.waitForExistence(timeout: 5))
+        rolle(zu: "sicherung-erstellen", in: app)                                // auf dem iPad steht sie seit MG6 weiter unten
+        XCTAssertTrue(app.buttons["sicherung-erstellen"].firstMatch.exists)
         let loeschen = app.buttons["alle-daten-loeschen"].firstMatch
         rolle(zu: "alle-daten-loeschen", in: app)
         loeschen.tap()
@@ -410,7 +509,8 @@ final class MeinGartenUITests: XCTestCase {
     func testRuhezeitUndSperreEinstellen() throws {
         let app = starteApp(beispiel: true)
         bereich("Einstellungen", in: app)
-        XCTAssertTrue(app.buttons["sicherung-erstellen"].firstMatch.waitForExistence(timeout: 5))
+        rolle(zu: "sicherung-erstellen", in: app)                                // auf dem iPad steht sie seit MG6 weiter unten
+        XCTAssertTrue(app.buttons["sicherung-erstellen"].firstMatch.exists)
         func schalter(_ kennung: String) -> XCUIElement {
             let element = app.switches[kennung].firstMatch
             for _ in 0..<6 where !element.exists || !element.isHittable { app.swipeUp() }
@@ -436,7 +536,16 @@ final class MeinGartenUITests: XCTestCase {
         XCTAssertTrue(app.buttons["arbeit-Hochbeet gießen"].firstMatch.waitForExistence(timeout: 10))
         for name in ["Arbeiten", "Garten", "Pflanzen", "Einstellungen"] {
             bereich(name, in: app)
-            sleep(1)
+            pruefeBarrierefreiheit(name, in: app)
+        }
+    }
+
+    /// - Parameter fenster: Auf dem iPad meldet die Prüfung sonst den abgedunkelten Text hinter dem Fenster (ohne Element);
+    ///   er ist dort zu Recht nicht erreichbar.
+    @MainActor
+    private func pruefeBarrierefreiheit(_ name: String, in app: XCUIApplication, fenster: Bool = false) {
+        sleep(1)
+        do {
             try app.performAccessibilityAudit { fund in
                 let element = fund.element.map { "„\($0.label)“ [\($0.identifier)]" } ?? "–"
                 let text = "Barrierefreiheit (\(name)): \(fund.compactDescription) – \(element)"
@@ -445,9 +554,10 @@ final class MeinGartenUITests: XCTestCase {
                 #else
                 let nurHinweis: XCUIAccessibilityAuditType = [.contrast]
                 #endif
-                if nurHinweis.contains(fund.auditType) { print("HINWEIS " + text) } else { XCTFail(text) }
+                let hintergrund = fenster && fund.element == nil && fund.auditType == .elementDetection
+                if hintergrund || nurHinweis.contains(fund.auditType) { print("HINWEIS " + text) } else { XCTFail(text) }
                 return true
             }
-        }
+        } catch { XCTFail("Prüfung (\(name)) lief nicht: \(error)") }
     }
 }

@@ -175,25 +175,29 @@ final class MeinWetterUITests: XCTestCase {
     /// abgeschnittener Text bei großer Schrift usw. Jeder Fund wird einzeln gemeldet.
     @MainActor
     private func pruefeBarrierefreiheit(_ ort: String, in app: XCUIApplication) throws {
-        try app.performAccessibilityAudit { fund in
-            let element = fund.element.map { "„\($0.label)“ [\($0.identifier)]" } ?? "–"
-            let text = "Barrierefreiheit (\(ort)): \(fund.compactDescription) – \(element)"
-            // Harte Fehler: fehlende Beschriftung, zu kleine Tippfläche, falsche Rolle usw.
-            // Nur Hinweise (D083), weil die automatische Prüfung hier unzuverlässig ist: Kontrast misst auch Text
-            // unter der durchscheinenden Tab- und Navigationsleiste und Apples eigene Systemfarben;
-            // „abgeschnitten“ und „Dynamic Type“ melden Text am Bildschirmrand. Diese drei prüfen wir stattdessen
-            // mit größter Schrift per Bildschirmfoto und messen die Farbkontraste rechnerisch (LifeDesign-Tests).
-            #if os(iOS)
-            let nurHinweis: XCUIAccessibilityAuditType = [.contrast, .textClipped, .dynamicType]
-            #else
-            let nurHinweis: XCUIAccessibilityAuditType = [.contrast]
-            #endif
-            if nurHinweis.contains(fund.auditType) {
-                print("HINWEIS " + text)
-            } else {
-                XCTFail(text)
+        // Harte Fehler: fehlende Beschriftung, zu kleine Tippfläche, falsche Rolle usw.
+        // Nur Hinweise (D083), weil die automatische Prüfung hier unzuverlässig ist: Kontrast misst auch Text
+        // unter der durchscheinenden Tab- und Navigationsleiste und Apples eigene Systemfarben;
+        // „abgeschnitten“ und „Dynamic Type“ melden Text am Bildschirmrand. Diese drei prüfen wir stattdessen
+        // mit größter Schrift per Bildschirmfoto und messen die Farbkontraste rechnerisch (LifeDesign-Tests).
+        #if os(iOS)
+        let nurHinweis: XCUIAccessibilityAuditType = [.contrast, .textClipped, .dynamicType]
+        #else
+        let nurHinweis: XCUIAccessibilityAuditType = [.contrast]
+        #endif
+        // Die harten Punkte zuerst und für sich: Die Schriftprüfungen stellen die Schriftgröße um, dabei springt
+        // eine lange Liste, und Apple vergleicht danach Text und Bild an verschiedenen Stellen.
+        for arten in [XCUIAccessibilityAuditType.all.subtracting(nurHinweis), nurHinweis] {
+            try app.performAccessibilityAudit(for: arten) { fund in
+                let element = fund.element.map { "„\($0.label)“ [\($0.identifier)]" } ?? "–"
+                let text = "Barrierefreiheit (\(ort)): \(fund.compactDescription) – \(element)"
+                if nurHinweis.contains(fund.auditType) {
+                    print("HINWEIS " + text)
+                } else {
+                    XCTFail(text)
+                }
+                return true   // selbst behandelt, Prüfung läuft weiter
             }
-            return true   // selbst behandelt, Prüfung läuft weiter
         }
     }
 
@@ -447,11 +451,18 @@ final class MeinWetterUITests: XCTestCase {
         let kachel = app.descendants(matching: .any)["kachel-polarlicht"].firstMatch
         XCTAssertTrue(scrolleBis(kachel, in: app), "Polarlicht fehlt")
         XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Heute Nacht'")).firstMatch.exists)
-        // Die ganze Kachel ins Bild holen. Am Ende festhalten, sonst rollt die Liste weiter und geprüft wird eine andere Kachel.
-        let mitte = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
-        mitte.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)),
-                    withVelocity: .slow, thenHoldForDuration: 0.5)
-        XCTAssertTrue(kachel.isHittable, "Polarlicht ist nicht im Bild")
+        // Die ganze Kachel ins Bild holen: erst den Schwung vom Wischen abwarten, dann genau um das Fehlende ziehen und
+        // festhalten. Sonst rollt die Liste an der Kachel vorbei und geprüft wird eine andere.
+        let ziel = app.frame.height * 0.3
+        for _ in 0..<4 {
+            sleep(2)
+            let weg = kachel.frame.minY - ziel
+            if abs(weg) < 60 { break }
+            let zug = max(-300, min(300, weg))
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55))
+            start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -zug)), withVelocity: .slow, thenHoldForDuration: 0.5)
+        }
+        XCTAssertEqual(kachel.frame.minY, ziel, accuracy: 100, "Polarlicht ist nicht im Bild")
         bild("W13-Polarlicht", in: app)
         try pruefeBarrierefreiheit("Polarlicht", in: app)
     }

@@ -76,7 +76,7 @@ enum Beispielgarten {
     }
 
     /// Gemaltes Blatt statt eines echten Fotos.
-    private static func bild(_ farbton: Double) -> Data? {
+    static func bild(_ farbton: Double) -> Data? {
         let kante = 600
         guard let c = CGContext(data: nil, width: kante, height: kante, bitsPerComponent: 8, bytesPerRow: 0,
                                 space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }

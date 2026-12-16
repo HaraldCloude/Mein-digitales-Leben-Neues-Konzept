@@ -49,6 +49,7 @@ struct WunschListe: View {
 struct WunschFormular: View {
     @State var entwurf: WunschEntwurf
     var wunsch: Pflanzenwunsch?
+    var nachSichern: () -> Void = {}
     @Environment(\.modelContext) private var kontext
     @Environment(\.dismiss) private var schliessen
     @Query(sort: \Beet.name) private var beete: [Beet]
@@ -58,6 +59,7 @@ struct WunschFormular: View {
     var body: some View {
         FormularRahmen(titel: wunsch == nil ? "Neuer Wunsch" : "Wunsch", gueltig: entwurf.gueltig) {
             try GartenDienst(kontext: kontext).sichern(entwurf, in: wunsch)
+            nachSichern()
         } inhalt: {
             Section {
                 EingabeZeile("Name", text: $entwurf.name, hinweis: "z. B. Himbeere").accessibilityIdentifier("feld-name")

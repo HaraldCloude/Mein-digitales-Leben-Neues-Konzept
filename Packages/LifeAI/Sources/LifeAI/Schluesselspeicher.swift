@@ -16,13 +16,25 @@ public struct AppleSchluesselbund: Schluesselspeicher {
     /// - Parameter app: Kennung der App; jede App hat eigene Schlüssel.
     public init(app: String) { bereich = "\(app).ki-zugang" }
 
-    private func suche(_ dienst: KIDienst) -> [CFString: Any] {
-        [kSecClass: kSecClassGenericPassword, kSecAttrService: bereich, kSecAttrAccount: dienst.rawValue,
-         kSecAttrSynchronizable: false]
+    private func fach(_ dienst: KIDienst) -> Schluesselfach { Schluesselfach(bereich: bereich, konto: dienst.rawValue) }
+
+    public func lesen(_ dienst: KIDienst) -> String? { fach(dienst).lesen() }
+    public func setzen(_ schluessel: String?, fuer dienst: KIDienst) -> Bool { fach(dienst).setzen(schluessel) }
+}
+
+/// Ein einzelner Schlüssel im Apple-Schlüsselbund; auch für andere Dienste, z. B. Pl@ntNet in Mein Garten (D118).
+public struct Schluesselfach: Sendable {
+    private let bereich: String
+    private let konto: String
+
+    public init(bereich: String, konto: String) { (self.bereich, self.konto) = (bereich, konto) }
+
+    private var suche: [CFString: Any] {
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: bereich, kSecAttrAccount: konto, kSecAttrSynchronizable: false]
     }
 
-    public func lesen(_ dienst: KIDienst) -> String? {
-        var suche = suche(dienst)
+    public func lesen() -> String? {
+        var suche = suche
         suche[kSecReturnData] = true
         suche[kSecMatchLimit] = kSecMatchLimitOne
         var ergebnis: CFTypeRef?
@@ -30,8 +42,9 @@ public struct AppleSchluesselbund: Schluesselspeicher {
         return String(data: daten, encoding: .utf8)
     }
 
-    public func setzen(_ schluessel: String?, fuer dienst: KIDienst) -> Bool {
-        let suche = suche(dienst)
+    /// `nil` entfernt den Schlüssel. Meldet, ob es geklappt hat.
+    @discardableResult
+    public func setzen(_ schluessel: String?) -> Bool {
         guard let schluessel else {
             let status = SecItemDelete(suche as CFDictionary)
             return status == errSecSuccess || status == errSecItemNotFound

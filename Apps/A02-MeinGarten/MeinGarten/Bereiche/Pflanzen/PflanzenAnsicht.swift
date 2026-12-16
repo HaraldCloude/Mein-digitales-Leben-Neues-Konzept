@@ -18,7 +18,7 @@ struct PflanzenAnsicht: View {
     }
 
     private enum Blatt: String, Identifiable {
-        case pflanze, steckbrief, wunsch
+        case pflanze, steckbrief, wunsch, bestimmung
         var id: String { rawValue }
     }
 
@@ -52,6 +52,10 @@ struct PflanzenAnsicht: View {
             .gartenZiele()
             .toolbar {
                 if teil == .bibliothek { ToolbarItem { FilterMenue(filter: $filter) } }
+                ToolbarItem {
+                    Button { blatt = .bestimmung } label: { Label("Pflanze per Foto bestimmen", systemImage: "camera.viewfinder") }
+                        .accessibilityIdentifier("pflanze-bestimmen")
+                }
                 ToolbarItem(placement: .primaryAction) { hinzufuegen }
             }
             .sheet(item: $blatt) { blatt in
@@ -59,6 +63,7 @@ struct PflanzenAnsicht: View {
                 case .pflanze: PflanzeFormular(pflanze: nil, beet: nil)
                 case .steckbrief: SteckbriefFormular(steckbrief: nil)
                 case .wunsch: WunschFormular(entwurf: WunschEntwurf())
+                case .bestimmung: BestimmungAnsicht()
                 }
             }
             .markdownImport(waehlt: $waehltDatei) {
