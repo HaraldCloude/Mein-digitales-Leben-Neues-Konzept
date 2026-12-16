@@ -2,7 +2,7 @@
 
 - Datum: 16.12.2026
 - Grundlage: Umsetzungsplan (D107), Modulkonzepte M02.10 und M02.11, Entscheidung D120
-- Status: **Abnahme offen**
+- Status: **abgenommen am 16.12.2026**
 
 ## Umfang
 - Neuer Bereich „Ernte“ mit drei Teilen: Ernten, Vergleich, Bestand
@@ -24,4 +24,4 @@
 - Noch nicht enthalten: Übergabe an Meine Küche und Mein Einkauf, Ernteprognose, Reservierungen, Ertrag je Fläche, Lagerorte in Ebenen, Wartung von Werkzeug, Fotos beim Artikel.
 
 ## Entscheidung
-A abnehmen, B ändern, C mehr Infos, D unterbrechen, E zurück zum letzten freigegebenen Stand: **offen**
+**A, abgenommen** durch den Auftraggeber am 16.12.2026.

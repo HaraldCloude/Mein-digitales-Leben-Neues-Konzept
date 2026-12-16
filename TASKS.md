@@ -26,7 +26,7 @@
 - [x] Quellen für Pflanzendaten freigegeben (D117), 16.12.2026
 - [x] Etappe MG5 abgenommen (Pflanzenbibliothek, Bestand, Fotos, Wunschliste), 16.12.2026
 - [x] Etappe MG6 abgenommen (Pflanzen per Foto bestimmen), 16.12.2026
-- [ ] Etappe MG7 (Ernte und Gartenbestand) gebaut, Abnahme offen
+- [x] Etappe MG7 abgenommen (Ernte und Gartenbestand), 16.12.2026
 - [ ] Sicherung und Import auf dem Mac in einer signierten App ausprobieren (Dateifenster berichtigt am 16.12.2026)
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)

@@ -253,7 +253,7 @@ Arbeitszweig: `feature/mein-garten-mg6` (aus `feature/mein-garten-mg5`).
 - Der Simulator meldet mit Xcode 27.3 eine Kamera. Aufgenommen wurde damit nichts.
 - Noch offen: echte Bestimmung mit Schlüssel; Ergebnis für eine schon vorhandene Pflanze übernehmen; Verlauf der Bestimmungen (M02.04).
 
-## MG7 Ernte und Gartenbestand in Mein Garten (Abnahme offen)
+## MG7 Ernte und Gartenbestand in Mein Garten (abgenommen am 16.12.2026)
 Arbeitszweig: `feature/mein-garten-mg7` (aus `feature/mein-garten-mg6`).
 - Modelle: `Modelle/Ernte.swift`, `Modelle/Lager.swift`, `Modelle/Mengen.swift` (Einheiten, Summen), Entwürfe in `Modelle/ErnteEntwurf.swift`. Buchungen: `Dienste/GartenDienst+Ernte.swift`. Ansichten: `Bereiche/Ernte/`.
 - Der Name von Pflanze und Beet steht als Kopie in der Ernte; beim Löschen schreibt `erntenLoesen(von:)` den letzten Stand hinein. Neue Wege zum Löschen müssen das auch tun.
