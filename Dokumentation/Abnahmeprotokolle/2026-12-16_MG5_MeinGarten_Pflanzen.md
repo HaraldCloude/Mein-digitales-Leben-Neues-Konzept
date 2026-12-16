@@ -2,7 +2,7 @@
 
 - Datum: 16.12.2026
 - Grundlage: Umsetzungsplan (D107), Modulkonzept M02.04, Quellen und Ergänzungen D117
-- Status: **gebaut, Abnahme offen**
+- Status: **abgenommen am 16.12.2026**
 
 ## Umfang
 - Bereich „Pflanzen“ mit drei Teilen: Im Garten, Bibliothek, Wünsche
@@ -25,4 +25,4 @@
 - Pflanzabstand, Aussaat, Ernte, Boden, Schnitt und Winterhärte sind in den mitgelieferten Steckbriefen „unbekannt“.
 
 ## Entscheidung
-Offen: A (abnehmen), B (ändern), C (mehr Infos), D (unterbrechen), E (zurück zum letzten freigegebenen Stand).
+**A, abgenommen** durch den Auftraggeber am 16.12.2026.

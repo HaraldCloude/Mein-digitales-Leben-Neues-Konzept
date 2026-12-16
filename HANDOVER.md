@@ -233,7 +233,7 @@ Arbeitszweig: `feature/wetter-polarlicht` (aus `feature/mein-leben-ml3`).
 - Eine Nacht reicht von Mittag bis Mittag nach mittlerer Ortszeit, damit auch Orte in anderen Zeitzonen stimmen. Angezeigt wird die Zeit des Geräts.
 - Test-Ort „Musternord“ (69,6° N) in `BeispielOrtssuche`.
 
-## MG5 Pflanzen in Mein Garten (gebaut am 16.12.2026, Abnahme offen)
+## MG5 Pflanzen in Mein Garten (abgenommen am 16.12.2026)
 Arbeitszweig: `feature/mein-garten-mg5` (aus `feature/wetter-polarlicht`).
 - Quellen, Regeln und Messwerte: `Dokumentation/Pflanzenbibliothek.md`. Die Daten liegen als JSON in `Ressourcen/`; neue Pflanzen nur mit Quelle und Artikelfassung.
 - `Modelle/Steckbrief.swift` (Bibliothek, Giftliste), `Modelle/Bestand.swift`, `Dienste/Angabenleser.swift` (eine Erkennung für Artikel, eingefügten Text und Markdown), `Dienste/GartenDienst+Pflanzen.swift`, `Dienste/Fotowerkzeug.swift`, Ansichten in `Bereiche/Pflanzen/`. Abruf: LifeConnect `Pflanzen/Pflanzenauskunft.swift`.

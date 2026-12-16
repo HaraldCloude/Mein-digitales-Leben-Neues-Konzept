@@ -23,7 +23,7 @@
 - [x] Etappe ML3 abgenommen (Kalender in Mein Leben), 15.12.2026
 - [x] Etappe W13 abgenommen (Polarlicht in Mein Wetter, D115), 15.12.2026
 - [x] Quellen für Pflanzendaten freigegeben (D117), 16.12.2026
-- [ ] Etappe MG5 abnehmen (Pflanzenbibliothek, Bestand, Fotos, Wunschliste)
+- [x] Etappe MG5 abgenommen (Pflanzenbibliothek, Bestand, Fotos, Wunschliste), 16.12.2026
 - [ ] Sicherung und Import auf dem Mac in einer signierten App ausprobieren (Dateifenster berichtigt am 16.12.2026)
 - [ ] Sperre einmal auf dem eigenen iPhone mit echtem Face ID ausprobieren (Harald)
 - [ ] Repository auf GitHub auf „privat“ stellen (Auftraggeber; am 15.12.2026 öffentlich sichtbar)
