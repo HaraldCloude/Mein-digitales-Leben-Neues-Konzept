@@ -255,5 +255,5 @@ Arbeitszweig: `feature/mein-garten-mg6` (aus `feature/mein-garten-mg5`).
 
 ## TestFlight (eingerichtet am 16.12.2026)
 - Einträge in App Store Connect hat Harald angelegt, je App eine interne Testgruppe. Installation auf seinem iPhone bestätigt, Daten erhalten.
-- Neue Version: abgenommenen Stand mit `git archive` nach `build/testflight/quelle` holen, dort `xcodebuild archive` über den Workspace, danach `xcodebuild -exportArchive … -allowProvisioningUpdates` mit `method` = `app-store-connect`, `destination` = `upload`, `testFlightInternalTestingOnly` = ja. Vor jedem Hochladen Harald fragen.
+- Neue Version: abgenommenen Stand mit `git archive` nach `build/testflight/quelle` holen, dort `xcodebuild archive` über den Workspace, danach `xcodebuild -exportArchive … -allowProvisioningUpdates` mit `method` = `app-store-connect`, `destination` = `upload`, `testFlightInternalTestingOnly` = ja. Vorher `CURRENT_PROJECT_VERSION` der App erhöhen und committen; jede Build-Nummer geht nur einmal. Nach einer Abnahme ohne Nachfrage (D119), sonst Harald fragen.
 - Jede Version läuft nach 90 Tagen ab (die ersten Mitte März 2027).
