@@ -53,13 +53,14 @@ final class Bestandsbewegung {
     var mengeText: String { menge > 0 ? "+\(menge)" : "−\(abs(menge))" }
 }
 
-/// Foto einer Pflanze: verkleinert und ohne Aufnahmeort, nur in der App.
+/// Foto einer Pflanze oder einer Ernte (MG7): verkleinert und ohne Aufnahmeort, nur in der App.
 @Model
 final class Pflanzenfoto {
     var kennung: UUID = UUID()
     var aufgenommenAm: Date = Date.now
     @Attribute(.externalStorage) var bild: Data = Data()
     var pflanze: Pflanze?
+    var ernte: Ernte?
 
     init(kennung: UUID = UUID(), aufgenommenAm: Date = .now, bild: Data) {
         self.kennung = kennung

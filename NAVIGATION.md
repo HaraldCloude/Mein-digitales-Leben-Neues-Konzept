@@ -90,12 +90,13 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 - Liste der aktiven DWD-Warnungen für alle gespeicherten Orte, die schwerste zuerst. Tippen zeigt den vollständigen Warntext. [Vorschlag]
 - Ohne Warnung: Hinweis „Keine Warnungen“. [Vorschlag]
 
-## 3a. Mein Garten (A02), Stand MG4
-- Bereiche: **Arbeiten** (Start), **Garten**, **Pflanzen**, **Einstellungen**. „Ernte“ folgt in MG7.
+## 3a. Mein Garten (A02), Stand MG7
+- Bereiche: **Arbeiten** (Start), **Garten**, **Pflanzen**, **Ernte** (seit MG7), **Einstellungen**.
 - Garten: eine Karte je Garten, Suche über Gärten, Bereiche und Beete, Menü mit Archiv und eigenen Beetvorlagen. Karte → Garten (Angaben, Bereiche als Baum, Beete, Fläche, Arbeiten) → Bereich oder Beet.
 - Arbeiten: Überfällig, Heute, Demnächst; von dort zum Verlauf und zur einzelnen Arbeit. Beet- und Pflanzenseiten zeigen ihre Arbeiten.
 - Arbeiten beginnt mit dem Gartenwetter aus Mein Wetter (gießen oder nicht, Frost). Fehlt eine Angabe von heute, führt ein Knopf zu Mein Wetter. Auf der Seite einer Gießarbeit steht es ebenfalls.
-- App-Adresse `meingarten://` mit `arbeiten`, `garten` (bis MG3 `beete`), `pflanzen`, `einstellungen`.
+- App-Adresse `meingarten://` mit `arbeiten`, `garten` (bis MG3 `beete`), `pflanzen`, `ernte`, `einstellungen`.
+- Ernte: Umschalter **Ernten** (nach Jahr), **Vergleich** (Summen je Pflanze und Jahr) und **Bestand** (Saatgut, Dünger, Erde, Pflanzenschutz, Werkzeug, Verbrauchsmaterial, mit Filter). Die Seite einer Pflanze zeigt ihre Ernten.
 
 ## 4. Bildschirmübersicht (erste Referenz)
 

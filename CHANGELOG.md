@@ -6,6 +6,17 @@
 - Mein Leben 1.0, Mein Wetter 1.0 und Mein Garten 0.1 (Stand MG5) über TestFlight, nur für interne Tests
 - App-Symbole für das iPhone ohne Transparenz-Kanal, Aussehen unverändert; Angabe zur Verschlüsselung (nur Apple-eigene) in allen drei Apps
 
+### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG7)
+- Neuer Bereich „Ernte“ mit drei Teilen: Ernten, Vergleich, Bestand
+- Ernte eintragen mit Pflanze, Beet, Datum, Menge, Qualität, Verlust, Fotos und Notiz; Verwendung festhalten, die App zeigt den Rest
+- Vergleich nach Pflanze und Jahr, Stück und Gewicht getrennt
+- Gartenbestand für Saatgut, Dünger, Erde, Pflanzenschutzmittel, Werkzeug und Verbrauchsmaterial: Zugang, Verbrauch, Inventur, Lagerort, Haltbarkeit, Mindestbestand mit Hinweis
+- Keimtest beim Saatgut, Ausleihe beim Werkzeug
+- Sicherung und „Alle Daten löschen“ umfassen alles Neue
+
+### Behoben (16.12.2026, Mein Garten)
+- Änderte man die Schriftgröße bei geöffneter App, verdeckte der Titel im Bereich „Pflanzen“ den Umschalter
+
 ### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG6)
 - Pflanze per Foto bestimmen: bis zu 5 Fotos aufnehmen oder auswählen, ansehen und erst auf Knopfdruck an Pl@ntNet senden
 - Vorschläge mit Wahrscheinlichkeit; in den Garten, auf die Wunschliste oder als Steckbrief übernehmen

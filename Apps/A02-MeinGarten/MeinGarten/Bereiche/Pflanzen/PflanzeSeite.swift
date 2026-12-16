@@ -46,7 +46,8 @@ private struct PflanzeInhalt: View {
                 }
             }
             BestandAbschnitt(pflanze: pflanze)
-            FotoAbschnitt(pflanze: pflanze)
+            ErntenAbschnitt(pflanze: pflanze)
+            FotoAbschnitt(bilder: pflanze.bilder) { try GartenDienst(kontext: kontext).fotosHinzufuegen($0, zu: pflanze) }
             if !pflanze.notiz.isEmpty { Section("Notiz") { Text(pflanze.notiz) } }
             ArbeitenAbschnitt(arbeiten: pflanze.arbeiten ?? [], zuordnung: .pflanze(pflanze.kennung))
             Section {
@@ -70,7 +71,7 @@ private struct PflanzeInhalt: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Bestandsverlauf und Fotos werden mitgelöscht, ihre Arbeiten bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen. Wächst sie nur nicht mehr, kannst du stattdessen den Status ändern.")
+            Text("Bestandsverlauf und Fotos werden mitgelöscht, ihre Arbeiten und Ernten bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen. Wächst sie nur nicht mehr, kannst du stattdessen den Status ändern.")
         }
         .fehlerHinweis($fehler)
     }

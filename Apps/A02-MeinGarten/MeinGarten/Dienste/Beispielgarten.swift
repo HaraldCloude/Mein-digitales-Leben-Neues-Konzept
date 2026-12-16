@@ -73,6 +73,51 @@ enum Beispielgarten {
         (eigen.gruppe, eigen.hoeheVon, eigen.hoeheBis, eigen.abstand, eigen.quelle) = (.stauden, 40, 60, "30 cm", "Beispielgärtnerei")
         eigen.bluete = Monatsspanne(von: 6, bis: 9)
         try? dienst.sichern([eigen])
+        ernteUndBestand(dienst)
+    }
+
+    /// MG7: Ernten aus zwei Jahren und ein kleiner Gartenbestand
+    @MainActor private static func ernteUndBestand(_ dienst: GartenDienst) {
+        let tomate = try? dienst.pflanzen().first { $0.name == "Tomate" }
+        func ernte(_ menge: String, vorTagen tage: Int, _ anpassen: (inout ErnteEntwurf) -> Void = { _ in }) -> Ernte? {
+            var e = tomate.map { ErnteEntwurf($0) } ?? ErnteEntwurf()
+            (e.menge, e.datum) = (menge, Date().addingTimeInterval(Double(-tage) * 86_400))
+            anpassen(&e)
+            return try? dienst.sichern(e)
+        }
+        _ = ernte("1,8", vorTagen: 366)
+        _ = ernte("2,4", vorTagen: 2) { ($0.qualitaet, $0.verlust, $0.verlustgrund) = (.sehrGut, "0,3", "Fäule") }
+        _ = ernte("6", vorTagen: 5) { ($0.pflanze, $0.name, $0.sorte, $0.beet, $0.einheit) = (nil, "Zucchini", "", nil, .stueck) }
+        if let letzte = ernte("750", vorTagen: 0, { $0.einheit = .gramm }) {
+            var v = VerwendungEntwurf()
+            (v.menge, v.notiz) = ("250", "Salat")
+            try? dienst.verwenden(v, von: letzte)
+        }
+        func artikel(_ name: String, _ gruppe: Lagergruppe, _ menge: String, _ ort: String, _ anpassen: (inout LagerEntwurf) -> Void = { _ in }) -> Lagerartikel? {
+            var e = LagerEntwurf()
+            (e.name, e.gruppe, e.einheit, e.menge, e.lagerort) = (name, gruppe, gruppe.einheit, menge, ort)
+            anpassen(&e)
+            return try? dienst.sichern(e)
+        }
+        if let saat = artikel("Radieschen", .saatgut, "3", "Keller", {
+            ($0.charge, $0.begrenztHaltbar, $0.haltbarBis) = ("Jahrgang 2025", true, Date().addingTimeInterval(20 * 86_400))
+        }) {
+            var t = KeimtestEntwurf()
+            (t.geprueft, t.gekeimt) = ("20", "17")
+            try? dienst.eintragen(t, bei: saat)
+        }
+        if let duenger = artikel("Hornspäne", .duenger, "5", "Schuppen", { $0.mindestbestand = "2" }) {
+            var v = BuchungEntwurf(.verbrauch)
+            (v.menge, v.notiz) = ("3,5", "Hochbeet")
+            try? dienst.buchen(v, bei: duenger)
+        }
+        _ = artikel("Pflanzerde", .erde, "4", "Schuppen")
+        _ = artikel("Schneckenkorn", .pflanzenschutz, "500", "Schuppen") { $0.einheit = .gramm }
+        if let schere = artikel("Heckenschere", .werkzeug, "1", "Schuppen") {
+            var a = AusleiheEntwurf()
+            a.an = "Nachbarin"
+            try? dienst.verleihen(a, artikel: schere)
+        }
     }
 
     /// Gemaltes Blatt statt eines echten Fotos.

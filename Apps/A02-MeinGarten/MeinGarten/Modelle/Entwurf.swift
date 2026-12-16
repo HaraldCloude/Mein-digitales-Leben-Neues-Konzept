@@ -18,7 +18,7 @@ enum Zahleneingabe {
     }
 }
 
-private func sauber(_ text: String) -> String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+func sauber(_ text: String) -> String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
 /// Leer ist erlaubt, sonst eine Zahl über 0.
 private func massGueltig(_ text: String) -> Bool { sauber(text).isEmpty || (Zahleneingabe.lesen(text) ?? 0) > 0 }

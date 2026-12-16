@@ -23,6 +23,8 @@ final class Pflanze {
 
     @Relationship(deleteRule: .cascade, inverse: \Bestandsbewegung.pflanze) var bewegungen: [Bestandsbewegung]?
     @Relationship(deleteRule: .cascade, inverse: \Pflanzenfoto.pflanze) var fotos: [Pflanzenfoto]?
+    /// Wird die Pflanze gelöscht, bleiben ihre Ernten mit dem Namen erhalten.
+    @Relationship(deleteRule: .nullify, inverse: \Ernte.pflanze) var ernten: [Ernte]?
 
     init(kennung: UUID = UUID(), angelegtAm: Date = .now) {
         self.kennung = kennung

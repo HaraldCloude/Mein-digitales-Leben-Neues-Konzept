@@ -159,6 +159,7 @@ func ungueltigeZahlen(text: String) { #expect(Zahleneingabe.lesen(text) == nil) 
 
 @Test func sprungziele() throws {
     #expect(Bereich.aus(try #require(URL(string: "meingarten://Pflanzen"))) == .pflanzen)
+    #expect(Bereich.aus(try #require(URL(string: "meingarten://ernte"))) == .ernte)
     #expect(Bereich.aus(try #require(URL(string: "meingarten://irgendwas"))) == .arbeiten)
     #expect(Bereich.aus(try #require(URL(string: "meinwetter://pflanzen"))) == .arbeiten)
 }

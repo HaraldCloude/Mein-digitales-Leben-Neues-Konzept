@@ -101,6 +101,7 @@ extension GartenDienst {
     func entfernen(_ beet: Beet) {
         for pflanze in beet.pflanzen ?? [] { pflanze.beet = nil }
         for arbeit in beet.arbeiten ?? [] { arbeit.beet = nil }
+        erntenLoesen(von: beet)
         kontext.delete(beet)
     }
 

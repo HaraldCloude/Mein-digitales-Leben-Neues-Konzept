@@ -107,6 +107,7 @@ struct GartenDienst {
     func loeschen(_ pflanze: Pflanze) throws {
         try speichernd {
             for arbeit in pflanze.arbeiten ?? [] { arbeit.pflanze = nil }
+            erntenLoesen(von: pflanze)
             kontext.delete(pflanze)
         }
     }
@@ -117,6 +118,8 @@ struct GartenDienst {
 
     /// Löscht ohne zu speichern, damit das Wiederherstellen einer Sicherung ganz oder gar nicht passiert.
     func leeren() throws {
+        for ernte in try ernten() { kontext.delete(ernte) }
+        for artikel in try lagerartikel() { kontext.delete(artikel) }
         for bewegung in try kontext.fetch(FetchDescriptor<Bestandsbewegung>()) { kontext.delete(bewegung) }
         for foto in try kontext.fetch(FetchDescriptor<Pflanzenfoto>()) { kontext.delete(foto) }
         for wunsch in try wuensche() { kontext.delete(wunsch) }

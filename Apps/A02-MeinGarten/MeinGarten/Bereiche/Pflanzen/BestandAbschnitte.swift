@@ -82,15 +82,14 @@ struct BewegungFormular: View {
 }
 
 struct FotoAbschnitt: View {
-    let pflanze: Pflanze
-    @Environment(\.modelContext) private var kontext
+    let bilder: [Pflanzenfoto]
+    let sichern: ([Fotowerkzeug.Foto]) throws -> Void
     @State private var auswahl: [PhotosPickerItem] = []
     @State private var gezeigt: Pflanzenfoto?
     @State private var laedt = false
     @State private var fehler = false
 
     var body: some View {
-        let bilder = pflanze.bilder
         Section {
             if !bilder.isEmpty {
                 ScrollView(.horizontal) {
@@ -138,7 +137,7 @@ struct FotoAbschnitt: View {
                   let foto = await Task.detached(operation: { Fotowerkzeug.verkleinern(daten) }).value else { continue }
             fotos.append(foto)
         }
-        do { try GartenDienst(kontext: kontext).fotosHinzufuegen(fotos, zu: pflanze) } catch { fehler = true }
+        do { try sichern(fotos) } catch { fehler = true }
         if fotos.count < gewaehlt.count { fehler = true }
     }
 }

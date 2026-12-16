@@ -62,6 +62,7 @@ struct HauptAnsicht: View {
                     case .arbeiten: ArbeitenAnsicht(jetzt: navigation.jetzt)
                     case .garten: GaertenAnsicht()
                     case .pflanzen: PflanzenAnsicht()
+                    case .ernte: ErnteAnsicht(jetzt: navigation.jetzt)
                     case .einstellungen: EinstellungenAnsicht(dienste: dienste)
                     }
                 }

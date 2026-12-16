@@ -182,7 +182,7 @@ Nur die Datenarten, die sich aus APP_KATALOG.md ergeben. Felder, Beziehungen und
 
 | App | Eigene Daten | Liefert an andere Apps (Austauschablage) |
 |---|---|---|
-| A02 Mein Garten (MG5 gebaut: siehe 5.1) | Pflanzen, Beete, Gartenarbeiten mit Erinnerung, Ernten | Tagesaufgaben (z. B. gießen) → Mein Leben; Ernte → Meine Küche |
+| A02 Mein Garten (MG7 gebaut: siehe 5.1) | Pflanzen, Beete, Gartenarbeiten mit Erinnerung, Ernten | Tagesaufgaben (z. B. gießen) → Mein Leben; Ernte → Meine Küche |
 | A05 Meine Küche | Rezepte, Vorrat, Essensplan | Fehlende Zutaten → Mein Einkauf |
 | A06 Mein Einkauf | Einkaufslisten mit Einträgen | Einkaufsausgaben → Meine Finanzen |
 | A07 Meine Finanzen | Einnahmen und Ausgaben (nur selbst eingetragen); Monatsübersicht wird berechnet, nicht gespeichert | – |
@@ -194,7 +194,7 @@ Nur die Datenarten, die sich aus APP_KATALOG.md ergeben. Felder, Beziehungen und
 
 Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Health in iCloud abzulegen. Das ist ein weiterer Grund, sie nur anzuzeigen und nicht zu kopieren. Genau geprüft wird das vor dem Bau von A03.
 
-### 5.1 Mein Garten (A02), Stand MG5
+### 5.1 Mein Garten (A02), Stand MG7
 - **Garten:** Kennung, Name, Arten (mehrere möglich), Größe in m², Adresse, Licht, Ausrichtung, Wind und Mikroklima, Zugang, Wetterort (Name des Ortes in Mein Wetter), Notiz, Favorit, archiviert am, angelegt am. Pflicht ist nur der Name.
 - **Gartenbereich:** Kennung, Name, Art, Größe, Licht, Notiz, angelegt am, Garten, übergeordneter Bereich (freiwillig, nie im Kreis).
 - **Beet:** Kennung, Name, Typen (mehrere möglich), Größe, Höhe in cm, Lage, Nutzung, Zugang, Notiz, Favorit, archiviert am, angelegt am, Garten, Bereich (freiwillig, im selben Garten). Die alte Art aus MG1 bis MG3 bleibt gespeichert und wurde in Typen übernommen.
@@ -203,16 +203,22 @@ Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Hea
 - Flächen sind von Hand eingetragen. Fehlende Größen zählen nicht als 0; Sonnen- und Schattenbereiche überlagern andere und zählen nicht mit.
 - **Pflanze:** Kennung, Name, Sorte, Anzahl, gepflanzt am (freiwillig), Status (aktiv, abgeerntet, entfernt), frostempfindlich, Notiz, angelegt am, Beet (freiwillig), Steckbrief (Kennung; leer = nach dem Namen gesucht). 0 Stück gibt es nur bei nicht mehr aktiven Pflanzen.
 - **Bestandsbewegung (MG5):** Kennung, Art (z. B. gekauft, vermehrt, abgestorben, abgegeben, Anzahl berichtigt), Menge mit Vorzeichen, Datum, Notiz, angelegt am, Pflanze. Der Anfangsbestand wird ausgerechnet; nur der neueste Eintrag lässt sich zurücknehmen.
-- **Pflanzenfoto (MG5):** Kennung, aufgenommen am, Bild (JPEG, längste Seite 1600 Punkte, ohne Ort und andere Zusatzangaben), Pflanze.
+- **Pflanzenfoto (MG5, seit MG7 auch zu einer Ernte):** Kennung, aufgenommen am, Bild (JPEG, längste Seite 1600 Punkte, ohne Ort und andere Zusatzangaben), Pflanze.
 - **Pflanzenwunsch (MG5):** Kennung, Name, Sorte, Anzahl, Dringlichkeit, Steckbrief, Wunschbeet, Notiz, angelegt am. Zählt nie zum Bestand.
 - **Eigener Steckbrief (MG5):** Schlüssel, Inhalt als JSON, angelegt am. Hat er die Kennung eines mitgelieferten Steckbriefs, ersetzt er ihn in der Anzeige. Mitgelieferte Steckbriefe sind Teil der App, nicht der Daten (`Dokumentation/Pflanzenbibliothek.md`).
-- Wird eine Pflanze gelöscht, gehen Bestandsverlauf und Fotos mit.
+- Wird eine Pflanze gelöscht, gehen Bestandsverlauf und Fotos mit. Ihre Ernten bleiben mit dem letzten Namen erhalten.
+- **Ernte (MG7):** Kennung, Name, Sorte und Beetname als Kopie, Datum, brauchbare Menge, Einheit, Qualität (freiwillig), Verlust mit Grund (zählt nicht zur Menge), Notiz, angelegt am, Pflanze und Beet (beide freiwillig).
+- **Verwendung (MG7):** Kennung, Art (verbraucht, haltbar gemacht, verschenkt, für Saatgut, verdorben, sonstiges), Menge in der Einheit der Ernte, Datum, Notiz, angelegt am, Ernte. Rest = Menge minus Verwendungen; er wird ausgerechnet und nie negativ.
+- **Lagerartikel (MG7):** Kennung, Name, Gruppe, Charge oder Jahrgang, Menge, Einheit, Mindestbestand (freiwillig), Lagerort (Text), haltbar bis (freiwillig), Notiz, angelegt am. Verschiedene Chargen sind eigene Artikel.
+- **Lagerbewegung (MG7):** Kennung, Art (Zugang, Verbrauch, entsorgt oder abgegeben, Inventur), Menge mit Vorzeichen, Datum, Notiz, angelegt am, Artikel. Nur die neueste lässt sich zurücknehmen; mehr als vorhanden kann nicht abgehen.
+- **Keimtest (MG7):** Kennung, Datum, ausgelegte und gekeimte Körner, Notiz, angelegt am, Artikel. **Ausleihe (MG7):** Kennung, an wen, seit, zurück am, Notiz, angelegt am, Artikel. Beide ändern den Bestand nicht.
+- Mengen haben höchstens zwei Nachkommastellen. Zusammengezählt werden nur g mit kg und ml mit l, nie Stück mit Gewicht.
 - **Gartenarbeit:** Kennung, Titel, Art, fällig am (Tag, gespeichert als 12 Uhr), Wiederholung (Text, z. B. `tage:3`), erinnern, abgeschlossen, angelegt am, Garten, Bereich, Beet oder Pflanze (höchstens eines; keines = alle Gärten). Arbeiten in archivierten Gärten und Beeten ruhen.
 - **Erledigung (Verlauf):** Kennung, Titel und „wofür“ als Kopie, erledigt am, war fällig am (für „Rückgängig“), Arbeit (freiwillig).
 - Wird ein Beet oder eine Pflanze gelöscht, bleiben Pflanzen und Arbeiten ohne diese Zuordnung erhalten. Wird eine Arbeit gelöscht, bleibt ihr Verlauf.
 - Austausch (MG3, keine neuen eigenen Daten): liest `garten` aus der Ablage von Mein Wetter (Ort, Liter je m², Begründung, Frost, Stand; gilt nur am selben Tag) und meldet offene Arbeiten bis 14 Tage im Voraus als Tagesaufgaben.
 - Der Speicher liegt im eigenen Ordner der App, nicht in der App-Gruppe (D106).
-- Die Sicherung enthält alles (Datenversion 4, auch Fotos; Versionen 1 bis 3 bleiben lesbar).
+- Die Sicherung enthält alles (Datenversion 5, auch Fotos; Versionen 1 bis 4 bleiben lesbar).
 
 ## 6. Abgleich zwischen den eigenen Geräten (iCloud)
 

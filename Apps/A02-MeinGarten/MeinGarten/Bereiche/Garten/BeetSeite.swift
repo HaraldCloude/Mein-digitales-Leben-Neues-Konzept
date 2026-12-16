@@ -90,7 +90,7 @@ private struct BeetInhalt: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Pflanzen und Arbeiten bleiben ohne Beet erhalten. Das Löschen lässt sich nicht rückgängig machen.")
+            Text("Pflanzen, Arbeiten und Ernten bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen.")
         }
         .fehlerHinweis($fehler)
     }

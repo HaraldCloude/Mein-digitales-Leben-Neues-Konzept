@@ -31,23 +31,24 @@ struct PflanzenAnsicht: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 0) {
+            Group {
+                switch teil {
+                case .bestand: BestandListe(suchtext: suchtext) { blatt = .pflanze }
+                case .bibliothek: BibliothekListe(suchtext: suchtext, filter: $filter)
+                case .wuensche: WunschListe(suchtext: suchtext) { blatt = .wunsch }
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Als Leiste der Liste und nicht darüber: Sonst schiebt sich der Titel über den Umschalter, wenn sich die Schriftgröße ändert.
+            .safeAreaBar(edge: .top, spacing: 0) {
                 Picker("Ansicht", selection: $teil) { ForEach(Teil.allCases) { Text($0.rawValue).tag($0) } }
                     .pickerStyle(.segmented)
                     .labelsHidden()
                     .padding(.horizontal)
                     .padding(.vertical, 8)
                     .accessibilityIdentifier("pflanzen-teil")
-                Group {
-                    switch teil {
-                    case .bestand: BestandListe(suchtext: suchtext) { blatt = .pflanze }
-                    case .bibliothek: BibliothekListe(suchtext: suchtext, filter: $filter)
-                    case .wuensche: WunschListe(suchtext: suchtext) { blatt = .wunsch }
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .searchable(text: $suchtext, prompt: teil.suchhinweis)
+            .searchable(text: $suchtext, placement: .immerSichtbar, prompt: teil.suchhinweis)
             .navigationTitle("Pflanzen")
             .gartenZiele()
             .toolbar {

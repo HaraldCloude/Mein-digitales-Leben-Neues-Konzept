@@ -26,10 +26,10 @@ final class MeinGartenUITests: XCTestCase {
         return app
     }
 
-    /// Wechselt den Bereich: iPhone über die Tab-Leiste, iPad und Mac über das Tastenkürzel (⌘1–⌘4).
+    /// Wechselt den Bereich: iPhone über die Tab-Leiste, iPad und Mac über das Tastenkürzel (⌘1–⌘5).
     @MainActor
     private func bereich(_ name: String, in app: XCUIApplication) {
-        let reihenfolge = ["Arbeiten", "Garten", "Pflanzen", "Einstellungen"]
+        let reihenfolge = ["Arbeiten", "Garten", "Pflanzen", "Ernte", "Einstellungen"]
         #if os(iOS)
         if UIDevice.current.userInterfaceIdiom == .phone {
             let knopf = app.tabBars.buttons[name].firstMatch
@@ -69,6 +69,7 @@ final class MeinGartenUITests: XCTestCase {
         let element = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", text, text)).firstMatch
         if element.waitForExistence(timeout: 5) { return }
         for _ in 0..<5 where !element.exists { app.swipeUp() }           // bei großer Schrift steht er weiter unten
+        for _ in 0..<8 where !element.exists { app.swipeDown() }         // oder weiter oben
         XCTAssertTrue(element.exists, "„\(text)“ fehlt")
     }
 
@@ -126,6 +127,14 @@ final class MeinGartenUITests: XCTestCase {
         #endif
         XCTAssertTrue(knopf.waitForExistence(timeout: 10), "\(name) fehlt")
         knopf.tap()
+        #if os(iOS)
+        // Gleich nach einer Barrierefreiheits-Prüfung geht ein Tipp gelegentlich verloren.
+        for _ in 0..<3 where !knopf.isSelected {
+            sleep(1)
+            if !knopf.isSelected { knopf.tap() }
+        }
+        XCTAssertTrue(knopf.isSelected, "\(name) lässt sich nicht wählen")
+        #endif
     }
 
     @MainActor
@@ -262,6 +271,148 @@ final class MeinGartenUITests: XCTestCase {
         XCTAssertTrue(app.buttons["wunsch-Himbeere"].firstMatch.waitForNonExistence(timeout: 5))
         teil("Im Garten", in: app)
         XCTAssertTrue(app.buttons["pflanze-Himbeere"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    // MARK: Ernte und Gartenbestand, Etappe MG7
+
+    @MainActor
+    func testErnteEintragenVerwendenVergleichen() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Ernte", in: app)
+        XCTAssertTrue(app.buttons["ernte-Tomate"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Ernten", von: app)
+        rolle(zu: "ernte-Zucchini", in: app)
+        tippe("ernte-Zucchini", in: app)
+        zeigt("6 Stück", in: app)
+        tippe("verwenden", in: app)
+        schreibe("7", in: "feld-menge", app: app)
+        XCTAssertFalse(app.buttons["sichern"].firstMatch.isEnabled)      // mehr als übrig ist
+        rolle(zu: "ganzer-rest", in: app)
+        tippe("ganzer-rest", in: app)
+        zeigt("Danach übrig: 0 Stück", in: app)
+        bildschirmfoto("Verwendung", von: app)
+        tippe("sichern", in: app)
+        rolle(zu: "verwendung-zuruecknehmen", in: app)
+        XCTAssertTrue(app.buttons["verwendung-zuruecknehmen"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Ernte", von: app)
+        #if os(iOS)
+        app.buttons["BackButton"].firstMatch.tap()
+        teil("Vergleich", in: app)
+        zeigt("3,15 kg", in: app)
+        bildschirmfoto("Vergleich", von: app)
+        #endif
+    }
+
+    @MainActor
+    func testErnteAnlegenUndLoeschen() throws {
+        let app = starteApp()
+        bereich("Ernte", in: app)
+        tippe("ernte-anlegen-leer", in: app)
+        schreibe("Möhre", in: "feld-name", app: app)
+        if !app.textFields["feld-menge"].firstMatch.exists { app.swipeUp() }       // bei großer Schrift
+        schreibe("1,5", in: "feld-menge", app: app)
+        bildschirmfoto("NeueErnte", von: app)
+        tippe("sichern", in: app)
+        tippe("ernte-Möhre", in: app)
+        zeigt("1,5 kg", in: app)
+        rolle(zu: "ernte-loeschen", in: app)
+        tippe("ernte-loeschen", in: app)
+        tippe("Löschen", in: app)
+        XCTAssertTrue(app.buttons["ernte-anlegen-leer"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testErnteBeiDerPflanze() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Pflanzen", in: app)
+        tippe("pflanze-Tomate", in: app)
+        rolle(zu: "ernte-bei-pflanze", in: app)
+        bildschirmfoto("PflanzeErnten", von: app)
+        tippe("ernte-bei-pflanze", in: app)
+        XCTAssertTrue(app.buttons["sichern"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.textFields["feld-name"].firstMatch.exists)     // die Pflanze ist schon gewählt
+        if !app.textFields["feld-menge"].firstMatch.exists { app.swipeUp() }
+        schreibe("1", in: "feld-menge", app: app)
+        tippe("sichern", in: app)
+        zeigt("4,15 kg", in: app)
+    }
+
+    @MainActor
+    func testGartenbestandBuchenKeimtestAusleihe() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Ernte", in: app)
+        teil("Bestand", in: app)
+        zeigt("Wird knapp", in: app)
+        bildschirmfoto("Gartenbestand", von: app)
+        func zurueck() {
+            #if os(iOS)
+            app.buttons["BackButton"].firstMatch.tap()
+            #endif
+        }
+        tippe("artikel-Hornspäne", in: app)
+        rolle(zu: "lager-zugang", in: app)
+        tippe("lager-zugang", in: app)
+        schreibe("10", in: "feld-menge", app: app)
+        zeigt("Danach: 11,5 kg", in: app)
+        bildschirmfoto("Zugang", von: app)
+        tippe("sichern", in: app)
+        zeigt("11,5 kg", in: app)
+        bildschirmfoto("Artikel", von: app)
+        #if os(iOS)
+        zurueck()
+        tippe("artikel-Radieschen", in: app)
+        rolle(zu: "keimtest", in: app)
+        bildschirmfoto("Saatgut", von: app)
+        tippe("keimtest", in: app)
+        schreibe("9", in: "feld-gekeimt", app: app)
+        tippe("sichern", in: app)
+        zeigt("9 von 10 gekeimt", in: app)
+        zurueck()
+        rolle(zu: "artikel-Heckenschere", in: app)
+        tippe("artikel-Heckenschere", in: app)
+        rolle(zu: "ist-zurueck", in: app)
+        tippe("ist-zurueck", in: app)
+        rolle(zu: "verleihen", in: app)
+        XCTAssertTrue(app.buttons["verleihen"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Werkzeug", von: app)
+        #endif
+    }
+
+    @MainActor
+    func testArtikelAnlegen() throws {
+        let app = starteApp()
+        bereich("Ernte", in: app)
+        teil("Bestand", in: app)
+        tippe("artikel-anlegen-leer", in: app)
+        schreibe("Bindedraht", in: "feld-name", app: app)
+        bildschirmfoto("NeuerArtikel", von: app)
+        tippe("sichern", in: app)
+        XCTAssertTrue(app.buttons["artikel-Bindedraht"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testBarrierefreiheitErnteUndBestand() throws {
+        continueAfterFailure = true
+        let app = starteApp(beispiel: true)
+        bereich("Ernte", in: app)
+        for name in ["Vergleich", "Bestand"] {
+            teil(name, in: app)
+            pruefeBarrierefreiheit(name, in: app)
+        }
+        rolle(zu: "artikel-Hornspäne", in: app)
+        tippe("artikel-Hornspäne", in: app)
+        pruefeBarrierefreiheit("Artikel", in: app)
+        rolle(zu: "lager-inventur", in: app)
+        tippe("lager-inventur", in: app)
+        pruefeBarrierefreiheit("Inventur", in: app, fenster: true)
+        tippe("Abbrechen", in: app)
+        #if os(iOS)
+        app.buttons["BackButton"].firstMatch.tap()
+        teil("Ernten", in: app)
+        rolle(zu: "ernte-Zucchini", in: app)
+        tippe("ernte-Zucchini", in: app)
+        pruefeBarrierefreiheit("Ernte im Detail", in: app)
+        #endif
     }
 
     // MARK: Bestimmung per Foto, Etappe MG6
@@ -534,7 +685,7 @@ final class MeinGartenUITests: XCTestCase {
         continueAfterFailure = true
         let app = starteApp(beispiel: true)
         XCTAssertTrue(app.buttons["arbeit-Hochbeet gießen"].firstMatch.waitForExistence(timeout: 10))
-        for name in ["Arbeiten", "Garten", "Pflanzen", "Einstellungen"] {
+        for name in ["Arbeiten", "Garten", "Pflanzen", "Ernte", "Einstellungen"] {
             bereich(name, in: app)
             pruefeBarrierefreiheit(name, in: app)
         }

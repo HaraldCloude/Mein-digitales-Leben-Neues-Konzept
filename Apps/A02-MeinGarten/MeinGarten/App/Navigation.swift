@@ -1,5 +1,5 @@
 // Mein Garten – Bereiche und Sprungziele (Konzept Abschnitt 2).
-// „Ernte“ kommt mit Etappe MG7 dazu.
+// „Ernte“ (Ernten und Gartenbestand) seit Etappe MG7.
 
 import Foundation
 import LifeConnect
@@ -8,7 +8,7 @@ import SwiftUI
 
 /// Die Bereiche von Mein Garten, in der Reihenfolge der Tab-Leiste.
 enum Bereich: String, CaseIterable, Identifiable, Sendable {
-    case arbeiten, garten, pflanzen, einstellungen
+    case arbeiten, garten, pflanzen, ernte, einstellungen
 
     var id: String { rawValue }
 
@@ -17,6 +17,7 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
         case .arbeiten: "Arbeiten"
         case .garten: "Garten"
         case .pflanzen: "Pflanzen"
+        case .ernte: "Ernte"
         case .einstellungen: "Einstellungen"
         }
     }
@@ -29,6 +30,7 @@ enum Bereich: String, CaseIterable, Identifiable, Sendable {
         case .arbeiten: "checklist"
         case .garten: "map"
         case .pflanzen: "leaf.fill"
+        case .ernte: "basket.fill"
         case .einstellungen: "gear"
         }
     }
@@ -65,6 +67,8 @@ enum Ziel: Hashable {
     case pflanze(UUID)
     case steckbrief(String)
     case arbeit(UUID)
+    case ernte(UUID)
+    case lager(UUID)
     case verlauf
 }
 
@@ -80,8 +84,21 @@ extension View {
             case .pflanze(let kennung): PflanzeSeite(kennung: kennung)
             case .steckbrief(let id): SteckbriefSeite(id: id)
             case .arbeit(let kennung): ArbeitSeite(kennung: kennung)
+            case .ernte(let kennung): ErnteSeite(kennung: kennung)
+            case .lager(let kennung): LagerSeite(kennung: kennung)
             case .verlauf: VerlaufSeite()
             }
         }
+    }
+}
+
+extension SearchFieldPlacement {
+    /// Auf dem iPhone steht das Suchfeld gleich unter dem Titel und nicht erst nach dem Herunterziehen.
+    @MainActor static var immerSichtbar: SearchFieldPlacement {
+        #if os(iOS)
+        UIDevice.current.userInterfaceIdiom == .phone ? .navigationBarDrawer(displayMode: .always) : .automatic
+        #else
+        .automatic
+        #endif
     }
 }

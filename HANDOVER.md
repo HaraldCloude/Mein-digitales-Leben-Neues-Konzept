@@ -253,6 +253,16 @@ Arbeitszweig: `feature/mein-garten-mg6` (aus `feature/mein-garten-mg5`).
 - Der Simulator meldet mit Xcode 27.3 eine Kamera. Aufgenommen wurde damit nichts.
 - Noch offen: echte Bestimmung mit Schlüssel; Ergebnis für eine schon vorhandene Pflanze übernehmen; Verlauf der Bestimmungen (M02.04).
 
+## MG7 Ernte und Gartenbestand in Mein Garten (Abnahme offen)
+Arbeitszweig: `feature/mein-garten-mg7` (aus `feature/mein-garten-mg6`).
+- Modelle: `Modelle/Ernte.swift`, `Modelle/Lager.swift`, `Modelle/Mengen.swift` (Einheiten, Summen), Entwürfe in `Modelle/ErnteEntwurf.swift`. Buchungen: `Dienste/GartenDienst+Ernte.swift`. Ansichten: `Bereiche/Ernte/`.
+- Der Name von Pflanze und Beet steht als Kopie in der Ernte; beim Löschen schreibt `erntenLoesen(von:)` den letzten Stand hinein. Neue Wege zum Löschen müssen das auch tun.
+- Nach der ersten Buchung oder Verwendung bleibt die Einheit fest, sonst stimmte die Rechnung nicht mehr.
+- Umschalter über Listen als `safeAreaBar` an die Liste hängen, nicht in einem `VStack` darüber: sonst schiebt sich der Titel darüber, wenn sich die Schriftgröße ändert.
+- `MengenZeile` ordnet Text und Menge bei sehr großer Schrift untereinander an.
+- **Logik-Tests auf dem Mac brauchen einen wachen Bildschirm.** Am 16.12.2026 wurde die Test-App bei schlafendem Bildschirm mehrmals von außen beendet; welches Programm das tat, stand nicht im Protokoll. Mit `caffeinate -dis` davor liefen alle Tests durch. Das passt auch zum roten Schritt von Mein Wetter bei MG6.
+- Noch offen aus M02.10 und M02.11: Reservierungen, Ertrag je Fläche, Lagerorte in Ebenen, Wartung und Zustand von Werkzeug, Fotos beim Artikel, Übergabe an Meine Küche und Mein Einkauf, Ernteprognose (nach MG8).
+
 ## TestFlight (eingerichtet am 16.12.2026)
 - Einträge in App Store Connect hat Harald angelegt, je App eine interne Testgruppe. Installation auf seinem iPhone bestätigt, Daten erhalten.
 - Neue Version: abgenommenen Stand mit `git archive` nach `build/testflight/quelle` holen, dort `xcodebuild archive` über den Workspace, danach `xcodebuild -exportArchive … -allowProvisioningUpdates` mit `method` = `app-store-connect`, `destination` = `upload`, `testFlightInternalTestingOnly` = ja. Vorher `CURRENT_PROJECT_VERSION` der App erhöhen und committen; jede Build-Nummer geht nur einmal. Nach einer Abnahme ohne Nachfrage (D119), sonst Harald fragen.

@@ -64,7 +64,7 @@ extension GartenDienst {
 
     func loeschen(_ foto: Pflanzenfoto) throws {
         try speichernd {
-            foto.pflanze = nil
+            (foto.pflanze, foto.ernte) = (nil, nil)
             kontext.delete(foto)
         }
     }

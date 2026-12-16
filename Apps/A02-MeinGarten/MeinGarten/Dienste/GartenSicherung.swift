@@ -6,8 +6,9 @@ import SwiftData
 
 enum GartenSicherung {
     /// 1 = MG1 (Beete, Pflanzen), 2 = MG2 (dazu Arbeiten und Verlauf), 3 = MG4 (dazu Gärten, Bereiche, Vorlagen, Archiv),
-    /// 4 = MG5 (dazu Bestandsverlauf, Fotos, Wunschliste, eigene Steckbriefe).
-    static let datenVersion = 4
+    /// 4 = MG5 (dazu Bestandsverlauf, Fotos, Wunschliste, eigene Steckbriefe),
+    /// 5 = MG7 (dazu Ernten mit Verwendung und Fotos, Gartenbestand mit Buchungen, Keimtests und Ausleihen).
+    static let datenVersion = 5
 
     struct GesicherterGarten: Codable, Equatable {
         var kennung: UUID
@@ -126,6 +127,79 @@ enum GartenSicherung {
         var aufgenommenAm: Date
         var bild: Data
         var pflanze: UUID?
+        /// Fehlt bis Version 4.
+        var ernte: UUID?
+    }
+
+    struct GesicherteErnte: Codable, Equatable {
+        var kennung: UUID
+        var name: String
+        var sorte: String
+        var beetName: String
+        var datum: Date
+        var menge: Double
+        var einheit: String
+        var qualitaet: String?
+        var verlust: Double
+        var verlustgrund: String
+        var notiz: String
+        var angelegtAm: Date
+        var pflanze: UUID?
+        var beet: UUID?
+    }
+
+    struct GesicherteVerwendung: Codable, Equatable {
+        var kennung: UUID
+        var art: String
+        var menge: Double
+        var datum: Date
+        var notiz: String
+        var angelegtAm: Date
+        var ernte: UUID?
+    }
+
+    struct GesicherterArtikel: Codable, Equatable {
+        var kennung: UUID
+        var name: String
+        var gruppe: String
+        var charge: String
+        var menge: Double
+        var einheit: String
+        var mindestbestand: Double?
+        var lagerort: String
+        var haltbarBis: Date?
+        var notiz: String
+        var angelegtAm: Date
+    }
+
+    struct GesicherteLagerbewegung: Codable, Equatable {
+        var kennung: UUID
+        var art: String
+        var menge: Double
+        var datum: Date
+        var notiz: String
+        var angelegtAm: Date
+        var artikel: UUID?
+    }
+
+    struct GesicherterKeimtest: Codable, Equatable {
+        var kennung: UUID
+        var datum: Date
+        var geprueft: Int
+        var gekeimt: Int
+        var notiz: String
+        var angelegtAm: Date
+        var artikel: UUID?
+    }
+
+    struct GesicherteAusleihe: Codable, Equatable {
+        var kennung: UUID
+        var an: String
+        var seit: Date
+        var zurueckAm: Date?
+        var notiz: String
+        var angelegtAm: Date
+        var artikel: UUID?
     }
 
     struct GesicherterWunsch: Codable, Equatable {
@@ -160,6 +234,13 @@ enum GartenSicherung {
         var fotos: [GesichertesFoto]?
         var wuensche: [GesicherterWunsch]?
         var steckbriefe: [GesicherterSteckbrief]?
+        /// Fehlen bis Version 4.
+        var ernten: [GesicherteErnte]?
+        var verwendungen: [GesicherteVerwendung]?
+        var artikel: [GesicherterArtikel]?
+        var lagerbewegungen: [GesicherteLagerbewegung]?
+        var keimtests: [GesicherterKeimtest]?
+        var ausleihen: [GesicherteAusleihe]?
     }
 
     @MainActor static func exportieren(_ kontext: ModelContext) throws -> Data {
@@ -211,7 +292,7 @@ enum GartenSicherung {
                                    angelegtAm: $0.angelegtAm, pflanze: $0.pflanze?.kennung)
             },
             fotos: try kontext.fetch(FetchDescriptor<Pflanzenfoto>(sortBy: [SortDescriptor(\.aufgenommenAm)])).map {
-                GesichertesFoto(kennung: $0.kennung, aufgenommenAm: $0.aufgenommenAm, bild: $0.bild, pflanze: $0.pflanze?.kennung)
+                GesichertesFoto(kennung: $0.kennung, aufgenommenAm: $0.aufgenommenAm, bild: $0.bild, pflanze: $0.pflanze?.kennung, ernte: $0.ernte?.kennung)
             },
             wuensche: try dienst.wuensche().map {
                 GesicherterWunsch(kennung: $0.kennung, name: $0.name, sorte: $0.sorte, anzahl: $0.anzahl, dringlichkeit: $0.dringlichkeit,
@@ -219,6 +300,32 @@ enum GartenSicherung {
             },
             steckbriefe: try dienst.eigeneSteckbriefe().compactMap { e in
                 e.steckbrief.map { GesicherterSteckbrief(steckbrief: $0, angelegtAm: e.angelegtAm) }
+            },
+            ernten: try dienst.ernten().map {
+                GesicherteErnte(kennung: $0.kennung, name: $0.name, sorte: $0.sorte, beetName: $0.beetName, datum: $0.datum, menge: $0.menge,
+                                einheit: $0.einheit, qualitaet: $0.qualitaet, verlust: $0.verlust, verlustgrund: $0.verlustgrund,
+                                notiz: $0.notiz, angelegtAm: $0.angelegtAm, pflanze: $0.pflanze?.kennung, beet: $0.beet?.kennung)
+            },
+            verwendungen: try kontext.fetch(FetchDescriptor<Verwendung>(sortBy: [SortDescriptor(\.angelegtAm)])).map {
+                GesicherteVerwendung(kennung: $0.kennung, art: $0.art, menge: $0.menge, datum: $0.datum, notiz: $0.notiz,
+                                     angelegtAm: $0.angelegtAm, ernte: $0.ernte?.kennung)
+            },
+            artikel: try dienst.lagerartikel().map {
+                GesicherterArtikel(kennung: $0.kennung, name: $0.name, gruppe: $0.gruppe, charge: $0.charge, menge: $0.menge,
+                                   einheit: $0.einheit, mindestbestand: $0.mindestbestand, lagerort: $0.lagerort,
+                                   haltbarBis: $0.haltbarBis, notiz: $0.notiz, angelegtAm: $0.angelegtAm)
+            },
+            lagerbewegungen: try kontext.fetch(FetchDescriptor<Lagerbewegung>(sortBy: [SortDescriptor(\.angelegtAm)])).map {
+                GesicherteLagerbewegung(kennung: $0.kennung, art: $0.art, menge: $0.menge, datum: $0.datum, notiz: $0.notiz,
+                                        angelegtAm: $0.angelegtAm, artikel: $0.artikel?.kennung)
+            },
+            keimtests: try kontext.fetch(FetchDescriptor<Keimtest>(sortBy: [SortDescriptor(\.angelegtAm)])).map {
+                GesicherterKeimtest(kennung: $0.kennung, datum: $0.datum, geprueft: $0.geprueft, gekeimt: $0.gekeimt, notiz: $0.notiz,
+                                    angelegtAm: $0.angelegtAm, artikel: $0.artikel?.kennung)
+            },
+            ausleihen: try kontext.fetch(FetchDescriptor<Ausleihe>(sortBy: [SortDescriptor(\.angelegtAm)])).map {
+                GesicherteAusleihe(kennung: $0.kennung, an: $0.an, seit: $0.seit, zurueckAm: $0.zurueckAm, notiz: $0.notiz,
+                                   angelegtAm: $0.angelegtAm, artikel: $0.artikel?.kennung)
             })
     }
 
@@ -313,10 +420,54 @@ enum GartenSicherung {
                 (bewegung.art, bewegung.menge, bewegung.datum, bewegung.notiz) = (g.art, g.menge, g.datum, g.notiz)
                 bewegung.pflanze = g.pflanze.flatMap { pflanzen[$0] }
             }
+            var ernten: [UUID: Ernte] = [:]
+            for g in inhalt.ernten ?? [] {
+                let ernte = Ernte(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(ernte)
+                (ernte.name, ernte.sorte, ernte.beetName, ernte.datum) = (g.name, g.sorte, g.beetName, g.datum)
+                (ernte.menge, ernte.einheit, ernte.qualitaet) = (g.menge, g.einheit, g.qualitaet)
+                (ernte.verlust, ernte.verlustgrund, ernte.notiz) = (g.verlust, g.verlustgrund, g.notiz)
+                ernte.pflanze = g.pflanze.flatMap { pflanzen[$0] }
+                ernte.beet = g.beet.flatMap { beete[$0] }
+                ernten[g.kennung] = ernte
+            }
+            for g in inhalt.verwendungen ?? [] {
+                let verwendung = Verwendung(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(verwendung)
+                (verwendung.art, verwendung.menge, verwendung.datum, verwendung.notiz) = (g.art, g.menge, g.datum, g.notiz)
+                verwendung.ernte = g.ernte.flatMap { ernten[$0] }
+            }
+            var artikel: [UUID: Lagerartikel] = [:]
+            for g in inhalt.artikel ?? [] {
+                let neu = Lagerartikel(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                (neu.name, neu.gruppe, neu.charge, neu.menge, neu.einheit) = (g.name, g.gruppe, g.charge, g.menge, g.einheit)
+                (neu.mindestbestand, neu.lagerort, neu.haltbarBis, neu.notiz) = (g.mindestbestand, g.lagerort, g.haltbarBis, g.notiz)
+                artikel[g.kennung] = neu
+            }
+            for g in inhalt.lagerbewegungen ?? [] {
+                let bewegung = Lagerbewegung(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(bewegung)
+                (bewegung.art, bewegung.menge, bewegung.datum, bewegung.notiz) = (g.art, g.menge, g.datum, g.notiz)
+                bewegung.artikel = g.artikel.flatMap { artikel[$0] }
+            }
+            for g in inhalt.keimtests ?? [] {
+                let test = Keimtest(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(test)
+                (test.datum, test.geprueft, test.gekeimt, test.notiz) = (g.datum, g.geprueft, g.gekeimt, g.notiz)
+                test.artikel = g.artikel.flatMap { artikel[$0] }
+            }
+            for g in inhalt.ausleihen ?? [] {
+                let ausleihe = Ausleihe(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(ausleihe)
+                (ausleihe.an, ausleihe.seit, ausleihe.zurueckAm, ausleihe.notiz) = (g.an, g.seit, g.zurueckAm, g.notiz)
+                ausleihe.artikel = g.artikel.flatMap { artikel[$0] }
+            }
             for g in inhalt.fotos ?? [] {
                 let foto = Pflanzenfoto(kennung: g.kennung, aufgenommenAm: g.aufgenommenAm, bild: g.bild)
                 kontext.insert(foto)
                 foto.pflanze = g.pflanze.flatMap { pflanzen[$0] }
+                foto.ernte = g.ernte.flatMap { ernten[$0] }
             }
             for g in inhalt.wuensche ?? [] {
                 let wunsch = Pflanzenwunsch(kennung: g.kennung, angelegtAm: g.angelegtAm)
