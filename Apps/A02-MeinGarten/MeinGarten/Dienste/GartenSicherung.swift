@@ -10,8 +10,9 @@ enum GartenSicherung {
     /// 5 = MG7 (dazu Ernten mit Verwendung und Fotos, Gartenbestand mit Buchungen, Keimtests und Ausleihen),
     /// 6 = MG8 (dazu Anbauplan und Anzucht),
     /// 7 = MG9 (dazu Arbeitsvorlagen, Dauer und Anleitung, Wasser, Boden und Kompost),
-    /// 8 = MG10 (dazu Gartenplan und Pflanzplan).
-    static let datenVersion = 8
+    /// 8 = MG10 (dazu Gartenplan und Pflanzplan),
+    /// 9 = MG11 (dazu Blühbeobachtungen und Staudenkombinationen).
+    static let datenVersion = 9
 
     struct GesicherterGarten: Codable, Equatable {
         var kennung: UUID
@@ -354,6 +355,20 @@ enum GartenSicherung {
         var beet: UUID?
     }
 
+    struct GesicherteBluete: Codable, Equatable {
+        var kennung: UUID
+        var beginn: Date
+        var ende: Date?
+        var notiz: String
+        var angelegtAm: Date
+        var pflanze: UUID?
+    }
+
+    struct GesicherteMischung: Codable, Equatable {
+        var werte: Mischungswerte
+        var angelegtAm: Date
+    }
+
     struct GesicherterWunsch: Codable, Equatable {
         var kennung: UUID
         var name: String
@@ -406,6 +421,9 @@ enum GartenSicherung {
         /// Fehlen bis Version 7.
         var planobjekte: [GesichertesPlanobjekt]?
         var pflanzgruppen: [GesichertePflanzgruppe]?
+        /// Fehlen bis Version 8.
+        var blueten: [GesicherteBluete]?
+        var mischungen: [GesicherteMischung]?
     }
 
     @MainActor static func exportieren(_ kontext: ModelContext) throws -> Data {
@@ -533,7 +551,11 @@ enum GartenSicherung {
                                            kompost: $0.kompost?.kennung)
             },
             planobjekte: try dienst.planobjekte().map { GesichertesPlanobjekt(werte: $0.werte, angelegtAm: $0.angelegtAm, garten: $0.garten?.kennung) },
-            pflanzgruppen: try dienst.pflanzgruppen().map { GesichertePflanzgruppe(werte: $0.werte, angelegtAm: $0.angelegtAm, beet: $0.beet?.kennung) })
+            pflanzgruppen: try dienst.pflanzgruppen().map { GesichertePflanzgruppe(werte: $0.werte, angelegtAm: $0.angelegtAm, beet: $0.beet?.kennung) },
+            blueten: try dienst.beobachtungen().map {
+                GesicherteBluete(kennung: $0.kennung, beginn: $0.beginn, ende: $0.ende, notiz: $0.notiz, angelegtAm: $0.angelegtAm, pflanze: $0.pflanze?.kennung)
+            },
+            mischungen: try dienst.mischungen().map { GesicherteMischung(werte: $0.werte, angelegtAm: $0.angelegtAm) })
     }
 
     /// Ersetzt alle Daten durch die gesicherten. Ist die Sicherung nicht lesbar, bleibt alles wie es war.
@@ -745,6 +767,13 @@ enum GartenSicherung {
                 neu.werte = g.werte
                 neu.beet = g.beet.flatMap { beete[$0] }
             }
+            for g in inhalt.blueten ?? [] {
+                let neu = Bluehbeobachtung(kennung: g.kennung, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                (neu.beginn, neu.ende, neu.notiz) = (g.beginn, g.ende, g.notiz)
+                neu.pflanze = g.pflanze.flatMap { pflanzen[$0] }
+            }
+            for g in inhalt.mischungen ?? [] { kontext.insert(Staudenmischung(g.werte, angelegtAm: g.angelegtAm)) }
             for g in inhalt.fotos ?? [] {
                 let foto = Pflanzenfoto(kennung: g.kennung, aufgenommenAm: g.aufgenommenAm, bild: g.bild)
                 kontext.insert(foto)

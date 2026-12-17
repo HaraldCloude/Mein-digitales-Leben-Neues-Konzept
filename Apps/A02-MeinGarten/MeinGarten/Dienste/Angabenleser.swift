@@ -7,7 +7,7 @@ import LifeConnect
 
 enum Steckbrieffeld: String, CaseIterable, Identifiable, Sendable {
     case botanisch, weitereNamen, familie, gruppe, lebensdauer, hoehe, bluete, licht, wasser, abstand, vorkultur, aussaat, pflanzung, ernte, boden, schnitt,
-         winterhaerte, anbaupause, guteNachbarn, schlechteNachbarn, notiz, quelle, quelleLink
+         winterhaerte, bluetenfarben, laub, winterbild, dichte, geselligkeit, lebensbereich, anbaupause, guteNachbarn, schlechteNachbarn, notiz, quelle, quelleLink
 
     var id: String { rawValue }
 
@@ -33,6 +33,12 @@ enum Steckbrieffeld: String, CaseIterable, Identifiable, Sendable {
         case .boden: "Boden"
         case .schnitt: "Schnitt"
         case .winterhaerte: "Winterhärte"
+        case .bluetenfarben: "Blütenfarbe"
+        case .laub: "Laub"
+        case .winterbild: "Im Winter"
+        case .dichte: "Stück je m²"
+        case .geselligkeit: "Geselligkeit"
+        case .lebensbereich: "Lebensbereich"
         case .notiz: "Notiz"
         case .quelle: "Quelle"
         case .quelleLink: "Link"
@@ -62,6 +68,12 @@ enum Steckbrieffeld: String, CaseIterable, Identifiable, Sendable {
         case .boden: ["boden", "bodenart", "bodenansprüche"]
         case .schnitt: ["schnitt", "rückschnitt"]
         case .winterhaerte: ["winterhärte", "winterhart", "frosthärte", "winterhärtezone"]
+        case .bluetenfarben: ["blütenfarbe", "blütenfarben", "farbe der blüte", "blütenfarbe(n)"]
+        case .laub: ["laub", "belaubung", "laubverhalten"]
+        case .winterbild: ["im winter", "winterbild", "winterstruktur", "winteraspekt"]
+        case .dichte: ["stück je m²", "stück pro m²", "stück/m²", "pflanzdichte", "pflanzen pro m²", "pflanzen je m²", "pflanzenbedarf"]
+        case .geselligkeit: ["geselligkeit", "geselligkeitsstufe"]
+        case .lebensbereich: ["lebensbereich", "lebensbereiche"]
         case .notiz: ["notiz", "bemerkung", "hinweis"]
         case .quelle: ["quelle"]
         case .quelleLink: ["link", "adresse", "url"]
@@ -128,6 +140,19 @@ enum Angabenleser {
         return (1...20).contains(zahl) ? zahl : nil
     }
 
+    /// „6“, „6 Stück je m²“; bei „6 bis 8“ zählt die kleinere Zahl.
+    static func dichte(_ text: String) -> Double? {
+        guard let fund = text.firstMatch(of: /\d+(?:[.,]\d+)?/), let zahl = Double(fund.0.replacing(",", with: ".")) else { return nil }
+        return (0.1...100).contains(zahl) ? zahl : nil
+    }
+
+    /// Stufen I bis V, auch „2“ oder „I–II“; andere Schreibweisen versteht die App nicht.
+    static func geselligkeit(_ text: String) -> String? {
+        let roemisch = ["1": "I", "2": "II", "3": "III", "4": "IV", "5": "V"]
+        let teile = text.uppercased().split { " -–—/,".contains($0) }.map(String.init).filter { $0 != "BIS" }.map { roemisch[$0] ?? $0 }
+        return (1...2).contains(teile.count) && teile.allSatisfy(roemisch.values.contains) ? teile.joined(separator: "–") : nil
+    }
+
     /// „Möhren, Salat und Dill“
     static func namen(_ text: String, und: Bool = true) -> [String] {
         (und ? text.replacing(" und ", with: ",") : text).split(whereSeparator: { ",;".contains($0) })
@@ -178,6 +203,10 @@ enum Angabenleser {
         case .wasser: return wasser(t)?.bezeichnung
         case .lebensdauer: return lebensdauer(t)?.bezeichnung
         case .gruppe: return Pflanzengruppe.allCases.first { $0.bezeichnung.localizedCaseInsensitiveCompare(t) == .orderedSame }?.bezeichnung
+        case .bluetenfarben: return Bluetenfarbe.text(Bluetenfarbe.lesen(t))
+        case .laub: return Laubart.lesen(t)?.bezeichnung
+        case .dichte: return dichte(t).map(Zahleneingabe.text)
+        case .geselligkeit: return geselligkeit(t)
         case .quelleLink: return URL(string: t).flatMap { ["http", "https"].contains($0.scheme?.lowercased()) && $0.host() != nil ? t : nil }
         default: return String(t.prefix(feld == .notiz ? 20_000 : 300))
         }
@@ -205,6 +234,12 @@ enum Angabenleser {
         case .boden: s.boden = nil
         case .schnitt: s.schnitt = nil
         case .winterhaerte: s.winterhaerte = nil
+        case .bluetenfarben: s.bluetenfarben = nil
+        case .laub: s.laub = nil
+        case .winterbild: s.winterbild = nil
+        case .dichte: s.dichte = nil
+        case .geselligkeit: s.geselligkeit = nil
+        case .lebensbereich: s.lebensbereich = nil
         case .notiz: s.notiz = nil
         case .quelle: s.quelle = nil
         case .quelleLink: s.quelleLink = nil
@@ -238,6 +273,12 @@ enum Angabenleser {
         case .boden: s.boden = wert
         case .schnitt: s.schnitt = wert
         case .winterhaerte: s.winterhaerte = wert
+        case .bluetenfarben: s.bluetenfarben = Bluetenfarbe.lesen(wert)
+        case .laub: s.laub = Laubart.lesen(wert)
+        case .winterbild: s.winterbild = wert
+        case .dichte: s.dichte = dichte(wert)
+        case .geselligkeit: s.geselligkeit = wert
+        case .lebensbereich: s.lebensbereich = wert
         case .notiz: s.notiz = wert
         case .quelle: s.quelle = wert
         case .quelleLink: s.quelleLink = wert
@@ -269,6 +310,12 @@ enum Angabenleser {
         case .boden: s.boden
         case .schnitt: s.schnitt
         case .winterhaerte: s.winterhaerte
+        case .bluetenfarben: s.bluetenfarben.flatMap(Bluetenfarbe.text)
+        case .laub: s.laub?.bezeichnung
+        case .winterbild: s.winterbild
+        case .dichte: s.dichte.map(Zahleneingabe.text)
+        case .geselligkeit: s.geselligkeit
+        case .lebensbereich: s.lebensbereich
         case .notiz: s.notiz
         case .quelle: s.quelle
         case .quelleLink: s.quelleLink

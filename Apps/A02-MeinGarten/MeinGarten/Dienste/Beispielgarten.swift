@@ -79,6 +79,48 @@ enum Beispielgarten {
         plaene(dienst, garten: haus, hochbeet: hochbeet, kraeuter: kraeuter)
     }
 
+    /// MG11: Staudenbeete, Blühbeobachtungen aus zwei Jahren und eine Kombination („-Beispielstauden“, zusätzlich zum Beispielgarten)
+    @MainActor static func stauden(in kontext: ModelContext) {
+        let dienst = GartenDienst(kontext: kontext)
+        guard let haus = try? dienst.gaerten().first(where: { $0.name == "Hausgarten" }) else { return }
+        func beet(_ name: String, _ groesse: String, _ lage: BeetLage) -> UUID? {
+            var e = BeetEntwurf(garten: haus.kennung)
+            (e.name, e.typen, e.groesse, e.lage) = (name, [.stauden], groesse, lage)
+            return try? dienst.sichern(e).kennung
+        }
+        func pflanze(_ name: String, _ anzahl: Int, _ beet: UUID?) -> Pflanze? {
+            var e = PflanzeEntwurf(beet: beet)
+            (e.name, e.anzahl) = (name, String(anzahl))
+            return try? dienst.sichern(e)
+        }
+        let jahr = Calendar.current.component(.year, from: Date())
+        func bluete(_ p: Pflanze?, _ von: (Int, Int, Int), _ bis: (Int, Int, Int), _ notiz: String = "") {
+            func tag(_ d: (Int, Int, Int)) -> Date { Calendar.current.date(from: DateComponents(year: jahr + d.0, month: d.1, day: d.2, hour: 12)) ?? Date() }
+            var e = BluehEntwurf()
+            (e.beginn, e.verblueht, e.ende, e.notiz) = (tag(von), true, tag(bis), notiz)
+            if let p { _ = try? dienst.sichern(e, bei: p) }
+        }
+        let schatten = beet("Schattenbeet", "6", .halbschatten), nord = beet("Nordecke", "2", .schatten)
+        let glocke = pflanze("Pfirsichblättrige Glockenblume", 4, schatten), christrose = pflanze("Christrose", 2, schatten)
+        for (name, anzahl) in [("Buschwindröschen", 10), ("Blut-Storchschnabel", 5), ("Echter Wurmfarn", 2), ("Blaublatt-Funkie", 3)] { _ = pflanze(name, anzahl, schatten) }
+        _ = pflanze("Scharfer Mauerpfeffer", 6, nord)
+        bluete(glocke, (-2, 6, 12), (-2, 8, 1))
+        bluete(glocke, (-1, 6, 3), (-1, 8, 10), "nach dem Rückschnitt noch einmal")
+        bluete(christrose, (-2, 12, 20), (-1, 2, 28))
+        var w = Mischungswerte()
+        (w.name, w.idee, w.flaeche, w.licht, w.wasser, w.beet) = ("Unter dem Apfelbaum", "waldstauden", 6, .halbschattig, .maessig, schatten)
+        func teil(_ name: String, _ rolle: Gestaltungsrolle, _ anteil: Double?, _ dichte: Double?, stueck: Int? = nil) {
+            let s = Bibliothek.mitgeliefert.first { $0.name == name }
+            w.teile.append(Mischungsteil(name: name, steckbrief: s?.id ?? "", rolle: rolle, anteil: anteil, dichte: dichte, stueck: stueck))
+        }
+        teil("Große Sterndolde", .leit, 30, 5)
+        teil("Pfirsichblättrige Glockenblume", .begleit, 30, 7)
+        teil("Kriechender Günsel", .boden, 30, 11)
+        teil("Echter Wurmfarn", .struktur, nil, nil, stueck: 3)
+        teil("Buschwindröschen", .saison, 10, nil)
+        _ = try? dienst.sichern(w)
+    }
+
     /// MG10: Gartenplan 25 × 18 m und ein Pflanzplan
     @MainActor private static func plaene(_ dienst: GartenDienst, garten: Garten, hochbeet: UUID?, kraeuter: UUID?) {
         var plan = PlanEntwurf()

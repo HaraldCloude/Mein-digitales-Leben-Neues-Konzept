@@ -108,6 +108,8 @@ struct GartenDienst {
 
     /// Löscht ohne zu speichern, damit das Wiederherstellen einer Sicherung ganz oder gar nicht passiert.
     func leeren() throws {
+        for blueten in try beobachtungen() { kontext.delete(blueten) }
+        for mischung in try mischungen() { kontext.delete(mischung) }
         for objekt in try planobjekte() { kontext.delete(objekt) }
         for gruppe in try pflanzgruppen() { kontext.delete(gruppe) }
         for vorlage in try eigeneVorlagen() { kontext.delete(vorlage) }

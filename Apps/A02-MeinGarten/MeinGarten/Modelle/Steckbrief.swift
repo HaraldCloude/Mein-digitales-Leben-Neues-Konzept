@@ -1,5 +1,5 @@
 // Mein Garten – Steckbrief einer Pflanze und die Bibliothek, Etappe MG5 (D117).
-// 100 Steckbriefe liefert die App mit (Ressourcen/Pflanzenbibliothek.json), eigene kommen dazu. Was keine Quelle hat, bleibt leer
+// 124 Steckbriefe (MG11: 24 Stauden mehr) liefert die App mit (Ressourcen/Pflanzenbibliothek.json), eigene kommen dazu. Was keine Quelle hat, bleibt leer
 // und erscheint als „unbekannt“. Quellen und Regeln: Dokumentation/Pflanzenbibliothek.md.
 
 import Foundation
@@ -98,6 +98,9 @@ struct Steckbrief: Codable, Equatable, Identifiable, Sendable {
     var wikipedia: String?
     var wikipediaStand: Int?
     var ipni: String?
+    /// Nur wenn die Quelle sie nennt (MG11); die häufigste Farbe zuerst.
+    var bluetenfarben: [Bluetenfarbe]?
+    var laub: Laubart?
 
     // Ab hier nur eigene Angaben. Mitgelieferte Zeiten, Pausen und Nachbarn stehen in Anbaudaten.json (MG8).
     var abstand: String?
@@ -115,6 +118,12 @@ struct Steckbrief: Codable, Equatable, Identifiable, Sendable {
     var boden: String?
     var schnitt: String?
     var winterhaerte: String?
+    /// Stück je m² (MG11). Dafür gibt es noch keine freigegebene Quelle, ebenso für Lebensbereich, Geselligkeit und Winterbild.
+    var dichte: Double?
+    /// Code so, wie ihn die Quelle schreibt, z. B. „GR 2“; verschiedene Systeme setzt die App nicht gleich.
+    var lebensbereich: String?
+    var geselligkeit: String?
+    var winterbild: String?
     var notiz: String?
     var quelle: String?
     var quelleLink: String?
@@ -173,6 +182,12 @@ extension Steckbrief {
         wikipedia = lies(.wikipedia)
         wikipediaStand = lies(.wikipediaStand)
         ipni = lies(.ipni)
+        bluetenfarben = lies(.bluetenfarben)
+        laub = lies(.laub)
+        dichte = lies(.dichte)
+        lebensbereich = lies(.lebensbereich)
+        geselligkeit = lies(.geselligkeit)
+        winterbild = lies(.winterbild)
         abstand = lies(.abstand)
         vorkultur = lies(.vorkultur)
         aussaat = lies(.aussaat)

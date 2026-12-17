@@ -40,6 +40,7 @@ struct GaertenAnsicht: View {
                 ToolbarItem {
                     Menu {
                         NavigationLink(value: Ziel.anbau) { Label("Gemüse anbauen", systemImage: "calendar") }.accessibilityIdentifier("anbau-oeffnen")
+                        NavigationLink(value: Ziel.stauden) { Label("Stauden", systemImage: "camera.macro") }.accessibilityIdentifier("stauden-oeffnen")
                         NavigationLink(value: Ziel.wasserBoden) { Label("Wasser, Boden, Kompost", systemImage: "drop") }.accessibilityIdentifier("boden-oeffnen")
                         NavigationLink(value: Ziel.archiv) { Label("Archiv", systemImage: "archivebox") }
                         NavigationLink(value: Ziel.vorlagen) { Label("Eigene Beetvorlagen", systemImage: "doc.on.doc") }
@@ -61,6 +62,9 @@ struct GaertenAnsicht: View {
                 NavigationLink(value: Ziel.anbau) { ThemenKarte(titel: "Gemüse anbauen", text: "Kalender, Plan und Anzucht", symbol: "calendar") }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("anbau-oeffnen")
+                NavigationLink(value: Ziel.stauden) { ThemenKarte(titel: "Stauden", text: "Blühkalender, Standort und Gestaltung", symbol: "camera.macro") }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("stauden-oeffnen")
                 NavigationLink(value: Ziel.wasserBoden) { ThemenKarte(titel: "Wasser, Boden, Kompost", text: "Gießmengen, Messwerte und Düngung", symbol: "drop") }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("boden-oeffnen")

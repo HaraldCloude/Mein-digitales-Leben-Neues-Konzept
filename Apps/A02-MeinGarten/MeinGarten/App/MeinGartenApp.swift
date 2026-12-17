@@ -28,6 +28,7 @@ struct MeinGartenApp: App {
         _speicherFehlt = State(initialValue: !dauerhaft)
         if Self.istOberflaechenTest && Self.argumente.contains("-Beispielgarten") {
             Beispielgarten.anlegen(in: speicher.mainContext)
+            if Self.argumente.contains("-Beispielstauden") { Beispielgarten.stauden(in: speicher.mainContext) }
         }
     }
 

@@ -6,6 +6,16 @@
 - Mein Leben 1.0, Mein Wetter 1.0 und Mein Garten 0.1 (Stand MG5) über TestFlight, nur für interne Tests
 - App-Symbole für das iPhone ohne Transparenz-Kanal, Aussehen unverändert; Angabe zur Verschlüsselung (nur Apple-eigene) in allen drei Apps
 
+### Hinzugefügt (17.12.2026, Mein Garten, Etappe MG11)
+- „Stauden“ im Bereich „Garten“ mit drei Teilen: Blüte, Standort, Gestaltung
+- Blühkalender für alle Pflanzen, einen Garten, ein Beet oder die Bibliothek; Blühlücken von März bis Oktober nur, wenn genug bekannt ist
+- Eigene Beobachtung je Pflanze, wann sie wirklich blüht, mit Anzeige nach Jahren; der Steckbrief bleibt unverändert
+- Stauden nach Licht, Boden und Blütenfarbe suchen; Hinweise, wenn die Lage eines Beetes nicht zum Licht der Pflanze passt
+- Eigene Kombinationen mit Aufgaben der Pflanzen, Stückzahl mit sichtbarer Rechnung, Höhen, Farben, Blüte und Winter; 22 Ideen als Suchhilfe; auf Wunsch auf die Wunschliste
+- 24 weitere Stauden, Farne und Gräser (jetzt 124 Steckbriefe); Blütenfarbe und Laub, wo die Quelle sie nennt; Filter nach Blütenfarbe
+- Eigene Steckbriefe mit Stück je m², Geselligkeit, Lebensbereich und Winterbild
+- Sicherung und „Alle Daten löschen“ umfassen alles Neue
+
 ### Hinzugefügt (17.12.2026, Mein Garten, Etappe MG10)
 - Gartenplan je Garten: maßstäbliche Ansicht von oben mit Zoom, Maßstabsleiste, Nordpfeil und Raster, an dem Objekte einrasten
 - 64 Objekte vom Haus bis zur Tropfleitung, als fertige Form oder selbst gezeichnet; verschieben, drehen, duplizieren, sperren, rückgängig machen

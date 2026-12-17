@@ -23,17 +23,19 @@ import UniformTypeIdentifiers
 
 @Test func bibliothekIstVollstaendigUndStimmig() throws {
     let alle = Bibliothek.mitgeliefert
-    #expect(alle.count == 100)
-    #expect(Set(alle.map(\.id)).count == 100)
+    #expect(alle.count == 124)
+    #expect(Set(alle.map(\.id)).count == 124)
     let anzahl = Dictionary(grouping: alle, by: \.gruppe).mapValues(\.count)
-    #expect(anzahl == [.gemuese: 35, .kraeuter: 15, .obst: 10, .stauden: 29, .gehoelze: 11])
+    #expect(anzahl == [.gemuese: 35, .kraeuter: 15, .obst: 10, .stauden: 53, .gehoelze: 11])
     for s in alle {
         #expect(!s.name.isEmpty && !s.botanisch.isEmpty && s.familie != nil && s.familieDeutsch != nil, "\(s.name)")
         #expect(s.wikidata != nil && s.wikipedia != nil && s.wikipediaStand != nil, "Quelle fehlt: \(s.name)")
         #expect((s.hoeheVon ?? 1) <= (s.hoeheBis ?? .max) && (s.hoeheVon == nil || s.hoeheBis != nil), "\(s.name)")
         #expect((s.blueteVon == nil) == (s.blueteBis == nil), "\(s.name)")
         for monat in [s.blueteVon, s.blueteBis].compactMap(\.self) { #expect((1...12).contains(monat)) }
+        #expect(s.bluetenfarben?.isEmpty != true && !(s.istFarn && (s.bluetenfarben != nil || s.blueteVon != nil)), "\(s.name)")
         // Ohne Quelle bleibt es unbekannt.
+        #expect(s.dichte == nil && s.geselligkeit == nil && s.lebensbereich == nil && s.winterbild == nil)
         #expect(s.abstand == nil && s.aussaat == nil && s.ernte == nil && s.boden == nil && s.schnitt == nil && s.winterhaerte == nil)
     }
 }
@@ -56,7 +58,7 @@ import UniformTypeIdentifiers
     #expect(bibliothek.finde("Solanum lycopersicum")?.name == "Tomate")
     #expect(bibliothek.finde("Tom") == nil)
     #expect(bibliothek.alle.filter { $0.passt(zu: "nachtschatten") }.count == 4)
-    #expect(bibliothek.alle.filter { $0.passt(zu: "  ") }.count == 100)
+    #expect(bibliothek.alle.filter { $0.passt(zu: "  ") }.count == 124)
     var filter = Bibliotheksfilter()
     #expect(!filter.aktiv)
     (filter.gruppe, filter.bluehtIm) = (.stauden, 2)
@@ -72,7 +74,7 @@ import UniformTypeIdentifiers
     try dienst.sichern([entwurf.steckbrief])
     try dienst.sichern([Steckbrief(id: "eigen", name: "Kapuzinerkresse")])
     var bibliothek = Bibliothek(eigene: try dienst.eigeneSteckbriefe())
-    #expect(bibliothek.alle.count == 101)
+    #expect(bibliothek.alle.count == 125)
     #expect(bibliothek[original.id]?.abstand == "60 cm")
     #expect(bibliothek.herkunft(original.id) == .angepasst)
     #expect(bibliothek.herkunft("eigen") == .eigen)

@@ -15,9 +15,9 @@ final class MeinGartenUITests: XCTestCase {
     }
 
     @MainActor
-    private func starteApp(beispiel: Bool = false, gesperrt: Bool = false) -> XCUIApplication {
+    private func starteApp(beispiel: Bool = false, gesperrt: Bool = false, stauden: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-Oberflaechentest"] + (beispiel ? ["-Beispielgarten"] : []) + (gesperrt ? ["-Gesperrt"] : [])
+        app.launchArguments = ["-Oberflaechentest"] + (beispiel || stauden ? ["-Beispielgarten"] : []) + (stauden ? ["-Beispielstauden"] : []) + (gesperrt ? ["-Gesperrt"] : [])
         #if os(macOS)
         app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
         #endif
@@ -1069,6 +1069,164 @@ final class MeinGartenUITests: XCTestCase {
         pruefeBarrierefreiheit("Pflanzen setzen", in: app, fenster: true)
     }
 
+    // MARK: Stauden, Etappe MG11
+
+    @MainActor
+    private func staudenOeffnen(_ abschnitt: String, in app: XCUIApplication) {
+        bereich("Garten", in: app)
+        rolle(zu: "stauden-oeffnen", in: app)
+        tippe("stauden-oeffnen", in: app)
+        XCTAssertTrue(app.navigationBars["Stauden"].waitForExistence(timeout: 5))
+        teil(abschnitt, in: app)
+    }
+
+    @MainActor
+    func testBluehkalender() throws {
+        let app = starteApp(stauden: true)
+        staudenOeffnen("Blüte", in: app)
+        zeigt("Von März bis Oktober", in: app)
+        bildschirmfoto("Bluehkalender", von: app)
+        rolle(zu: "bluete-umfang", in: app)
+        tippe("bluete-umfang", in: app)
+        tippe("Schattenbeet (Hausgarten)", in: app)
+        rolle(zu: "bluete-jahr", in: app)
+        tippe("bluete-jahr", in: app)
+        let jahr = Calendar.current.component(.year, from: Date()) - 1
+        tippe("beobachtet \(jahr)", in: app)
+        zeigt("3. Juni bis 10. August", in: app)
+        bildschirmfoto("BluehkalenderBeobachtet", von: app)
+        rolle(zu: "bluete-umfang", in: app)
+        tippe("bluete-umfang", in: app)
+        tippe("Alle Stauden der Bibliothek", in: app)
+        rolle(zu: "bluete-Buschwindröschen", in: app)
+        bildschirmfoto("BluehkalenderBibliothek", von: app)
+        tippe("bluete-Buschwindröschen", in: app)
+        zeigt("Anemone nemorosa", in: app)
+        bildschirmfoto("SteckbriefStaude", von: app)
+    }
+
+    @MainActor
+    func testBlueteBeobachten() throws {
+        let app = starteApp(beispiel: true)
+        bereich("Pflanzen", in: app)
+        rolle(zu: "pflanze-Apfelbaum", in: app)
+        tippe("pflanze-Apfelbaum", in: app)
+        rolle(zu: "bluete-eintragen", in: app)
+        tippe("bluete-eintragen", in: app)
+        XCTAssertTrue(app.switches["schalter-verblueht"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("BlueteEintragen", von: app)
+        tippe("sichern", in: app)
+        let eintrag = "beobachtung-\(Calendar.current.component(.year, from: Date()))"
+        rolle(zu: eintrag, in: app)
+        bildschirmfoto("BlueteBeiDerPflanze", von: app)
+        tippe(eintrag, in: app)
+        rolle(zu: "beobachtung-loeschen", in: app)
+        tippe("beobachtung-loeschen", in: app)
+        XCTAssertTrue(app.buttons[eintrag].firstMatch.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testStandort() throws {
+        let app = starteApp(stauden: true)
+        staudenOeffnen("Standort", in: app)
+        tippe("standort-pruefen", in: app)
+        XCTAssertTrue(app.buttons["hinweis-Scharfer Mauerpfeffer"].firstMatch.waitForExistence(timeout: 5))
+        zeigt("Deutlicher Unterschied", in: app)
+        bildschirmfoto("StandortPruefen", von: app)
+        zurueck(in: app)
+        rolle(zu: "standort-beet", in: app)
+        tippe("standort-beet", in: app)
+        tippe("Nordecke (Hausgarten)", in: app)
+        bildschirmfoto("Standort", von: app)
+        rolle(zu: "staude-Gewöhnliche Haselwurz", in: app)
+        XCTAssertTrue(app.buttons["staude-Gewöhnliche Haselwurz"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["staude-Scharfer Mauerpfeffer"].firstMatch.exists)
+    }
+
+    @MainActor
+    func testKombinationAnlegen() throws {
+        let app = starteApp()
+        bereich("Garten", in: app)
+        #if os(iOS)
+        if !app.buttons["stauden-oeffnen"].firstMatch.exists { tippe("garten-menue", in: app) }
+        #endif
+        tippe("stauden-oeffnen", in: app)
+        teil("Gestaltung", in: app)
+        tippe("mischung-anlegen-leer", in: app)
+        tippe("wahl-idee", in: app)
+        if !app.buttons["Steingarten"].firstMatch.waitForExistence(timeout: 3) { app.swipeUp(velocity: .slow) }
+        tippe("Steingarten", in: app)
+        rolle(zu: "wahl-beet", in: app)
+        schreibe("4", in: "feld-flaeche", app: app)
+        bildschirmfoto("KombinationNeu", von: app)
+        tippe("sichern", in: app)
+        tippe("mischung-Steingarten", in: app)
+        rolle(zu: "staude-hinzufuegen", in: app)
+        tippe("staude-hinzufuegen", in: app)
+        XCTAssertTrue(app.buttons["wahl-Scharfer Mauerpfeffer"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("StaudeHinzufuegen", von: app)
+        tippe("wahl-Scharfer Mauerpfeffer", in: app)
+        schreibe("30", in: "feld-anteil", app: app)
+        schreibe("6", in: "feld-dichte", app: app)
+        zeigt("aufgerundet 8", in: app)
+        bildschirmfoto("StueckzahlRechnen", von: app)
+        tippe("sichern", in: app)
+        // Die Zeile steht oben; auf dem iPad quer rollt `rolle` erst ans Ende und kommt nicht weit genug zurück.
+        let zeile = app.buttons["teil-Scharfer Mauerpfeffer"].firstMatch
+        for _ in 0..<10 where !zeile.exists || !zeile.isHittable { app.swipeDown() }
+        rolle(zu: "teil-Scharfer Mauerpfeffer", in: app)
+        XCTAssertTrue(app.buttons["teil-Scharfer Mauerpfeffer"].firstMatch.label.contains("8 Stück"))
+        tippe("teil-Scharfer Mauerpfeffer", in: app)
+        rolle(zu: "teil-entfernen", in: app)
+        tippe("teil-entfernen", in: app)
+        XCTAssertTrue(app.buttons["teil-Scharfer Mauerpfeffer"].firstMatch.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testKombinationAufDieWunschliste() throws {
+        let app = starteApp(stauden: true)
+        staudenOeffnen("Gestaltung", in: app)
+        tippe("mischung-Unter dem Apfelbaum", in: app)
+        XCTAssertTrue(app.buttons["bearbeiten"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Kombination", von: app)
+        app.swipeUp()
+        bildschirmfoto("KombinationBluete", von: app)
+        rolle(zu: "mischung-kopieren", in: app)
+        bildschirmfoto("KombinationFarben", von: app)
+        tippe("mischung-wuenschen", in: app)
+        XCTAssertTrue(app.switches["wunsch-wahl-Große Sterndolde"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("WuenscheAuswaehlen", von: app)
+        tippe("sichern", in: app)
+        rolle(zu: "mischung-loeschen", in: app)
+        tippe("mischung-loeschen", in: app)
+        tippe("Löschen", in: app)
+        teil("Gestaltung", in: app)
+        zeigt("Noch keine Kombination", in: app)
+        bereich("Pflanzen", in: app)
+        teil("Wünsche", in: app)
+        rolle(zu: "wunsch-Große Sterndolde", in: app)
+        XCTAssertTrue(app.buttons["wunsch-Große Sterndolde"].firstMatch.exists)
+    }
+
+    @MainActor
+    func testBarrierefreiheitStauden() throws {
+        continueAfterFailure = true
+        let app = starteApp(stauden: true)
+        staudenOeffnen("Blüte", in: app)
+        for name in ["Blüte", "Standort", "Gestaltung"] {
+            teil(name, in: app)
+            pruefeBarrierefreiheit(name, in: app)
+        }
+        tippe("mischung-anlegen", in: app)
+        pruefeBarrierefreiheit("Neue Kombination", in: app, fenster: true)
+        tippe("Abbrechen", in: app)
+        tippe("mischung-Unter dem Apfelbaum", in: app)
+        pruefeBarrierefreiheit("Kombination", in: app)
+        rolle(zu: "staude-hinzufuegen", in: app)
+        tippe("staude-hinzufuegen", in: app)
+        pruefeBarrierefreiheit("Pflanze hinzufügen", in: app, fenster: true)
+    }
+
     // MARK: Bestimmung per Foto, Etappe MG6
 
     /// Öffnet die Bestimmung; die Test-App legt zwei gemalte Bilder hinein.
@@ -1360,7 +1518,10 @@ final class MeinGartenUITests: XCTestCase {
                 let nurHinweis: XCUIAccessibilityAuditType = [.contrast]
                 #endif
                 let hintergrund = fenster && fund.element == nil && fund.auditType == .elementDetection
-                if hintergrund || nurHinweis.contains(fund.auditType) { print("HINWEIS " + text) } else { XCTFail(text) }
+                if hintergrund || nurHinweis.contains(fund.auditType) { print("HINWEIS " + text) } else {
+                    XCTFail(text)
+                    self.bildschirmfoto("Befund-\(name)", von: app)          // zeigt, wo der Text steht, wenn Apple kein Element nennt
+                }
                 return true
             }
         } catch { XCTFail("Prüfung (\(name)) lief nicht: \(error)") }

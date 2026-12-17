@@ -59,6 +59,7 @@ private struct SteckbriefInhalt: View {
                 angabe(.lebensdauer)
                 LabeledContent("Höhe", value: steckbrief.hoehe.map { $0.text + (steckbrief.hoeheInBluete == true ? " (in der Blüte)" : "") } ?? "unbekannt")
                 angabe(.bluete)
+                if steckbrief.bluetenfarben != nil || !steckbrief.istFarn { angabe(.bluetenfarben) }
                 angabe(.licht)
                 angabe(.wasser)
             } header: {
@@ -78,6 +79,7 @@ private struct SteckbriefInhalt: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
+            gestaltung
             NachbarnAbschnitt(steckbrief: steckbrief)
             if let notiz = steckbrief.notiz { Section("Notiz") { Text(notiz) } }
             Section {
@@ -125,6 +127,23 @@ private struct SteckbriefInhalt: View {
         LabeledContent(feld.bezeichnung, value: Angabenleser.wert(feld, in: steckbrief) ?? "unbekannt")
     }
 
+    /// Bei Stauden immer, sonst nur, was bekannt ist.
+    @ViewBuilder
+    private var gestaltung: some View {
+        let felder: [Steckbrieffeld] = [.laub, .winterbild, .dichte, .geselligkeit, .lebensbereich]
+        let bekannt = felder.filter { Angabenleser.wert($0, in: steckbrief) != nil }
+        if steckbrief.gruppe == .stauden || !bekannt.isEmpty {
+            Section("Gestaltung") {
+                ForEach(bekannt) { angabe($0) }
+                if bekannt.count < felder.count {
+                    Text("Unbekannt: \(felder.filter { !bekannt.contains($0) }.map(\.bezeichnung).joined(separator: ", ")). Über „Bearbeiten“ kannst du es selbst eintragen.")
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
     private var giftigkeit: some View {
         Section {
             if steckbrief.botanisch.isEmpty {
@@ -169,7 +188,7 @@ private struct SteckbriefInhalt: View {
             Text("Quellen")
         } footer: {
             if herkunft != .eigen {
-                Text("Höhe, Blütezeit und Lebensdauer: Wikipedia (CC BY-SA 4.0). Anbauzeiten und Anbaupausen: Wikipedia und Wikibooks (CC BY-SA 4.0). Namen: Wikidata (CC0) und WCVP, Kew Gardens (CC BY 4.0). Licht und Wasser: vereinfacht nach EIVE 1.0 (CC BY 4.0).")
+                Text("Höhe, Blütezeit, Blütenfarbe, Laub und Lebensdauer: Wikipedia (CC BY-SA 4.0). Anbauzeiten und Anbaupausen: Wikipedia und Wikibooks (CC BY-SA 4.0). Namen: Wikidata (CC0) und WCVP, Kew Gardens (CC BY 4.0). Licht und Wasser: vereinfacht nach EIVE 1.0 (CC BY 4.0).")
             } else if steckbrief.wikipedia != nil {
                 Text("Wikipedia-Texte stehen unter CC BY-SA 4.0, Wikidata unter CC0.")
             }

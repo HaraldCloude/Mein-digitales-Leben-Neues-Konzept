@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16",
+ "stand": "2026-12-17",
  "pflanzen": [
   {
    "id": "tomate",
@@ -716,7 +716,11 @@
    "wikidata": "Q25284",
    "wikipedia": "Petersilie",
    "wikipediaStand": 272769570,
-   "ipni": "60442790-2"
+   "ipni": "60442790-2",
+   "bluetenfarben": [
+    "gelb",
+    "gruen"
+   ]
   },
   {
    "id": "schnittlauch",
@@ -736,7 +740,11 @@
    "wikidata": "Q51148",
    "wikipedia": "Schnittlauch",
    "wikipediaStand": 272285882,
-   "ipni": "528823-1"
+   "ipni": "528823-1",
+   "bluetenfarben": [
+    "violett",
+    "purpur"
+   ]
   },
   {
    "id": "dill",
@@ -758,7 +766,10 @@
    "wikidata": "Q26686",
    "wikipedia": "Dill (Pflanze)",
    "wikipediaStand": 265745675,
-   "ipni": "837530-1"
+   "ipni": "837530-1",
+   "bluetenfarben": [
+    "gelb"
+   ]
   },
   {
    "id": "echter-thymian",
@@ -780,7 +791,11 @@
    "wikidata": "Q148668",
    "wikipedia": "Echter Thymian",
    "wikipediaStand": 261537713,
-   "ipni": "461765-1"
+   "ipni": "461765-1",
+   "bluetenfarben": [
+    "weiss",
+    "rosa"
+   ]
   },
   {
    "id": "rosmarin",
@@ -798,7 +813,11 @@
    "wikidata": "Q102240169",
    "wikipedia": "Rosmarin",
    "wikipediaStand": 271444995,
-   "ipni": "60474677-2"
+   "ipni": "60474677-2",
+   "bluetenfarben": [
+    "blau"
+   ],
+   "laub": "immergruen"
   },
   {
    "id": "echter-salbei",
@@ -820,7 +839,11 @@
    "wikidata": "Q1111359",
    "wikipedia": "Echter Salbei",
    "wikipediaStand": 272480431,
-   "ipni": "456833-1"
+   "ipni": "456833-1",
+   "bluetenfarben": [
+    "violett"
+   ],
+   "laub": "immergruen"
   },
   {
    "id": "oregano",
@@ -843,7 +866,11 @@
    "wikidata": "Q134283",
    "wikipedia": "Oregano",
    "wikipediaStand": 271179153,
-   "ipni": "453395-1"
+   "ipni": "453395-1",
+   "bluetenfarben": [
+    "rosa",
+    "violett"
+   ]
   },
   {
    "id": "majoran",
@@ -864,7 +891,10 @@
    "wikidata": "Q22694",
    "wikipedia": "Majoran",
    "wikipediaStand": 270182640,
-   "ipni": "449785-1"
+   "ipni": "449785-1",
+   "bluetenfarben": [
+    "weiss"
+   ]
   },
   {
    "id": "pfefferminze",
@@ -884,7 +914,11 @@
    "wikidata": "Q156037",
    "wikipedia": "Pfefferminze",
    "wikipediaStand": 270449057,
-   "ipni": "450969-1"
+   "ipni": "450969-1",
+   "bluetenfarben": [
+    "rosa",
+    "violett"
+   ]
   },
   {
    "id": "zitronenmelisse",
@@ -906,7 +940,11 @@
    "wikidata": "Q148396",
    "wikipedia": "Zitronenmelisse",
    "wikipediaStand": 270021424,
-   "ipni": "450084-1"
+   "ipni": "450084-1",
+   "bluetenfarben": [
+    "weiss",
+    "gelb"
+   ]
   },
   {
    "id": "koriander",
@@ -928,7 +966,10 @@
    "wikidata": "Q41611",
    "wikipedia": "Echter Koriander",
    "wikipediaStand": 272564012,
-   "ipni": "840760-1"
+   "ipni": "840760-1",
+   "bluetenfarben": [
+    "weiss"
+   ]
   },
   {
    "id": "baerlauch",
@@ -950,7 +991,10 @@
    "wikidata": "Q130882",
    "wikipedia": "Bärlauch",
    "wikipediaStand": 271265965,
-   "ipni": "529088-1"
+   "ipni": "529088-1",
+   "bluetenfarben": [
+    "weiss"
+   ]
   },
   {
    "id": "liebstoeckel",
@@ -972,7 +1016,11 @@
    "wikidata": "Q27615",
    "wikipedia": "Liebstöckel",
    "wikipediaStand": 268563438,
-   "ipni": "844187-1"
+   "ipni": "844187-1",
+   "bluetenfarben": [
+    "gelb",
+    "gruen"
+   ]
   },
   {
    "id": "estragon",
@@ -992,7 +1040,11 @@
    "wikidata": "Q155814",
    "wikipedia": "Estragon",
    "wikipediaStand": 271409601,
-   "ipni": "307848-2"
+   "ipni": "307848-2",
+   "bluetenfarben": [
+    "gelb",
+    "gruen"
+   ]
   },
   {
    "id": "purpur-sonnenhut",
@@ -1012,7 +1064,11 @@
    "wikidata": "Q272661",
    "wikipedia": "Purpur-Sonnenhut",
    "wikipediaStand": 267936473,
-   "ipni": "1174497-2"
+   "ipni": "1174497-2",
+   "bluetenfarben": [
+    "rosa",
+    "purpur"
+   ]
   },
   {
    "id": "hain-salbei",
@@ -1034,7 +1090,11 @@
    "wikidata": "Q159121",
    "wikipedia": "Hain-Salbei",
    "wikipediaStand": 259824882,
-   "ipni": "456774-1"
+   "ipni": "456774-1",
+   "bluetenfarben": [
+    "violett",
+    "blau"
+   ]
   },
   {
    "id": "blaublatt-funkie",
@@ -1054,7 +1114,10 @@
    "wikidata": "Q882424",
    "wikipedia": "Blaublatt-Funkie",
    "wikipediaStand": 272149399,
-   "ipni": "536637-1"
+   "ipni": "536637-1",
+   "bluetenfarben": [
+    "violett"
+   ]
   },
   {
    "id": "maigloeckchen",
@@ -1074,7 +1137,10 @@
    "wikidata": "Q101711",
    "wikipedia": "Maiglöckchen",
    "wikipediaStand": 272210301,
-   "ipni": "533487-1"
+   "ipni": "533487-1",
+   "bluetenfarben": [
+    "weiss"
+   ]
   },
   {
    "id": "weicher-frauenmantel",
@@ -1094,7 +1160,11 @@
    "wikidata": "Q159091",
    "wikipedia": "Weicher Frauenmantel",
    "wikipediaStand": 244451269,
-   "ipni": "720776-1"
+   "ipni": "720776-1",
+   "bluetenfarben": [
+    "gelb",
+    "gruen"
+   ]
   },
   {
    "id": "gemeine-schafgarbe",
@@ -1114,7 +1184,10 @@
    "wikidata": "Q25408",
    "wikipedia": "Gemeine Schafgarbe",
    "wikipediaStand": 270884873,
-   "ipni": "2294-2"
+   "ipni": "2294-2",
+   "bluetenfarben": [
+    "weiss"
+   ]
   },
   {
    "id": "felsen-storchschnabel",
@@ -1136,7 +1209,11 @@
    "wikidata": "Q805037",
    "wikipedia": "Balkan-Storchschnabel",
    "wikipediaStand": 257616913,
-   "ipni": "373281-1"
+   "ipni": "373281-1",
+   "bluetenfarben": [
+    "purpur",
+    "rot"
+   ]
   },
   {
    "id": "hoher-rittersporn",
@@ -1156,7 +1233,11 @@
    "wikidata": "Q164246",
    "wikipedia": "Hoher Rittersporn",
    "wikipediaStand": 269848434,
-   "ipni": "710585-1"
+   "ipni": "710585-1",
+   "bluetenfarben": [
+    "blau",
+    "violett"
+   ]
   },
   {
    "id": "milchweisse-pfingstrose",
@@ -1175,7 +1256,10 @@
    "wikidata": "Q163076",
    "wikipedia": "Paeonia lactiflora",
    "wikipediaStand": 264140960,
-   "ipni": "711802-1"
+   "ipni": "711802-1",
+   "bluetenfarben": [
+    "weiss"
+   ]
   },
   {
    "id": "hoher-stauden-phlox",
@@ -1232,7 +1316,10 @@
    "wikidata": "Q1424440",
    "wikipedia": "Gelbrote Taglilie",
    "wikipediaStand": 273009385,
-   "ipni": "536335-1"
+   "ipni": "536335-1",
+   "bluetenfarben": [
+    "orange"
+   ]
   },
   {
    "id": "deutsche-schwertlilie",
@@ -1254,7 +1341,10 @@
    "wikidata": "Q161734",
    "wikipedia": "Deutsche Schwertlilie",
    "wikipediaStand": 272714254,
-   "ipni": "438637-1"
+   "ipni": "438637-1",
+   "bluetenfarben": [
+    "violett"
+   ]
   },
   {
    "id": "gemeine-akelei",
@@ -1276,7 +1366,10 @@
    "wikidata": "Q148929",
    "wikipedia": "Gemeine Akelei",
    "wikipediaStand": 271232961,
-   "ipni": "306409-2"
+   "ipni": "306409-2",
+   "bluetenfarben": [
+    "blau"
+   ]
   },
   {
    "id": "christrose",
@@ -1299,7 +1392,11 @@
    "wikidata": "Q147834",
    "wikipedia": "Schneerose",
    "wikipediaStand": 269877599,
-   "ipni": "711348-1"
+   "ipni": "711348-1",
+   "bluetenfarben": [
+    "weiss"
+   ],
+   "laub": "immergruen"
   },
   {
    "id": "geflecktes-lungenkraut",
@@ -1321,7 +1418,13 @@
    "wikidata": "Q324331",
    "wikipedia": "Geflecktes Lungenkraut",
    "wikipediaStand": 268637408,
-   "ipni": "120402-1"
+   "ipni": "120402-1",
+   "bluetenfarben": [
+    "rot",
+    "violett",
+    "blau"
+   ],
+   "laub": "wintergruen"
   },
   {
    "id": "traenendes-herz",
@@ -1341,7 +1444,11 @@
    "wikidata": "Q161171",
    "wikipedia": "Tränendes Herz",
    "wikipediaStand": 269533781,
-   "ipni": "995841-1"
+   "ipni": "995841-1",
+   "bluetenfarben": [
+    "rosa"
+   ],
+   "laub": "sommergruen"
   },
   {
    "id": "kaukasus-vergissmeinnicht",
@@ -1363,7 +1470,10 @@
    "wikidata": "Q1475887",
    "wikipedia": "Großblättriges Kaukasusvergissmeinnicht",
    "wikipediaStand": 265207087,
-   "ipni": "113714-1"
+   "ipni": "113714-1",
+   "bluetenfarben": [
+    "blau"
+   ]
   },
   {
    "id": "wald-geissbart",
@@ -1385,7 +1495,10 @@
    "wikidata": "Q163763",
    "wikipedia": "Wald-Geißbart",
    "wikipediaStand": 271516543,
-   "ipni": "20973-2"
+   "ipni": "20973-2",
+   "bluetenfarben": [
+    "weiss"
+   ]
   },
   {
    "id": "roter-fingerhut",
@@ -1405,7 +1518,11 @@
    "wikidata": "Q157555",
    "wikipedia": "Roter Fingerhut",
    "wikipediaStand": 272733071,
-   "ipni": "802077-1"
+   "ipni": "802077-1",
+   "bluetenfarben": [
+    "purpur",
+    "violett"
+   ]
   },
   {
    "id": "echter-wurmfarn",
@@ -1424,7 +1541,8 @@
    "wikidata": "Q322994",
    "wikipedia": "Echter Wurmfarn",
    "wikipediaStand": 270549951,
-   "ipni": "17094880-1"
+   "ipni": "17094880-1",
+   "laub": "sommergruen"
   },
   {
    "id": "wald-frauenfarn",
@@ -1442,7 +1560,8 @@
    "wikidata": "Q1345500",
    "wikipedia": "Wald-Frauenfarn",
    "wikipediaStand": 270523909,
-   "ipni": "17372750-1"
+   "ipni": "17372750-1",
+   "laub": "sommergruen"
   },
   {
    "id": "waldmeister",
@@ -1464,7 +1583,11 @@
    "wikidata": "Q161090",
    "wikipedia": "Waldmeister",
    "wikipediaStand": 267293324,
-   "ipni": "750339-1"
+   "ipni": "750339-1",
+   "bluetenfarben": [
+    "weiss"
+   ],
+   "laub": "wintergruen"
   },
   {
    "id": "herbst-anemone",
@@ -1484,7 +1607,13 @@
    "wikidata": "Q89116313",
    "wikipedia": "Herbst-Anemone",
    "wikipediaStand": 270144349,
-   "ipni": "77184471-1"
+   "ipni": "77184471-1",
+   "bluetenfarben": [
+    "weiss",
+    "rosa",
+    "purpur",
+    "rot"
+   ]
   },
   {
    "id": "raublatt-aster",
@@ -1505,7 +1634,11 @@
    "wikidata": "Q1894641",
    "wikipedia": "Raublatt-Aster",
    "wikipediaStand": 267684999,
-   "ipni": "981863-1"
+   "ipni": "981863-1",
+   "bluetenfarben": [
+    "rosa",
+    "purpur"
+   ]
   },
   {
    "id": "gewoehnlicher-sonnenhut",
@@ -1525,7 +1658,11 @@
    "wikidata": "Q450250",
    "wikipedia": "Gewöhnlicher Sonnenhut",
    "wikipediaStand": 267931780,
-   "ipni": "241701-1"
+   "ipni": "241701-1",
+   "bluetenfarben": [
+    "gelb",
+    "orange"
+   ]
   },
   {
    "id": "trauben-katzenminze",
@@ -1543,7 +1680,10 @@
    "wikidata": "Q2319755",
    "wikipedia": "Trauben-Katzenminze",
    "wikipediaStand": 260094337,
-   "ipni": "452683-1"
+   "ipni": "452683-1",
+   "bluetenfarben": [
+    "blau"
+   ]
   },
   {
    "id": "ruthenische-kugeldistel",
@@ -1585,7 +1725,12 @@
    "wikidata": "Q159218",
    "wikipedia": "Blauer Eisenhut",
    "wikipediaStand": 271668532,
-   "ipni": "707615-1"
+   "ipni": "707615-1",
+   "bluetenfarben": [
+    "blau",
+    "violett"
+   ],
+   "laub": "sommergruen"
   },
   {
    "id": "gartenerdbeere",
@@ -1807,7 +1952,11 @@
    "wikidata": "Q42081",
    "wikipedia": "Echter Lavendel",
    "wikipediaStand": 268109488,
-   "ipni": "449008-1"
+   "ipni": "449008-1",
+   "bluetenfarben": [
+    "violett",
+    "blau"
+   ]
   },
   {
    "id": "gewoehnlicher-buchsbaum",
@@ -1829,7 +1978,11 @@
    "wikidata": "Q27344",
    "wikipedia": "Gewöhnlicher Buchsbaum",
    "wikipediaStand": 273040935,
-   "ipni": "340317-1"
+   "ipni": "340317-1",
+   "bluetenfarben": [
+    "gelb"
+   ],
+   "laub": "immergruen"
   },
   {
    "id": "gemeine-hasel",
@@ -1852,7 +2005,8 @@
    "wikidata": "Q124969",
    "wikipedia": "Gemeine Hasel",
    "wikipediaStand": 272960847,
-   "ipni": "295446-1"
+   "ipni": "295446-1",
+   "laub": "sommergruen"
   },
   {
    "id": "schwarzer-holunder",
@@ -1874,7 +2028,11 @@
    "wikidata": "Q22701",
    "wikipedia": "Schwarzer Holunder",
    "wikipediaStand": 270307934,
-   "ipni": "30122169-2"
+   "ipni": "30122169-2",
+   "bluetenfarben": [
+    "weiss"
+   ],
+   "laub": "sommergruen"
   },
   {
    "id": "europaeische-eibe",
@@ -1894,7 +2052,8 @@
    "wikidata": "Q179729",
    "wikipedia": "Europäische Eibe",
    "wikipediaStand": 272867176,
-   "ipni": "306036-2"
+   "ipni": "306036-2",
+   "laub": "immergruen"
   },
   {
    "id": "hainbuche",
@@ -1915,7 +2074,8 @@
    "wikidata": "Q158776",
    "wikipedia": "Gemeine Hainbuche",
    "wikipediaStand": 271840653,
-   "ipni": "295248-1"
+   "ipni": "295248-1",
+   "laub": "sommergruen"
   },
   {
    "id": "hunds-rose",
@@ -1938,7 +2098,11 @@
    "wikidata": "Q146066",
    "wikipedia": "Hundsrose",
    "wikipediaStand": 269028108,
-   "ipni": "731955-1"
+   "ipni": "731955-1",
+   "bluetenfarben": [
+    "rosa"
+   ],
+   "laub": "sommergruen"
   },
   {
    "id": "gartenhortensie",
@@ -1957,7 +2121,12 @@
    "wikidata": "Q159219",
    "wikipedia": "Gartenhortensie",
    "wikipediaStand": 271012241,
-   "ipni": "791637-1"
+   "ipni": "791637-1",
+   "bluetenfarben": [
+    "blau",
+    "violett",
+    "weiss"
+   ]
   },
   {
    "id": "gemeiner-flieder",
@@ -1977,7 +2146,8 @@
    "wikidata": "Q6565319",
    "wikipedia": "Gemeiner Flieder",
    "wikipediaStand": 270522988,
-   "ipni": "611185-1"
+   "ipni": "611185-1",
+   "laub": "sommergruen"
   },
   {
    "id": "garten-forsythie",
@@ -1995,7 +2165,11 @@
    "wikidata": "Q5470682",
    "wikipedia": "Garten-Forsythie",
    "wikipediaStand": 272099262,
-   "ipni": "608891-1"
+   "ipni": "608891-1",
+   "bluetenfarben": [
+    "gelb"
+   ],
+   "laub": "sommergruen"
   },
   {
    "id": "gemeiner-efeu",
@@ -2015,7 +2189,536 @@
    "wikidata": "Q26354",
    "wikipedia": "Gemeiner Efeu",
    "wikipediaStand": 272099266,
-   "ipni": "90723-1"
+   "ipni": "90723-1",
+   "bluetenfarben": [
+    "gelb",
+    "gruen"
+   ],
+   "laub": "immergruen"
+  },
+  {
+   "id": "buschwindroeschen",
+   "name": "Buschwindröschen",
+   "botanisch": "Anemone nemorosa",
+   "familie": "Ranunculaceae",
+   "familieDeutsch": "Hahnenfußgewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 11,
+   "hoeheBis": 25,
+   "blueteVon": 3,
+   "blueteBis": 5,
+   "licht": "halbschattig",
+   "wasser": "maessig",
+   "wikidata": "Q161056",
+   "wikipedia": "Buschwindröschen",
+   "wikipediaStand": 269592995,
+   "ipni": "13472-2",
+   "bluetenfarben": [
+    "weiss"
+   ]
+  },
+  {
+   "id": "kleines-immergruen",
+   "name": "Kleines Immergrün",
+   "botanisch": "Vinca minor",
+   "familie": "Apocynaceae",
+   "familieDeutsch": "Hundsgiftgewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "halbstrauch",
+   "hoeheVon": 10,
+   "hoeheBis": 20,
+   "blueteVon": 3,
+   "blueteBis": 6,
+   "licht": "schattig",
+   "wasser": "maessig",
+   "wikidata": "Q161777",
+   "wikipedia": "Kleines Immergrün",
+   "wikipediaStand": 273077436,
+   "ipni": "82701-1",
+   "bluetenfarben": [
+    "blau",
+    "violett"
+   ],
+   "laub": "immergruen"
+  },
+  {
+   "id": "gewoehnliche-haselwurz",
+   "name": "Gewöhnliche Haselwurz",
+   "botanisch": "Asarum europaeum",
+   "familie": "Aristolochiaceae",
+   "familieDeutsch": "Osterluzeigewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 5,
+   "hoeheBis": 10,
+   "blueteVon": 3,
+   "blueteBis": 5,
+   "licht": "schattig",
+   "wasser": "maessig",
+   "wikidata": "Q156853",
+   "wikipedia": "Gewöhnliche Haselwurz",
+   "wikipediaStand": 270616825,
+   "ipni": "302682-2",
+   "bluetenfarben": [
+    "braun",
+    "purpur"
+   ],
+   "laub": "immergruen"
+  },
+  {
+   "id": "vielbluetige-weisswurz",
+   "name": "Vielblütige Weißwurz",
+   "botanisch": "Polygonatum multiflorum",
+   "familie": "Asparagaceae",
+   "familieDeutsch": "Spargelgewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [
+    "Salomonssiegel"
+   ],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 30,
+   "hoeheBis": 60,
+   "blueteVon": 5,
+   "blueteBis": 6,
+   "licht": "schattig",
+   "wasser": "maessig",
+   "wikidata": "Q159299",
+   "wikipedia": "Vielblütige Weißwurz",
+   "wikipediaStand": 272235669,
+   "ipni": "540189-1",
+   "bluetenfarben": [
+    "weiss"
+   ],
+   "laub": "sommergruen"
+  },
+  {
+   "id": "trauben-silberkerze",
+   "name": "Trauben-Silberkerze",
+   "botanisch": "Actaea racemosa",
+   "familie": "Ranunculaceae",
+   "familieDeutsch": "Hahnenfußgewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 75,
+   "hoeheBis": 250,
+   "blueteVon": 6,
+   "blueteBis": 9,
+   "wikidata": "Q682257",
+   "wikipedia": "Traubensilberkerze",
+   "wikipediaStand": 272981052,
+   "ipni": "316204-2",
+   "bluetenfarben": [
+    "weiss"
+   ]
+  },
+  {
+   "id": "kriechender-guensel",
+   "name": "Kriechender Günsel",
+   "botanisch": "Ajuga reptans",
+   "familie": "Lamiaceae",
+   "familieDeutsch": "Lippenblütler",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 10,
+   "hoeheBis": 30,
+   "blueteVon": 4,
+   "blueteBis": 6,
+   "licht": "halbschattig",
+   "wasser": "maessig",
+   "wikidata": "Q157249",
+   "wikipedia": "Kriechender Günsel",
+   "wikipediaStand": 266710090,
+   "ipni": "444664-1",
+   "bluetenfarben": [
+    "blau"
+   ]
+  },
+  {
+   "id": "grosse-sterndolde",
+   "name": "Große Sterndolde",
+   "botanisch": "Astrantia major",
+   "familie": "Apiaceae",
+   "familieDeutsch": "Doldenblütler",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 30,
+   "hoeheBis": 100,
+   "blueteVon": 6,
+   "blueteBis": 8,
+   "licht": "halbschattig",
+   "wasser": "maessig",
+   "wikidata": "Q158066",
+   "wikipedia": "Große Sterndolde",
+   "wikipediaStand": 269091222,
+   "ipni": "838340-1",
+   "bluetenfarben": [
+    "weiss"
+   ]
+  },
+  {
+   "id": "dickblatt-bergenie",
+   "name": "Dickblatt-Bergenie",
+   "botanisch": "Bergenia crassifolia",
+   "familie": "Saxifragaceae",
+   "familieDeutsch": "Steinbrechgewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [
+    "Altai-Bergenie"
+   ],
+   "lebensdauer": "ausdauernd",
+   "hoeheBis": 45,
+   "blueteVon": 4,
+   "blueteBis": 5,
+   "licht": "halbschattig",
+   "wasser": "maessig",
+   "wikidata": "Q162752",
+   "wikipedia": "Dickblatt-Bergenie",
+   "wikipediaStand": 255825938,
+   "ipni": "790361-1",
+   "laub": "immergruen"
+  },
+  {
+   "id": "alpen-sockenblume",
+   "name": "Alpen-Sockenblume",
+   "botanisch": "Epimedium alpinum",
+   "familie": "Berberidaceae",
+   "familieDeutsch": "Berberitzengewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [
+    "Elfenblume"
+   ],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 20,
+   "hoeheBis": 40,
+   "blueteVon": 5,
+   "blueteBis": 7,
+   "licht": "schattig",
+   "wasser": "maessig",
+   "wikidata": "Q164064",
+   "wikipedia": "Alpen-Sockenblume",
+   "wikipediaStand": 255607829,
+   "ipni": "107260-1",
+   "bluetenfarben": [
+    "rot"
+   ]
+  },
+  {
+   "id": "straussenfarn",
+   "name": "Straußenfarn",
+   "botanisch": "Matteuccia struthiopteris",
+   "familie": "Aspleniaceae",
+   "familieDeutsch": "Streifenfarngewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "akzeptierterName": "Onoclea struthiopteris",
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 50,
+   "hoeheBis": 150,
+   "wikidata": "Q1130386",
+   "wikipedia": "Straußenfarn",
+   "wikipediaStand": 267128557,
+   "ipni": "17145680-1",
+   "laub": "sommergruen"
+  },
+  {
+   "id": "hirschzungenfarn",
+   "name": "Hirschzungenfarn",
+   "botanisch": "Asplenium scolopendrium",
+   "familie": "Aspleniaceae",
+   "familieDeutsch": "Streifenfarngewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [
+    "Hirschzunge"
+   ],
+   "lebensdauer": "ausdauernd",
+   "licht": "schattig",
+   "wasser": "maessig",
+   "wikidata": "Q1130272",
+   "wikipedia": "Hirschzungenfarn",
+   "wikipediaStand": 267811730,
+   "ipni": "17051170-1",
+   "laub": "wintergruen"
+  },
+  {
+   "id": "wald-hainsimse",
+   "name": "Wald-Hainsimse",
+   "botanisch": "Luzula sylvatica",
+   "familie": "Juncaceae",
+   "familieDeutsch": "Binsengewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 30,
+   "hoeheBis": 80,
+   "blueteVon": 4,
+   "blueteBis": 5,
+   "licht": "schattig",
+   "wasser": "maessig",
+   "wikidata": "Q162491",
+   "wikipedia": "Wald-Hainsimse",
+   "wikipediaStand": 268639172,
+   "ipni": "20009373-1",
+   "bluetenfarben": [
+    "braun"
+   ],
+   "laub": "wintergruen"
+  },
+  {
+   "id": "chinaschilf",
+   "name": "Chinaschilf",
+   "botanisch": "Miscanthus sinensis",
+   "familie": "Poaceae",
+   "familieDeutsch": "Süßgräser",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "wikidata": "Q1073621",
+   "wikipedia": "Chinaschilf",
+   "wikipediaStand": 271338406,
+   "ipni": "408768-1"
+  },
+  {
+   "id": "lampenputzergras",
+   "name": "Lampenputzergras",
+   "botanisch": "Pennisetum alopecuroides",
+   "familie": "Poaceae",
+   "familieDeutsch": "Süßgräser",
+   "gruppe": "stauden",
+   "weitereNamen": [
+    "Federborstengras"
+   ],
+   "akzeptierterName": "Cenchrus alopecuroides",
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 30,
+   "hoeheBis": 120,
+   "wikidata": "Q1433037",
+   "wikipedia": "Lampenputzergras",
+   "wikipediaStand": 264416845,
+   "ipni": "414920-1"
+  },
+  {
+   "id": "rutenhirse",
+   "name": "Rutenhirse",
+   "botanisch": "Panicum virgatum",
+   "familie": "Poaceae",
+   "familieDeutsch": "Süßgräser",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 50,
+   "hoeheBis": 250,
+   "wikidata": "Q1466543",
+   "wikipedia": "Rutenhirse",
+   "wikipediaStand": 272554324,
+   "ipni": "413537-1"
+  },
+  {
+   "id": "rasen-schmiele",
+   "name": "Rasen-Schmiele",
+   "botanisch": "Deschampsia cespitosa",
+   "familie": "Poaceae",
+   "familieDeutsch": "Süßgräser",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 30,
+   "hoeheBis": 150,
+   "blueteVon": 6,
+   "blueteBis": 8,
+   "licht": "halbschattig",
+   "wasser": "feucht",
+   "wikidata": "Q159722",
+   "wikipedia": "Rasen-Schmiele",
+   "wikipediaStand": 267355835,
+   "ipni": "397953-1",
+   "laub": "wintergruen"
+  },
+  {
+   "id": "blut-storchschnabel",
+   "name": "Blut-Storchschnabel",
+   "botanisch": "Geranium sanguineum",
+   "familie": "Geraniaceae",
+   "familieDeutsch": "Storchschnabelgewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [
+    "Blutroter Storchschnabel"
+   ],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 15,
+   "hoeheBis": 50,
+   "blueteVon": 5,
+   "blueteBis": 9,
+   "licht": "sonnig",
+   "wasser": "trocken",
+   "wikidata": "Q158387",
+   "wikipedia": "Blutroter Storchschnabel",
+   "wikipediaStand": 265558097,
+   "ipni": "373620-1",
+   "bluetenfarben": [
+    "violett",
+    "rot"
+   ]
+  },
+  {
+   "id": "woll-ziest",
+   "name": "Woll-Ziest",
+   "botanisch": "Stachys byzantina",
+   "familie": "Lamiaceae",
+   "familieDeutsch": "Lippenblütler",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 60,
+   "hoeheBis": 80,
+   "blueteVon": 6,
+   "blueteBis": 7,
+   "licht": "sonnig",
+   "wasser": "trocken",
+   "wikidata": "Q2034131",
+   "wikipedia": "Woll-Ziest",
+   "wikipediaStand": 268781516,
+   "ipni": "459393-1"
+  },
+  {
+   "id": "pfirsichblaettrige-glockenblume",
+   "name": "Pfirsichblättrige Glockenblume",
+   "botanisch": "Campanula persicifolia",
+   "familie": "Campanulaceae",
+   "familieDeutsch": "Glockenblumengewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 30,
+   "hoeheBis": 80,
+   "blueteVon": 6,
+   "blueteBis": 8,
+   "licht": "halbschattig",
+   "wasser": "maessig",
+   "wikidata": "Q790170",
+   "wikipedia": "Pfirsichblättrige Glockenblume",
+   "wikipediaStand": 269738434,
+   "ipni": "140828-1",
+   "bluetenfarben": [
+    "blau",
+    "weiss"
+   ]
+  },
+  {
+   "id": "scharfer-mauerpfeffer",
+   "name": "Scharfer Mauerpfeffer",
+   "botanisch": "Sedum acre",
+   "familie": "Crassulaceae",
+   "familieDeutsch": "Dickblattgewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 5,
+   "hoeheBis": 15,
+   "blueteVon": 6,
+   "blueteBis": 8,
+   "licht": "sonnig",
+   "wasser": "trocken",
+   "wikidata": "Q156823",
+   "wikipedia": "Scharfer Mauerpfeffer",
+   "wikipediaStand": 271443894,
+   "ipni": "274996-1",
+   "bluetenfarben": [
+    "gelb"
+   ]
+  },
+  {
+   "id": "magerwiesen-margerite",
+   "name": "Magerwiesen-Margerite",
+   "botanisch": "Leucanthemum vulgare",
+   "familie": "Asteraceae",
+   "familieDeutsch": "Korbblütler",
+   "gruppe": "stauden",
+   "weitereNamen": [
+    "Wiesen-Margerite"
+   ],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 20,
+   "hoeheBis": 80,
+   "blueteVon": 5,
+   "blueteBis": 9,
+   "licht": "sonnig",
+   "wasser": "maessig",
+   "wikidata": "Q27164",
+   "wikipedia": "Magerwiesen-Margerite",
+   "wikipediaStand": 267415517,
+   "ipni": "230103-1",
+   "bluetenfarben": [
+    "weiss",
+    "gelb"
+   ]
+  },
+  {
+   "id": "gewoehnliche-sonnenbraut",
+   "name": "Gewöhnliche Sonnenbraut",
+   "botanisch": "Helenium autumnale",
+   "familie": "Asteraceae",
+   "familieDeutsch": "Korbblütler",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 50,
+   "hoeheBis": 170,
+   "blueteVon": 7,
+   "blueteBis": 9,
+   "wikidata": "Q1520938",
+   "wikipedia": "Gewöhnliche Sonnenbraut",
+   "wikipediaStand": 268212824,
+   "ipni": "211760-1"
+  },
+  {
+   "id": "patagonisches-eisenkraut",
+   "name": "Patagonisches Eisenkraut",
+   "botanisch": "Verbena bonariensis",
+   "familie": "Verbenaceae",
+   "familieDeutsch": "Eisenkrautgewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [
+    "Argentinisches Eisenkraut"
+   ],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 50,
+   "hoeheBis": 180,
+   "blueteVon": 6,
+   "blueteBis": 10,
+   "wikidata": "Q2047281",
+   "wikipedia": "Patagonisches Eisenkraut",
+   "wikipediaStand": 260266711,
+   "ipni": "286794-2",
+   "bluetenfarben": [
+    "violett",
+    "rosa"
+   ]
+  },
+  {
+   "id": "prachtkerze",
+   "name": "Prachtkerze",
+   "botanisch": "Oenothera lindheimeri",
+   "familie": "Onagraceae",
+   "familieDeutsch": "Nachtkerzengewächse",
+   "gruppe": "stauden",
+   "weitereNamen": [],
+   "lebensdauer": "ausdauernd",
+   "hoeheVon": 50,
+   "hoeheBis": 150,
+   "wikidata": "Q27651974",
+   "wikipedia": "Prachtkerze",
+   "wikipediaStand": 269144969,
+   "ipni": "77092955-1",
+   "bluetenfarben": [
+    "weiss"
+   ]
   }
  ]
 }

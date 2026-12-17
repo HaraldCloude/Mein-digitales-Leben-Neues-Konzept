@@ -28,6 +28,9 @@ final class Pflanze {
     /// Eintrag im Anbauplan, aus dem die Pflanze entstanden ist.
     @Relationship(deleteRule: .nullify, inverse: \Anbau.pflanze) var anbau: [Anbau]?
 
+    /// Eigene Beobachtungen, wann sie wirklich blüht (MG11).
+    @Relationship(deleteRule: .cascade, inverse: \Bluehbeobachtung.pflanze) var blueten: [Bluehbeobachtung]?
+
     init(kennung: UUID = UUID(), angelegtAm: Date = .now) {
         self.kennung = kennung
         self.angelegtAm = angelegtAm

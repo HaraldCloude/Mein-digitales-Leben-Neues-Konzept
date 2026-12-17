@@ -9,6 +9,7 @@ struct Bibliotheksfilter: Equatable {
     var gruppe: Pflanzengruppe?
     var licht: Lichtbedarf?
     var bluehtIm: Int?
+    var farbe: Bluetenfarbe?
     var nurEigene = false
 
     var aktiv: Bool { self != Bibliotheksfilter() }
@@ -17,6 +18,7 @@ struct Bibliotheksfilter: Equatable {
     func passt(_ s: Steckbrief, in bibliothek: Bibliothek) -> Bool {
         (gruppe == nil || s.gruppe == gruppe) && (licht == nil || s.licht == licht)
             && (bluehtIm.map { s.bluete?.enthaelt($0) == true } ?? true)
+            && (farbe.map { s.bluetenfarben?.contains($0) == true } ?? true)
             && (!nurEigene || bibliothek.herkunft(s.id) != .mitgeliefert)
     }
 }
@@ -99,6 +101,11 @@ struct FilterMenue: View {
             Picker("Blüht im", selection: $filter.bluehtIm) {
                 Text("Jeder Monat").tag(Int?.none)
                 ForEach(1...12, id: \.self) { Text(Monatsspanne.namen[$0 - 1]).tag(Optional($0)) }
+            }
+            .pickerStyle(.menu)
+            Picker("Blütenfarbe", selection: $filter.farbe) {
+                Text("Jede Farbe").tag(Bluetenfarbe?.none)
+                ForEach(Bluetenfarbe.allCases) { Text($0.bezeichnung).tag(Optional($0)) }
             }
             .pickerStyle(.menu)
             Toggle("Nur eigene", isOn: $filter.nurEigene)

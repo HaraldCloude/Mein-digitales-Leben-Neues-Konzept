@@ -275,6 +275,17 @@ Arbeitszweig: `feature/mein-garten-mg8` (aus `feature/mein-garten-mg7`).
 - Große Schrift: nach `simctl ui … content_size` immer mit demselben Befehl ohne Wert nachsehen. Er brach einmal mit „Connection interrupted“ ab, und der Durchlauf lief unbemerkt mit normaler Schrift.
 - Noch offen aus M02.05: Gewächshaus und geschützter Anbau, Düngung, Ernteprognose, Erinnerungen aus dem Anbauplan.
 
+## MG11 Stauden in Mein Garten (abgenommen am 17.12.2026)
+Arbeitszweig: `feature/mein-garten-mg11` (aus `feature/mein-garten-mg10`).
+- Werte, Suche und Ideen: `Modelle/Stauden.swift`. Rechnen: `Dienste/Bluehkalender.swift` (Kalender, Lücken, `Standortpruefung`). Ansichten in `Bereiche/Stauden/`.
+- `Staudensuche.urteil` kennt drei Antworten: passt, teils unbekannt, passt nicht. Unbekanntes nie als passend zeigen.
+- `Mischungswerte` liegt als JSON in `Staudenmischung.daten`: Neue Felder müssen freiwillig sein, sonst ist Altes nicht mehr lesbar. In der App heißt es „Kombination“.
+- Die Bibliothek enthält weder Stück je m² noch Geselligkeit, Lebensbereiche oder Winterbild (keine freigegebene Quelle). Die 22 Ideen sind Suchmerkmale, keine Pflanzenlisten.
+- Testdaten: `-Beispielstauden` zusätzlich zu `-Beispielgarten`, damit die Zahlen der älteren Tests stimmen.
+- Stehen auf dem iPad viele Tests rot, weil Knöpfe fehlen: im Test-Simulator unter Einstellungen > Multitasking & Gesten „Apps im Vollbildmodus“ prüfen (stand am 17.12.2026 auf „Apps als Fenster“).
+- `.sheet` nie an eine `Section` hängen: Das Blatt schließt sich sofort wieder. An eine Zeile oder die Liste hängen.
+- Noch offen aus M02.06: Übernahme in den Pflanzplan und Varianten (MG13), Vorlagen für Insekten, pflegeleichte Beete und Blattschmuck (Quelle fehlt), Entwicklung über fünf Jahre, Statistik (MG14). Das Konzept wünscht 50 Arten; es sind 53.
+
 ## MG10 Gartenplan und Pflanzplan in Mein Garten (abgenommen am 17.12.2026)
 Arbeitszweig: `feature/mein-garten-mg10` (aus `feature/mein-garten-mg9`).
 - Rechnen: `Modelle/Plangeometrie.swift` (Meter im Garten, Zentimeter ab Beetmitte im Pflanzplan). Objektarten und Ebenen: `Modelle/Planobjekt.swift`; Plätze, Formel und Abstandsprüfung: `Modelle/Pflanzplan.swift`.

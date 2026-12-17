@@ -83,6 +83,9 @@ enum Ziel: Hashable {
     case kompost(UUID)
     case gartenplan(UUID)
     case pflanzplan(UUID)
+    case stauden
+    case standortpruefung
+    case mischung(UUID)
 }
 
 extension View {
@@ -113,6 +116,9 @@ extension View {
             case .kompost(let kennung): KompostSeite(kennung: kennung)
             case .gartenplan(let kennung): GartenplanSeite(kennung: kennung)
             case .pflanzplan(let kennung): PflanzplanSeite(kennung: kennung)
+            case .stauden: StaudenAnsicht()
+            case .standortpruefung: StandortpruefungSeite()
+            case .mischung(let kennung): MischungSeite(kennung: kennung)
             }
         }
     }

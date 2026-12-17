@@ -73,6 +73,18 @@ struct SteckbriefFormular: View {
             } footer: {
                 Text("Vorziehen heißt: drinnen säen. Was du einträgst, gilt statt der mitgelieferten Angabe.")
             }
+            Section {
+                feld(.bluetenfarben, "z. B. weiß, rosa")
+                wahl(.laub, Laubart.allCases.map(\.bezeichnung))
+                feld(.winterbild, "z. B. Samenstände bleiben")
+                feld(.dichte, "z. B. 6")
+                feld(.geselligkeit, "I bis V")
+                feld(.lebensbereich, "z. B. GR 2")
+            } header: {
+                Text("Gestaltung")
+            } footer: {
+                Text("Stück je m², Geselligkeit und Lebensbereich stehen oft auf dem Etikett oder im Katalog einer Staudengärtnerei.")
+            }
             Section("Beetplanung") {
                 feld(.anbaupause, Anbauangaben(entwurf.basis).pausenText ?? "z. B. 4 Jahre")
                 feld(.guteNachbarn, "mit Komma getrennt")
@@ -101,6 +113,9 @@ struct SteckbriefFormular: View {
         case .hoehe: "30 bis 120 cm"
         case .abstand: "40 cm"
         case .anbaupause: "4 Jahre"
+        case .bluetenfarben: "weiß, rosa"
+        case .dichte: "6"
+        case .geselligkeit: "II"
         case .quelleLink: "https://www.beispiel.de"
         default: "Juli bis Oktober"
         }
