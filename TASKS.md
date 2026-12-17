@@ -32,6 +32,7 @@
 - [x] Etappe MG10 abgenommen (Gartenplan und Pflanzplan), 17.12.2026
 - [ ] Eingabezeile: Tipp auf die Beschriftung öffnet nach dem Rollen die Eingabe nicht (alle Apps, siehe HANDOVER.md, MG10)
 - [x] Etappe MG9 abgenommen (Pflege, Wasser und Boden, Kompost), 16.12.2026
+- [x] Mein Garten 0.1 (6) mit MG10 zu TestFlight hochgeladen (nur interne Tests), 17.12.2026
 - [x] Mein Garten 0.1 (5) mit MG9 zu TestFlight hochgeladen (nur interne Tests), 16.12.2026
 - [x] Mein Garten 0.1 (4) mit MG8 zu TestFlight hochgeladen (nur interne Tests), 16.12.2026
 - [ ] Sicherung und Import auf dem Mac in einer signierten App ausprobieren (Dateifenster berichtigt am 16.12.2026)
