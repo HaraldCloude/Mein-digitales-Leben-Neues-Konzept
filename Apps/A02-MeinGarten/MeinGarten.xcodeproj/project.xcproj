@@ -166,7 +166,7 @@
     "ALWAYS_SEARCH_USER_PATHS": "NO",
     "CODE_SIGN_IDENTITY[sdk=macosx*]": "-",
     "CODE_SIGN_STYLE": "Automatic",
-    "CURRENT_PROJECT_VERSION": "6",
+    "CURRENT_PROJECT_VERSION": "7",
     "DEBUG_INFORMATION_FORMAT[config=Debug]": "dwarf",
     "ENABLE_TESTABILITY[config=Debug]": "YES",
     "ENABLE_USER_SCRIPT_SANDBOXING": "YES",
