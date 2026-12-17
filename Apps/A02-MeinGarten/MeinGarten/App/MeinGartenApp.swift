@@ -29,6 +29,7 @@ struct MeinGartenApp: App {
         if Self.istOberflaechenTest && Self.argumente.contains("-Beispielgarten") {
             Beispielgarten.anlegen(in: speicher.mainContext)
             if Self.argumente.contains("-Beispielstauden") { Beispielgarten.stauden(in: speicher.mainContext) }
+            if Self.argumente.contains("-Beispieltagebuch") { Beispielgarten.gesundheitUndTagebuch(in: speicher.mainContext) }
         }
     }
 

@@ -90,7 +90,7 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 - Liste der aktiven DWD-Warnungen für alle gespeicherten Orte, die schwerste zuerst. Tippen zeigt den vollständigen Warntext. [Vorschlag]
 - Ohne Warnung: Hinweis „Keine Warnungen“. [Vorschlag]
 
-## 3a. Mein Garten (A02), Stand MG11
+## 3a. Mein Garten (A02), Stand MG12
 - Bereiche: **Arbeiten** (Start), **Garten**, **Pflanzen**, **Ernte** (seit MG7), **Einstellungen**.
 - Garten: eine Karte je Garten, Suche über Gärten, Bereiche und Beete, Menü mit Archiv und eigenen Beetvorlagen. Karte → Garten (Angaben, Bereiche als Baum, Beete, Fläche, Arbeiten) → Bereich oder Beet.
 - Arbeiten: Überfällig, Heute, Demnächst; von dort zum Verlauf und zur einzelnen Arbeit. Beet- und Pflanzenseiten zeigen ihre Arbeiten.
@@ -103,6 +103,7 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 - Gartenplan (MG10): auf der Seite eines Gartens mit kleiner Vorschau. Oben Rückgängig, Wiederholen, Menü „Mehr“ (**Alle Objekte**, **Ebenen**, **Flächen**, **Abstand messen**, Anzeige, Größe und Norden, Plan löschen) und „+“ für die Objektbibliothek. Ein gewähltes Objekt wird unter dem Plan bearbeitet; von einem Beet geht es zum Beet und zum Pflanzplan.
 - Pflanzplan (MG10): auf der Seite eines Beetes und im Gartenplan; oben die Zeichnung, darunter ausgewählter Platz, Pflanzen des Jahres und Hinweise.
 - Stauden (MG11): dritte Karte oben im Bereich „Garten“ und Eintrag im Menü. Umschalter **Blüte** (Kalender), **Standort** (Suche, von dort „Passen meine Pflanzen zum Beet?“) und **Gestaltung** (eigene Kombinationen). Die Seite einer Pflanze hat den Abschnitt „Blüte“ zum Eintragen.
+- Pflanzengesundheit und Gartentagebuch (MG12): vierte und fünfte Karte oben im Bereich „Garten“ und Einträge im Menü. Gesundheit: Liste mit Umschalter **Offen**, **Abgeschlossen**, **Alle** und Filter nach Symptom; die Seite eines Falls hat Beobachtungen, Fotos, Verdacht, Maßnahmen, Nachkontrolle und Abschluss. Tagebuch: Umschalter **Chronik** und **Rückblick**, Menü „Mehr“ mit Export und **Papierkorb**; ein Eintrag zeigt Text, Fotos, übernommene Ereignisse und frühere Fassungen. Die Seite einer Pflanze hat den Abschnitt „Gesundheit und Tagebuch“.
 
 ## 4. Bildschirmübersicht (erste Referenz)
 

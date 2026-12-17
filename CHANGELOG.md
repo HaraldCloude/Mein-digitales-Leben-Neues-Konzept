@@ -6,6 +6,18 @@
 - Mein Leben 1.0, Mein Wetter 1.0 und Mein Garten 0.1 (Stand MG5) über TestFlight, nur für interne Tests
 - App-Symbole für das iPhone ohne Transparenz-Kanal, Aussehen unverändert; Angabe zur Verschlüsselung (nur Apple-eigene) in allen drei Apps
 
+### Hinzugefügt (17.12.2026, Mein Garten, Etappe MG12)
+- „Pflanzengesundheit“ im Bereich „Garten“: Fälle zu einer Pflanze oder einem Beet mit Beobachtungen, Symptomen, Ausbreitung, Fotos, eigenem Verdacht mit Quelle und Stand, Maßnahmen und Abschluss; Filter nach Stand und Symptom
+- Maßnahmen von Vorbeugen bis Pflanzenschutzmittel; ein Mittel lässt sich erst als angewendet eintragen, wenn Zulassung, Etikett und Wartezeit geprüft sind. Die App nennt keine Mittel, Mengen oder Wartezeiten
+- Sammlung von 32 häufigen Schädlingen, Krankheiten und Mangelerscheinungen zum Nachschlagen, mit Suche und Filter; im Fall „Ähnliche Schadbilder“ nach gemeinsamen Symptomen, als Verdacht übernehmbar (Quelle: deutschsprachige Wikipedia, zusammengefasst)
+- Nachkontrolle als Gartenarbeit; Hinweise, wenn die Ursache offen ist oder nach einer Maßnahme keine Beobachtung folgte
+- „Gartentagebuch“ im Bereich „Garten“: Einträge mit Datum, Markdown-Text, Schlagwörtern, Fotos und Bezug zu Garten, Beet oder Pflanze; Chronik nach Monaten mit Suche, Schlagwort-Filter und „Heute vor einem Jahr“
+- Rückblicke für Woche, Monat, Jahreszeit und Jahr aus Erledigtem und Gemessenem, mit Vergleich zum Vorjahr; als Eintrag erst nach dem Sichern
+- Frühere Fassungen eines Eintrags bleiben erhalten; Papierkorb mit 30 Tagen
+- Export des Tagebuchs als Markdown-Dateien für Obsidian, wahlweise mit Fotos, ohne Standort
+- Die Seite einer Pflanze zeigt ihre Gesundheitsfälle und Tagebucheinträge
+- Sicherung und „Alle Daten löschen“ umfassen alles Neue
+
 ### Hinzugefügt (17.12.2026, Mein Garten, Etappe MG11)
 - „Stauden“ im Bereich „Garten“ mit drei Teilen: Blüte, Standort, Gestaltung
 - Blühkalender für alle Pflanzen, einen Garten, ein Beet oder die Bibliothek; Blühlücken von März bis Oktober nur, wenn genug bekannt ist

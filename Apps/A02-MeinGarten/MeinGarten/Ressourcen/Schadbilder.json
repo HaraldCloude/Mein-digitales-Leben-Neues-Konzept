@@ -1,0 +1,455 @@
+{
+ "stand": "2026-12-17",
+ "quelle": "Deutschsprachige Wikipedia (CC BY-SA 4.0); Texte von Claude zusammengefasst",
+ "eintraege": [
+  {
+   "id": "blattlaeuse",
+   "name": "Blattläuse",
+   "art": "schaedling",
+   "symptome": [
+    "tiere",
+    "klebrig",
+    "verformt"
+   ],
+   "pflanzen": "Sehr viele Nutz- und Zierpflanzen",
+   "merkmal": "Kleine, oft grüne oder schwarze Läuse in Gruppen an Triebspitzen und Blattunterseiten; sie saugen Pflanzensaft, Blätter rollen sich, darunter wird es klebrig.",
+   "wikipedia": "Blattläuse",
+   "wikipediaStand": 271091648,
+   "botanisch": "Aphidoidea"
+  },
+  {
+   "id": "spanische-wegschnecke",
+   "name": "Spanische Wegschnecke",
+   "art": "schaedling",
+   "symptome": [
+    "frass",
+    "tiere"
+   ],
+   "pflanzen": "Gemüse, Salat, Jungpflanzen, Stauden",
+   "merkmal": "Große, meist orange bis braune Nacktschnecke; Fraß vor allem nachts, Schleimspuren am Morgen.",
+   "wikipedia": "Spanische Wegschnecke",
+   "wikipediaStand": 267161305,
+   "botanisch": "Arion vulgaris"
+  },
+  {
+   "id": "weisse-fliege",
+   "name": "Weiße Fliege (Mottenschildläuse)",
+   "art": "schaedling",
+   "symptome": [
+    "tiere",
+    "klebrig",
+    "gelbeBlaetter"
+   ],
+   "pflanzen": "Tomaten, Kohl, Gewächshaus- und Zimmerpflanzen",
+   "merkmal": "Winzige weiße Insekten, die beim Berühren der Pflanze auffliegen; sie saugen an der Blattunterseite.",
+   "wikipedia": "Mottenschildläuse",
+   "wikipediaStand": 248000092,
+   "botanisch": "Aleyrodidae"
+  },
+  {
+   "id": "spinnmilbe",
+   "name": "Gemeine Spinnmilbe",
+   "art": "schaedling",
+   "symptome": [
+    "flecken",
+    "gespinst",
+    "gelbeBlaetter"
+   ],
+   "pflanzen": "Bohnen, Gurken, Gewächshaus- und Zimmerpflanzen",
+   "merkmal": "Sehr kleine Milben an der Blattunterseite; Blätter werden hell gesprenkelt, bei starkem Befall feine Gespinste.",
+   "wikipedia": "Gemeine Spinnmilbe",
+   "wikipediaStand": 259015172,
+   "botanisch": "Tetranychus urticae"
+  },
+  {
+   "id": "thripse",
+   "name": "Thripse (Fransenflügler)",
+   "art": "schaedling",
+   "symptome": [
+    "flecken",
+    "tiere"
+   ],
+   "pflanzen": "Gemüse, Zier- und Zimmerpflanzen",
+   "merkmal": "Schlanke, nur wenige Millimeter große Insekten; Saugstellen sehen silbrig aus.",
+   "wikipedia": "Fransenflügler",
+   "wikipediaStand": 271136921,
+   "botanisch": "Thysanoptera"
+  },
+  {
+   "id": "dickmaulruessler",
+   "name": "Gefurchter Dickmaulrüssler",
+   "art": "schaedling",
+   "symptome": [
+    "frass",
+    "welk"
+   ],
+   "pflanzen": "Rhododendron, Kirschlorbeer, Eibe, Erdbeeren, Kübelpflanzen",
+   "merkmal": "Käfer fressen nachts buchtige Stellen in Blattränder; die Larven fressen an Wurzeln, die Pflanze welkt.",
+   "wikipedia": "Gefurchter Dickmaulrüssler",
+   "wikipediaStand": 273076302,
+   "botanisch": "Otiorhynchus sulcatus"
+  },
+  {
+   "id": "buchsbaumzuensler",
+   "name": "Buchsbaumzünsler",
+   "art": "schaedling",
+   "symptome": [
+    "frass",
+    "gespinst",
+    "tiere"
+   ],
+   "pflanzen": "Buchsbaum",
+   "merkmal": "Grün-schwarze Raupen fressen Buchs von innen kahl, dazu Gespinste und Kotkrümel.",
+   "wikipedia": "Buchsbaumzünsler",
+   "wikipediaStand": 270044721,
+   "botanisch": "Cydalima perspectalis"
+  },
+  {
+   "id": "kartoffelkaefer",
+   "name": "Kartoffelkäfer",
+   "art": "schaedling",
+   "symptome": [
+    "frass",
+    "tiere"
+   ],
+   "pflanzen": "Kartoffeln, auch andere Nachtschattengewächse",
+   "merkmal": "Gelber Käfer mit zehn schwarzen Längsstreifen; Käfer und rötliche Larven fressen die Blätter.",
+   "wikipedia": "Kartoffelkäfer",
+   "wikipediaStand": 269348223,
+   "botanisch": "Leptinotarsa decemlineata"
+  },
+  {
+   "id": "kohlweissling",
+   "name": "Großer Kohlweißling",
+   "art": "schaedling",
+   "symptome": [
+    "frass",
+    "tiere"
+   ],
+   "pflanzen": "Kohl und andere Kreuzblütler",
+   "merkmal": "Weißer Falter; seine gelb-grünen Raupen mit schwarzen Punkten fressen Kohlblätter.",
+   "wikipedia": "Großer Kohlweißling",
+   "wikipediaStand": 263197230,
+   "botanisch": "Pieris brassicae"
+  },
+  {
+   "id": "moehrenfliege",
+   "name": "Möhrenfliege",
+   "art": "schaedling",
+   "symptome": [
+    "fruechte",
+    "welk"
+   ],
+   "pflanzen": "Möhren, auch Sellerie, Petersilie und Pastinaken",
+   "merkmal": "Die Maden fressen Gänge in die Rübe; das Laub kann sich rötlich färben und welken.",
+   "wikipedia": "Möhrenfliege",
+   "wikipediaStand": 263947415,
+   "botanisch": "Chamaepsila rosae"
+  },
+  {
+   "id": "lilienhaehnchen",
+   "name": "Lilienhähnchen",
+   "art": "schaedling",
+   "symptome": [
+    "frass",
+    "tiere"
+   ],
+   "pflanzen": "Lilien, Kaiserkronen",
+   "merkmal": "Leuchtend roter Käfer; Käfer und mit Kot bedeckte Larven fressen die Blätter.",
+   "wikipedia": "Lilienhähnchen",
+   "wikipediaStand": 270553879,
+   "botanisch": "Lilioceris lilii"
+  },
+  {
+   "id": "apfelwickler",
+   "name": "Apfelwickler",
+   "art": "schaedling",
+   "symptome": [
+    "fruechte"
+   ],
+   "pflanzen": "Äpfel, auch Birnen und Quitten",
+   "merkmal": "Raupe im Kerngehäuse („wurmiger“ Apfel); außen ein kleines Bohrloch mit Kotkrümeln.",
+   "wikipedia": "Apfelwickler",
+   "wikipediaStand": 271710934,
+   "botanisch": "Cydia pomonella"
+  },
+  {
+   "id": "schermaus",
+   "name": "Schermaus (Wühlmaus)",
+   "art": "schaedling",
+   "symptome": [
+    "welk",
+    "kuemmer"
+   ],
+   "pflanzen": "Gehölzwurzeln, Knollen und Zwiebeln, Gemüse",
+   "merkmal": "Wühlmaus mit Gängen im Boden; Pflanzen kippen oder welken, weil Wurzeln abgefressen sind.",
+   "wikipedia": "Ostschermaus",
+   "wikipediaStand": 255922262,
+   "botanisch": "Arvicola amphibius"
+  },
+  {
+   "id": "schildlaeuse",
+   "name": "Schildläuse",
+   "art": "schaedling",
+   "symptome": [
+    "tiere",
+    "klebrig"
+   ],
+   "pflanzen": "Obstgehölze, Kübel- und Zimmerpflanzen",
+   "merkmal": "Unbewegliche kleine Schilde an Trieben und Blättern; darunter saugen die Läuse, oft klebt es.",
+   "wikipedia": "Schildläuse",
+   "wikipediaStand": 269847107,
+   "botanisch": "Coccoidea"
+  },
+  {
+   "id": "trauermuecken",
+   "name": "Trauermücken",
+   "art": "schaedling",
+   "symptome": [
+    "tiere",
+    "kuemmer"
+   ],
+   "pflanzen": "Aussaaten, Jungpflanzen, Zimmerpflanzen in feuchter Erde",
+   "merkmal": "Kleine dunkle Mücken über der Erde; die Larven leben im feuchten Substrat und können zarte Wurzeln schädigen.",
+   "wikipedia": "Trauermücken",
+   "wikipediaStand": 266605863,
+   "botanisch": "Sciaridae"
+  },
+  {
+   "id": "erdfloehe",
+   "name": "Erdflöhe",
+   "art": "schaedling",
+   "symptome": [
+    "frass"
+   ],
+   "pflanzen": "Kohl, Radieschen, Rucola und andere Kreuzblütler",
+   "merkmal": "Winzige springende Käfer; viele kleine runde Löcher in jungen Blättern.",
+   "wikipedia": "Erdflöhe",
+   "wikipediaStand": 269434759,
+   "botanisch": "Psylliodes"
+  },
+  {
+   "id": "frostspanner",
+   "name": "Kleiner Frostspanner",
+   "art": "schaedling",
+   "symptome": [
+    "frass",
+    "tiere"
+   ],
+   "pflanzen": "Obstbäume und andere Laubgehölze",
+   "merkmal": "Grüne Raupen fressen im Frühjahr Knospen und junge Blätter; die Falter fliegen im Spätherbst.",
+   "wikipedia": "Kleiner Frostspanner",
+   "wikipediaStand": 268305904,
+   "botanisch": "Operophtera brumata"
+  },
+  {
+   "id": "echter-mehltau",
+   "name": "Echter Mehltau",
+   "art": "krankheit",
+   "symptome": [
+    "belag"
+   ],
+   "pflanzen": "Viele Pflanzen, z. B. Rosen, Gurken, Zucchini, Äpfel",
+   "merkmal": "Weißer, abwischbarer, mehlartiger Belag vor allem auf der Blattoberseite.",
+   "wikipedia": "Echte Mehltaupilze",
+   "wikipediaStand": 271108322,
+   "botanisch": "Erysiphaceae"
+  },
+  {
+   "id": "falscher-mehltau",
+   "name": "Falscher Mehltau",
+   "art": "krankheit",
+   "symptome": [
+    "belag",
+    "flecken"
+   ],
+   "pflanzen": "Salat, Zwiebeln, Gurken, Wein",
+   "merkmal": "Gräulicher Belag auf der Blattunterseite, oben gelbliche Flecken.",
+   "wikipedia": "Falscher Mehltau",
+   "wikipediaStand": 271151522,
+   "botanisch": "Peronosporales"
+  },
+  {
+   "id": "kraut-braunfaeule",
+   "name": "Kraut- und Braunfäule",
+   "art": "krankheit",
+   "symptome": [
+    "flecken",
+    "faeulnis",
+    "fruechte",
+    "welk"
+   ],
+   "pflanzen": "Kartoffeln und Tomaten",
+   "merkmal": "Braune Flecken auf Blättern und Stängeln, bei Tomaten braune, harte Stellen an den Früchten; breitet sich bei Nässe schnell aus.",
+   "wikipedia": "Phytophthora infestans",
+   "wikipediaStand": 272144897,
+   "botanisch": "Phytophthora infestans"
+  },
+  {
+   "id": "grauschimmel",
+   "name": "Grauschimmel",
+   "art": "krankheit",
+   "symptome": [
+    "belag",
+    "faeulnis",
+    "fruechte"
+   ],
+   "pflanzen": "Erdbeeren, Weintrauben, Salat, viele Zierpflanzen",
+   "merkmal": "Grauer, stäubender Schimmelrasen auf faulenden Stellen.",
+   "wikipedia": "Grauschimmelfäule",
+   "wikipediaStand": 257823189,
+   "botanisch": "Botrytis cinerea"
+  },
+  {
+   "id": "rost",
+   "name": "Rostpilze",
+   "art": "krankheit",
+   "symptome": [
+    "flecken"
+   ],
+   "pflanzen": "Viele Pflanzen, z. B. Rosen, Bohnen, Lauch, Birnen",
+   "merkmal": "Kleine rostrote bis braune Pusteln, meist an der Blattunterseite.",
+   "wikipedia": "Rostpilze",
+   "wikipediaStand": 271933317,
+   "botanisch": "Pucciniales"
+  },
+  {
+   "id": "sternrusstau",
+   "name": "Sternrußtau",
+   "art": "krankheit",
+   "symptome": [
+    "flecken",
+    "gelbeBlaetter"
+   ],
+   "pflanzen": "Nur Rosen",
+   "merkmal": "Schwarzbraune, sternförmig auslaufende Flecken; die Blätter vergilben und fallen ab.",
+   "wikipedia": "Sternrußtau",
+   "wikipediaStand": 261612063,
+   "botanisch": "Diplocarpon rosae"
+  },
+  {
+   "id": "monilia",
+   "name": "Monilia",
+   "art": "krankheit",
+   "symptome": [
+    "faeulnis",
+    "fruechte",
+    "welk"
+   ],
+   "pflanzen": "Kern- und Steinobst",
+   "merkmal": "Fruchtfäule mit ringförmigen Schimmelpolstern oder vertrocknende Blüten und Triebspitzen (Spitzendürre).",
+   "wikipedia": "Monilinia",
+   "wikipediaStand": 260618400,
+   "botanisch": "Monilinia"
+  },
+  {
+   "id": "apfelschorf",
+   "name": "Apfelschorf",
+   "art": "krankheit",
+   "symptome": [
+    "flecken",
+    "fruechte"
+   ],
+   "pflanzen": "Äpfel",
+   "merkmal": "Olivgrüne bis braune Flecken auf Blättern, schorfige Stellen und Risse an den Früchten.",
+   "wikipedia": "Apfelschorf",
+   "wikipediaStand": 254645502,
+   "botanisch": "Venturia inaequalis"
+  },
+  {
+   "id": "kraeuselkrankheit",
+   "name": "Kräuselkrankheit",
+   "art": "krankheit",
+   "symptome": [
+    "verformt"
+   ],
+   "pflanzen": "Pfirsich, Nektarine, Mandel",
+   "merkmal": "Junge Blätter wölben sich blasig, färben sich rötlich und fallen ab.",
+   "wikipedia": "Kräuselkrankheit",
+   "wikipediaStand": 272724443,
+   "botanisch": "Taphrina deformans"
+  },
+  {
+   "id": "kohlhernie",
+   "name": "Kohlhernie",
+   "art": "krankheit",
+   "symptome": [
+    "welk",
+    "kuemmer"
+   ],
+   "pflanzen": "Kohl und andere Kreuzblütler",
+   "merkmal": "Knollige Wucherungen an den Wurzeln; die Pflanzen welken und bleiben klein. Der Erreger hält sich viele Jahre im Boden.",
+   "wikipedia": "Kohlhernie",
+   "wikipediaStand": 265700573,
+   "botanisch": "Plasmodiophora brassicae"
+  },
+  {
+   "id": "feuerbrand",
+   "name": "Feuerbrand",
+   "art": "krankheit",
+   "symptome": [
+    "welk",
+    "verformt"
+   ],
+   "pflanzen": "Kernobst wie Apfel, Birne, Quitte, auch Weißdorn und Feuerdorn",
+   "merkmal": "Blüten und Triebe werden braun-schwarz wie verbrannt, Triebspitzen krümmen sich hakenförmig.",
+   "wikipedia": "Feuerbrand",
+   "wikipediaStand": 271568917,
+   "botanisch": "Erwinia amylovora"
+  },
+  {
+   "id": "schrotschuss",
+   "name": "Schrotschusskrankheit",
+   "art": "krankheit",
+   "symptome": [
+    "flecken",
+    "frass"
+   ],
+   "pflanzen": "Kirschen, Pflaumen, Kirschlorbeer und anderes Steinobst",
+   "merkmal": "Rötlich umrandete Flecken, die herausfallen; zurück bleiben Löcher wie von Schrot.",
+   "wikipedia": "Schrotschusskrankheit",
+   "wikipediaStand": 270477840,
+   "botanisch": "Wilsonomyces carpophilus"
+  },
+  {
+   "id": "birnengitterrost",
+   "name": "Birnengitterrost",
+   "art": "krankheit",
+   "symptome": [
+    "flecken"
+   ],
+   "pflanzen": "Birnen; wechselt mit bestimmten Wacholderarten",
+   "merkmal": "Leuchtend orangerote Flecken auf der Blattoberseite, später Wucherungen an der Unterseite.",
+   "wikipedia": "Birnengitterrost",
+   "wikipediaStand": 270739781,
+   "botanisch": "Gymnosporangium sabinae"
+  },
+  {
+   "id": "russtau",
+   "name": "Rußtau",
+   "art": "krankheit",
+   "symptome": [
+    "belag",
+    "klebrig"
+   ],
+   "pflanzen": "Pflanzen mit Blattläusen, Schildläusen oder Weißer Fliege",
+   "merkmal": "Schwarzer, abwischbarer Belag auf klebrigen Blättern; er wächst auf den Ausscheidungen saugender Insekten.",
+   "wikipedia": "Rußtaupilzartige",
+   "wikipediaStand": 270570972,
+   "botanisch": "Capnodiales"
+  },
+  {
+   "id": "chlorose",
+   "name": "Chlorose (Blattaufhellung)",
+   "art": "stress",
+   "symptome": [
+    "gelbeBlaetter",
+    "kuemmer"
+   ],
+   "pflanzen": "Alle Pflanzen",
+   "merkmal": "Blätter hellen auf oder werden gelb, oft zwischen den grünen Adern. Ursachen sind vielfältig, z. B. Nährstoffmangel, zu kalkhaltiger oder nasser Boden.",
+   "wikipedia": "Chlorose",
+   "wikipediaStand": 258367830
+  }
+ ]
+}

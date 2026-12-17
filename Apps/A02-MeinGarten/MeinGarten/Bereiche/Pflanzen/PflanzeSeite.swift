@@ -50,6 +50,7 @@ private struct PflanzeInhalt: View {
             ErntenAbschnitt(pflanze: pflanze)
             FotoAbschnitt(bilder: pflanze.bilder) { try GartenDienst(kontext: kontext).fotosHinzufuegen($0, zu: pflanze) }
             if !pflanze.notiz.isEmpty { Section("Notiz") { Text(pflanze.notiz) } }
+            GesundheitUndTagebuch(pflanze: pflanze)
             ArbeitenAbschnitt(arbeiten: pflanze.arbeiten ?? [], zuordnung: .pflanze(pflanze.kennung))
             Section {
                 Button("Pflanze löschen", role: .destructive) { fragtLoeschen = true }
@@ -75,5 +76,45 @@ private struct PflanzeInhalt: View {
             Text("Bestandsverlauf, Fotos und Blühbeobachtungen werden mitgelöscht, ihre Arbeiten und Ernten bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen. Wächst sie nur nicht mehr, kannst du stattdessen den Status ändern.")
         }
         .fehlerHinweis($fehler)
+    }
+}
+
+/// Gesundheitsfälle und Tagebucheinträge dieser Pflanze, Etappe MG12.
+private struct GesundheitUndTagebuch: View {
+    let pflanze: Pflanze
+    private enum Blatt: String, Identifiable {
+        case fall, eintrag
+        var id: String { rawValue }
+    }
+
+    @Query(sort: \Gesundheitsfall.angelegtAm, order: .reverse) private var faelle: [Gesundheitsfall]
+    @Query(filter: #Predicate<Tagebucheintrag> { $0.geloeschtAm == nil }, sort: \Tagebucheintrag.datum, order: .reverse) private var eintraege: [Tagebucheintrag]
+    @State private var blatt: Blatt?
+
+    var body: some View {
+        let eigene = faelle.map { ($0, $0.werte) }.filter { $0.1.pflanze == pflanze.kennung }
+        let notizen = eintraege.map { ($0, $0.werte) }.filter { $0.1.bezug == .pflanze(pflanze.kennung) }
+        Section {
+            ForEach(eigene, id: \.0.kennung) { f, w in
+                NavigationLink(value: Ziel.fall(f.kennung)) {
+                    LabeledContent(w.titel, value: w.offen ? "offen" : (w.ausgang?.bezeichnung ?? "abgeschlossen"))
+                }
+                .accessibilityIdentifier("fall-\(w.titel)")
+            }
+            Button { blatt = .fall } label: { Label("Gesundheitsfall anlegen", systemImage: "cross.case") }.accessibilityIdentifier("pflanze-fall")
+            ForEach(notizen.prefix(3), id: \.0.kennung) { e, w in
+                NavigationLink(value: Ziel.eintrag(e.kennung)) { LabeledContent(w.ueberschrift, value: w.datum.formatted(date: .abbreviated, time: .omitted)) }
+            }
+            Button { blatt = .eintrag } label: { Label("Tagebucheintrag schreiben", systemImage: "square.and.pencil") }.accessibilityIdentifier("pflanze-eintrag")
+                // Nicht an der Section: dort schließt sich das Blatt sofort wieder.
+                .sheet(item: $blatt) { b in
+                    switch b {
+                    case .fall: FallFormular(werte: Fallwerte(pflanze: pflanze.kennung, beet: pflanze.beet?.kennung), fall: nil)
+                    case .eintrag: EintragFormular(werte: Eintragswerte(bezug: .pflanze(pflanze.kennung)), eintrag: nil)
+                    }
+                }
+        } header: {
+            Text("Gesundheit und Tagebuch")
+        }
     }
 }

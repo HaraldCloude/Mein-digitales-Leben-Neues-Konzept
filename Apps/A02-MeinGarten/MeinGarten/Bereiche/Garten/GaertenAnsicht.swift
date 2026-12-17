@@ -42,6 +42,8 @@ struct GaertenAnsicht: View {
                         NavigationLink(value: Ziel.anbau) { Label("Gemüse anbauen", systemImage: "calendar") }.accessibilityIdentifier("anbau-oeffnen")
                         NavigationLink(value: Ziel.stauden) { Label("Stauden", systemImage: "camera.macro") }.accessibilityIdentifier("stauden-oeffnen")
                         NavigationLink(value: Ziel.wasserBoden) { Label("Wasser, Boden, Kompost", systemImage: "drop") }.accessibilityIdentifier("boden-oeffnen")
+                        NavigationLink(value: Ziel.gesundheit) { Label("Pflanzengesundheit", systemImage: "cross.case") }.accessibilityIdentifier("gesundheit-oeffnen")
+                        NavigationLink(value: Ziel.tagebuch) { Label("Gartentagebuch", systemImage: "book.closed") }.accessibilityIdentifier("tagebuch-oeffnen")
                         NavigationLink(value: Ziel.archiv) { Label("Archiv", systemImage: "archivebox") }
                         NavigationLink(value: Ziel.vorlagen) { Label("Eigene Beetvorlagen", systemImage: "doc.on.doc") }
                     } label: { Label("Mehr", systemImage: "ellipsis.circle") }
@@ -68,6 +70,12 @@ struct GaertenAnsicht: View {
                 NavigationLink(value: Ziel.wasserBoden) { ThemenKarte(titel: "Wasser, Boden, Kompost", text: "Gießmengen, Messwerte und Düngung", symbol: "drop") }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("boden-oeffnen")
+                NavigationLink(value: Ziel.gesundheit) { ThemenKarte(titel: "Pflanzengesundheit", text: "Beobachtungen, Verdacht und Maßnahmen", symbol: "cross.case") }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("gesundheit-oeffnen")
+                NavigationLink(value: Ziel.tagebuch) { ThemenKarte(titel: "Gartentagebuch", text: "Einträge, Fotos und Rückblicke", symbol: "book.closed") }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("tagebuch-oeffnen")
                 ForEach(gaerten) { garten in
                     NavigationLink(value: Ziel.garten(garten.kennung)) { GartenKarte(garten: garten) }
                         .buttonStyle(.plain)

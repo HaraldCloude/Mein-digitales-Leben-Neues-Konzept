@@ -275,6 +275,18 @@ Arbeitszweig: `feature/mein-garten-mg8` (aus `feature/mein-garten-mg7`).
 - Große Schrift: nach `simctl ui … content_size` immer mit demselben Befehl ohne Wert nachsehen. Er brach einmal mit „Connection interrupted“ ab, und der Durchlauf lief unbemerkt mit normaler Schrift.
 - Noch offen aus M02.05: Gewächshaus und geschützter Anbau, Düngung, Ernteprognose, Erinnerungen aus dem Anbauplan.
 
+## MG12 Pflanzengesundheit und Gartentagebuch in Mein Garten (zur Abnahme)
+Arbeitszweig: `feature/mein-garten-mg12` (aus `feature/mein-garten-mg11`).
+- Werte: `Modelle/Gesundheit.swift` (Fall mit Beobachtungen, Verdacht, Maßnahmen; Regeln in `Fallwerte.hinweise`), `Modelle/Tagebuch.swift` (Eintrag, Fassungen, Papierkorb). Rückblick und Export: `Dienste/Rueckblick.swift`. Speichern und Ereignisse: `Dienste/GartenDienst+Tagebuch.swift`. Ansichten in `Bereiche/Gesundheit/` und `Bereiche/Tagebuch/`.
+- Fall und Eintrag liegen als JSON in `daten` (wie die Kombinationen aus MG11): neue Felder nur freiwillig.
+- Fotos beider: `Gartenbild` mit `zu` = Kennung des Falls oder Eintrags. `FotoAbschnitt` ist seit MG12 allgemein (`GespeichertesFoto`).
+- `GartenDienst.sichern(Fallwerte)` lehnt ein als erledigt eingetragenes, nicht geprüftes Pflanzenschutzmittel ab; die Oberfläche sperrt den Schalter vorher.
+- Neue Ereignisarten für Rückblicke in `GartenDienst.ereignisse(in:)` ergänzen; nur Erledigtes und Gemessenes.
+- `papierkorbAufraeumen` läuft beim Start (`Speicher.erstellen`), nicht in Tests.
+- Testdaten: `-Beispieltagebuch` (schließt `-Beispielgarten` ein).
+- Schadbilder: `Ressourcen/Schadbilder.json` (gelesen von `Modelle/Schadbilder.swift`), Ansichten in `Bereiche/Gesundheit/SchadbilderAnsicht.swift`. Texte selbst formuliert, nie aus Wikipedia kopieren; `wikipediaStand` ist die Artikelfassung.
+- Noch offen aus M02.09 und M02.12: Bilder zu den Schadbildern, Krankheiten per Foto, KI-Zusammenfassung, Vorlagen, Vorher-Nachher, Wetter zum Eintrag, Verknüpfung mit dem Tagebuch in Mein Leben (ML8), Widgets, Statistik und Export der Fälle (MG14).
+
 ## MG11 Stauden in Mein Garten (abgenommen am 17.12.2026)
 Arbeitszweig: `feature/mein-garten-mg11` (aus `feature/mein-garten-mg10`).
 - Werte, Suche und Ideen: `Modelle/Stauden.swift`. Rechnen: `Dienste/Bluehkalender.swift` (Kalender, Lücken, `Standortpruefung`). Ansichten in `Bereiche/Stauden/`.

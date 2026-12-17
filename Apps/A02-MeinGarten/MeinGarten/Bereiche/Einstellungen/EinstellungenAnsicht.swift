@@ -29,6 +29,7 @@ struct EinstellungenAnsicht: View {
                            ("Bibliothek", "Wikipedia (CC BY-SA 4.0), Wikidata (CC0), WCVP Kew Gardens und EIVE 1.0 (CC BY 4.0), Giftliste des BfR"),
                            // Wortlaut vom Dienst für die kostenlose Nutzung vorgegeben.
                            ("Anbau", "Wikipedia und Wikibooks (CC BY-SA 4.0), Mischkultur vor allem aus „List of companion plants“ der englischen Wikipedia"),
+                           ("Schadbilder", "Wikipedia (CC BY-SA 4.0), von Claude zusammengefasst"),
                            ("Bestimmung per Foto", "The image-based plant species identification service used, is based on the Pl@ntNet recognition API")],
             datenHinweis: "Deine Gärten, Pflanzen, Fotos, Arbeiten, Ernten, dein Anbauplan und dein Gartenbestand bleiben auf diesem Gerät. Ins Internet geht die App nur, wenn du es auslöst: Bei „Nachschlagen“ geht der Pflanzenname an Wikipedia und Wikidata, bei der Bestimmung per Foto gehen die gezeigten Fotos ohne Aufnahmeort und dein Zugangsschlüssel an Pl@ntNet. In der App gibt es kein Konto, keine Werbung und keine Auswertung.",
             freigaben: Kamera.vorhanden ? [FreigabeZeile(art: .kamera, stand: { Kamera.freigabe }, anfragen: { await Kamera.anfragen() })] : [],

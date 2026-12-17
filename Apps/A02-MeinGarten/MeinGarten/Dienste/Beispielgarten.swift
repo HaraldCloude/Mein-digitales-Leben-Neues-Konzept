@@ -121,6 +121,41 @@ enum Beispielgarten {
         _ = try? dienst.sichern(w)
     }
 
+    /// MG12: zwei Gesundheitsfälle und ein paar Tagebucheinträge, alles erfunden.
+    @MainActor static func gesundheitUndTagebuch(in kontext: ModelContext) {
+        let dienst = GartenDienst(kontext: kontext)
+        let k = Calendar.current
+        func vor(_ tage: Int) -> Date { k.date(byAdding: .day, value: -tage, to: k.date(bySettingHour: 12, minute: 0, second: 0, of: .now) ?? .now) ?? .now }
+        let tomate = try? dienst.pflanzen().first { $0.name == "Tomate" }
+        let hochbeet = try? dienst.beete().first { $0.name == "Hochbeet Süd" }
+        var f = Fallwerte(titel: "Gelbe Blätter an der Tomate", pflanze: tomate?.kennung, beet: hochbeet?.kennung, begonnenAm: vor(10))
+        f.beobachtungen = [Beobachtung(datum: vor(10), symptome: [.gelbeBlaetter], ausbreitung: .einzeln, notiz: "nur unten"),
+                           Beobachtung(datum: vor(3), symptome: [.gelbeBlaetter, .flecken], ausbreitung: .teil)]
+        f.verdachte = [Verdacht(name: "Kraut- und Braunfäule", art: .krankheit, stand: .vermutet, quelle: "Gartenbuch", datum: vor(3)),
+                       Verdacht(name: "Zu wenig Wasser", art: .stress, stand: .verworfen, datum: vor(9))]
+        f.massnahmen = [Massnahme(art: .hygiene, text: "Untere Blätter abgeschnitten", erledigtAm: vor(3), wirkung: .unklar, angelegtAm: vor(3)),
+                        Massnahme(art: .vorbeugen, text: "Nur noch von unten gießen", angelegtAm: vor(3))]
+        _ = try? dienst.sichern(f)
+        var s = Fallwerte(titel: "Schnecken im Hochbeet", beet: hochbeet?.kennung, begonnenAm: vor(70), abgeschlossenAm: vor(40), ausgang: .eingedaemmt)
+        s.beobachtungen = [Beobachtung(datum: vor(70), symptome: [.frass, .tiere], ausbreitung: .mehrere), Beobachtung(datum: vor(45), symptome: [.frass], ausbreitung: .einzeln)]
+        s.verdachte = [Verdacht(name: "Nacktschnecken", art: .schaedling, stand: .bestaetigt, quelle: "selbst gesehen", datum: vor(70))]
+        s.massnahmen = [Massnahme(art: .mechanisch, text: "Abends abgesammelt", erledigtAm: vor(68), wirkung: .geholfen, angelegtAm: vor(70))]
+        _ = try? dienst.sichern(s)
+
+        func eintrag(_ tage: Int, _ titel: String, _ text: String, _ woerter: [String], _ bezug: Tagebuchbezug = .keiner) -> Tagebucheintrag? {
+            try? dienst.sichern(Eintragswerte(datum: vor(tage), titel: titel, text: text, schlagwoerter: woerter, bezug: bezug), jetzt: vor(tage))
+        }
+        _ = eintrag(2, "Erster Frost", "Heute Morgen war der Rasen **weiß**. Die Kübel stehen jetzt in der Garage.", ["Frost", "Winter"])
+        if let e = eintrag(6, "Tomaten", "Die letzten grünen Tomaten liegen zum Nachreifen im Keller.", ["Tomaten"], tomate.map { .pflanze($0.kennung) } ?? .keiner) {
+            var w = e.werte
+            w.text += " Zwei sind schon rot."
+            _ = try? dienst.sichern(w, in: e, jetzt: vor(4))
+        }
+        let jahrAlt = k.date(byAdding: .year, value: -1, to: vor(0)) ?? vor(365)
+        _ = try? dienst.sichern(Eintragswerte(datum: jahrAlt, titel: "Beete abgedeckt", text: "Laub auf alle Beete verteilt.", schlagwoerter: ["Winter"]), jetzt: jahrAlt)
+        if let alt = eintrag(20, "Alter Entwurf", "Doppelt angelegt.", []) { try? dienst.inDenPapierkorb(alt, jetzt: vor(3)) }
+    }
+
     /// MG10: Gartenplan 25 × 18 m und ein Pflanzplan
     @MainActor private static func plaene(_ dienst: GartenDienst, garten: Garten, hochbeet: UUID?, kraeuter: UUID?) {
         var plan = PlanEntwurf()

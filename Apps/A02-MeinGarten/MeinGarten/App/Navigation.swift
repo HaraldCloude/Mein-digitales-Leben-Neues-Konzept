@@ -86,6 +86,11 @@ enum Ziel: Hashable {
     case stauden
     case standortpruefung
     case mischung(UUID)
+    case gesundheit
+    case fall(UUID)
+    case tagebuch
+    case eintrag(UUID)
+    case papierkorb
 }
 
 extension View {
@@ -119,6 +124,11 @@ extension View {
             case .stauden: StaudenAnsicht()
             case .standortpruefung: StandortpruefungSeite()
             case .mischung(let kennung): MischungSeite(kennung: kennung)
+            case .gesundheit: GesundheitAnsicht()
+            case .fall(let kennung): FallSeite(kennung: kennung)
+            case .tagebuch: TagebuchAnsicht()
+            case .eintrag(let kennung): EintragSeite(kennung: kennung)
+            case .papierkorb: PapierkorbSeite()
             }
         }
     }

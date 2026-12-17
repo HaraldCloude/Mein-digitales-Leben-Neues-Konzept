@@ -15,9 +15,10 @@ final class MeinGartenUITests: XCTestCase {
     }
 
     @MainActor
-    private func starteApp(beispiel: Bool = false, gesperrt: Bool = false, stauden: Bool = false) -> XCUIApplication {
+    private func starteApp(beispiel: Bool = false, gesperrt: Bool = false, stauden: Bool = false, tagebuch: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-Oberflaechentest"] + (beispiel || stauden ? ["-Beispielgarten"] : []) + (stauden ? ["-Beispielstauden"] : []) + (gesperrt ? ["-Gesperrt"] : [])
+        app.launchArguments = ["-Oberflaechentest"] + (beispiel || stauden || tagebuch ? ["-Beispielgarten"] : []) + (stauden ? ["-Beispielstauden"] : [])
+            + (tagebuch ? ["-Beispieltagebuch"] : []) + (gesperrt ? ["-Gesperrt"] : [])
         #if os(macOS)
         app.launchArguments += ["-ApplePersistenceIgnoreState", "YES"]
         #endif
@@ -1525,5 +1526,223 @@ final class MeinGartenUITests: XCTestCase {
                 return true
             }
         } catch { XCTFail("Prüfung (\(name)) lief nicht: \(error)") }
+    }
+
+    // MARK: Pflanzengesundheit und Gartentagebuch, Etappe MG12
+
+    @MainActor
+    private func themaOeffnen(_ kennung: String, titel: String, in app: XCUIApplication) {
+        bereich("Garten", in: app)
+        for _ in 0..<4 where app.buttons["BackButton"].firstMatch.exists { zurueck(in: app) }
+        rolle(zu: kennung, in: app)
+        #if os(iOS)
+        if !app.buttons[kennung].firstMatch.exists { tippe("garten-menue", in: app) }
+        #endif
+        tippe(kennung, in: app)
+        XCTAssertTrue(app.navigationBars[titel].waitForExistence(timeout: 5), "\(titel) öffnet nicht")
+    }
+
+    @MainActor
+    private func schalter(_ kennung: String, in app: XCUIApplication) -> XCUIElement {
+        let element = app.switches[kennung].firstMatch
+        _ = element.waitForExistence(timeout: 3)
+        for _ in 0..<8 where !element.exists || !element.isHittable { app.swipeUp(velocity: .slow) }
+        for _ in 0..<8 where !element.exists || !element.isHittable { app.swipeDown(velocity: .slow) }
+        XCTAssertTrue(element.exists, "\(kennung) fehlt")
+        return element
+    }
+
+    @MainActor
+    private func schalte(_ kennung: String, in app: XCUIApplication) {
+        #if os(iOS)
+        if app.keyboards.firstMatch.exists { app.typeText("\n"); sleep(1) }      // die Tastatur verdeckt auf dem iPad sonst den ersten Tipp
+        #endif
+        let element = schalter(kennung, in: app)
+        let vorher = element.value as? String
+        element.switches.firstMatch.exists ? element.switches.firstMatch.tap() : element.tap()
+        sleep(1)
+        // Auf dem iPad mit Tastatur kam der erste Tipp manchmal nicht an: dann direkt auf den Schalter rechts.
+        if element.value as? String == vorher { element.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap(); sleep(1) }
+        XCTAssertNotEqual(element.value as? String, vorher, "\(kennung) schaltet nicht")
+    }
+
+    @MainActor
+    private func waehle(_ text: String, in picker: String, app: XCUIApplication) {
+        rolle(zu: picker, in: app)
+        tippe(picker, in: app)
+        if !app.buttons[text].firstMatch.waitForExistence(timeout: 3) { app.swipeUp(velocity: .slow) }
+        tippe(text, in: app)
+    }
+
+    @MainActor
+    func testGesundheitsfallAnlegenUndAbschliessen() throws {
+        let app = starteApp(beispiel: true)
+        themaOeffnen("gesundheit-oeffnen", titel: "Pflanzengesundheit", in: app)
+        zeigt("Noch kein Gesundheitsfall", in: app)
+        tippe("fall-anlegen", in: app)
+        schreibe("Weißer Belag", in: "feld-titel", app: app)
+        waehle("Tomate · Hochbeet Süd", in: "wahl-pflanze", app: app)
+        tippe("sichern", in: app)
+        tippe("fall-Weißer Belag", in: app)
+        zeigt("Tomate · Hochbeet Süd", in: app)
+        tippe("beobachtung-eintragen", in: app)
+        schalte("symptom-belag", in: app)
+        waehle("Ein Teil der Pflanze", in: "wahl-ausbreitung", app: app)
+        tippe("sichern", in: app)
+        zeigt("Weißer oder grauer Belag · Ein Teil der Pflanze", in: app)
+        rolle(zu: "aehnlich-echter-mehltau", in: app)
+        tippe("aehnlich-echter-mehltau", in: app)
+        zeigt("mehlartiger Belag", in: app)
+        let quelle = app.descendants(matching: .any)["schadbild-quelle"].firstMatch
+        for _ in 0..<8 where !quelle.exists || !quelle.isHittable { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(quelle.exists, "Quelle fehlt")
+        bildschirmfoto("Schadbild", von: app)
+        rolle(zu: "schadbild-uebernehmen", in: app)
+        tippe("schadbild-uebernehmen", in: app)
+        rolle(zu: "verdacht-Echter Mehltau", in: app)
+        XCTAssertTrue(app.buttons["verdacht-Echter Mehltau"].firstMatch.exists, "Übernahme aus der Sammlung fehlt")
+        let offen = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", "Die Ursache ist nicht bestätigt")).firstMatch
+        let liste = app.collectionViews.containing(.button, identifier: "verdacht-eintragen").firstMatch        // auf dem iPad quer trifft ein Wisch über die ganze App die Seitenleiste
+        for _ in 0..<10 where !offen.exists { liste.swipeDown(velocity: .slow) }       // der Hinweis steht oben
+        XCTAssertTrue(offen.exists, "Hinweis auf die offene Ursache fehlt")
+        rolle(zu: "verdacht-eintragen", in: app)
+        tippe("verdacht-eintragen", in: app)
+        schreibe("Falscher Mehltau", in: "feld-verdacht", app: app)
+        schreibe("Gartenbuch", in: "feld-quelle", app: app)
+        tippe("sichern", in: app)
+        bildschirmfoto("Gesundheitsfall", von: app)
+        rolle(zu: "fall-abschliessen", in: app)
+        tippe("fall-abschliessen", in: app)
+        waehle("Eingedämmt", in: "wahl-ausgang", app: app)
+        tippe("sichern", in: app)
+        rolle(zu: "fall-oeffnen", in: app)
+        XCTAssertTrue(app.buttons["fall-oeffnen"].firstMatch.exists)
+        zurueck(in: app)
+        XCTAssertTrue(app.buttons["fall-Weißer Belag"].firstMatch.waitForNonExistence(timeout: 5), "Abgeschlossenes steht unter „Offen“")
+        teil("Abgeschlossen", in: app)
+        XCTAssertTrue(app.buttons["fall-Weißer Belag"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testPflanzenschutzmittelErstNachPruefung() throws {
+        let app = starteApp(tagebuch: true)
+        themaOeffnen("gesundheit-oeffnen", titel: "Pflanzengesundheit", in: app)
+        tippe("fall-Gelbe Blätter an der Tomate", in: app)
+        zeigt("Breitet sich aus", in: app)
+        rolle(zu: "massnahme-eintragen", in: app)
+        tippe("massnahme-eintragen", in: app)
+        waehle("Pflanzenschutzmittel", in: "wahl-massnahme", app: app)
+        schreibe("Mittel X", in: "feld-massnahme", app: app)
+        XCTAssertFalse(schalter("massnahme-erledigt", in: app).isEnabled, "Erledigt geht schon vor der Prüfung")
+        schalte("pruefung-zulassung", in: app)
+        schalte("pruefung-etikett", in: app)
+        schreibe("7 Tage", in: "feld-wartezeit", app: app)
+        XCTAssertTrue(schalter("massnahme-erledigt", in: app).isEnabled)
+        bildschirmfoto("Pflanzenschutz", von: app)
+        tippe("sichern", in: app)
+        rolle(zu: "massnahme-Mittel X", in: app)
+        XCTAssertTrue(app.buttons["massnahme-Mittel X"].firstMatch.exists)
+        rolle(zu: "nachkontrolle-planen", in: app)
+        tippe("nachkontrolle-planen", in: app)
+        tippe("sichern", in: app)
+        rolle(zu: "nachkontrolle-arbeit", in: app)
+        XCTAssertTrue(app.buttons["nachkontrolle-arbeit"].firstMatch.exists, "Nachkontrolle fehlt bei den Arbeiten")
+    }
+
+    @MainActor
+    func testTagebuchMitFassungUndPapierkorb() throws {
+        let app = starteApp(tagebuch: true)
+        themaOeffnen("tagebuch-oeffnen", titel: "Gartentagebuch", in: app)
+        zeigt("Heute vor einem Jahr", in: app)
+        XCTAssertTrue(app.buttons["eintrag-Beete abgedeckt"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("Chronik", von: app)
+        tippe("eintrag-anlegen", in: app)
+        schreibe("Rosen geschnitten", in: "feld-titel", app: app)
+        schreibe("Rosen, Schnitt", in: "feld-schlagwoerter", app: app)
+        tippe("sichern", in: app)
+        tippe("eintrag-Rosen geschnitten", in: app)
+        zeigt("#Rosen #Schnitt", in: app)
+        tippe("bearbeiten", in: app)
+        schreibe(", Winter, ", in: "feld-schlagwoerter", app: app)      // die Einfügemarke steht mal vorn, mal hinten
+        tippe("sichern", in: app)
+        zeigt("#Winter", in: app)
+        rolle(zu: "fassungen", in: app)
+        tippe("fassungen", in: app)
+        zeigt("#Rosen #Schnitt", in: app)
+        zurueck(in: app)
+        rolle(zu: "eintrag-loeschen", in: app)
+        tippe("eintrag-loeschen", in: app)
+        XCTAssertTrue(app.buttons["eintrag-Rosen geschnitten"].firstMatch.waitForNonExistence(timeout: 5))
+        tippe("tagebuch-menue", in: app)
+        tippeMenue("papierkorb-oeffnen", "Papierkorb", in: app)
+        let zeile = app.descendants(matching: .any)["papierkorb-Rosen geschnitten"].firstMatch
+        XCTAssertTrue(zeile.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["papierkorb-Alter Entwurf"].firstMatch.exists)
+        bildschirmfoto("Papierkorb", von: app)
+        zeile.swipeRight()
+        tippe("Zurückholen", in: app)
+        XCTAssertTrue(zeile.waitForNonExistence(timeout: 5))
+        zurueck(in: app)
+        XCTAssertTrue(app.buttons["eintrag-Rosen geschnitten"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testRueckblickUndExport() throws {
+        let app = starteApp(tagebuch: true)
+        themaOeffnen("tagebuch-oeffnen", titel: "Gartentagebuch", in: app)
+        teil("Rückblick", in: app)
+        waehle("Jahr", in: "wahl-zeitraum", app: app)
+        let jahr = Calendar.current.component(.year, from: Date())
+        zeigt(String(jahr), in: app)
+        zeigt("Pflanzengesundheit", in: app)
+        bildschirmfoto("Rueckblick", von: app)
+        rolle(zu: "rueckblick-uebernehmen", in: app)
+        tippe("rueckblick-uebernehmen", in: app)
+        zeigt("Aus Mein Garten", in: app)
+        tippe("sichern", in: app)
+        teil("Chronik", in: app)
+        rolle(zu: "eintrag-Rückblick \(jahr)", in: app)
+        XCTAssertTrue(app.buttons["eintrag-Rückblick \(jahr)"].firstMatch.exists)
+        tippe("tagebuch-menue", in: app)
+        tippeMenue("tagebuch-export", "Als Markdown exportieren …", in: app)
+        zeigt("schema: meingarten-tagebuch-1", in: app)
+        bildschirmfoto("Export", von: app)
+        tippe("Schließen", in: app)
+    }
+
+    @MainActor
+    func testBarrierefreiheitGesundheitUndTagebuch() throws {
+        continueAfterFailure = true
+        let app = starteApp(tagebuch: true)
+        themaOeffnen("gesundheit-oeffnen", titel: "Pflanzengesundheit", in: app)
+        pruefeBarrierefreiheit("Gesundheit", in: app)
+        tippe("fall-Gelbe Blätter an der Tomate", in: app)
+        pruefeBarrierefreiheit("Fall", in: app)
+        rolle(zu: "beobachtung-eintragen", in: app)
+        tippe("beobachtung-eintragen", in: app)
+        pruefeBarrierefreiheit("Beobachtung", in: app, fenster: true)
+        tippe("Abbrechen", in: app)
+        rolle(zu: "massnahme-eintragen", in: app)
+        tippe("massnahme-eintragen", in: app)
+        waehle("Pflanzenschutzmittel", in: "wahl-massnahme", app: app)
+        pruefeBarrierefreiheit("Maßnahme", in: app, fenster: true)
+        tippe("Abbrechen", in: app)
+        zurueck(in: app)
+        tippe("schadbilder-oeffnen", in: app)
+        pruefeBarrierefreiheit("Schadbilder", in: app)
+        rolle(zu: "schadbild-apfelschorf", in: app)
+        tippe("schadbild-apfelschorf", in: app)
+        pruefeBarrierefreiheit("Schadbild", in: app)
+        themaOeffnen("tagebuch-oeffnen", titel: "Gartentagebuch", in: app)
+        pruefeBarrierefreiheit("Chronik", in: app)
+        rolle(zu: "eintrag-Tomaten", in: app)
+        tippe("eintrag-Tomaten", in: app)
+        pruefeBarrierefreiheit("Eintrag", in: app)
+        zurueck(in: app)
+        teil("Rückblick", in: app)
+        pruefeBarrierefreiheit("Rückblick", in: app)
+        tippe("tagebuch-menue", in: app)
+        tippeMenue("papierkorb-oeffnen", "Papierkorb", in: app)
+        pruefeBarrierefreiheit("Papierkorb", in: app)
     }
 }

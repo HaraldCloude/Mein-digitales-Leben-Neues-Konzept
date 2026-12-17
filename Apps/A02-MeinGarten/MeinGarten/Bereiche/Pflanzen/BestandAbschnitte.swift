@@ -81,11 +81,27 @@ struct BewegungFormular: View {
     }
 }
 
-struct FotoAbschnitt: View {
-    let bilder: [Pflanzenfoto]
+/// Pflanzenfotos (MG5) und Fotos zu Gesundheitsfällen und Tagebucheinträgen (MG12).
+protocol GespeichertesFoto: PersistentModel {
+    var kennung: UUID { get }
+    var aufgenommenAm: Date { get }
+    var bild: Data { get }
+    @MainActor func loeschen(mit dienst: GartenDienst) throws
+}
+
+extension Pflanzenfoto: GespeichertesFoto {
+    func loeschen(mit dienst: GartenDienst) throws { try dienst.loeschen(self) }
+}
+
+extension Gartenbild: GespeichertesFoto {
+    func loeschen(mit dienst: GartenDienst) throws { try dienst.loeschen(self) }
+}
+
+struct FotoAbschnitt<Foto: GespeichertesFoto>: View {
+    let bilder: [Foto]
     let sichern: ([Fotowerkzeug.Foto]) throws -> Void
     @State private var auswahl: [PhotosPickerItem] = []
-    @State private var gezeigt: Pflanzenfoto?
+    @State private var gezeigt: Foto?
     @State private var laedt = false
     @State private var fehler = false
 
@@ -142,8 +158,8 @@ struct FotoAbschnitt: View {
     }
 }
 
-private struct FotoBild: View {
-    let foto: Pflanzenfoto
+private struct FotoBild<Foto: GespeichertesFoto>: View {
+    let foto: Foto
     let laengsteSeite: Int
     var fuellend = true
     @State private var bild: CGImage?
@@ -163,8 +179,8 @@ private struct FotoBild: View {
     }
 }
 
-private struct FotoSeite: View {
-    let foto: Pflanzenfoto
+private struct FotoSeite<Foto: GespeichertesFoto>: View {
+    let foto: Foto
     @Environment(\.modelContext) private var kontext
     @Environment(\.dismiss) private var schliessen
     @State private var fragtLoeschen = false
@@ -192,7 +208,7 @@ private struct FotoSeite: View {
                     Button("Löschen", role: .destructive) {
                         do {
                             schliessen()
-                            try GartenDienst(kontext: kontext).loeschen(foto)
+                            try foto.loeschen(mit: GartenDienst(kontext: kontext))
                         } catch { fehler = true }
                     }
                     Button("Abbrechen", role: .cancel) {}
