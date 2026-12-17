@@ -275,7 +275,7 @@ Arbeitszweig: `feature/mein-garten-mg8` (aus `feature/mein-garten-mg7`).
 - Große Schrift: nach `simctl ui … content_size` immer mit demselben Befehl ohne Wert nachsehen. Er brach einmal mit „Connection interrupted“ ab, und der Durchlauf lief unbemerkt mit normaler Schrift.
 - Noch offen aus M02.05: Gewächshaus und geschützter Anbau, Düngung, Ernteprognose, Erinnerungen aus dem Anbauplan.
 
-## MG10 Gartenplan und Pflanzplan in Mein Garten (gebaut am 17.12.2026, Abnahme offen)
+## MG10 Gartenplan und Pflanzplan in Mein Garten (abgenommen am 17.12.2026)
 Arbeitszweig: `feature/mein-garten-mg10` (aus `feature/mein-garten-mg9`).
 - Rechnen: `Modelle/Plangeometrie.swift` (Meter im Garten, Zentimeter ab Beetmitte im Pflanzplan). Objektarten und Ebenen: `Modelle/Planobjekt.swift`; Plätze, Formel und Abstandsprüfung: `Modelle/Pflanzplan.swift`.
 - Ändern: immer über `Aenderung` und `GartenDienst.anwenden` (`Dienste/GartenDienst+Plan.swift`). Nur so stimmen Rückgängig (`Planverlauf`, gilt bis zum Verlassen der Seite) und die Verknüpfung mit dem Beet.

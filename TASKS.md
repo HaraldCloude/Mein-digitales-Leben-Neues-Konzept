@@ -29,7 +29,7 @@
 - [x] Etappe MG6 abgenommen (Pflanzen per Foto bestimmen), 16.12.2026
 - [x] Etappe MG7 abgenommen (Ernte und Gartenbestand), 16.12.2026
 - [x] Etappe MG8 abgenommen (Gemüse anbauen, Import der Steckbriefe), 16.12.2026
-- [ ] Etappe MG10 abnehmen (Gartenplan und Pflanzplan)
+- [x] Etappe MG10 abgenommen (Gartenplan und Pflanzplan), 17.12.2026
 - [ ] Eingabezeile: Tipp auf die Beschriftung öffnet nach dem Rollen die Eingabe nicht (alle Apps, siehe HANDOVER.md, MG10)
 - [x] Etappe MG9 abgenommen (Pflege, Wasser und Boden, Kompost), 16.12.2026
 - [x] Mein Garten 0.1 (5) mit MG9 zu TestFlight hochgeladen (nur interne Tests), 16.12.2026

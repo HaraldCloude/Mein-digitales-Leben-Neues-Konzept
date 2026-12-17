@@ -2,7 +2,7 @@
 
 - Datum: 17.12.2026
 - Grundlage: Umsetzungsplan (D107), Modulkonzepte M02.02 und M02.03, Entscheidung D124
-- Status: **Abnahme offen**
+- Status: **abgenommen am 17.12.2026**
 
 ## Umfang
 - Gartenplan je Garten: maßstäblich, Zoom, Maßstabsleiste, Nordpfeil, Raster mit Einrasten
@@ -25,4 +25,4 @@
 - Noch nicht enthalten: Objekte gruppieren, Deckkraft je Ebene, eigene Objektvorlagen, Saatband, Übernahme in den Anbauplan; Sonne und Schatten, Varianten, Einlesen und Ausgeben kommen mit MG13.
 
 ## Entscheidung
-Offen.
+**A, abgenommen** durch den Auftraggeber am 17.12.2026.
