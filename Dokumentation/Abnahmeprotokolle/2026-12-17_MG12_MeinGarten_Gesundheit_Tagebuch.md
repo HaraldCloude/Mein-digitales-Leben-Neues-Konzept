@@ -2,7 +2,7 @@
 
 - Datum: 17.12.2026
 - Grundlage: Umsetzungsplan (D107), Modulkonzepte M02.09 und M02.12, Entscheidung D126
-- Status: **zur Abnahme**
+- Status: **abgenommen am 17.12.2026**
 
 ## Umfang
 - „Pflanzengesundheit“ im Bereich „Garten“: Fälle zu Pflanze oder Beet mit Beobachtungen (Symptome, Ausbreitung), Fotos, Verdacht mit Quelle und Stand, Maßnahmen, Nachkontrolle als Gartenarbeit, Abschluss mit Ergebnis; Filter nach Stand und Symptom
@@ -27,4 +27,4 @@
 - Nicht enthalten: Bilder zu den Schadbildern, Krankheiten per Foto, KI-Zusammenfassung, Vorlagen, Vorher-Nachher, Verknüpfung mit dem Tagebuch in Mein Leben (ML8), Statistik (MG14).
 
 ## Entscheidung
-offen
+**A, abgenommen** durch den Auftraggeber am 17.12.2026.

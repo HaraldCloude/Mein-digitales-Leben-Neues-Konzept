@@ -15,7 +15,7 @@ Stand: 14.12.2026
 - P1 Anforderungsanalyse abgenommen (13.12.2026), siehe REQUIREMENTS.md.
 
 ## In Arbeit
-- 17.12.2026 (Mein Garten, MG12 Pflanzengesundheit und Gartentagebuch), `./Scripts/pruefen.sh`: 23 von 23 Schritten grün. Vorher alle Tests von Mein Garten: iPhone 240 von 240, iPad 238 von 240 (zwei neue Tests nachgebessert, danach grün). Zur Abnahme. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.
+- 17.12.2026 (Mein Garten, MG12 Pflanzengesundheit und Gartentagebuch), `./Scripts/pruefen.sh`: 23 von 23 Schritten grün. Vorher alle Tests von Mein Garten: iPhone 240 von 240, iPad 238 von 240 (zwei neue Tests nachgebessert, danach grün). Abgenommen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.
 - 17.12.2026 (Mein Garten, MG11 Stauden), `./Scripts/pruefen.sh`: 22 von 23 Schritten grün. Rot: Mein Garten auf dem iPad, weil der Test-Simulator auf „Apps als Fenster“ stand; zurückgestellt, alle Tests von Mein Garten wiederholt (iPhone 203 von 203, iPad nach zwei Nachbesserungen grün, Einzelheiten im Abnahmeprotokoll). Abgenommen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.
 - 17.12.2026 (Mein Garten, MG10 Gartenplan und Pflanzplan), `./Scripts/pruefen.sh`: 22 von 23 Schritten grün. Rot: ein Test von Mein Leben auf dem iPhone (Karten umsortieren), ohne Änderung an dieser App; der ganze Schritt danach einzeln wiederholt: grün. Abgenommen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac, Zoomen mit zwei Fingern.
 - 16.12.2026 (Mein Garten, MG9 Pflege, Wasser und Boden), `./Scripts/pruefen.sh`: alle 23 Schritte grün, fünf davon nach einer Unterbrechung einzeln ausgeführt, drei erst in der Wiederholung (Einzelheiten im Abnahmeprotokoll). Abgenommen. Nicht geprüft: echte Geräte, Oberfläche auf dem Mac.

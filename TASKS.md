@@ -29,7 +29,7 @@
 - [x] Etappe MG6 abgenommen (Pflanzen per Foto bestimmen), 16.12.2026
 - [x] Etappe MG7 abgenommen (Ernte und Gartenbestand), 16.12.2026
 - [x] Etappe MG8 abgenommen (Gemüse anbauen, Import der Steckbriefe), 16.12.2026
-- [ ] Etappe MG12 zur Abnahme (Pflanzengesundheit und Gartentagebuch), 17.12.2026
+- [x] Etappe MG12 abgenommen (Pflanzengesundheit, Schadbilder und Gartentagebuch), 17.12.2026
 - [x] Etappe MG11 abgenommen (Stauden: Blühkalender, Standort, Gestaltung), 17.12.2026
 - [x] Etappe MG10 abgenommen (Gartenplan und Pflanzplan), 17.12.2026
 - [ ] Eingabezeile: Tipp auf die Beschriftung öffnet nach dem Rollen die Eingabe nicht (alle Apps, siehe HANDOVER.md, MG10)

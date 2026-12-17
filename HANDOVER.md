@@ -275,7 +275,7 @@ Arbeitszweig: `feature/mein-garten-mg8` (aus `feature/mein-garten-mg7`).
 - Große Schrift: nach `simctl ui … content_size` immer mit demselben Befehl ohne Wert nachsehen. Er brach einmal mit „Connection interrupted“ ab, und der Durchlauf lief unbemerkt mit normaler Schrift.
 - Noch offen aus M02.05: Gewächshaus und geschützter Anbau, Düngung, Ernteprognose, Erinnerungen aus dem Anbauplan.
 
-## MG12 Pflanzengesundheit und Gartentagebuch in Mein Garten (zur Abnahme)
+## MG12 Pflanzengesundheit und Gartentagebuch in Mein Garten (abgenommen am 17.12.2026)
 Arbeitszweig: `feature/mein-garten-mg12` (aus `feature/mein-garten-mg11`).
 - Werte: `Modelle/Gesundheit.swift` (Fall mit Beobachtungen, Verdacht, Maßnahmen; Regeln in `Fallwerte.hinweise`), `Modelle/Tagebuch.swift` (Eintrag, Fassungen, Papierkorb). Rückblick und Export: `Dienste/Rueckblick.swift`. Speichern und Ereignisse: `Dienste/GartenDienst+Tagebuch.swift`. Ansichten in `Bereiche/Gesundheit/` und `Bereiche/Tagebuch/`.
 - Fall und Eintrag liegen als JSON in `daten` (wie die Kombinationen aus MG11): neue Felder nur freiwillig.
