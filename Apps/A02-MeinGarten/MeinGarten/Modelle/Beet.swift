@@ -43,6 +43,9 @@ final class Beet {
     @Relationship(deleteRule: .nullify, inverse: \Gartenarbeit.beet) var arbeiten: [Gartenarbeit]?
     @Relationship(deleteRule: .nullify, inverse: \Ernte.beet) var ernten: [Ernte]?
     @Relationship(deleteRule: .nullify, inverse: \Anbau.beet) var anbauten: [Anbau]?
+    /// Wird das Beet gelöscht, bleibt seine Fläche als Zeichnung im Gartenplan.
+    @Relationship(deleteRule: .nullify, inverse: \Planobjekt.beet) var planobjekte: [Planobjekt]?
+    @Relationship(deleteRule: .cascade, inverse: \Pflanzgruppe.beet) var pflanzgruppen: [Pflanzgruppe]?
     @Relationship(deleteRule: .nullify, inverse: \Wassereintrag.beet) var wasser: [Wassereintrag]?
     @Relationship(deleteRule: .nullify, inverse: \Bodenmessung.beet) var messungen: [Bodenmessung]?
     @Relationship(deleteRule: .nullify, inverse: \Bodengabe.beet) var gaben: [Bodengabe]?

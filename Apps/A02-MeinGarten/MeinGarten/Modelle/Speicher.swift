@@ -5,7 +5,7 @@ import SwiftData
 
 enum Speicher {
     /// MG2 (Arbeiten, Verlauf), MG4 (Gärten, Bereiche, Vorlagen), MG5 (Bestand, Fotos, Wünsche, Steckbriefe),
-    /// MG7 (Ernte, Gartenbestand), MG8 (Anbauplan, Anzucht) und MG9 (Arbeitsvorlagen, Wasser, Boden, Kompost) haben nur ergänzt; das übernimmt SwiftData ohne Umstellungsplan.
+    /// MG7 (Ernte, Gartenbestand), MG8 (Anbauplan, Anzucht), MG9 (Arbeitsvorlagen, Wasser, Boden, Kompost) und MG10 (Gartenplan, Pflanzplan) haben nur ergänzt; das übernimmt SwiftData ohne Umstellungsplan.
     enum EigeneDatenV1: VersionedSchema {
         static let versionIdentifier = Schema.Version(1, 0, 0)
         static var models: [any PersistentModel.Type] { 
@@ -13,7 +13,8 @@ enum Speicher {
              Bestandsbewegung.self, Pflanzenfoto.self, Pflanzenwunsch.self, EigenerSteckbrief.self,
              Ernte.self, Verwendung.self, Lagerartikel.self, Lagerbewegung.self, Keimtest.self, Ausleihe.self,
              Anbau.self, Anzucht.self,
-             EigeneArbeitsvorlage.self, Wassereintrag.self, Bodenmessung.self, Bodengabe.self, Kompost.self, Kompostereignis.self]
+             EigeneArbeitsvorlage.self, Wassereintrag.self, Bodenmessung.self, Bodengabe.self, Kompost.self, Kompostereignis.self,
+             Planobjekt.self, Pflanzgruppe.self]
         }
     }
 

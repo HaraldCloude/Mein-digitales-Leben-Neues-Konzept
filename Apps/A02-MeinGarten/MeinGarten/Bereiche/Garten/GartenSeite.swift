@@ -43,6 +43,15 @@ private struct GartenInhalt: View {
                 Section { LifeNotice(.info, "Dieser Garten liegt im Archiv. Seine Arbeiten ruhen.") }
             }
             angaben
+            Section("Gartenplan") {
+                NavigationLink(value: Ziel.gartenplan(garten.kennung)) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        PlanVorschau(garten: garten)
+                        Text(garten.planGroesse == nil ? "Plan anlegen" : "Plan öffnen")
+                    }
+                }
+                .accessibilityIdentifier("gartenplan-oeffnen")
+            }
             Section("Bereiche") {
                 ForEach(garten.obersteBereiche.alsBaum(), id: \.bereich.kennung) { eintrag in
                     NavigationLink(value: Ziel.bereich(eintrag.bereich.kennung)) {
@@ -78,7 +87,7 @@ private struct GartenInhalt: View {
                 Button("Garten löschen", role: .destructive) { fragtLoeschen = true }
                     .accessibilityIdentifier("garten-loeschen")
             } footer: {
-                Text("Duplizieren kopiert Bereiche und Beete ohne Pflanzen und Arbeiten. Im Archiv bleibt alles erhalten, die Arbeiten ruhen so lange.")
+                Text("Duplizieren kopiert Bereiche, Beete und den Gartenplan ohne Pflanzen und Arbeiten. Im Archiv bleibt alles erhalten, die Arbeiten ruhen so lange.")
             }
         }
         .navigationTitle(garten.name)
@@ -107,7 +116,7 @@ private struct GartenInhalt: View {
     private var loeschFolgen: String {
         let beete = anzahl(garten.beete?.count ?? 0, "Beet", "Beete")
         let bereiche = anzahl(garten.bereiche?.count ?? 0, "Bereich", "Bereiche")
-        return "Mit dem Garten gelöscht: \(bereiche), \(beete). Pflanzen und Arbeiten bleiben ohne Zuordnung erhalten. Das Löschen lässt sich nicht rückgängig machen. Willst du den Garten nur ausblenden, nimm „Archivieren“."
+        return "Mit dem Garten gelöscht: \(bereiche), \(beete) und der Gartenplan. Pflanzen und Arbeiten bleiben ohne Zuordnung erhalten. Das Löschen lässt sich nicht rückgängig machen. Willst du den Garten nur ausblenden, nimm „Archivieren“."
     }
 
     @ViewBuilder

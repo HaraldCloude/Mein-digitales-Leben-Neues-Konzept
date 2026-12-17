@@ -50,7 +50,7 @@ extension GartenDienst {
         }
     }
 
-    /// Kopie mit allen Bereichen und Beeten, ohne Pflanzen und Arbeiten.
+    /// Kopie mit allen Bereichen, Beeten und dem Gartenplan, ohne Pflanzen und Arbeiten.
     @discardableResult
     func duplizieren(_ garten: Garten) throws -> Garten {
         try speichernd {
@@ -68,13 +68,16 @@ extension GartenDienst {
                 neu[alt.kennung] = bereich
             }
             for alt in garten.bereiche ?? [] { neu[alt.kennung]?.eltern = alt.eltern.flatMap { neu[$0.kennung] } }
+            var beete: [UUID: Beet] = [:]
             for alt in garten.aktiveBeete {
                 let beet = Beet()
+                beete[alt.kennung] = beet
                 kontext.insert(beet)
                 BeetEntwurf(alt).uebertragen(auf: beet)
                 beet.garten = kopie
                 beet.bereich = alt.bereich.flatMap { neu[$0.kennung] }
             }
+            planKopieren(von: garten, nach: kopie, beete: beete)
             return kopie
         }
     }
@@ -89,6 +92,7 @@ extension GartenDienst {
         try speichernd {
             for arbeit in garten.arbeiten ?? [] { arbeit.garten = nil }
             regenLoesen(von: garten)
+            planEntfernen(mit: garten)
             for beet in garten.beete ?? [] { entfernen(beet) }
             for bereich in garten.bereiche ?? [] {
                 for arbeit in bereich.arbeiten ?? [] { arbeit.bereich = nil }
@@ -105,6 +109,7 @@ extension GartenDienst {
         erntenLoesen(von: beet)
         anbauLoesen(von: beet)
         bodenLoesen(von: beet)
+        planLoesen(von: beet)
         kontext.delete(beet)
     }
 

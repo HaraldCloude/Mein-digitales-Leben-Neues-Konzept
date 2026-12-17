@@ -9,8 +9,9 @@ enum GartenSicherung {
     /// 4 = MG5 (dazu Bestandsverlauf, Fotos, Wunschliste, eigene Steckbriefe),
     /// 5 = MG7 (dazu Ernten mit Verwendung und Fotos, Gartenbestand mit Buchungen, Keimtests und Ausleihen),
     /// 6 = MG8 (dazu Anbauplan und Anzucht),
-    /// 7 = MG9 (dazu Arbeitsvorlagen, Dauer und Anleitung, Wasser, Boden und Kompost).
-    static let datenVersion = 7
+    /// 7 = MG9 (dazu Arbeitsvorlagen, Dauer und Anleitung, Wasser, Boden und Kompost),
+    /// 8 = MG10 (dazu Gartenplan und Pflanzplan).
+    static let datenVersion = 8
 
     struct GesicherterGarten: Codable, Equatable {
         var kennung: UUID
@@ -27,6 +28,11 @@ enum GartenSicherung {
         var favorit: Bool
         var archiviertAm: Date?
         var angelegtAm: Date
+        /// Fehlen bis Version 7.
+        var planBreite: Double?
+        var planTiefe: Double?
+        var planNord: Double?
+        var planEbenen: [Planebene]?
     }
 
     struct GesicherterBereich: Codable, Equatable {
@@ -336,6 +342,18 @@ enum GartenSicherung {
         var kompost: UUID?
     }
 
+    struct GesichertesPlanobjekt: Codable, Equatable {
+        var werte: Planwerte
+        var angelegtAm: Date
+        var garten: UUID?
+    }
+
+    struct GesichertePflanzgruppe: Codable, Equatable {
+        var werte: Pflanzwerte
+        var angelegtAm: Date
+        var beet: UUID?
+    }
+
     struct GesicherterWunsch: Codable, Equatable {
         var kennung: UUID
         var name: String
@@ -385,6 +403,9 @@ enum GartenSicherung {
         var gaben: [GesicherteGabe]?
         var komposte: [GesicherterKompost]?
         var kompostereignisse: [GesichertesKompostereignis]?
+        /// Fehlen bis Version 7.
+        var planobjekte: [GesichertesPlanobjekt]?
+        var pflanzgruppen: [GesichertePflanzgruppe]?
     }
 
     @MainActor static func exportieren(_ kontext: ModelContext) throws -> Data {
@@ -425,7 +446,8 @@ enum GartenSicherung {
                 GesicherterGarten(kennung: $0.kennung, name: $0.name, arten: $0.arten, groesse: $0.groesse, adresse: $0.adresse,
                                   licht: $0.licht, ausrichtung: $0.ausrichtung, mikroklima: $0.mikroklima, zugang: $0.zugang,
                                   wetterort: $0.wetterort, notiz: $0.notiz, favorit: $0.favorit,
-                                  archiviertAm: $0.archiviertAm, angelegtAm: $0.angelegtAm)
+                                  archiviertAm: $0.archiviertAm, angelegtAm: $0.angelegtAm, planBreite: $0.planBreite, planTiefe: $0.planTiefe,
+                                  planNord: $0.planNord, planEbenen: $0.planEbenen == nil ? nil : $0.ebenen)
             },
             bereiche: try dienst.bereiche().map {
                 GesicherterBereich(kennung: $0.kennung, name: $0.name, art: $0.art, groesse: $0.groesse, licht: $0.licht,
@@ -509,7 +531,9 @@ enum GartenSicherung {
             kompostereignisse: try kontext.fetch(FetchDescriptor<Kompostereignis>(sortBy: [SortDescriptor(\.angelegtAm)])).map {
                 GesichertesKompostereignis(kennung: $0.kennung, art: $0.art, wert: $0.wert, datum: $0.datum, notiz: $0.notiz, angelegtAm: $0.angelegtAm,
                                            kompost: $0.kompost?.kennung)
-            })
+            },
+            planobjekte: try dienst.planobjekte().map { GesichertesPlanobjekt(werte: $0.werte, angelegtAm: $0.angelegtAm, garten: $0.garten?.kennung) },
+            pflanzgruppen: try dienst.pflanzgruppen().map { GesichertePflanzgruppe(werte: $0.werte, angelegtAm: $0.angelegtAm, beet: $0.beet?.kennung) })
     }
 
     /// Ersetzt alle Daten durch die gesicherten. Ist die Sicherung nicht lesbar, bleibt alles wie es war.
@@ -536,6 +560,8 @@ enum GartenSicherung {
                 garten.notiz = g.notiz
                 garten.favorit = g.favorit
                 garten.archiviertAm = g.archiviertAm
+                (garten.planBreite, garten.planTiefe, garten.planNord) = (g.planBreite, g.planTiefe, g.planNord ?? 0)
+                garten.planEbenen = try g.planEbenen.map { try JSONEncoder().encode($0) }
                 gaerten[g.kennung] = garten
             }
             var bereiche: [UUID: Gartenbereich] = [:]
@@ -705,6 +731,19 @@ enum GartenSicherung {
                 kontext.insert(neu)
                 (neu.art, neu.wert, neu.datum, neu.notiz) = (g.art, g.wert, g.datum, g.notiz)
                 neu.kompost = g.kompost.flatMap { komposte[$0] }
+            }
+            for g in inhalt.planobjekte ?? [] {
+                let neu = Planobjekt(kennung: g.werte.id, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                neu.werte = g.werte
+                neu.garten = g.garten.flatMap { gaerten[$0] }
+                neu.beet = g.werte.beet.flatMap { beete[$0] }
+            }
+            for g in inhalt.pflanzgruppen ?? [] {
+                let neu = Pflanzgruppe(kennung: g.werte.id, angelegtAm: g.angelegtAm)
+                kontext.insert(neu)
+                neu.werte = g.werte
+                neu.beet = g.beet.flatMap { beete[$0] }
             }
             for g in inhalt.fotos ?? [] {
                 let foto = Pflanzenfoto(kennung: g.kennung, aufgenommenAm: g.aufgenommenAm, bild: g.bild)

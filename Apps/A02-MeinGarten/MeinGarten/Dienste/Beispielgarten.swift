@@ -76,6 +76,45 @@ enum Beispielgarten {
         ernteUndBestand(dienst)
         anbau(dienst, beet: hochbeet)
         pflegeUndBoden(dienst, garten: haus, hochbeet: hochbeet, kraeuter: kraeuter)
+        plaene(dienst, garten: haus, hochbeet: hochbeet, kraeuter: kraeuter)
+    }
+
+    /// MG10: Gartenplan 25 × 18 m und ein Pflanzplan
+    @MainActor private static func plaene(_ dienst: GartenDienst, garten: Garten, hochbeet: UUID?, kraeuter: UUID?) {
+        var plan = PlanEntwurf()
+        (plan.breite, plan.tiefe, plan.nord) = ("25", "18", "20")
+        try? dienst.sichern(plan, in: garten)
+        func objekt(_ art: String, _ x: Double, _ y: Double, _ b: Double, _ t: Double, _ name: String = "", beet: UUID? = nil) -> Planwerte {
+            var w = Planwerte(Objektart.mit(art), bei: Planpunkt(x, y))
+            (w.umriss.breite, w.umriss.tiefe, w.name, w.beet, w.herkunft) = (b, t, name, beet, .gemessen)
+            return w
+        }
+        func linie(_ art: String, _ breite: Double, _ punkte: [Planpunkt]) -> Planwerte {
+            var w = Planwerte(Objektart.mit(art), bei: Planpunkt(0, 0))
+            w.umriss = .gezeichnet(punkte, als: .linie, dicke: breite)
+            return w
+        }
+        var wiese = Planwerte(Objektart.mit("wiese"), bei: Planpunkt(0, 0))
+        wiese.umriss = .gezeichnet([Planpunkt(17, 1), Planpunkt(24, 1), Planpunkt(24, 8), Planpunkt(20, 8)], als: .polygon)
+        let objekte = [
+            objekt("haus", 6, 5, 10, 8), objekt("terrasse", 6, 10.5, 5, 3), objekt("rasen", 13.5, 13, 9, 8), wiese,
+            objekt("obstbaum", 13.5, 13, 4, 4, "Apfelbaum"), objekt("teich", 21.5, 5, 2.5, 2), objekt("gartenhaus", 22.5, 15.5, 3, 3),
+            objekt("hochbeet", 4, 15.5, 1.25, 2, beet: hochbeet), objekt("kraeuterbeet", 6.5, 15.5, 1, 1.5, beet: kraeuter),
+            linie("kurvenweg", 1, [Planpunkt(8.5, 10.5), Planpunkt(8.5, 16), Planpunkt(9, 17.5)]), linie("hecke", 0.75, [Planpunkt(0.5, 17), Planpunkt(0.5, 10)]),
+            linie("wasserleitung", 0.05, [Planpunkt(2, 9), Planpunkt(2, 14), Planpunkt(3.25, 14.5)]), objekt("wasserhahn", 2, 9.25, 0.25, 0.25)
+        ]
+        try? dienst.anwenden(Aenderung(vorher: [], nachher: objekte), in: garten)
+        guard let beet = (garten.beete ?? []).first(where: { $0.kennung == hochbeet }), let umriss = beet.planobjekt?.werte.umriss else { return }
+        let jahr = Calendar.current.component(.year, from: Date())
+        func pflanzen(_ name: String, _ abstand: String, _ anzahl: String) {
+            var e = PflanzgruppeEntwurf()
+            (e.name, e.abstand, e.anzahl) = (name, abstand, anzahl)
+            let w = e.werte(jahr: jahr, plaetze: e.plaetze(in: umriss, neben: beet.pflanzwerte))
+            try? dienst.anwenden(Aenderung(vorher: [], nachher: [w]), in: beet)
+        }
+        pflanzen("Tomate", "50", "4")
+        pflanzen("Salat", "25", "8")
+        pflanzen("Möhre", "10", "20")
     }
 
     /// MG9: Vorlagen, Arbeitszeiten, Wasser, Bodenwerte und Kompost

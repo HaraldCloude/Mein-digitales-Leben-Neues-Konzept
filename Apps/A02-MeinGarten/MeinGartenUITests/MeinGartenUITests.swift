@@ -52,14 +52,44 @@ final class MeinGartenUITests: XCTestCase {
     /// Listen laden Zeilen erst beim Rollen.
     @MainActor
     private func rolle(zu kennung: String, in app: XCUIApplication) {
-        for _ in 0..<16 where !app.buttons[kennung].firstMatch.exists || !app.buttons[kennung].firstMatch.isHittable { app.swipeUp() }
+        let knopf = app.buttons[kennung].firstMatch
+        for _ in 0..<16 where !knopf.exists || !knopf.isHittable { app.swipeUp() }
+        for _ in 0..<6 where !knopf.exists || !knopf.isHittable { app.swipeDown(velocity: .slow) }      // mit Tastatur war der Wisch zu weit
+    }
+
+    /// Rollt die Liste unter dem Pflanzplan; in der Zeichnung selbst würde ein Wisch den Ausschnitt verschieben.
+    @MainActor
+    private func rolleListe(zu kennung: String, in app: XCUIApplication) {
+        let knopf = app.buttons[kennung].firstMatch
+        for _ in 0..<12 where !knopf.exists || !knopf.isHittable {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.85)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.68)))
+        }
     }
 
     @MainActor
     private func schreibe(_ text: String, in feld: String, app: XCUIApplication) {
         let element = app.textFields[feld].firstMatch
-        XCTAssertTrue(element.waitForExistence(timeout: 10), "\(feld) fehlt")
-        element.tap()
+        let gerollt = !element.waitForExistence(timeout: 5)
+        if gerollt {                       // bei großer Schrift steht es weiter unten oder oben
+            for _ in 0..<8 where !element.exists { app.swipeUp(velocity: .slow) }
+            for _ in 0..<12 where !element.exists { app.swipeDown(velocity: .slow) }
+            sleep(2)                                                     // ein Tipp in die rollende Liste hält nur das Rollen an
+        }
+        XCTAssertTrue(element.exists, "\(feld) fehlt")
+        #if os(iOS)
+        let tastatur = app.keyboards.firstMatch
+        for _ in 0..<6 where tastatur.exists && element.exists && element.frame.midY > tastatur.frame.minY - 100 {
+            let unten = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: app.frame.midX, dy: tastatur.frame.minY - 110))
+            unten.press(forDuration: 0.05, thenDragTo: unten.withOffset(CGVector(dx: 0, dy: -90)), withVelocity: .slow, thenHoldForDuration: 0.2)
+        }
+        #endif
+        // Bekannter Fehler (HANDOVER.md, MG10): In herangerollten Zeilen öffnet nur ein Tipp auf das Feld selbst die Eingabe, nicht die Beschriftung.
+        if gerollt || element.frame.height > 80 {
+            for _ in 0..<3 where element.value(forKey: "hasKeyboardFocus") as? Bool != true {      // der erste Tipp kann im Ausrollen untergehen
+                element.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.8)).tap()
+                sleep(1)
+            }
+        } else { element.tap() }
         element.typeText(text)
     }
 
@@ -552,7 +582,10 @@ final class MeinGartenUITests: XCTestCase {
         app.menuItems[text].firstMatch.tap()
         #else
         let knopf = app.buttons[kennung].firstMatch
-        if knopf.waitForExistence(timeout: 5) { knopf.tap() } else { tippe(text, in: app) }
+        if !knopf.waitForExistence(timeout: 5) {                         // langes Menü bei großer Schrift
+            for _ in 0..<4 where !knopf.exists && !app.buttons[text].firstMatch.exists { app.swipeUp(velocity: .slow) }
+        }
+        if knopf.exists { knopf.tap() } else { tippe(text, in: app) }
         #endif
     }
 
@@ -767,6 +800,273 @@ final class MeinGartenUITests: XCTestCase {
         suche("Heckenpflege", in: app)
         tippe("vorlage-Heckenpflege", in: app)
         pruefeBarrierefreiheit("Arbeitsvorlage", in: app)
+    }
+
+    // MARK: Gartenplan und Pflanzplan, Etappe MG10
+
+    @MainActor
+    private func planOeffnen(_ garten: String = "Hausgarten", in app: XCUIApplication) {
+        bereich("Garten", in: app)
+        rolle(zu: "garten-\(garten)", in: app)
+        tippe("garten-\(garten)", in: app)
+        rolle(zu: "gartenplan-oeffnen", in: app)
+        tippe("gartenplan-oeffnen", in: app)
+    }
+
+    /// Tippt an eine Stelle der Zeichnung, 0…1 von links und oben.
+    @MainActor
+    private func tippeInZeichnung(_ x: Double, _ y: Double, _ kennung: String = "plan-zeichnung", in app: XCUIApplication) {
+        app.descendants(matching: .any)[kennung].firstMatch.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
+    }
+
+    /// Ein gezeichnetes Objekt, so wie VoiceOver es findet.
+    @MainActor
+    private func imPlan(_ name: String, in app: XCUIApplication) -> XCUIElement {
+        let e = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name + ", ")).firstMatch
+        XCTAssertTrue(e.waitForExistence(timeout: 5), "\(name) fehlt in der Zeichnung")
+        return e
+    }
+
+    @MainActor
+    private func angaben(_ kennung: String, enthaelt text: String, in app: XCUIApplication) {
+        let e = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@", kennung, text)).firstMatch
+        XCTAssertTrue(e.waitForExistence(timeout: 5), "\(text) fehlt in \(kennung)")
+    }
+
+    @MainActor
+    func testPlanAnlegenUndZeichnen() throws {
+        let app = starteApp(beispiel: true)
+        planOeffnen("Balkon", in: app)
+        tippe("plan-anlegen", in: app)
+        schreibe("0", in: "feld-breite", app: app)
+        XCTAssertFalse(app.buttons["sichern"].firstMatch.isEnabled)
+        tippe("Abbrechen", in: app)
+        tippe("plan-anlegen", in: app)
+        schreibe("6", in: "feld-breite", app: app)
+        schreibe("4", in: "feld-laenge", app: app)
+        bildschirmfoto("PlanAnlegen", von: app)
+        tippe("sichern", in: app)
+        tippe("objekt-einfuegen", in: app)
+        bildschirmfoto("Objektbibliothek", von: app)
+        suche("Tisch", in: app)
+        tippe("art-tisch", in: app)
+        angaben("objekt-angaben", enthaelt: "1,5 × 0,75 m", in: app)
+
+        // Eigener Umriss aus drei Ecken
+        tippe("objekt-einfuegen", in: app)
+        tippe("wahl-zeichnen", in: app)
+        tippe("Selbst zeichnen", in: app)
+        suche("Kies", in: app)
+        tippe("art-kies", in: app)
+        XCTAssertFalse(app.buttons["zeichnen-fertig"].firstMatch.isEnabled)
+        for (x, y) in [(0.3, 0.45), (0.7, 0.45), (0.7, 0.6)] { tippeInZeichnung(x, y, in: app) }
+        angaben("plan-hinweis", enthaelt: "3 Punkte", in: app)
+        bildschirmfoto("PlanZeichnen", von: app)
+        tippe("zeichnen-fertig", in: app)
+        angaben("objekt-angaben", enthaelt: "Kiesfläche", in: app)
+        tippe("plan-zurueck", in: app)
+        XCTAssertTrue(app.descendants(matching: .any)["objekt-angaben"].firstMatch.waitForNonExistence(timeout: 5))
+        tippe("plan-wiederholen", in: app)
+        tippeMenue(in: app, menue: "plan-menue", "plan-liste", "Alle Objekte")
+        XCTAssertTrue(app.buttons["liste-Kiesfläche"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["liste-Tisch"].firstMatch.exists)
+    }
+
+    @MainActor
+    private func tippeMenue(in app: XCUIApplication, menue: String, _ kennung: String, _ text: String) {
+        tippe(menue, in: app)
+        tippeMenue(kennung, text, in: app)
+    }
+
+    @MainActor
+    private func waehleImPlan(_ name: String, in app: XCUIApplication) {
+        tippeMenue(in: app, menue: "plan-menue", "plan-liste", "Alle Objekte")
+        rolle(zu: "liste-\(name)", in: app)
+        tippe("liste-\(name)", in: app)
+        angaben("objekt-angaben", enthaelt: name, in: app)
+    }
+
+    @MainActor
+    func testObjektBearbeitenSchiebenSperren() throws {
+        let app = starteApp(beispiel: true)
+        planOeffnen(in: app)
+        _ = app.buttons["plan-menue"].firstMatch.waitForExistence(timeout: 5)
+        bildschirmfoto("Gartenplan", von: app)
+        waehleImPlan("Teich", in: app)
+        bildschirmfoto("GartenplanAuswahl", von: app)
+        tippe("objekt-bearbeiten", in: app)
+        let breite = app.textFields["feld-breite"].firstMatch
+        rolle(zu: "wahl-form", in: app)
+        XCTAssertTrue(breite.waitForExistence(timeout: 5))
+        breite.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
+        breite.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 6) + "3")
+        bildschirmfoto("ObjektBearbeiten", von: app)
+        tippe("sichern", in: app)
+        angaben("objekt-angaben", enthaelt: "3 × 2 m", in: app)
+        tippe("schieben-links", in: app)
+        tippeMenue(in: app, menue: "objekt-menue", "objekt-sperren", "Sperren")
+        angaben("objekt-angaben", enthaelt: "gesperrt", in: app)
+        XCTAssertFalse(app.buttons["schieben-links"].firstMatch.isEnabled)
+        tippeMenue(in: app, menue: "objekt-menue", "objekt-sperren", "Entsperren")
+        tippeMenue(in: app, menue: "objekt-menue", "objekt-loeschen", "Löschen")
+        XCTAssertTrue(app.descendants(matching: .any)["objekt-angaben"].firstMatch.waitForNonExistence(timeout: 5))
+        tippe("plan-zurueck", in: app)
+        waehleImPlan("Teich", in: app)
+        tippe("zoom-groesser", in: app)
+        tippe("zoom-groesser", in: app)
+        bildschirmfoto("GartenplanZoom", von: app)
+        tippe("zoom-ganz", in: app)
+    }
+
+    /// Ziehen mit dem Finger verschiebt das gewählte Objekt.
+    @MainActor
+    func testObjektMitDemFingerVerschieben() throws {
+        let app = starteApp(beispiel: true)
+        planOeffnen("Balkon", in: app)
+        tippe("plan-anlegen", in: app)
+        schreibe("4", in: "feld-breite", app: app)
+        schreibe("4", in: "feld-laenge", app: app)
+        tippe("sichern", in: app)
+        tippe("objekt-einfuegen", in: app)
+        suche("Tisch", in: app)
+        tippe("art-tisch", in: app)
+        let mitte = imPlan("Tisch", in: app).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        mitte.press(forDuration: 0.1, thenDragTo: mitte.withOffset(CGVector(dx: 60, dy: 60)), withVelocity: .slow, thenHoldForDuration: 0.2)
+        tippeMenue(in: app, menue: "plan-menue", "plan-liste", "Alle Objekte")
+        let tisch = app.buttons["liste-Tisch"].firstMatch
+        XCTAssertTrue(tisch.waitForExistence(timeout: 5))
+        XCTAssertFalse(tisch.label.contains("1,25 m von links"), tisch.label)           // dort lag er nach dem Einfügen
+        tippe("blatt-schliessen", in: app)
+        tippe("plan-zurueck", in: app)
+        tippeMenue(in: app, menue: "plan-menue", "plan-liste", "Alle Objekte")
+        XCTAssertTrue(tisch.waitForExistence(timeout: 5))
+        XCTAssertTrue(tisch.label.contains("1,25 m von links"), tisch.label)
+    }
+
+    @MainActor
+    func testEbenenUndFlaechen() throws {
+        let app = starteApp(beispiel: true)
+        planOeffnen(in: app)
+        tippeMenue(in: app, menue: "plan-menue", "plan-flaechen", "Flächen")
+        XCTAssertTrue(app.descendants(matching: .any)["flaeche-gesamt"].firstMatch.waitForExistence(timeout: 5))
+        bildschirmfoto("PlanFlaechen", von: app)
+        zeigt("Nicht eingeteilt", in: app)
+        rolle(zu: "beet-groesse-Kräuterbeet", in: app)
+        tippe("blatt-schliessen", in: app)
+        tippeMenue(in: app, menue: "plan-menue", "plan-ebenen", "Ebenen")
+        bildschirmfoto("PlanEbenen", von: app)
+        let schalter = app.switches["sichtbar-Gehölze"].firstMatch
+        for _ in 0..<6 where !schalter.exists || !schalter.isHittable { app.swipeUp() }
+        schalter.switches.firstMatch.exists ? schalter.switches.firstMatch.tap() : schalter.tap()
+        wait(for: [expectation(for: NSPredicate(format: "value == '0'"), evaluatedWith: schalter)], timeout: 5)
+        tippe("blatt-schliessen", in: app)
+        bildschirmfoto("GartenplanOhneBaum", von: app)
+        tippeMenue(in: app, menue: "plan-menue", "plan-messen", "Abstand messen")
+        tippeInZeichnung(0.3, 0.5, in: app)
+        tippeInZeichnung(0.7, 0.5, in: app)
+        angaben("plan-hinweis", enthaelt: "Abstand:", in: app)
+        tippe("messen-fertig", in: app)
+    }
+
+    @MainActor
+    private func pflanzplanOeffnen(_ beet: String, in app: XCUIApplication) {
+        bereich("Garten", in: app)
+        rolle(zu: "garten-Hausgarten", in: app)
+        tippe("garten-Hausgarten", in: app)
+        rolle(zu: "beet-\(beet)", in: app)
+        tippe("beet-\(beet)", in: app)
+        rolle(zu: "pflanzplan-oeffnen", in: app)
+        tippe("pflanzplan-oeffnen", in: app)
+    }
+
+    @MainActor
+    func testPflanzplan() throws {
+        let app = starteApp(beispiel: true)
+        pflanzplanOeffnen("Hochbeet Süd", in: app)
+        _ = app.buttons["pflanzen-setzen"].firstMatch.waitForExistence(timeout: 5)
+        bildschirmfoto("Pflanzplan", von: app)
+        rolleListe(zu: "aktionen-Möhre", in: app)
+        bildschirmfoto("PflanzplanListe", von: app)
+        zurueck(in: app)
+        zurueck(in: app)
+        rolle(zu: "beet-Kräuterbeet", in: app)
+        tippe("beet-Kräuterbeet", in: app)
+        rolle(zu: "pflanzplan-oeffnen", in: app)
+        tippe("pflanzplan-oeffnen", in: app)
+        tippe("pflanzen-setzen", in: app)
+        schreibe("Petersilie", in: "feld-name", app: app)
+        XCTAssertFalse(app.buttons["sichern"].firstMatch.isEnabled)                    // Reihen brauchen einen Abstand
+        schreibe("20", in: "feld-abstand", app: app)
+        rolle(zu: "freie-plaetze", in: app)
+        bildschirmfoto("PflanzenSetzen", von: app)
+        tippe("sichern", in: app)
+        angaben("gruppe-Petersilie", enthaelt: "28 Plätze", in: app)
+        // Einen Platz antippen und entfernen: Die Mitte des Beetes ist bepflanzt.
+        imPlan("Petersilie", in: app).coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5)).tap()
+        rolleListe(zu: "platz-entfernen", in: app)
+        bildschirmfoto("PlatzGewaehlt", von: app)
+        tippe("platz-entfernen", in: app)
+        angaben("gruppe-Petersilie", enthaelt: "27 Plätze", in: app)
+        tippe("plan-zurueck", in: app)
+        angaben("gruppe-Petersilie", enthaelt: "28 Plätze", in: app)
+    }
+
+    @MainActor
+    func testPflanzplanOhneMasse() throws {
+        let app = starteApp(beispiel: true)
+        planOeffnen(in: app)
+        waehleImPlan("Kräuterbeet", in: app)
+        tippeMenue(in: app, menue: "objekt-menue", "objekt-loeschen", "Aus dem Plan nehmen")
+        zurueck(in: app)
+        rolle(zu: "beet-Kräuterbeet", in: app)
+        tippe("beet-Kräuterbeet", in: app)
+        rolle(zu: "pflanzplan-oeffnen", in: app)
+        tippe("pflanzplan-oeffnen", in: app)
+        rolle(zu: "masse-sichern", in: app)
+        XCTAssertFalse(app.buttons["masse-sichern"].firstMatch.isEnabled)
+        schreibe("1", in: "feld-breite", app: app)
+        schreibe("2", in: "feld-laenge", app: app)
+        bildschirmfoto("BeetMasse", von: app)
+        rolle(zu: "masse-sichern", in: app)
+        tippe("masse-sichern", in: app)
+        tippe("pflanzen-setzen", in: app)
+        rolle(zu: "wahl-anordnung", in: app)
+        tippe("wahl-anordnung", in: app)
+        tippe("Einzeln setzen", in: app)
+        schreibe("Dill", in: "feld-name", app: app)
+        tippe("sichern", in: app)
+        angaben("platz-angaben", enthaelt: "50 cm von links, 100 cm von oben", in: app)
+    }
+
+    @MainActor
+    func testBarrierefreiheitPlaene() throws {
+        continueAfterFailure = true
+        let app = starteApp(beispiel: true)
+        planOeffnen(in: app)
+        pruefeBarrierefreiheit("Gartenplan", in: app)
+        waehleImPlan("Teich", in: app)
+        pruefeBarrierefreiheit("Gartenplan mit Auswahl", in: app)
+        tippe("objekt-bearbeiten", in: app)
+        pruefeBarrierefreiheit("Objekt bearbeiten", in: app, fenster: true)
+        tippe("Abbrechen", in: app)
+        tippe("objekt-einfuegen", in: app)
+        pruefeBarrierefreiheit("Objektbibliothek", in: app, fenster: true)
+        tippe("blatt-schliessen", in: app)
+        for (kennung, text) in [("plan-ebenen", "Ebenen"), ("plan-flaechen", "Flächen")] {
+            tippeMenue(in: app, menue: "plan-menue", kennung, text)
+            pruefeBarrierefreiheit(text, in: app, fenster: true)
+            tippe("blatt-schliessen", in: app)
+        }
+    }
+
+    @MainActor
+    func testBarrierefreiheitPflanzplan() throws {
+        continueAfterFailure = true
+        let app = starteApp(beispiel: true)
+        pflanzplanOeffnen("Hochbeet Süd", in: app)
+        pruefeBarrierefreiheit("Pflanzplan", in: app)
+        tippe("pflanzen-setzen", in: app)
+        pruefeBarrierefreiheit("Pflanzen setzen", in: app, fenster: true)
     }
 
     // MARK: Bestimmung per Foto, Etappe MG6

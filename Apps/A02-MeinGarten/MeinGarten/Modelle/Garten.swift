@@ -26,6 +26,14 @@ final class Garten {
     /// Gesetzt, solange der Garten im Archiv liegt.
     var archiviertAm: Date?
     var angelegtAm: Date = Date.now
+    /// Gartenplan (MG10) in Metern; `nil` = noch kein Plan.
+    var planBreite: Double?
+    var planTiefe: Double?
+    /// Richtung des Nordpfeils in Grad, im Uhrzeigersinn ab oben.
+    var planNord: Double = 0
+    /// [Planebene] als JSON; `nil` = mitgelieferte Ebenen.
+    var planEbenen: Data?
+    @Relationship(deleteRule: .cascade, inverse: \Planobjekt.garten) var planobjekte: [Planobjekt]?
     @Relationship(deleteRule: .nullify, inverse: \Gartenbereich.garten) var bereiche: [Gartenbereich]?
     @Relationship(deleteRule: .nullify, inverse: \Beet.garten) var beete: [Beet]?
     @Relationship(deleteRule: .nullify, inverse: \Gartenarbeit.garten) var arbeiten: [Gartenarbeit]?

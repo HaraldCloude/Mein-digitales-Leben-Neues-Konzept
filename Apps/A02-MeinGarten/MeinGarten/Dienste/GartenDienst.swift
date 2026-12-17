@@ -30,6 +30,7 @@ struct GartenDienst {
             entwurf.uebertragen(auf: beet)
             let gewaehlt = try entwurf.garten.flatMap { k in try gaerten().first { $0.kennung == k } }
             beet.garten = try gewaehlt ?? beet.garten ?? standardGarten()
+            planMitnehmen(beet)
             beet.bereich = try bereiche().first { $0.kennung == entwurf.bereich && $0.garten == beet.garten }
             return beet
         }
@@ -107,6 +108,8 @@ struct GartenDienst {
 
     /// Löscht ohne zu speichern, damit das Wiederherstellen einer Sicherung ganz oder gar nicht passiert.
     func leeren() throws {
+        for objekt in try planobjekte() { kontext.delete(objekt) }
+        for gruppe in try pflanzgruppen() { kontext.delete(gruppe) }
         for vorlage in try eigeneVorlagen() { kontext.delete(vorlage) }
         for eintrag in try wasser() { kontext.delete(eintrag) }
         for messung in try messungen() { kontext.delete(messung) }

@@ -182,7 +182,7 @@ Nur die Datenarten, die sich aus APP_KATALOG.md ergeben. Felder, Beziehungen und
 
 | App | Eigene Daten | Liefert an andere Apps (Austauschablage) |
 |---|---|---|
-| A02 Mein Garten (MG9 gebaut: siehe 5.1) | Pflanzen, Beete, Gartenarbeiten mit Erinnerung, Ernten | Tagesaufgaben (z. B. gießen) → Mein Leben; Ernte → Meine Küche |
+| A02 Mein Garten (MG10 gebaut: siehe 5.1) | Pflanzen, Beete, Gartenarbeiten mit Erinnerung, Ernten | Tagesaufgaben (z. B. gießen) → Mein Leben; Ernte → Meine Küche |
 | A05 Meine Küche | Rezepte, Vorrat, Essensplan | Fehlende Zutaten → Mein Einkauf |
 | A06 Mein Einkauf | Einkaufslisten mit Einträgen | Einkaufsausgaben → Meine Finanzen |
 | A07 Meine Finanzen | Einnahmen und Ausgaben (nur selbst eingetragen); Monatsübersicht wird berechnet, nicht gespeichert | – |
@@ -194,7 +194,7 @@ Nur die Datenarten, die sich aus APP_KATALOG.md ergeben. Felder, Beziehungen und
 
 Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Health in iCloud abzulegen. Das ist ein weiterer Grund, sie nur anzuzeigen und nicht zu kopieren. Genau geprüft wird das vor dem Bau von A03.
 
-### 5.1 Mein Garten (A02), Stand MG9
+### 5.1 Mein Garten (A02), Stand MG10
 - **Garten:** Kennung, Name, Arten (mehrere möglich), Größe in m², Adresse, Licht, Ausrichtung, Wind und Mikroklima, Zugang, Wetterort (Name des Ortes in Mein Wetter), Notiz, Favorit, archiviert am, angelegt am. Pflicht ist nur der Name.
 - **Gartenbereich:** Kennung, Name, Art, Größe, Licht, Notiz, angelegt am, Garten, übergeordneter Bereich (freiwillig, nie im Kreis).
 - **Beet:** Kennung, Name, Typen (mehrere möglich), Größe, Höhe in cm, Lage, Nutzung, Zugang, Notiz, Favorit, archiviert am, angelegt am, Garten, Bereich (freiwillig, im selben Garten). Die alte Art aus MG1 bis MG3 bleibt gespeichert und wurde in Typen übernommen.
@@ -220,6 +220,9 @@ Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Hea
 - **Bodenmessung (MG9):** Kennung, Messgröße, eigener Name, Wert, Einheit, Datum, Verfahren, Tiefe in cm, Notiz, Beetname als Kopie, angelegt am, Beet. Nur gleiche Größe mit gleicher Einheit bildet eine Reihe.
 - **Bodengabe (MG9):** Kennung, Art (Dünger, Kompost, Kalk, Mulch, sonstiges), Name, Menge (freiwillig), Einheit, Datum, aus dem Bestand, Notiz, Beetname als Kopie, angelegt am, Beet.
 - **Kompost (MG9):** Kennung, Name, Standort, begonnen am, Stand (nur von Hand), Notiz, angelegt am. **Kompostereignis (MG9):** Kennung, Art, Wert in Litern oder °C (freiwillig), Datum, Notiz, angelegt am, Kompost; wird mit ihm gelöscht.
+- **Gartenplan (MG10):** Der Garten hat dazu Breite und Länge des Plans in m, die Richtung des Nordpfeils und die Ebenen (Reihenfolge, sichtbar, gesperrt, eigene). Ohne Breite und Länge gibt es keinen Plan.
+- **Planobjekt (MG10):** Kennung, Garten, Beet (freiwillig) und der Inhalt als JSON: Art, Name, Form mit Lage, Maßen in m, Drehung und Punkten, Höhe, Material, Farbe, Ebene, Herkunft der Maße, Genauigkeit in cm, Notiz, gesperrt, Rang. Wird ein Beet gelöscht, bleibt die Zeichnung mit seinem Namen stehen; mit dem Garten wird sie gelöscht. Ein Beet steht höchstens einmal im Plan.
+- **Pflanzgruppe (MG10):** Kennung, Beet und der Inhalt als JSON: Name, Sorte, Steckbrief, Pflanzabstand in cm (freiwillig), Jahr, mehrjährig, Plätze in cm ab der Beetmitte, Notiz. Wird mit dem Beet gelöscht. Sie ändert weder Pflanzenbestand noch Anbauplan.
 - Beete haben seit MG9 zusätzlich Bodenart, Humus, Verdichtung, Wasserabzug und eine Bodennotiz (alle freiwillig).
 - Mengen haben höchstens zwei Nachkommastellen. Zusammengezählt werden nur g mit kg und ml mit l, nie Stück mit Gewicht.
 - **Gartenarbeit:** Kennung, Titel, Art, fällig am (Tag, gespeichert als 12 Uhr), Wiederholung (Text, z. B. `tage:3`), erinnern, abgeschlossen, angelegt am, Garten, Bereich, Beet oder Pflanze (höchstens eines; keines = alle Gärten). Seit MG9 dazu: Vorlage, Schritte (Kopie), geschätzte Minuten, laufende Zeitmessung (Beginn und gesammelte Sekunden). Arbeiten in archivierten Gärten und Beeten ruhen.
@@ -227,7 +230,7 @@ Hinweis zu Meine Gesundheit: Apple erlaubt nicht, Gesundheitsdaten aus Apple Hea
 - Wird ein Beet oder eine Pflanze gelöscht, bleiben Pflanzen und Arbeiten ohne diese Zuordnung erhalten. Wird eine Arbeit gelöscht, bleibt ihr Verlauf.
 - Austausch (MG3, keine neuen eigenen Daten): liest `garten` aus der Ablage von Mein Wetter (Ort, Liter je m², Begründung, Frost, Stand; gilt nur am selben Tag) und meldet offene Arbeiten bis 14 Tage im Voraus als Tagesaufgaben.
 - Der Speicher liegt im eigenen Ordner der App, nicht in der App-Gruppe (D106).
-- Die Sicherung enthält alles (Datenversion 7, auch Fotos; Versionen 1 bis 6 bleiben lesbar).
+- Die Sicherung enthält alles (Datenversion 8, auch Fotos; Versionen 1 bis 7 bleiben lesbar).
 
 ## 6. Abgleich zwischen den eigenen Geräten (iCloud)
 

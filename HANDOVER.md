@@ -275,6 +275,17 @@ Arbeitszweig: `feature/mein-garten-mg8` (aus `feature/mein-garten-mg7`).
 - Große Schrift: nach `simctl ui … content_size` immer mit demselben Befehl ohne Wert nachsehen. Er brach einmal mit „Connection interrupted“ ab, und der Durchlauf lief unbemerkt mit normaler Schrift.
 - Noch offen aus M02.05: Gewächshaus und geschützter Anbau, Düngung, Ernteprognose, Erinnerungen aus dem Anbauplan.
 
+## MG10 Gartenplan und Pflanzplan in Mein Garten (gebaut am 17.12.2026, Abnahme offen)
+Arbeitszweig: `feature/mein-garten-mg10` (aus `feature/mein-garten-mg9`).
+- Rechnen: `Modelle/Plangeometrie.swift` (Meter im Garten, Zentimeter ab Beetmitte im Pflanzplan). Objektarten und Ebenen: `Modelle/Planobjekt.swift`; Plätze, Formel und Abstandsprüfung: `Modelle/Pflanzplan.swift`.
+- Ändern: immer über `Aenderung` und `GartenDienst.anwenden` (`Dienste/GartenDienst+Plan.swift`). Nur so stimmen Rückgängig (`Planverlauf`, gilt bis zum Verlassen der Seite) und die Verknüpfung mit dem Beet.
+- Die Maße eines Beetes stehen nur in seinem Planobjekt, auch wenn der Garten keinen Plan hat. `Beet.groesse` ändert sich nur durch den Knopf „… eintragen“.
+- Wer ein Beet löscht, muss `planLoesen(von:)` aufrufen; beim Wechsel des Gartens `planMitnehmen`.
+- Ansichten in `Bereiche/Plan/`: `Zeichenflaeche` (Zoom, Verschieben, Ziehen) wird von beiden Plänen benutzt, `PlanBild` zeichnet Plan und Vorschau. Die Zeichnung selbst kann VoiceOver nicht lesen, deshalb `elemente` und die Liste „Alle Objekte“.
+- Startmaße der Objekte und der Randabstand von 15 cm sind Vorschläge von Claude, keine Norm. Pflanzabstände liefert die App nicht, weil die freigegebenen Quellen keine enthalten; sie kommen aus eigenen Steckbriefen oder von Hand.
+- Bekannter Fehler, älter als MG10 und in allen drei Apps: Erscheint eine `EingabeZeile` (LifeDesign) erst durch Rollen, öffnet ein Tipp auf die Beschriftung die Eingabe nicht, ein Tipp auf das Feld selbst schon. Der Tipp kommt an, aber das Setzen von `aktiv` wirkt nicht; auch verzögertes Setzen half nicht.
+- Noch offen aus M02.02 und M02.03: Objekte gruppieren, Deckkraft je Ebene, eigene Objektvorlagen, Saatband, Übernahme in den Anbauplan; Sonne und Schatten, Varianten, frühere Stände, Einlesen und Ausgeben kommen mit MG13.
+
 ## MG9 Pflege, Wasser und Boden in Mein Garten (abgenommen am 16.12.2026)
 Arbeitszweig: `feature/mein-garten-mg9` (aus `feature/mein-garten-mg8`).
 - Vorlagen: `Ressourcen/Arbeitsvorlagen.json`, gelesen von `Modelle/Arbeitsvorlage.swift`; dort steht auch der Text zu § 39 BNatSchG mit Quelle (gelesen am 16.12.2026). Die Schritte hat Claude allgemein formuliert, sie stammen nicht aus einer geprüften Quelle. Alle Vorlagen beginnen mit 15 Minuten als Schätzung (`anfangsMinuten`).

@@ -81,6 +81,8 @@ enum Ziel: Hashable {
     case wasserBoden
     case beetBoden(UUID)
     case kompost(UUID)
+    case gartenplan(UUID)
+    case pflanzplan(UUID)
 }
 
 extension View {
@@ -109,6 +111,8 @@ extension View {
             case .wasserBoden: WasserBodenAnsicht()
             case .beetBoden(let kennung): BeetBodenSeite(kennung: kennung)
             case .kompost(let kennung): KompostSeite(kennung: kennung)
+            case .gartenplan(let kennung): GartenplanSeite(kennung: kennung)
+            case .pflanzplan(let kennung): PflanzplanSeite(kennung: kennung)
             }
         }
     }

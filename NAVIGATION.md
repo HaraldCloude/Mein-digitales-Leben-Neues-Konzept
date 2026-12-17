@@ -90,7 +90,7 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 - Liste der aktiven DWD-Warnungen für alle gespeicherten Orte, die schwerste zuerst. Tippen zeigt den vollständigen Warntext. [Vorschlag]
 - Ohne Warnung: Hinweis „Keine Warnungen“. [Vorschlag]
 
-## 3a. Mein Garten (A02), Stand MG9
+## 3a. Mein Garten (A02), Stand MG10
 - Bereiche: **Arbeiten** (Start), **Garten**, **Pflanzen**, **Ernte** (seit MG7), **Einstellungen**.
 - Garten: eine Karte je Garten, Suche über Gärten, Bereiche und Beete, Menü mit Archiv und eigenen Beetvorlagen. Karte → Garten (Angaben, Bereiche als Baum, Beete, Fläche, Arbeiten) → Bereich oder Beet.
 - Arbeiten: Überfällig, Heute, Demnächst; von dort zum Verlauf und zur einzelnen Arbeit. Beet- und Pflanzenseiten zeigen ihre Arbeiten.
@@ -100,6 +100,8 @@ Mein Leben öffnen → „Heute“ → Kachel „Tägliche Aufgaben“ → „Gi
 - Gemüse anbauen (MG8): Karte oben im Bereich „Garten“ und Eintrag im Menü. Umschalter **Kalender** (nach Monat), **Plan** (nach Jahr und Beet) und **Anzucht**. Von Plan und Beetseite geht es zu Fruchtfolge und Nachbarn des Beets.
 - Pflege (MG9): Menü „Mehr“ im Bereich „Arbeiten“ mit **Arbeitsvorlagen** und **Urlaubsvertretung**. Die Seite einer Arbeit hat Zeitmessung und Schritte; Einträge im Verlauf öffnen die Einzelheiten der Ausführung.
 - Wasser, Boden, Kompost (MG9): zweite Karte oben im Bereich „Garten“ und Eintrag im Menü. Umschalter **Wasser**, **Boden**, **Kompost**. Die Beetseite führt zu Boden und Wasser des Beets.
+- Gartenplan (MG10): auf der Seite eines Gartens mit kleiner Vorschau. Oben Rückgängig, Wiederholen, Menü „Mehr“ (**Alle Objekte**, **Ebenen**, **Flächen**, **Abstand messen**, Anzeige, Größe und Norden, Plan löschen) und „+“ für die Objektbibliothek. Ein gewähltes Objekt wird unter dem Plan bearbeitet; von einem Beet geht es zum Beet und zum Pflanzplan.
+- Pflanzplan (MG10): auf der Seite eines Beetes und im Gartenplan; oben die Zeichnung, darunter ausgewählter Platz, Pflanzen des Jahres und Hinweise.
 
 ## 4. Bildschirmübersicht (erste Referenz)
 

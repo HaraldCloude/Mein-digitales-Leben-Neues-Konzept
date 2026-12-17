@@ -6,6 +6,14 @@
 - Mein Leben 1.0, Mein Wetter 1.0 und Mein Garten 0.1 (Stand MG5) über TestFlight, nur für interne Tests
 - App-Symbole für das iPhone ohne Transparenz-Kanal, Aussehen unverändert; Angabe zur Verschlüsselung (nur Apple-eigene) in allen drei Apps
 
+### Hinzugefügt (17.12.2026, Mein Garten, Etappe MG10)
+- Gartenplan je Garten: maßstäbliche Ansicht von oben mit Zoom, Maßstabsleiste, Nordpfeil und Raster, an dem Objekte einrasten
+- 64 Objekte vom Haus bis zur Tropfleitung, als fertige Form oder selbst gezeichnet; verschieben, drehen, duplizieren, sperren, rückgängig machen
+- 14 Ebenen und eigene Ebenen, einzeln auszublenden, zu sperren und zu ordnen; Liste aller Objekte, Abstand messen
+- Flächenübersicht aus der Zeichnung; weicht eine Größe ab, zeigt die App beides und ändert nur auf Wunsch
+- Pflanzplan je Beet und Jahr: einzeln oder in Reihen setzen, freie Plätze berechnen, Hinweise auf zu enge Stellen und auf Nachbarn
+- Sicherung und „Alle Daten löschen“ umfassen Pläne und Pflanzpläne; ein duplizierter Garten bekommt seinen Plan mit
+
 ### Hinzugefügt (16.12.2026, Mein Garten, Etappe MG9)
 - 48 Arbeitsvorlagen mit Schritten, Werkzeug, Material und Sicherheitshinweisen, dazu eigene Vorlagen
 - Hinweis auf Nester und die Schutzzeit vom 1. März bis 30. September bei Arbeiten an Hecken und Gehölzen

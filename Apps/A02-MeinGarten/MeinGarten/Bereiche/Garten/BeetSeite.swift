@@ -61,6 +61,7 @@ private struct BeetInhalt: View {
                 Button { neuePflanze = true } label: { Label("Pflanze hinzufügen", systemImage: "plus") }
                     .accessibilityIdentifier("pflanze-in-beet")
             }
+            BeetPlanAbschnitt(beet: beet)
             BeetAnbauAbschnitt(beet: beet)
             BeetWasserAbschnitt(beet: beet)
             ArbeitenAbschnitt(arbeiten: beet.arbeiten ?? [], zuordnung: .beet(beet.kennung))
@@ -92,7 +93,7 @@ private struct BeetInhalt: View {
             }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Pflanzen, Arbeiten, Ernten, Gießmengen und Messwerte bleiben erhalten. Das Löschen lässt sich nicht rückgängig machen.")
+            Text("Pflanzen, Arbeiten, Ernten, Gießmengen und Messwerte bleiben erhalten, der Pflanzplan wird gelöscht. Das Löschen lässt sich nicht rückgängig machen.")
         }
         .fehlerHinweis($fehler)
     }
